@@ -6,9 +6,9 @@
 | 项 | 值 |
 |---|---|
 | 对应本地提交 | `dd80143cbd1a8f407f1a53da6be9c938137b04fe` — chore(release): prepare 0.3.0 private release (version/changelog, bilingual README, single-file site) (#478) |
-| 导出时间 | 2026-11-28 08:14:59 UTC |
+| 导出时间 | 2026-11-28 08:16:10 UTC |
 | 文件数 | 723 |
-| 快照基线 | `2d9149d3c9b2027468df2ba475892b74e8ce698f`（首个快照之后的提交都在此之上快进） |
+| 快照基线 | `4bfef6b2811fd63c8ec621daad336cce36691930`（首个快照之后的提交都在此之上快进） |
 
 ## 导出范围
 
@@ -28,28 +28,6 @@
 
 导出时会把 `package.json` 的 `repository` / `homepage` / `bugs` 重写为公开仓并在最终树上读回断言：
 npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有仓字段会被 422 拒绝。
-
-## 本次相对基线移除 / 迁移的路径
-
-这些路径在上一次快照里还有、这次快照里没有了（或换了位置）——**是有意为之，不是误删**。
-找文件先看这张表：迁移过的在新路径，下线的已从公开树移除。
-
-| 处理 | 原路径 | 现路径 |
-|---|---|---|
-| 下线 | `site/assets/app.js` | — |
-| 下线 | `site/assets/market.css` | — |
-| 下线 | `site/assets/market.js` | — |
-| 下线 | `site/assets/source-icons.js` | — |
-| 下线 | `site/assets/style.css` | — |
-| 下线 | `site/data/catalog.js` | — |
-| 下线 | `site/data/catalog.json` | — |
-| 下线 | `site/data/copy.js` | — |
-| 下线 | `site/data/copy.json` | — |
-| 下线 | `site/market.html` | — |
-| 下线 | `site/scripts/build-data.mjs` | — |
-| 下线 | `site/scripts/labels.mjs` | — |
-| 下线 | `site/scripts/serve.mjs` | — |
-| 下线 | `site/scripts/shot.mjs` | — |
 
 ## 本次导出对内部链接的降级
 
