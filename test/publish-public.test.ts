@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,6 +12,7 @@ import {
   PUBLISH_DEPLOY_FILES,
   checkDeployNoPublicIp,
   checkDeploySnapshot,
+  checkNoPrivateAnalysisImports,
   checkPublicPackageJson,
   parseArgs,
   renderPublishMd,
@@ -191,6 +192,87 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
     // deploy/ 既然不发布，指向它的链接也必须能被降级/拦截，否则公开仓 404
     expect(source).toMatch(/INTERNAL_LINK\s*=.*deploy\\\//);
     expect(source).toMatch(/id: 'dangling-internal-link'[\s\S]{0,400}deploy\\\//);
+  });
+});
+
+/**
+ * 导出回归闸（0.3.0/R2，2026-11-28）：公仓快照树里不许有测试指向私仓 `analysis/` 目录。
+ *
+ * 背景：`analysis/` 整类不进公开树，但 4 个测试引用它却被一起导出，公仓 `npm run check`
+ * 在 import / ENOENT 处红（run 46125705421），tag 触发的 publish 走不完。把这 4 个加进
+ * `EXCLUDED_PATHS` 只修好这一次；下面的断言按**真实跟踪集**复核导出结果，下次再夹带就当场红。
+ *
+ * 注意：本文件自身会进公仓快照，所以不能写死那个相对前缀——闸门扫 `test/` 下所有文本，
+ * 写死会把本文件自己拦下来（与 `OWN_IP` 拼写同理）。断言也不能假设 4 个文件一定被跟踪：
+ * 公仓里它们本来就不在，正控看真实目录、负控用合成样本，两边都必须成立。
+ */
+const PRIVATE_DIR_REF = ['..', 'analysis'].join('/') + '/';
+const ANALYSIS_DEPENDENT_TESTS = [
+  'test/analysis-engine.test.ts',
+  'test/analysis-executor.test.ts',
+  'test/analysis-plugin.test.ts',
+  'test/six-state.test.ts',
+];
+const REPO_ROOT = new URL('../', import.meta.url);
+
+/** 递归列出仓库内某个相对目录下的文件，返回 `test/...` 形式的相对路径。 */
+function listFilesUnder(rel: string): string[] {
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(new URL(dir, REPO_ROOT), { withFileTypes: true })) {
+      const child = `${dir}${entry.name}`;
+      if (entry.isDirectory()) walk(`${child}/`);
+      else if (entry.isFile()) files.push(child);
+    }
+  };
+  walk(rel);
+  return files;
+}
+
+describe('publish-public 导出回归闸：指向私仓 analysis/ 的测试不进快照', () => {
+  it('正控：真实 test/ 目录按白名单导出后，没有任何测试指向私仓 analysis/', () => {
+    // 用文件系统而不是 `git ls-tree`：验收把公仓快照 `git archive | tar` 成一个**没有 .git 的树**再跑
+    // `npm run check`，测试不能反过来依赖 git；而导出白名单本来就只按路径过滤，不看 git。
+    const { kept } = whitelist(listFilesUnder('test/')) as { kept: string[]; skipped: string[] };
+    expect(kept.length, '要有测试文件参与检查，否则闸门空转').toBeGreaterThan(30);
+    const read = (file: string) => readFileSync(new URL(file, REPO_ROOT), 'utf8');
+    const problems = checkNoPrivateAnalysisImports(kept, read);
+    expect(problems, `导出树会带进依赖私仓 analysis/ 的测试：\n${problems.join('\n')}`).toEqual([]);
+  });
+
+  it('本体：指向私仓目录的测试被点名（含行号），不指向的放行', () => {
+    const texts: Record<string, string> = {
+      'test/depends.test.ts': `import { x } from '${PRIVATE_DIR_REF}engine/lib.js';\n`,
+      'test/inline.test.ts': `const text = 'ok';\nconst p = new URL('${PRIVATE_DIR_REF}source-failure-modes/requests.jsonl', import.meta.url);\n`,
+      'test/clean.test.ts': "import { y } from '../src/core/http.js';\n",
+      // 提到 analysis/ 但不是相对引用，不算命中（否则文档性注释会天天误报）
+      'test/mentions.test.ts': '// 说明里提到 analysis/retrieval-eval，但不是本仓相对路径\n',
+    };
+    const problems = checkNoPrivateAnalysisImports(Object.keys(texts), (file) => texts[file] ?? '');
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toContain('test/depends.test.ts:1');
+    expect(problems[1]).toContain('test/inline.test.ts:2');
+  });
+
+  it('负控：EXCLUDED_PATHS 确实列了这 4 个测试，清空后它们回到白名单且闸门变红', async () => {
+    for (const file of ANALYSIS_DEPENDENT_TESTS) expect(EXCLUDED_PATHS).toContain(file);
+    const { kept } = whitelist(ANALYSIS_DEPENDENT_TESTS) as { kept: string[]; skipped: string[] };
+    expect(kept).toEqual([]);
+
+    const source = readFileSync(new URL('../scripts/publish-public.mjs', import.meta.url), 'utf8');
+    const patched = source.replace(
+      /export const EXCLUDED_PATHS = \[[\s\S]*?\n\];/,
+      'export const EXCLUDED_PATHS = [];',
+    );
+    expect(patched, '负控：EXCLUDED_PATHS 必须真的被清空（否则负控空转）').toContain('EXCLUDED_PATHS = [];');
+
+    const mod = await loadPatched(patched, 'neg-analysis-tests');
+    const unguarded = mod.whitelist(ANALYSIS_DEPENDENT_TESTS);
+    expect(unguarded.kept, '清空排除清单后这 4 个测试必须重新进白名单').toEqual(ANALYSIS_DEPENDENT_TESTS);
+    // 排除项清空后闸门必须点名它们——证明拦截来自内容检查，不是只回显清单
+    const sampleText = `import { x } from '${PRIVATE_DIR_REF}engine/lib.js';\n`;
+    const problems = mod.checkNoPrivateAnalysisImports(unguarded.kept, () => sampleText);
+    expect(problems).toHaveLength(ANALYSIS_DEPENDENT_TESTS.length);
   });
 });
 
@@ -410,6 +492,7 @@ async function loadPatched(source: string, tag: string) {
     return await import(pathToFileURL(file).href) as {
       whitelist: (p: string[]) => { kept: string[]; skipped: string[] };
       checkDeploySnapshot: (p: string[]) => string[];
+      checkNoPrivateAnalysisImports: (p: string[], readText: (f: string) => string) => string[];
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });

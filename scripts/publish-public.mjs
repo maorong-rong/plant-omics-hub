@@ -93,6 +93,17 @@ export const EXCLUDED_PATHS = [
   'market/index.json',
   'market/copy.json',
   'web/data/catalog.js',
+  // 2026-11-28（0.3.0/R2，公仓快照 CI 红）：下面 4 个测试 import / 读取**私仓** `analysis/` 下的研究产物
+  // （`../analysis/…/lib.js`、`analysis/source-failure-modes-2026-11-14/requests.jsonl`），
+  // 而 `analysis/` 整类不进公开快照（见 `FORBIDDEN_PREFIXES`）。导出后它们缺依赖，公仓 `npm run check`
+  // 在 import / ENOENT 处红（run 46125705421），tag 触发的 publish 走不完。
+  // 这里只从**导出白名单**剔除：私仓继续全量跑这些用例（导出排除不改变私仓 `npm test` 的用例数）。
+  // 一条测试只要还引用 `../analysis/` 就不该进快照——回归闸按最终树内容复核（见 `checkNoPrivateAnalysisImports`），
+  // 下次谁再夹带一个这样的测试，导出与 `npm run check` 都会当场红。
+  'test/analysis-engine.test.ts', // import ../analysis/engine/lib.js，并读 ../analysis/engine/ 下的样本
+  'test/analysis-executor.test.ts', // import ../analysis/executor/lib.js 与 remote.js
+  'test/analysis-plugin.test.ts', // import ../analysis/rice-mads/dsh-plugin/lib.js
+  'test/six-state.test.ts', // 读 ../analysis/source-failure-modes-2026-11-14/requests.jsonl
 ];
 
 /**
@@ -303,6 +314,36 @@ export function checkDeployNoPublicIp(entries) {
     if (match) {
       problems.push(`快照 ${file} 含自有网段地址「${match[0]}」：先脱敏（真值留服务器配置，不写进仓库）`);
     }
+  }
+  return problems;
+}
+
+/**
+ * 快照里 `test/` 的文件**不许引用私仓 `analysis/`**（2026-11-28，0.3.0/R2）。
+ *
+ * 背景：`analysis/` 整类不进公开树（`FORBIDDEN_PREFIXES`），但它的测试一度被一起导出，
+ * 于是公仓快照 `npm run check` 在 import 阶段就红（`Cannot find module '../analysis/…/lib.js'`，
+ * 以及 `six-state.test.ts` 的 ENOENT，run 46125705421），tag 触发的发布走不完。
+ *
+ * 为什么按**内容**核最终树，而不是只信 `EXCLUDED_PATHS`：清单是"想发什么"，树才是"实际发什么"；
+ * 基线保留或路径迁移都可能让文件换个方式回来。所以导出脚本在 `write-tree` 之后逐个读 `test/` 的文本，
+ * 命中 `../analysis/` 即判红并点名文件与行号——这 4 个测试的排除项由此有了承重的负控。
+ *
+ * @param {string[]} testPaths 最终树里 `test/` 下的全部路径
+ * @param {(file: string) => string} readText 按路径读该文件文本
+ * @returns {string[]} 问题列表（空数组 = 通过）
+ */
+export function checkNoPrivateAnalysisImports(testPaths, readText) {
+  const problems = [];
+  for (const file of testPaths) {
+    const text = readText(file);
+    const match = /\.\.\/analysis\//.exec(text);
+    if (!match) continue;
+    const line = text.slice(0, match.index).split('\n').length;
+    problems.push(
+      `${file}:${line} 引用了私仓 analysis/（${match[0]}…）：该测试依赖不进公开树的私仓产物，`
+      + '应在 EXCLUDED_PATHS 排除，或改用脱敏 fixture 后才进快照',
+    );
   }
   return problems;
 }
@@ -844,10 +885,20 @@ async function main() {
     const publicPkgProblems = checkPublicPackageJson(
       JSON.parse(git(['cat-file', '-p', `${tree}:package.json`])),
     );
+    // 回归闸（0.3.0/R2）：快照 `test/` 里不许有引用 `../analysis/` 的测试——它们依赖不导出的私仓产物，
+    // 会像 run 46125705421 那样在公仓 `npm run check` 的 import / ENOENT 处红。按**最终树**核内容。
+    const testSnapshot = git(['ls-tree', '-r', '-z', '--name-only', tree, '--', 'test/'])
+      .split('\0')
+      .filter(Boolean);
+    const privateAnalysisTestProblems = checkNoPrivateAnalysisImports(
+      testSnapshot,
+      (file) => git(['cat-file', '-p', `${tree}:${file}`]),
+    );
     const treeProblems = [
       ...checkDeploySnapshot(deploySnapshot),
       ...checkDeployNoPublicIp(deployEntries),
       ...publicPkgProblems,
+      ...privateAnalysisTestProblems,
     ];
     if (treeProblems.length > 0) {
       process.stderr.write('❌ 快照断言未通过：\n');
@@ -873,6 +924,7 @@ async function main() {
       strippedLinks,
       carriedOver,
       deploySnapshot,
+      testFiles: testSnapshot.length,
       tree,
       applyReady: scan.blocks.length === 0,
     };
@@ -901,6 +953,7 @@ async function main() {
         `  敏感审查：阻断 ${scan.blocks.length} 条，占位放行 ${scan.allowed.length} 条，二进制跳过 ${scan.binarySkipped.length} 个`,
         `  基线保留：${carriedOver.length > 0 ? carriedOver.join(', ') : '无'}`,
         `  快照 deploy/（${deploySnapshot.length}）：${deploySnapshot.join(', ') || '无'}`,
+        `  快照 test/（${testSnapshot.length}）：0 个引用私仓 analysis/（导出回归闸）`,
         `  内部链接降级：${strippedLinks.length} 处${args.stripLinks ? '（默认行为）' : '（--keep-internal-links：保真导出）'}`,
       ];
       if (strippedLinks.length > 0) {
