@@ -1,0 +1,907 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/liftover/interval body={\"source\":\"iwgsc_refseq_v1\",\"target\":\"wheatpanref\",\"chromosome\":\"chr1A\",\"start\":1000000,\"end\":1999999}",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "6D49981B9C0F50E6B2040F9E5A7E8A5EB3503B6E1EBD9B3686B48E70E870AA20",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:46:44Z",
+    "rawBodyCollectedAt": "2026-11-18T05:46:44Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "input": {
+      "chromosome": "chr1A",
+      "coordinate_system": "1-based-closed",
+      "end": 1999999,
+      "start": 1000000
+    },
+    "mappings": [
+      {
+        "bed_end": 1004396,
+        "bed_start": 995369,
+        "chromosome": "chr1A",
+        "end": 1004396,
+        "segment": 1,
+        "start": 995370
+      },
+      {
+        "bed_end": 1006803,
+        "bed_start": 1004396,
+        "chromosome": "chr1A",
+        "end": 1006803,
+        "segment": 2,
+        "start": 1004397
+      },
+      {
+        "bed_end": 1058476,
+        "bed_start": 1006803,
+        "chromosome": "chr1A",
+        "end": 1058476,
+        "segment": 3,
+        "start": 1006804
+      },
+      {
+        "bed_end": 1068093,
+        "bed_start": 1058476,
+        "chromosome": "chr1A",
+        "end": 1068093,
+        "segment": 4,
+        "start": 1058477
+      },
+      {
+        "bed_end": 1070538,
+        "bed_start": 1068093,
+        "chromosome": "chr1A",
+        "end": 1070538,
+        "segment": 5,
+        "start": 1068094
+      },
+      {
+        "bed_end": 1085937,
+        "bed_start": 1070538,
+        "chromosome": "chr1A",
+        "end": 1085937,
+        "segment": 6,
+        "start": 1070539
+      },
+      {
+        "bed_end": 1088101,
+        "bed_start": 1087537,
+        "chromosome": "chr1A",
+        "end": 1088101,
+        "segment": 7,
+        "start": 1087538
+      },
+      {
+        "bed_end": 1093063,
+        "bed_start": 1088101,
+        "chromosome": "chr1A",
+        "end": 1093063,
+        "segment": 8,
+        "start": 1088102
+      },
+      {
+        "bed_end": 1098891,
+        "bed_start": 1093064,
+        "chromosome": "chr1A",
+        "end": 1098891,
+        "segment": 9,
+        "start": 1093065
+      },
+      {
+        "bed_end": 1104754,
+        "bed_start": 1098891,
+        "chromosome": "chr1A",
+        "end": 1104754,
+        "segment": 10,
+        "start": 1098892
+      },
+      {
+        "bed_end": 1117277,
+        "bed_start": 1104755,
+        "chromosome": "chr1A",
+        "end": 1117277,
+        "segment": 11,
+        "start": 1104756
+      },
+      {
+        "bed_end": 1130946,
+        "bed_start": 1117277,
+        "chromosome": "chr1A",
+        "end": 1130946,
+        "segment": 12,
+        "start": 1117278
+      },
+      {
+        "bed_end": 1134946,
+        "bed_start": 1130957,
+        "chromosome": "chr1A",
+        "end": 1134946,
+        "segment": 13,
+        "start": 1130958
+      },
+      {
+        "bed_end": 1135610,
+        "bed_start": 1134946,
+        "chromosome": "chr1A",
+        "end": 1135610,
+        "segment": 14,
+        "start": 1134947
+      },
+      {
+        "bed_end": 1149271,
+        "bed_start": 1135610,
+        "chromosome": "chr1A",
+        "end": 1149271,
+        "segment": 15,
+        "start": 1135611
+      },
+      {
+        "bed_end": 1150411,
+        "bed_start": 1149271,
+        "chromosome": "chr1A",
+        "end": 1150411,
+        "segment": 16,
+        "start": 1149272
+      },
+      {
+        "bed_end": 1162103,
+        "bed_start": 1150411,
+        "chromosome": "chr1A",
+        "end": 1162103,
+        "segment": 17,
+        "start": 1150412
+      },
+      {
+        "bed_end": 1175450,
+        "bed_start": 1162103,
+        "chromosome": "chr1A",
+        "end": 1175450,
+        "segment": 18,
+        "start": 1162104
+      },
+      {
+        "bed_end": 1187704,
+        "bed_start": 1175450,
+        "chromosome": "chr1A",
+        "end": 1187704,
+        "segment": 19,
+        "start": 1175451
+      },
+      {
+        "bed_end": 1196207,
+        "bed_start": 1187705,
+        "chromosome": "chr1A",
+        "end": 1196207,
+        "segment": 20,
+        "start": 1187706
+      },
+      {
+        "bed_end": 1198371,
+        "bed_start": 1196207,
+        "chromosome": "chr1A",
+        "end": 1198371,
+        "segment": 21,
+        "start": 1196208
+      },
+      {
+        "bed_end": 1208669,
+        "bed_start": 1198371,
+        "chromosome": "chr1A",
+        "end": 1208669,
+        "segment": 22,
+        "start": 1198372
+      },
+      {
+        "bed_end": 1211239,
+        "bed_start": 1209349,
+        "chromosome": "chr1A",
+        "end": 1211239,
+        "segment": 23,
+        "start": 1209350
+      },
+      {
+        "bed_end": 1216778,
+        "bed_start": 1212107,
+        "chromosome": "chr1A",
+        "end": 1216778,
+        "segment": 24,
+        "start": 1212108
+      },
+      {
+        "bed_end": 1216986,
+        "bed_start": 1216778,
+        "chromosome": "chr1A",
+        "end": 1216986,
+        "segment": 25,
+        "start": 1216779
+      },
+      {
+        "bed_end": 1250787,
+        "bed_start": 1217534,
+        "chromosome": "chr1A",
+        "end": 1250787,
+        "segment": 26,
+        "start": 1217535
+      },
+      {
+        "bed_end": 1260394,
+        "bed_start": 1250787,
+        "chromosome": "chr1A",
+        "end": 1260394,
+        "segment": 27,
+        "start": 1250788
+      },
+      {
+        "bed_end": 1274670,
+        "bed_start": 1260395,
+        "chromosome": "chr1A",
+        "end": 1274670,
+        "segment": 28,
+        "start": 1260396
+      },
+      {
+        "bed_end": 1303191,
+        "bed_start": 1274670,
+        "chromosome": "chr1A",
+        "end": 1303191,
+        "segment": 29,
+        "start": 1274671
+      },
+      {
+        "bed_end": 1309534,
+        "bed_start": 1303191,
+        "chromosome": "chr1A",
+        "end": 1309534,
+        "segment": 30,
+        "start": 1303192
+      },
+      {
+        "bed_end": 1363793,
+        "bed_start": 1309534,
+        "chromosome": "chr1A",
+        "end": 1363793,
+        "segment": 31,
+        "start": 1309535
+      },
+      {
+        "bed_end": 1395186,
+        "bed_start": 1363793,
+        "chromosome": "chr1A",
+        "end": 1395186,
+        "segment": 32,
+        "start": 1363794
+      },
+      {
+        "bed_end": 1401855,
+        "bed_start": 1396650,
+        "chromosome": "chr1A",
+        "end": 1401855,
+        "segment": 33,
+        "start": 1396651
+      },
+      {
+        "bed_end": 1408525,
+        "bed_start": 1401856,
+        "chromosome": "chr1A",
+        "end": 1408525,
+        "segment": 34,
+        "start": 1401857
+      },
+      {
+        "bed_end": 1413901,
+        "bed_start": 1410089,
+        "chromosome": "chr1A",
+        "end": 1413901,
+        "segment": 35,
+        "start": 1410090
+      },
+      {
+        "bed_end": 38412046,
+        "bed_start": 38411547,
+        "chromosome": "NCP-chr1A",
+        "end": 38412046,
+        "segment": 36,
+        "start": 38411548
+      },
+      {
+        "bed_end": 1415103,
+        "bed_start": 1413901,
+        "chromosome": "chr1A",
+        "end": 1415103,
+        "segment": 37,
+        "start": 1413902
+      },
+      {
+        "bed_end": 38412753,
+        "bed_start": 38412619,
+        "chromosome": "NCP-chr1A",
+        "end": 38412753,
+        "segment": 38,
+        "start": 38412620
+      },
+      {
+        "bed_end": 1415240,
+        "bed_start": 1415103,
+        "chromosome": "chr1A",
+        "end": 1415240,
+        "segment": 39,
+        "start": 1415104
+      },
+      {
+        "bed_end": 1415702,
+        "bed_start": 1415242,
+        "chromosome": "chr1A",
+        "end": 1415702,
+        "segment": 40,
+        "start": 1415243
+      },
+      {
+        "bed_end": 1423452,
+        "bed_start": 1415703,
+        "chromosome": "chr1A",
+        "end": 1423452,
+        "segment": 41,
+        "start": 1415704
+      },
+      {
+        "bed_end": 1425653,
+        "bed_start": 1423452,
+        "chromosome": "chr1A",
+        "end": 1425653,
+        "segment": 42,
+        "start": 1423453
+      },
+      {
+        "bed_end": 38423461,
+        "bed_start": 38423324,
+        "chromosome": "NCP-chr1A",
+        "end": 38423461,
+        "segment": 43,
+        "start": 38423325
+      },
+      {
+        "bed_end": 1441325,
+        "bed_start": 1438149,
+        "chromosome": "chr1A",
+        "end": 1441325,
+        "segment": 44,
+        "start": 1438150
+      },
+      {
+        "bed_end": 1450131,
+        "bed_start": 1441325,
+        "chromosome": "chr1A",
+        "end": 1450131,
+        "segment": 45,
+        "start": 1441326
+      },
+      {
+        "bed_end": 1456140,
+        "bed_start": 1452201,
+        "chromosome": "chr1A",
+        "end": 1456140,
+        "segment": 46,
+        "start": 1452202
+      },
+      {
+        "bed_end": 1461066,
+        "bed_start": 1458645,
+        "chromosome": "chr1A",
+        "end": 1461066,
+        "segment": 47,
+        "start": 1458646
+      },
+      {
+        "bed_end": 1463537,
+        "bed_start": 1462427,
+        "chromosome": "chr1A",
+        "end": 1463537,
+        "segment": 48,
+        "start": 1462428
+      },
+      {
+        "bed_end": 1482993,
+        "bed_start": 1465871,
+        "chromosome": "chr1A",
+        "end": 1482993,
+        "segment": 49,
+        "start": 1465872
+      },
+      {
+        "bed_end": 1487906,
+        "bed_start": 1484404,
+        "chromosome": "chr1A",
+        "end": 1487906,
+        "segment": 50,
+        "start": 1484405
+      },
+      {
+        "bed_end": 1489238,
+        "bed_start": 1487906,
+        "chromosome": "chr1A",
+        "end": 1489238,
+        "segment": 51,
+        "start": 1487907
+      },
+      {
+        "bed_end": 1523395,
+        "bed_start": 1490785,
+        "chromosome": "chr1A",
+        "end": 1523395,
+        "segment": 52,
+        "start": 1490786
+      },
+      {
+        "bed_end": 91577018,
+        "bed_start": 91576907,
+        "chromosome": "NCP-chr1A",
+        "end": 91577018,
+        "segment": 53,
+        "start": 91576908
+      },
+      {
+        "bed_end": 1528940,
+        "bed_start": 1523395,
+        "chromosome": "chr1A",
+        "end": 1528940,
+        "segment": 54,
+        "start": 1523396
+      },
+      {
+        "bed_end": 1536338,
+        "bed_start": 1529057,
+        "chromosome": "chr1A",
+        "end": 1536338,
+        "segment": 55,
+        "start": 1529058
+      },
+      {
+        "bed_end": 1536906,
+        "bed_start": 1536338,
+        "chromosome": "chr1A",
+        "end": 1536906,
+        "segment": 56,
+        "start": 1536339
+      },
+      {
+        "bed_end": 1538098,
+        "bed_start": 1536907,
+        "chromosome": "chr1A",
+        "end": 1538098,
+        "segment": 57,
+        "start": 1536908
+      },
+      {
+        "bed_end": 1544442,
+        "bed_start": 1538741,
+        "chromosome": "chr1A",
+        "end": 1544442,
+        "segment": 58,
+        "start": 1538742
+      },
+      {
+        "bed_end": 1544461,
+        "bed_start": 1544443,
+        "chromosome": "chr1A",
+        "end": 1544461,
+        "segment": 59,
+        "start": 1544444
+      },
+      {
+        "bed_end": 1544476,
+        "bed_start": 1544462,
+        "chromosome": "chr1A",
+        "end": 1544476,
+        "segment": 60,
+        "start": 1544463
+      },
+      {
+        "bed_end": 1544487,
+        "bed_start": 1544480,
+        "chromosome": "chr1A",
+        "end": 1544487,
+        "segment": 61,
+        "start": 1544481
+      },
+      {
+        "bed_end": 1544608,
+        "bed_start": 1544489,
+        "chromosome": "chr1A",
+        "end": 1544608,
+        "segment": 62,
+        "start": 1544490
+      },
+      {
+        "bed_end": 1546307,
+        "bed_start": 1544609,
+        "chromosome": "chr1A",
+        "end": 1546307,
+        "segment": 63,
+        "start": 1544610
+      },
+      {
+        "bed_end": 1555545,
+        "bed_start": 1546926,
+        "chromosome": "chr1A",
+        "end": 1555545,
+        "segment": 64,
+        "start": 1546927
+      },
+      {
+        "bed_end": 1556385,
+        "bed_start": 1555548,
+        "chromosome": "chr1A",
+        "end": 1556385,
+        "segment": 65,
+        "start": 1555549
+      },
+      {
+        "bed_end": 1555779,
+        "bed_start": 1555548,
+        "chromosome": "chr1A",
+        "end": 1555779,
+        "segment": 66,
+        "start": 1555549
+      },
+      {
+        "bed_end": 1603000,
+        "bed_start": 1602761,
+        "chromosome": "chr1A",
+        "end": 1603000,
+        "segment": 67,
+        "start": 1602762
+      },
+      {
+        "bed_end": 1556386,
+        "bed_start": 1556056,
+        "chromosome": "chr1A",
+        "end": 1556386,
+        "segment": 68,
+        "start": 1556057
+      },
+      {
+        "bed_end": 1564220,
+        "bed_start": 1556385,
+        "chromosome": "chr1A",
+        "end": 1564220,
+        "segment": 69,
+        "start": 1556386
+      },
+      {
+        "bed_end": 1564296,
+        "bed_start": 1564221,
+        "chromosome": "chr1A",
+        "end": 1564296,
+        "segment": 70,
+        "start": 1564222
+      },
+      {
+        "bed_end": 1564407,
+        "bed_start": 1564298,
+        "chromosome": "chr1A",
+        "end": 1564407,
+        "segment": 71,
+        "start": 1564299
+      },
+      {
+        "bed_end": 1576554,
+        "bed_start": 1564408,
+        "chromosome": "chr1A",
+        "end": 1576554,
+        "segment": 72,
+        "start": 1564409
+      },
+      {
+        "bed_end": 1587858,
+        "bed_start": 1577158,
+        "chromosome": "chr1A",
+        "end": 1587858,
+        "segment": 73,
+        "start": 1577159
+      },
+      {
+        "bed_end": 1590824,
+        "bed_start": 1589303,
+        "chromosome": "chr1A",
+        "end": 1590824,
+        "segment": 74,
+        "start": 1589304
+      },
+      {
+        "bed_end": 52582635,
+        "bed_start": 52581972,
+        "chromosome": "NCP-chr1A",
+        "end": 52582635,
+        "segment": 75,
+        "start": 52581973
+      },
+      {
+        "bed_end": 52581971,
+        "bed_start": 52581960,
+        "chromosome": "NCP-chr1A",
+        "end": 52581971,
+        "segment": 76,
+        "start": 52581961
+      },
+      {
+        "bed_end": 52581958,
+        "bed_start": 52581572,
+        "chromosome": "NCP-chr1A",
+        "end": 52581958,
+        "segment": 77,
+        "start": 52581573
+      },
+      {
+        "bed_end": 52581568,
+        "bed_start": 52581004,
+        "chromosome": "NCP-chr1A",
+        "end": 52581568,
+        "segment": 78,
+        "start": 52581005
+      },
+      {
+        "bed_end": 52581004,
+        "bed_start": 52580974,
+        "chromosome": "NCP-chr1A",
+        "end": 52581004,
+        "segment": 79,
+        "start": 52580975
+      },
+      {
+        "bed_end": 1600610,
+        "bed_start": 1590824,
+        "chromosome": "chr1A",
+        "end": 1600610,
+        "segment": 80,
+        "start": 1590825
+      },
+      {
+        "bed_end": 1623702,
+        "bed_start": 1602004,
+        "chromosome": "chr1A",
+        "end": 1623702,
+        "segment": 81,
+        "start": 1602005
+      },
+      {
+        "bed_end": 2474990,
+        "bed_start": 2460940,
+        "chromosome": "chr1A",
+        "end": 2474990,
+        "segment": 82,
+        "start": 2460941
+      },
+      {
+        "bed_end": 2482475,
+        "bed_start": 2475983,
+        "chromosome": "chr1A",
+        "end": 2482475,
+        "segment": 83,
+        "start": 2475984
+      },
+      {
+        "bed_end": 2530330,
+        "bed_start": 2482475,
+        "chromosome": "chr1A",
+        "end": 2530330,
+        "segment": 84,
+        "start": 2482476
+      },
+      {
+        "bed_end": 2533650,
+        "bed_start": 2530330,
+        "chromosome": "chr1A",
+        "end": 2533650,
+        "segment": 85,
+        "start": 2530331
+      },
+      {
+        "bed_end": 2539551,
+        "bed_start": 2533650,
+        "chromosome": "chr1A",
+        "end": 2539551,
+        "segment": 86,
+        "start": 2533651
+      },
+      {
+        "bed_end": 2541413,
+        "bed_start": 2540815,
+        "chromosome": "chr1A",
+        "end": 2541413,
+        "segment": 87,
+        "start": 2540816
+      },
+      {
+        "bed_end": 2570576,
+        "bed_start": 2541612,
+        "chromosome": "chr1A",
+        "end": 2570576,
+        "segment": 88,
+        "start": 2541613
+      },
+      {
+        "bed_end": 2588592,
+        "bed_start": 2570687,
+        "chromosome": "chr1A",
+        "end": 2588592,
+        "segment": 89,
+        "start": 2570688
+      },
+      {
+        "bed_end": 2590151,
+        "bed_start": 2588592,
+        "chromosome": "chr1A",
+        "end": 2590151,
+        "segment": 90,
+        "start": 2588593
+      },
+      {
+        "bed_end": 2595042,
+        "bed_start": 2590151,
+        "chromosome": "chr1A",
+        "end": 2595042,
+        "segment": 91,
+        "start": 2590152
+      },
+      {
+        "bed_end": 2616197,
+        "bed_start": 2595042,
+        "chromosome": "chr1A",
+        "end": 2616197,
+        "segment": 92,
+        "start": 2595043
+      },
+      {
+        "bed_end": 2627138,
+        "bed_start": 2616197,
+        "chromosome": "chr1A",
+        "end": 2627138,
+        "segment": 93,
+        "start": 2616198
+      },
+      {
+        "bed_end": 2630201,
+        "bed_start": 2627138,
+        "chromosome": "chr1A",
+        "end": 2630201,
+        "segment": 94,
+        "start": 2627139
+      },
+      {
+        "bed_end": 2636250,
+        "bed_start": 2630201,
+        "chromosome": "chr1A",
+        "end": 2636250,
+        "segment": 95,
+        "start": 2630202
+      },
+      {
+        "bed_end": 2662169,
+        "bed_start": 2636250,
+        "chromosome": "chr1A",
+        "end": 2662169,
+        "segment": 96,
+        "start": 2636251
+      },
+      {
+        "bed_end": 2667018,
+        "bed_start": 2662171,
+        "chromosome": "chr1A",
+        "end": 2667018,
+        "segment": 97,
+        "start": 2662172
+      },
+      {
+        "bed_end": 2669975,
+        "bed_start": 2667018,
+        "chromosome": "chr1A",
+        "end": 2669975,
+        "segment": 98,
+        "start": 2667019
+      },
+      {
+        "bed_end": 2674712,
+        "bed_start": 2669981,
+        "chromosome": "chr1A",
+        "end": 2674712,
+        "segment": 99,
+        "start": 2669982
+      },
+      {
+        "bed_end": 2682119,
+        "bed_start": 2675134,
+        "chromosome": "chr1A",
+        "end": 2682119,
+        "segment": 100,
+        "start": 2675135
+      },
+      {
+        "bed_end": 2705669,
+        "bed_start": 2682521,
+        "chromosome": "chr1A",
+        "end": 2705669,
+        "segment": 101,
+        "start": 2682522
+      },
+      {
+        "bed_end": 2719836,
+        "bed_start": 2705669,
+        "chromosome": "chr1A",
+        "end": 2719836,
+        "segment": 102,
+        "start": 2705670
+      },
+      {
+        "bed_end": 2733560,
+        "bed_start": 2720118,
+        "chromosome": "chr1A",
+        "end": 2733560,
+        "segment": 103,
+        "start": 2720119
+      },
+      {
+        "bed_end": 2753938,
+        "bed_start": 2733564,
+        "chromosome": "chr1A",
+        "end": 2753938,
+        "segment": 104,
+        "start": 2733565
+      },
+      {
+        "bed_end": 2772943,
+        "bed_start": 2753938,
+        "chromosome": "chr1A",
+        "end": 2772943,
+        "segment": 105,
+        "start": 2753939
+      },
+      {
+        "bed_end": 2789798,
+        "bed_start": 2772943,
+        "chromosome": "chr1A",
+        "end": 2789798,
+        "segment": 106,
+        "start": 2772944
+      },
+      {
+        "bed_end": 2803754,
+        "bed_start": 2789798,
+        "chromosome": "chr1A",
+        "end": 2803754,
+        "segment": 107,
+        "start": 2789799
+      },
+      {
+        "bed_end": 2807801,
+        "bed_start": 2803754,
+        "chromosome": "chr1A",
+        "end": 2807801,
+        "segment": 108,
+        "start": 2803755
+      },
+      {
+        "bed_end": 2813292,
+        "bed_start": 2807801,
+        "chromosome": "chr1A",
+        "end": 2813292,
+        "segment": 109,
+        "start": 2807802
+      },
+      {
+        "bed_end": 2825883,
+        "bed_start": 2813292,
+        "chromosome": "chr1A",
+        "end": 2825883,
+        "segment": 110,
+        "start": 2813293
+      }
+    ],
+    "source": "iwgsc_refseq_v1",
+    "status": "mapped",
+    "target": "wheatpanref",
+    "unmapped": []
+  },
+  "rawBody": "{\"input\":{\"chromosome\":\"chr1A\",\"coordinate_system\":\"1-based-closed\",\"end\":1999999,\"start\":1000000},\"mappings\":[{\"bed_end\":1004396,\"bed_start\":995369,\"chromosome\":\"chr1A\",\"end\":1004396,\"segment\":1,\"start\":995370},{\"bed_end\":1006803,\"bed_start\":1004396,\"chromosome\":\"chr1A\",\"end\":1006803,\"segment\":2,\"start\":1004397},{\"bed_end\":1058476,\"bed_start\":1006803,\"chromosome\":\"chr1A\",\"end\":1058476,\"segment\":3,\"start\":1006804},{\"bed_end\":1068093,\"bed_start\":1058476,\"chromosome\":\"chr1A\",\"end\":1068093,\"segment\":4,\"start\":1058477},{\"bed_end\":1070538,\"bed_start\":1068093,\"chromosome\":\"chr1A\",\"end\":1070538,\"segment\":5,\"start\":1068094},{\"bed_end\":1085937,\"bed_start\":1070538,\"chromosome\":\"chr1A\",\"end\":1085937,\"segment\":6,\"start\":1070539},{\"bed_end\":1088101,\"bed_start\":1087537,\"chromosome\":\"chr1A\",\"end\":1088101,\"segment\":7,\"start\":1087538},{\"bed_end\":1093063,\"bed_start\":1088101,\"chromosome\":\"chr1A\",\"end\":1093063,\"segment\":8,\"start\":1088102},{\"bed_end\":1098891,\"bed_start\":1093064,\"chromosome\":\"chr1A\",\"end\":1098891,\"segment\":9,\"start\":1093065},{\"bed_end\":1104754,\"bed_start\":1098891,\"chromosome\":\"chr1A\",\"end\":1104754,\"segment\":10,\"start\":1098892},{\"bed_end\":1117277,\"bed_start\":1104755,\"chromosome\":\"chr1A\",\"end\":1117277,\"segment\":11,\"start\":1104756},{\"bed_end\":1130946,\"bed_start\":1117277,\"chromosome\":\"chr1A\",\"end\":1130946,\"segment\":12,\"start\":1117278},{\"bed_end\":1134946,\"bed_start\":1130957,\"chromosome\":\"chr1A\",\"end\":1134946,\"segment\":13,\"start\":1130958},{\"bed_end\":1135610,\"bed_start\":1134946,\"chromosome\":\"chr1A\",\"end\":1135610,\"segment\":14,\"start\":1134947},{\"bed_end\":1149271,\"bed_start\":1135610,\"chromosome\":\"chr1A\",\"end\":1149271,\"segment\":15,\"start\":1135611},{\"bed_end\":1150411,\"bed_start\":1149271,\"chromosome\":\"chr1A\",\"end\":1150411,\"segment\":16,\"start\":1149272},{\"bed_end\":1162103,\"bed_start\":1150411,\"chromosome\":\"chr1A\",\"end\":1162103,\"segment\":17,\"start\":1150412},{\"bed_end\":1175450,\"bed_start\":1162103,\"chromosome\":\"chr1A\",\"end\":1175450,\"segment\":18,\"start\":1162104},{\"bed_end\":1187704,\"bed_start\":1175450,\"chromosome\":\"chr1A\",\"end\":1187704,\"segment\":19,\"start\":1175451},{\"bed_end\":1196207,\"bed_start\":1187705,\"chromosome\":\"chr1A\",\"end\":1196207,\"segment\":20,\"start\":1187706},{\"bed_end\":1198371,\"bed_start\":1196207,\"chromosome\":\"chr1A\",\"end\":1198371,\"segment\":21,\"start\":1196208},{\"bed_end\":1208669,\"bed_start\":1198371,\"chromosome\":\"chr1A\",\"end\":1208669,\"segment\":22,\"start\":1198372},{\"bed_end\":1211239,\"bed_start\":1209349,\"chromosome\":\"chr1A\",\"end\":1211239,\"segment\":23,\"start\":1209350},{\"bed_end\":1216778,\"bed_start\":1212107,\"chromosome\":\"chr1A\",\"end\":1216778,\"segment\":24,\"start\":1212108},{\"bed_end\":1216986,\"bed_start\":1216778,\"chromosome\":\"chr1A\",\"end\":1216986,\"segment\":25,\"start\":1216779},{\"bed_end\":1250787,\"bed_start\":1217534,\"chromosome\":\"chr1A\",\"end\":1250787,\"segment\":26,\"start\":1217535},{\"bed_end\":1260394,\"bed_start\":1250787,\"chromosome\":\"chr1A\",\"end\":1260394,\"segment\":27,\"start\":1250788},{\"bed_end\":1274670,\"bed_start\":1260395,\"chromosome\":\"chr1A\",\"end\":1274670,\"segment\":28,\"start\":1260396},{\"bed_end\":1303191,\"bed_start\":1274670,\"chromosome\":\"chr1A\",\"end\":1303191,\"segment\":29,\"start\":1274671},{\"bed_end\":1309534,\"bed_start\":1303191,\"chromosome\":\"chr1A\",\"end\":1309534,\"segment\":30,\"start\":1303192},{\"bed_end\":1363793,\"bed_start\":1309534,\"chromosome\":\"chr1A\",\"end\":1363793,\"segment\":31,\"start\":1309535},{\"bed_end\":1395186,\"bed_start\":1363793,\"chromosome\":\"chr1A\",\"end\":1395186,\"segment\":32,\"start\":1363794},{\"bed_end\":1401855,\"bed_start\":1396650,\"chromosome\":\"chr1A\",\"end\":1401855,\"segment\":33,\"start\":1396651},{\"bed_end\":1408525,\"bed_start\":1401856,\"chromosome\":\"chr1A\",\"end\":1408525,\"segment\":34,\"start\":1401857},{\"bed_end\":1413901,\"bed_start\":1410089,\"chromosome\":\"chr1A\",\"end\":1413901,\"segment\":35,\"start\":1410090},{\"bed_end\":38412046,\"bed_start\":38411547,\"chromosome\":\"NCP-chr1A\",\"end\":38412046,\"segment\":36,\"start\":38411548},{\"bed_end\":1415103,\"bed_start\":1413901,\"chromosome\":\"chr1A\",\"end\":1415103,\"segment\":37,\"start\":1413902},{\"bed_end\":38412753,\"bed_start\":38412619,\"chromosome\":\"NCP-chr1A\",\"end\":38412753,\"segment\":38,\"start\":38412620},{\"bed_end\":1415240,\"bed_start\":1415103,\"chromosome\":\"chr1A\",\"end\":1415240,\"segment\":39,\"start\":1415104},{\"bed_end\":1415702,\"bed_start\":1415242,\"chromosome\":\"chr1A\",\"end\":1415702,\"segment\":40,\"start\":1415243},{\"bed_end\":1423452,\"bed_start\":1415703,\"chromosome\":\"chr1A\",\"end\":1423452,\"segment\":41,\"start\":1415704},{\"bed_end\":1425653,\"bed_start\":1423452,\"chromosome\":\"chr1A\",\"end\":1425653,\"segment\":42,\"start\":1423453},{\"bed_end\":38423461,\"bed_start\":38423324,\"chromosome\":\"NCP-chr1A\",\"end\":38423461,\"segment\":43,\"start\":38423325},{\"bed_end\":1441325,\"bed_start\":1438149,\"chromosome\":\"chr1A\",\"end\":1441325,\"segment\":44,\"start\":1438150},{\"bed_end\":1450131,\"bed_start\":1441325,\"chromosome\":\"chr1A\",\"end\":1450131,\"segment\":45,\"start\":1441326},{\"bed_end\":1456140,\"bed_start\":1452201,\"chromosome\":\"chr1A\",\"end\":1456140,\"segment\":46,\"start\":1452202},{\"bed_end\":1461066,\"bed_start\":1458645,\"chromosome\":\"chr1A\",\"end\":1461066,\"segment\":47,\"start\":1458646},{\"bed_end\":1463537,\"bed_start\":1462427,\"chromosome\":\"chr1A\",\"end\":1463537,\"segment\":48,\"start\":1462428},{\"bed_end\":1482993,\"bed_start\":1465871,\"chromosome\":\"chr1A\",\"end\":1482993,\"segment\":49,\"start\":1465872},{\"bed_end\":1487906,\"bed_start\":1484404,\"chromosome\":\"chr1A\",\"end\":1487906,\"segment\":50,\"start\":1484405},{\"bed_end\":1489238,\"bed_start\":1487906,\"chromosome\":\"chr1A\",\"end\":1489238,\"segment\":51,\"start\":1487907},{\"bed_end\":1523395,\"bed_start\":1490785,\"chromosome\":\"chr1A\",\"end\":1523395,\"segment\":52,\"start\":1490786},{\"bed_end\":91577018,\"bed_start\":91576907,\"chromosome\":\"NCP-chr1A\",\"end\":91577018,\"segment\":53,\"start\":91576908},{\"bed_end\":1528940,\"bed_start\":1523395,\"chromosome\":\"chr1A\",\"end\":1528940,\"segment\":54,\"start\":1523396},{\"bed_end\":1536338,\"bed_start\":1529057,\"chromosome\":\"chr1A\",\"end\":1536338,\"segment\":55,\"start\":1529058},{\"bed_end\":1536906,\"bed_start\":1536338,\"chromosome\":\"chr1A\",\"end\":1536906,\"segment\":56,\"start\":1536339},{\"bed_end\":1538098,\"bed_start\":1536907,\"chromosome\":\"chr1A\",\"end\":1538098,\"segment\":57,\"start\":1536908},{\"bed_end\":1544442,\"bed_start\":1538741,\"chromosome\":\"chr1A\",\"end\":1544442,\"segment\":58,\"start\":1538742},{\"bed_end\":1544461,\"bed_start\":1544443,\"chromosome\":\"chr1A\",\"end\":1544461,\"segment\":59,\"start\":1544444},{\"bed_end\":1544476,\"bed_start\":1544462,\"chromosome\":\"chr1A\",\"end\":1544476,\"segment\":60,\"start\":1544463},{\"bed_end\":1544487,\"bed_start\":1544480,\"chromosome\":\"chr1A\",\"end\":1544487,\"segment\":61,\"start\":1544481},{\"bed_end\":1544608,\"bed_start\":1544489,\"chromosome\":\"chr1A\",\"end\":1544608,\"segment\":62,\"start\":1544490},{\"bed_end\":1546307,\"bed_start\":1544609,\"chromosome\":\"chr1A\",\"end\":1546307,\"segment\":63,\"start\":1544610},{\"bed_end\":1555545,\"bed_start\":1546926,\"chromosome\":\"chr1A\",\"end\":1555545,\"segment\":64,\"start\":1546927},{\"bed_end\":1556385,\"bed_start\":1555548,\"chromosome\":\"chr1A\",\"end\":1556385,\"segment\":65,\"start\":1555549},{\"bed_end\":1555779,\"bed_start\":1555548,\"chromosome\":\"chr1A\",\"end\":1555779,\"segment\":66,\"start\":1555549},{\"bed_end\":1603000,\"bed_start\":1602761,\"chromosome\":\"chr1A\",\"end\":1603000,\"segment\":67,\"start\":1602762},{\"bed_end\":1556386,\"bed_start\":1556056,\"chromosome\":\"chr1A\",\"end\":1556386,\"segment\":68,\"start\":1556057},{\"bed_end\":1564220,\"bed_start\":1556385,\"chromosome\":\"chr1A\",\"end\":1564220,\"segment\":69,\"start\":1556386},{\"bed_end\":1564296,\"bed_start\":1564221,\"chromosome\":\"chr1A\",\"end\":1564296,\"segment\":70,\"start\":1564222},{\"bed_end\":1564407,\"bed_start\":1564298,\"chromosome\":\"chr1A\",\"end\":1564407,\"segment\":71,\"start\":1564299},{\"bed_end\":1576554,\"bed_start\":1564408,\"chromosome\":\"chr1A\",\"end\":1576554,\"segment\":72,\"start\":1564409},{\"bed_end\":1587858,\"bed_start\":1577158,\"chromosome\":\"chr1A\",\"end\":1587858,\"segment\":73,\"start\":1577159},{\"bed_end\":1590824,\"bed_start\":1589303,\"chromosome\":\"chr1A\",\"end\":1590824,\"segment\":74,\"start\":1589304},{\"bed_end\":52582635,\"bed_start\":52581972,\"chromosome\":\"NCP-chr1A\",\"end\":52582635,\"segment\":75,\"start\":52581973},{\"bed_end\":52581971,\"bed_start\":52581960,\"chromosome\":\"NCP-chr1A\",\"end\":52581971,\"segment\":76,\"start\":52581961},{\"bed_end\":52581958,\"bed_start\":52581572,\"chromosome\":\"NCP-chr1A\",\"end\":52581958,\"segment\":77,\"start\":52581573},{\"bed_end\":52581568,\"bed_start\":52581004,\"chromosome\":\"NCP-chr1A\",\"end\":52581568,\"segment\":78,\"start\":52581005},{\"bed_end\":52581004,\"bed_start\":52580974,\"chromosome\":\"NCP-chr1A\",\"end\":52581004,\"segment\":79,\"start\":52580975},{\"bed_end\":1600610,\"bed_start\":1590824,\"chromosome\":\"chr1A\",\"end\":1600610,\"segment\":80,\"start\":1590825},{\"bed_end\":1623702,\"bed_start\":1602004,\"chromosome\":\"chr1A\",\"end\":1623702,\"segment\":81,\"start\":1602005},{\"bed_end\":2474990,\"bed_start\":2460940,\"chromosome\":\"chr1A\",\"end\":2474990,\"segment\":82,\"start\":2460941},{\"bed_end\":2482475,\"bed_start\":2475983,\"chromosome\":\"chr1A\",\"end\":2482475,\"segment\":83,\"start\":2475984},{\"bed_end\":2530330,\"bed_start\":2482475,\"chromosome\":\"chr1A\",\"end\":2530330,\"segment\":84,\"start\":2482476},{\"bed_end\":2533650,\"bed_start\":2530330,\"chromosome\":\"chr1A\",\"end\":2533650,\"segment\":85,\"start\":2530331},{\"bed_end\":2539551,\"bed_start\":2533650,\"chromosome\":\"chr1A\",\"end\":2539551,\"segment\":86,\"start\":2533651},{\"bed_end\":2541413,\"bed_start\":2540815,\"chromosome\":\"chr1A\",\"end\":2541413,\"segment\":87,\"start\":2540816},{\"bed_end\":2570576,\"bed_start\":2541612,\"chromosome\":\"chr1A\",\"end\":2570576,\"segment\":88,\"start\":2541613},{\"bed_end\":2588592,\"bed_start\":2570687,\"chromosome\":\"chr1A\",\"end\":2588592,\"segment\":89,\"start\":2570688},{\"bed_end\":2590151,\"bed_start\":2588592,\"chromosome\":\"chr1A\",\"end\":2590151,\"segment\":90,\"start\":2588593},{\"bed_end\":2595042,\"bed_start\":2590151,\"chromosome\":\"chr1A\",\"end\":2595042,\"segment\":91,\"start\":2590152},{\"bed_end\":2616197,\"bed_start\":2595042,\"chromosome\":\"chr1A\",\"end\":2616197,\"segment\":92,\"start\":2595043},{\"bed_end\":2627138,\"bed_start\":2616197,\"chromosome\":\"chr1A\",\"end\":2627138,\"segment\":93,\"start\":2616198},{\"bed_end\":2630201,\"bed_start\":2627138,\"chromosome\":\"chr1A\",\"end\":2630201,\"segment\":94,\"start\":2627139},{\"bed_end\":2636250,\"bed_start\":2630201,\"chromosome\":\"chr1A\",\"end\":2636250,\"segment\":95,\"start\":2630202},{\"bed_end\":2662169,\"bed_start\":2636250,\"chromosome\":\"chr1A\",\"end\":2662169,\"segment\":96,\"start\":2636251},{\"bed_end\":2667018,\"bed_start\":2662171,\"chromosome\":\"chr1A\",\"end\":2667018,\"segment\":97,\"start\":2662172},{\"bed_end\":2669975,\"bed_start\":2667018,\"chromosome\":\"chr1A\",\"end\":2669975,\"segment\":98,\"start\":2667019},{\"bed_end\":2674712,\"bed_start\":2669981,\"chromosome\":\"chr1A\",\"end\":2674712,\"segment\":99,\"start\":2669982},{\"bed_end\":2682119,\"bed_start\":2675134,\"chromosome\":\"chr1A\",\"end\":2682119,\"segment\":100,\"start\":2675135},{\"bed_end\":2705669,\"bed_start\":2682521,\"chromosome\":\"chr1A\",\"end\":2705669,\"segment\":101,\"start\":2682522},{\"bed_end\":2719836,\"bed_start\":2705669,\"chromosome\":\"chr1A\",\"end\":2719836,\"segment\":102,\"start\":2705670},{\"bed_end\":2733560,\"bed_start\":2720118,\"chromosome\":\"chr1A\",\"end\":2733560,\"segment\":103,\"start\":2720119},{\"bed_end\":2753938,\"bed_start\":2733564,\"chromosome\":\"chr1A\",\"end\":2753938,\"segment\":104,\"start\":2733565},{\"bed_end\":2772943,\"bed_start\":2753938,\"chromosome\":\"chr1A\",\"end\":2772943,\"segment\":105,\"start\":2753939},{\"bed_end\":2789798,\"bed_start\":2772943,\"chromosome\":\"chr1A\",\"end\":2789798,\"segment\":106,\"start\":2772944},{\"bed_end\":2803754,\"bed_start\":2789798,\"chromosome\":\"chr1A\",\"end\":2803754,\"segment\":107,\"start\":2789799},{\"bed_end\":2807801,\"bed_start\":2803754,\"chromosome\":\"chr1A\",\"end\":2807801,\"segment\":108,\"start\":2803755},{\"bed_end\":2813292,\"bed_start\":2807801,\"chromosome\":\"chr1A\",\"end\":2813292,\"segment\":109,\"start\":2807802},{\"bed_end\":2825883,\"bed_start\":2813292,\"chromosome\":\"chr1A\",\"end\":2825883,\"segment\":110,\"start\":2813293}],\"source\":\"iwgsc_refseq_v1\",\"status\":\"mapped\",\"target\":\"wheatpanref\",\"unmapped\":[]}\n"
+}

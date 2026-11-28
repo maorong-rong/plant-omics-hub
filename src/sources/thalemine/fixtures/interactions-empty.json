@@ -1,0 +1,47 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/thalemine/service/query/results?query=%7B%22model%22%3A%7B%22name%22%3A%22genomic%22%7D%2C%22from%22%3A%22Interaction%22%2C%22select%22%3A%5B%22Interaction.participant1.primaryIdentifier%22%2C%22Interaction.participant1.symbol%22%2C%22Interaction.participant2.primaryIdentifier%22%2C%22Interaction.participant2.symbol%22%2C%22Interaction.details.dataSets.name%22%2C%22Interaction.details.experiment.interactionDetectionMethods.name%22%2C%22Interaction.details.type%22%2C%22Interaction.details.relationshipType%22%2C%22Interaction.details.experiment.publication.pubMedId%22%5D%2C%22where%22%3A%5B%7B%22path%22%3A%22Interaction.participant1.primaryIdentifier%22%2C%22op%22%3A%22%3D%22%2C%22value%22%3A%22AT9G99999%22%2C%22code%22%3A%22A%22%7D%2C%7B%22path%22%3A%22Interaction.participant2.primaryIdentifier%22%2C%22op%22%3A%22%3D%22%2C%22value%22%3A%22AT9G99999%22%2C%22code%22%3A%22B%22%7D%5D%2C%22constraintLogic%22%3A%22A+or+B%22%7D&format=json&size=200",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1008,
+  "sourceSha256": "B33B7A36F377D4A41791BE79AA5E912CB6BA66BAC3850C7E2C2DA322DDBD1A31",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-24T01:18:14Z",
+  "rawBodyCollectedAt": "2026-11-24T01:18:14Z",
+  "payloadRelation": "verbatim",
+  "note": "ThaleMine 匿名 GET 原体全文（互作查询未知 AGI（真实空结果））；无 token/cookie。"
+ },
+ "payload": {
+  "modelName": "genomic",
+  "columnHeaders": [
+   "Interaction > Participant 1 . Primary Identifier",
+   "Interaction > Participant 1 > Symbol",
+   "Interaction > Participant 2 . Primary Identifier",
+   "Interaction > Participant 2 > Symbol",
+   "Interaction > Details > Data Sets > Name",
+   "Interaction > Details > Experiment > Interaction Detection Methods > Name",
+   "Interaction > Details > Type",
+   "Interaction > Details > Relationship Type",
+   "Interaction > Details > Experiment > Publication > PubMed ID"
+  ],
+  "rootClass": "Interaction",
+  "start": 0,
+  "views": [
+   "Interaction.participant1.primaryIdentifier",
+   "Interaction.participant1.symbol",
+   "Interaction.participant2.primaryIdentifier",
+   "Interaction.participant2.symbol",
+   "Interaction.details.dataSets.name",
+   "Interaction.details.experiment.interactionDetectionMethods.name",
+   "Interaction.details.type",
+   "Interaction.details.relationshipType",
+   "Interaction.details.experiment.publication.pubMedId"
+  ],
+  "results": [],
+  "executionTime": "2026.11.23 20:18::13",
+  "wasSuccessful": true,
+  "error": null,
+  "statusCode": 200
+ },
+ "rawBody": "{\"modelName\":\"genomic\",\"columnHeaders\":[\"Interaction > Participant 1 . Primary Identifier\",\"Interaction > Participant 1 > Symbol\",\"Interaction > Participant 2 . Primary Identifier\",\"Interaction > Participant 2 > Symbol\",\"Interaction > Details > Data Sets > Name\",\"Interaction > Details > Experiment > Interaction Detection Methods > Name\",\"Interaction > Details > Type\",\"Interaction > Details > Relationship Type\",\"Interaction > Details > Experiment > Publication > PubMed ID\"],\"rootClass\":\"Interaction\",\"start\":0,\"views\":[\"Interaction.participant1.primaryIdentifier\",\"Interaction.participant1.symbol\",\"Interaction.participant2.primaryIdentifier\",\"Interaction.participant2.symbol\",\"Interaction.details.dataSets.name\",\"Interaction.details.experiment.interactionDetectionMethods.name\",\"Interaction.details.type\",\"Interaction.details.relationshipType\",\"Interaction.details.experiment.publication.pubMedId\"],\"results\":[\n],\"executionTime\":\"2026.11.23 20:18::13\",\"wasSuccessful\":true,\"error\":null,\"statusCode\":200}"
+}

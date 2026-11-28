@@ -1,0 +1,20 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/liftover/interval body={\"source\":\"iwgsc_refseq_v1\",\"target\":\"wheatpanref\",\"chromosome\":\"chr1A\",\"start\":900000000,\"end\":900001000}",
+    "status": 422,
+    "contentType": "application/json",
+    "sourceSha256": "B76F0F9FFF0CE44B54B1A718D3057030AB5C960AAFCFFEDBC94E633BBE4C3A2F",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "error": {
+      "code": "coordinate_out_of_range",
+      "line": 1,
+      "message": "End exceeds chr1A length (594,102,056) in the source assembly."
+    }
+  },
+  "rawBody": "{\"error\":{\"code\":\"coordinate_out_of_range\",\"line\":1,\"message\":\"End exceeds chr1A length (594,102,056) in the source assembly.\"}}\n"
+}

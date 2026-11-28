@@ -1,0 +1,225 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/search/search_results/FLC/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 6724,
+  "sourceSha256": "EEA48F14F6CF1BE06FA07A2C01A1C9CEFC26029A9D40791DC17BC0D499507C41",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:11Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:11Z",
+  "payloadRelation": "verbatim",
+  "note": "全局搜索 FLC 的 study/phenotype/gene"
+ },
+ "payload": {
+  "links": {
+   "next": null,
+   "previous": null
+  },
+  "count": [
+   1,
+   1,
+   1
+  ],
+  "pageCount": [
+   1,
+   1,
+   1
+  ],
+  "currentPage": 1,
+  "results": {
+   "studySearchResults": [
+    {
+     "name": "('FLC_raw_Full imputed genotype_amm',)",
+     "genotype": "Full imputed genotype v1.0.0",
+     "phenotype": "FLC",
+     "phenotypePk": 29,
+     "phenotypeDescription": "RNA was extracted from leaves after 4 wks of growth. FLC gene expression levels were determined by Northern hybridization quantified relative to $Beta;-TUBULIN expression",
+     "method": "amm",
+     "transformation": "raw",
+     "publication": null,
+     "publicationPmid": null,
+     "associationCount": "",
+     "pk": 29,
+     "nHitsBonf": 12,
+     "nHitsPerm": 2,
+     "nHitsFdr": 585,
+     "nHitsThr": 1780283,
+     "bonferroniThreshold": 7.551612462033431,
+     "permutationThreshold": 10.816268121406248,
+     "bhThreshold": 4.244267672644011,
+     "numberSamples": 167,
+     "numberCountries": 25,
+     "doi": "10.21958/gwas:29",
+     "phenotypeToId": "TO:0002616",
+     "phenotypeToName": "flowering time trait",
+     "phenotypeToDescription": "\"A plant phenological trait (TO:0000933) which is a quality of the timing of anthesis (flowering stage; PO:0007616).\" [GR:pj, TO:cooperl]"
+    }
+   ],
+   "phenotypeSearchResults": [
+    {
+     "name": "FLC",
+     "description": "RNA was extracted from leaves after 4 wks of growth. FLC gene expression levels were determined by Northern hybridization quantified relative to $Beta;-TUBULIN expression",
+     "araphenoLink": "https://arapheno.1001genomes.org/phenotype/29",
+     "pk": 29,
+     "studySet": [
+      29
+     ],
+     "traitOntologyId": "TO:0002616",
+     "traitOntologyName": "flowering time trait",
+     "traitOntologyDescription": "\"A plant phenological trait (TO:0000933) which is a quality of the timing of anthesis (flowering stage; PO:0007616).\" [GR:pj, TO:cooperl]"
+    }
+   ],
+   "geneSearchResults": [
+    {
+     "aliases": [
+      {
+       "symbol": "FLC",
+       "fullName": "FLOWERING LOCUS C"
+      },
+      {
+       "symbol": "AGL25",
+       "fullName": "AGAMOUS-like 25"
+      },
+      {
+       "symbol": "FLF",
+       "fullName": "FLOWERING LOCUS F"
+      },
+      {
+       "symbol": "RSB6",
+       "fullName": "REDUCED STEM BRANCHING 6"
+      }
+     ],
+     "strand": "-",
+     "name": "AT5G10140",
+     "isoforms": [
+      {
+       "shortDescription": "K-box region and MADS-box transcription factor family protein",
+       "threePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3173382,
+          "lte": 3173723
+         }
+        }
+       ],
+       "strand": "-",
+       "curatorSummary": "MADS-box protein encoded by FLOWERING LOCUS C - transcription factor that functions as a repressor of floral transition and contributes to temperature compensation of the circadian clock. Expression is downregulated during cold treatment. Vernalization, FRI and the autonomous pathway all influence the state of FLC chromatin. Both maternal and paternal alleles are reset by vernalization, but their earliest activation differs in timing and location. Histone H3 trimethylation at lysine 4 and histone acetylation are associated with active FLC expression, whereas histone deacetylation and histone H3 dimethylation at lysines 9 and 27 are involved in FLC repression. Expression is also repressed by two small RNAs (30- and 24-nt) complementary to the FLC sense strand 3? to the polyA site. The small RNAs are most likely derived from an antisense transcript of FLC. Interacts with SOC1 and FT chromatin in vivo. Member of a protein complex.",
+       "name": "AT5G10140.1",
+       "description": "FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT1G77080.4); Has 1807 Blast hits to 1807 proteins in 277 species: Archae - 0; Bacteria - 0; Metazoa - 736; Fungi - 347; Plants - 385; Viruses - 0; Other Eukaryotes - 339 (source: NCBI BLink).",
+       "positions": {
+        "gte": 3173382,
+        "lte": 3179448
+       },
+       "fivePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3179340,
+          "lte": 3179448
+         }
+        }
+       ],
+       "type": "mRNA"
+      },
+      {
+       "shortDescription": "K-box region and MADS-box transcription factor family protein",
+       "threePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3173497,
+          "lte": 3173876
+         }
+        }
+       ],
+       "strand": "-",
+       "curatorSummary": "MADS-box protein encoded by FLOWERING LOCUS C - transcription factor that functions as a repressor of floral transition and contributes to temperature compensation of the circadian clock. Expression is downregulated during cold treatment. Vernalization, FRI and the autonomous pathway all influence the state of FLC chromatin.  Histone H3 trimethylation at lysine 4 and histone acetylation are associated with active FLC expression, whereas histone deacetylation and histone H3 dimethylation at lysines 9 and 27 are involved in FLC repression. Expression is also repressed by two small RNAs (30- and 24-nt) complementary to the FLC sense strand 3’ to the polyA site. The small RNAs are most likely derived from an antisense transcript of FLC. Interacts with SOC1 and FT chromatin in vivo. Member of a protein complex.",
+       "name": "AT5G10140.2",
+       "description": "FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT5G65060.1); Has 6850 Blast hits to 6845 proteins in 859 species: Archae - 0; Bacteria - 0; Metazoa - 626; Fungi - 311; Plants - 5839; Viruses - 0; Other Eukaryotes - 74 (source: NCBI BLink).",
+       "positions": {
+        "gte": 3173497,
+        "lte": 3179448
+       },
+       "fivePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3179340,
+          "lte": 3179448
+         }
+        }
+       ],
+       "type": "mRNA"
+      },
+      {
+       "shortDescription": "K-box region and MADS-box transcription factor family protein",
+       "threePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3173497,
+          "lte": 3173723
+         }
+        }
+       ],
+       "strand": "-",
+       "name": "AT5G10140.4",
+       "description": "FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: AGAMOUS-like 31 (TAIR:AT5G65050.1).",
+       "positions": {
+        "gte": 3173497,
+        "lte": 3179448
+       },
+       "fivePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3179340,
+          "lte": 3179448
+         }
+        }
+       ],
+       "type": "mRNA"
+      },
+      {
+       "shortDescription": "K-box region and MADS-box transcription factor family protein",
+       "threePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3173497,
+          "lte": 3173825
+         }
+        }
+       ],
+       "strand": "-",
+       "name": "AT5G10140.3",
+       "description": "K-box region and MADS-box transcription factor family protein ; CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT5G65060.1); Has 6794 Blast hits to 6790 proteins in 825 species: Archae - 0; Bacteria - 0; Metazoa - 626; Fungi - 298; Plants - 5796; Viruses - 0; Other Eukaryotes - 74 (source: NCBI BLink).",
+       "positions": {
+        "gte": 3173497,
+        "lte": 3179448
+       },
+       "fivePrime_UTR": [
+        {
+         "positions": {
+          "gte": 3179340,
+          "lte": 3179448
+         }
+        }
+       ],
+       "type": "mRNA"
+      }
+     ],
+     "positions": {
+      "gte": 3173382,
+      "lte": 3179448
+     },
+     "suggest": [
+      "AT5G10140",
+      "RSB6",
+      "FLF",
+      "AGL25",
+      "FLC"
+     ],
+     "chr": "chr5",
+     "type": "gene"
+    }
+   ]
+  }
+ },
+ "rawBody": "{\"links\":{\"next\":null,\"previous\":null},\"count\":[1,1,1],\"pageCount\":[1,1,1],\"currentPage\":1,\"results\":{\"studySearchResults\":[{\"name\":\"('FLC_raw_Full imputed genotype_amm',)\",\"genotype\":\"Full imputed genotype v1.0.0\",\"phenotype\":\"FLC\",\"phenotypePk\":29,\"phenotypeDescription\":\"RNA was extracted from leaves after 4 wks of growth. FLC gene expression levels were determined by Northern hybridization quantified relative to $Beta;-TUBULIN expression\",\"method\":\"amm\",\"transformation\":\"raw\",\"publication\":null,\"publicationPmid\":null,\"associationCount\":\"\",\"pk\":29,\"nHitsBonf\":12,\"nHitsPerm\":2,\"nHitsFdr\":585,\"nHitsThr\":1780283,\"bonferroniThreshold\":7.551612462033431,\"permutationThreshold\":10.816268121406248,\"bhThreshold\":4.244267672644011,\"numberSamples\":167,\"numberCountries\":25,\"doi\":\"10.21958/gwas:29\",\"phenotypeToId\":\"TO:0002616\",\"phenotypeToName\":\"flowering time trait\",\"phenotypeToDescription\":\"\\\"A plant phenological trait (TO:0000933) which is a quality of the timing of anthesis (flowering stage; PO:0007616).\\\" [GR:pj, TO:cooperl]\"}],\"phenotypeSearchResults\":[{\"name\":\"FLC\",\"description\":\"RNA was extracted from leaves after 4 wks of growth. FLC gene expression levels were determined by Northern hybridization quantified relative to $Beta;-TUBULIN expression\",\"araphenoLink\":\"https://arapheno.1001genomes.org/phenotype/29\",\"pk\":29,\"studySet\":[29],\"traitOntologyId\":\"TO:0002616\",\"traitOntologyName\":\"flowering time trait\",\"traitOntologyDescription\":\"\\\"A plant phenological trait (TO:0000933) which is a quality of the timing of anthesis (flowering stage; PO:0007616).\\\" [GR:pj, TO:cooperl]\"}],\"geneSearchResults\":[{\"aliases\":[{\"symbol\":\"FLC\",\"fullName\":\"FLOWERING LOCUS C\"},{\"symbol\":\"AGL25\",\"fullName\":\"AGAMOUS-like 25\"},{\"symbol\":\"FLF\",\"fullName\":\"FLOWERING LOCUS F\"},{\"symbol\":\"RSB6\",\"fullName\":\"REDUCED STEM BRANCHING 6\"}],\"strand\":\"-\",\"name\":\"AT5G10140\",\"isoforms\":[{\"shortDescription\":\"K-box region and MADS-box transcription factor family protein\",\"threePrime_UTR\":[{\"positions\":{\"gte\":3173382,\"lte\":3173723}}],\"strand\":\"-\",\"curatorSummary\":\"MADS-box protein encoded by FLOWERING LOCUS C - transcription factor that functions as a repressor of floral transition and contributes to temperature compensation of the circadian clock. Expression is downregulated during cold treatment. Vernalization, FRI and the autonomous pathway all influence the state of FLC chromatin. Both maternal and paternal alleles are reset by vernalization, but their earliest activation differs in timing and location. Histone H3 trimethylation at lysine 4 and histone acetylation are associated with active FLC expression, whereas histone deacetylation and histone H3 dimethylation at lysines 9 and 27 are involved in FLC repression. Expression is also repressed by two small RNAs (30- and 24-nt) complementary to the FLC sense strand 3? to the polyA site. The small RNAs are most likely derived from an antisense transcript of FLC. Interacts with SOC1 and FT chromatin in vivo. Member of a protein complex.\",\"name\":\"AT5G10140.1\",\"description\":\"FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT1G77080.4); Has 1807 Blast hits to 1807 proteins in 277 species: Archae - 0; Bacteria - 0; Metazoa - 736; Fungi - 347; Plants - 385; Viruses - 0; Other Eukaryotes - 339 (source: NCBI BLink).\",\"positions\":{\"gte\":3173382,\"lte\":3179448},\"fivePrime_UTR\":[{\"positions\":{\"gte\":3179340,\"lte\":3179448}}],\"type\":\"mRNA\"},{\"shortDescription\":\"K-box region and MADS-box transcription factor family protein\",\"threePrime_UTR\":[{\"positions\":{\"gte\":3173497,\"lte\":3173876}}],\"strand\":\"-\",\"curatorSummary\":\"MADS-box protein encoded by FLOWERING LOCUS C - transcription factor that functions as a repressor of floral transition and contributes to temperature compensation of the circadian clock. Expression is downregulated during cold treatment. Vernalization, FRI and the autonomous pathway all influence the state of FLC chromatin.  Histone H3 trimethylation at lysine 4 and histone acetylation are associated with active FLC expression, whereas histone deacetylation and histone H3 dimethylation at lysines 9 and 27 are involved in FLC repression. Expression is also repressed by two small RNAs (30- and 24-nt) complementary to the FLC sense strand 3’ to the polyA site. The small RNAs are most likely derived from an antisense transcript of FLC. Interacts with SOC1 and FT chromatin in vivo. Member of a protein complex.\",\"name\":\"AT5G10140.2\",\"description\":\"FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT5G65060.1); Has 6850 Blast hits to 6845 proteins in 859 species: Archae - 0; Bacteria - 0; Metazoa - 626; Fungi - 311; Plants - 5839; Viruses - 0; Other Eukaryotes - 74 (source: NCBI BLink).\",\"positions\":{\"gte\":3173497,\"lte\":3179448},\"fivePrime_UTR\":[{\"positions\":{\"gte\":3179340,\"lte\":3179448}}],\"type\":\"mRNA\"},{\"shortDescription\":\"K-box region and MADS-box transcription factor family protein\",\"threePrime_UTR\":[{\"positions\":{\"gte\":3173497,\"lte\":3173723}}],\"strand\":\"-\",\"name\":\"AT5G10140.4\",\"description\":\"FLOWERING LOCUS C (FLC); CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: AGAMOUS-like 31 (TAIR:AT5G65050.1).\",\"positions\":{\"gte\":3173497,\"lte\":3179448},\"fivePrime_UTR\":[{\"positions\":{\"gte\":3179340,\"lte\":3179448}}],\"type\":\"mRNA\"},{\"shortDescription\":\"K-box region and MADS-box transcription factor family protein\",\"threePrime_UTR\":[{\"positions\":{\"gte\":3173497,\"lte\":3173825}}],\"strand\":\"-\",\"name\":\"AT5G10140.3\",\"description\":\"K-box region and MADS-box transcription factor family protein ; CONTAINS InterPro DOMAIN/s: Transcription factor, MADS-box (InterPro:IPR002100), Transcription factor, K-box (InterPro:IPR002487); BEST Arabidopsis thaliana protein match is: K-box region and MADS-box transcription factor family protein  (TAIR:AT5G65060.1); Has 6794 Blast hits to 6790 proteins in 825 species: Archae - 0; Bacteria - 0; Metazoa - 626; Fungi - 298; Plants - 5796; Viruses - 0; Other Eukaryotes - 74 (source: NCBI BLink).\",\"positions\":{\"gte\":3173497,\"lte\":3179448},\"fivePrime_UTR\":[{\"positions\":{\"gte\":3179340,\"lte\":3179448}}],\"type\":\"mRNA\"}],\"positions\":{\"gte\":3173382,\"lte\":3179448},\"suggest\":[\"AT5G10140\",\"RSB6\",\"FLF\",\"AGL25\",\"FLC\"],\"chr\":\"chr5\",\"type\":\"gene\"}]}}"
+}

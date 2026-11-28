@@ -1,0 +1,85 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/annotation/search?taxonId=3702&limit=2",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1037,
+  "sourceSha256": "184276A36C16CB4CAE6111AC1912061DF5C8DDB4B215295F0FAE8D5182715C91",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:20.093Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:20.093Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，1037 B，耗时 2668 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":341057,\"results\":[{\"id\":\"UniProtKB:A0A023GQ82!239023223\",\"geneProductId\":\"UniProtKB:A0A023GQ82\",\"qualifier\":\"enables\",\"goId\":\"GO:0003729\",\"goName\":null,\"goEvidence\":\"IEA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000256\",\"reference\":\"GO_REF:0000117\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"ARBA\",\"id\":\"ARBA00028398\"}]}],\"taxonId\":3702,\"taxonName\":null,\"assignedBy\":\"UniProt\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"UBQ10\",\"date\":\"20260727\",\"synonyms\":null,\"name\":null},{\"id\":\"UniProtKB:A0A023GQ82!239023224\",\"geneProductId\":\"UniProtKB:A0A023GQ82\",\"qualifier\":\"located_in\",\"goId\":\"GO:0005634\",\"goName\":null,\"goEvidence\":\"IEA\",\"goAspect\":\"cellular_component\",\"evidenceCode\":\"ECO:0007322\",\"reference\":\"GO_REF:0000044\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"UniProtKB-SubCell\",\"id\":\"SL-0191\"}]}],\"taxonId\":3702,\"taxonName\":null,\"assignedBy\":\"UniProt\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"UBQ10\",\"date\":\"20260727\",\"synonyms\":null,\"name\":null}],\"pageInfo\":{\"resultsPerPage\":2,\"current\":1,\"total\":170529}}",
+ "payload": {
+  "numberOfHits": 341057,
+  "results": [
+   {
+    "id": "UniProtKB:A0A023GQ82!239023223",
+    "geneProductId": "UniProtKB:A0A023GQ82",
+    "qualifier": "enables",
+    "goId": "GO:0003729",
+    "goName": null,
+    "goEvidence": "IEA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000256",
+    "reference": "GO_REF:0000117",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "ARBA",
+        "id": "ARBA00028398"
+       }
+      ]
+     }
+    ],
+    "taxonId": 3702,
+    "taxonName": null,
+    "assignedBy": "UniProt",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "UBQ10",
+    "date": "20260727",
+    "synonyms": null,
+    "name": null
+   },
+   {
+    "id": "UniProtKB:A0A023GQ82!239023224",
+    "geneProductId": "UniProtKB:A0A023GQ82",
+    "qualifier": "located_in",
+    "goId": "GO:0005634",
+    "goName": null,
+    "goEvidence": "IEA",
+    "goAspect": "cellular_component",
+    "evidenceCode": "ECO:0007322",
+    "reference": "GO_REF:0000044",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB-SubCell",
+        "id": "SL-0191"
+       }
+      ]
+     }
+    ],
+    "taxonId": 3702,
+    "taxonName": null,
+    "assignedBy": "UniProt",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "UBQ10",
+    "date": "20260727",
+    "synonyms": null,
+    "name": null
+   }
+  ],
+  "pageInfo": {
+   "resultsPerPage": 2,
+   "current": 1,
+   "total": 170529
+  }
+ }
+}

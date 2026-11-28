@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://sftp.kew.org/pub/treeoflife/current_release/tree/species/treeoflife.4.0.order.tree",
+  "status": 200,
+  "contentType": "application/octet-stream",
+  "sourceBytes": 1040,
+  "sourceSha256": "4338A16FF2599CAD74F0C1BE5D9BB1C821B015DBCB42330E3D85D1E1A14ADCD0",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-22T12:15:10Z",
+  "rawBodyCollectedAt": "2026-11-22T12:15:10Z",
+  "payloadRelation": "verbatim",
+  "note": "order 级 Newick 原体全文（69 tips，tip=Order）。"
+ },
+ "payload": "(((Gnetales,Ephedrales)1,(Pinales,(Ginkgoales,Cycadales)1)1)1,(Amborellales,(Nymphaeales,(Austrobaileyales,((Acorales,(Alismatales,(Petrosaviales,((Liliales,Asparagales)1,((Dioscoreales,Pandanales)1,(Poales,(Arecales,(Commelinales,Zingiberales)1)0)0.69)0)1)1)1)1,((Chloranthales,((Canellales,Piperales)1,(Magnoliales,Laurales)1)1)1,(Ceratophyllales,(Ranunculales,(Proteales,((Trochodendrales,Buxales)0.99,((Dilleniales,Gunnerales)0.01,(Berberidopsidales,(((Cornales,Ericales)1,((Metteniusales,(Asterales,(Bruniales,(Apiales,(Dipsacales,(Escalloniales,Paracryphiales)1)0.9)1)0.01)1)1,(Aquifoliales,(Garryales,(Icacinales,((Vahliales,Lamiales)0.86,(Solanales,(Boraginales,Gentianales)0.94)0.97)1)1)1)1)1)1,(Caryophyllales,(Santalales,(Vitales,(Saxifragales,((Myrtales,(Zygophyllales,Geraniales)0)0.94,(Crossosomatales,(((Fabales,Fagales)1,(Cucurbitales,Rosales)1)1,(Picramniales,((Celastrales,Malpighiales)1,((Malvales,Brassicales)1,(Sapindales,(Huerteales,Oxalidales)0)0)1)1)1)1)0.03)1)1)1)0.19)0.98)0.01)1)0.01)1)1)1)0.98)0.02)0.41)1)1)1);\n",
+ "rawBody": "(((Gnetales,Ephedrales)1,(Pinales,(Ginkgoales,Cycadales)1)1)1,(Amborellales,(Nymphaeales,(Austrobaileyales,((Acorales,(Alismatales,(Petrosaviales,((Liliales,Asparagales)1,((Dioscoreales,Pandanales)1,(Poales,(Arecales,(Commelinales,Zingiberales)1)0)0.69)0)1)1)1)1,((Chloranthales,((Canellales,Piperales)1,(Magnoliales,Laurales)1)1)1,(Ceratophyllales,(Ranunculales,(Proteales,((Trochodendrales,Buxales)0.99,((Dilleniales,Gunnerales)0.01,(Berberidopsidales,(((Cornales,Ericales)1,((Metteniusales,(Asterales,(Bruniales,(Apiales,(Dipsacales,(Escalloniales,Paracryphiales)1)0.9)1)0.01)1)1,(Aquifoliales,(Garryales,(Icacinales,((Vahliales,Lamiales)0.86,(Solanales,(Boraginales,Gentianales)0.94)0.97)1)1)1)1)1)1,(Caryophyllales,(Santalales,(Vitales,(Saxifragales,((Myrtales,(Zygophyllales,Geraniales)0)0.94,(Crossosomatales,(((Fabales,Fagales)1,(Cucurbitales,Rosales)1)1,(Picramniales,((Celastrales,Malpighiales)1,((Malvales,Brassicales)1,(Sapindales,(Huerteales,Oxalidales)0)0)1)1)1)1)0.03)1)1)1)0.19)0.98)0.01)1)0.01)1)1)1)0.98)0.02)0.41)1)1)1);\n"
+}

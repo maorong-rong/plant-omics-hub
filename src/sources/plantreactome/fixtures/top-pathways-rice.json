@@ -1,0 +1,104 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/pathways/top/Oryza%20sativa/",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1765,
+  "sourceSha256": "5884E7ADF619FAF27F93E099165CA7A2458B3129D26F989DE2250C6A01A9DBA6",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:42:59.640542+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:42:59.640542+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，1765 B，耗时 1321 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "[{\"dbId\":2894886,\"displayName\":\"Cellular processes\",\"stId\":\"R-OSA-2894886\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Cellular processes\"],\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":8933811,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OSA-8933811\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Circadian rhythm\"],\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9030769,\"displayName\":\"Growth and developmental processes\",\"stId\":\"R-OSA-9030769\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Growth and developmental processes\"],\"releaseStatus\":\"UPDATED\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":2744345,\"displayName\":\"Metabolism and regulation\",\"stId\":\"R-OSA-2744345\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Metabolism and regulation\"],\"releaseStatus\":\"UPDATED\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":8932729,\"displayName\":\"Responses to stimuli: abiotic stimuli and stresses\",\"stId\":\"R-OSA-8932729\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Responses to stimuli: abiotic stimuli and stresses\"],\"releaseStatus\":\"UPDATED\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9612650,\"displayName\":\"Responses to stimuli: biotic stimuli and stresses\",\"stId\":\"R-OSA-9612650\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Responses to stimuli: biotic stimuli and stresses\"],\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"}]",
+ "payload": [
+  {
+   "dbId": 2894886,
+   "displayName": "Cellular processes",
+   "stId": "R-OSA-2894886",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Cellular processes"
+   ],
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 8933811,
+   "displayName": "Circadian rhythm",
+   "stId": "R-OSA-8933811",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Circadian rhythm"
+   ],
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 9030769,
+   "displayName": "Growth and developmental processes",
+   "stId": "R-OSA-9030769",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Growth and developmental processes"
+   ],
+   "releaseStatus": "UPDATED",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 2744345,
+   "displayName": "Metabolism and regulation",
+   "stId": "R-OSA-2744345",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Metabolism and regulation"
+   ],
+   "releaseStatus": "UPDATED",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 8932729,
+   "displayName": "Responses to stimuli: abiotic stimuli and stresses",
+   "stId": "R-OSA-8932729",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Responses to stimuli: abiotic stimuli and stresses"
+   ],
+   "releaseStatus": "UPDATED",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 9612650,
+   "displayName": "Responses to stimuli: biotic stimuli and stresses",
+   "stId": "R-OSA-9612650",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Responses to stimuli: biotic stimuli and stresses"
+   ],
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  }
+ ]
+}

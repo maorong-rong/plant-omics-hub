@@ -1,0 +1,203 @@
+{
+  "capture": {
+    "request": "GET https://wheatomics.sdau.edu.cn/api/orthofinder/search?action=members&og=OG0022445&sub=A",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "E7647B6DE1809B0736229A17BF65E0ED177C4B7C00CCF749EDF3736EDE98350B",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-16T11:33:00Z",
+    "rawBodyCollectedAt": "2026-11-16T11:33:00Z",
+    "payloadRelation": "verbatim",
+    "note": "OG0022445 的 A 亚基因组成员（上游不给 sub 时不会返回这一份）；3207 B，126 ms（2026-11-16 实测）"
+  },
+  "payload": {
+    "items": {
+      "AK58_A_subgenome": [
+        "TraesAK58CH1A01G016400.1",
+        "TraesAK58CH7A01G030600.1"
+      ],
+      "AMN_A_subgenome": [
+        "AMN1A024300.1"
+      ],
+      "Abo_A_subgenome": [
+        "Abo1A012000.1"
+      ],
+      "BJ8_A_subgenome": [
+        "BJ81A001400.1"
+      ],
+      "CM104_A_subgenome": [
+        "TaestCM1041A01G0000166.1"
+      ],
+      "CM42_A_subgenome": [
+        "CM421A023600.1"
+      ],
+      "CS-IAAS_A_subgenome": [
+        "CSIAAS1AG0038200HC.mRNA1"
+      ],
+      "Chinese_Spring1.0_A_subgenome": [
+        "TraesCS1A01G013100.1"
+      ],
+      "Chinese_Spring1.1_A_subgenome": [
+        "TraesCS1A02G013100.1"
+      ],
+      "Chinese_Spring2.1_A_subgenome": [
+        "TraesCS1A03G0032400.1"
+      ],
+      "Durum_Wheat_A_subgenome": [
+        "TRITD1Av1G003280.1"
+      ],
+      "Durum_Wheat_Langdon_A_subgenome": [
+        "TrdurLDN1A01G008200.m1",
+        "TrdurLDN4A01G432400.m1",
+        "TrdurLDN7A01G026900.m1"
+      ],
+      "Fielder_A_subgenome": [
+        "TraesFLD1A01G020800.1"
+      ],
+      "HD6172_A_subgenome": [
+        "HD61721A019700.1"
+      ],
+      "IG77365_A_subgenome": [
+        "TraetETA1A01G002630.1",
+        "TraetETA4A01G102140.1",
+        "TraetETA7A01G005750.1",
+        "TraetETA7A01G005910.1"
+      ],
+      "IG99236_A_subgenome": [
+        "TrdcoDOA1A01G002840.1",
+        "TrdcoDOA4A01G097360.1",
+        "TrdcoDOA4A01G097410.1",
+        "TrdcoDOA4A01G097470.1",
+        "TrdcoDOA4A01G097530.1",
+        "TrdcoDOA4A01G097590.1",
+        "TrdcoDOA4A01G097680.1",
+        "TrdcoDOA7A01G006410.1",
+        "TrdcoDOA7A01G006510.1"
+      ],
+      "JM22_A_subgenome": [
+        "JM221A020100.1"
+      ],
+      "JM44_A_subgenome": [
+        "TraesJM1A01G944700.m1",
+        "TraesJM4A01G528680.m1"
+      ],
+      "JM47_A_subgenome": [
+        "JM471A013800.1"
+      ],
+      "KF11_A_subgenome": [
+        "KF111A022700.1"
+      ],
+      "KN9204_A_subgenome": [
+        "TraesKN1A01HG00510.1"
+      ],
+      "Kronos_A_subgenome": [
+        "TrdurKRO1A01G002550.1",
+        "TrdurKRO4A01G090100.1",
+        "TrdurKRO4A01G090260.1",
+        "TrdurKRO4A01G090400.1"
+      ],
+      "MZM_A_subgenome": [
+        "MZM1A022500.1",
+        "MZM4A420500.1"
+      ],
+      "NC4_A_subgenome": [
+        "NC41A003500.1"
+      ],
+      "NU00021_A_subgenome": [
+        "TrcarPEA1A01G002870.1"
+      ],
+      "NU01905_A_subgenome": [
+        "TrdicWEA1A01G002510.1",
+        "TrdicWEA4A01G097040.1",
+        "TrdicWEA4A01G097080.1",
+        "TrdicWEA4A01G097130.1",
+        "TrdicWEA4A01G097180.1",
+        "TrdicWEA4A01G097230.1",
+        "TrdicWEA4A01G097310.1",
+        "TrdicWEA7A01G006220.1",
+        "TrdicWEA7A01G006340.1"
+      ],
+      "NU01954_A_subgenome": [
+        "TrdicWEB1A01G002300.1"
+      ],
+      "PI330553_A_subgenome": [
+        "TrkarGEA1A01G001990.1",
+        "TrkarGEA4A01G090040.1"
+      ],
+      "Renan_A_subgenome": [
+        "TraesRN1A0100028900.1"
+      ],
+      "S4185_A_subgenome": [
+        "S41851A024900.1"
+      ],
+      "TA299_A_subgenome": [
+        "Tm.TA299.r1.1AG0005670LC.1",
+        "Tm.TA299.r1.7AG0007100.1"
+      ],
+      "TaesCWI86942_A_subgenome": [
+        "TraesCWI86942.1A.01G0001560.1"
+      ],
+      "Triticum_monococcum_PI_306540_A_subgenome": [
+        "TmPI306540.1A01G0020400"
+      ],
+      "Wild_emmerV2_A_subgenome": [
+        "XM_037556866.1"
+      ],
+      "XM000719_A_subgenome": [
+        "TrpolPOA1A01G002930.1",
+        "TrpolPOA4A01G082480.1"
+      ],
+      "XM000834_A_subgenome": [
+        "TrturRIA1A01G002340.1",
+        "TrturRIA4A01G097680.1",
+        "TrturRIA7A01G006290.1",
+        "TrturRIA7A01G006380.1"
+      ],
+      "XM001097_A_subgenome": [
+        "TrtraKHA1A01G002800.1",
+        "TrtraKHA4A01G097000.1",
+        "TrtraKHA4A01G097060.1",
+        "TrtraKHA4A01G097130.1",
+        "TrtraKHA4A01G097190.1",
+        "TrtraKHA4A01G097250.1",
+        "TrtraKHA4A01G097330.1",
+        "TrtraKHA7A01G007450.1",
+        "TrtraKHA7A01G007570.1"
+      ],
+      "XN6028_A_subgenome": [
+        "XN60281A003500.1"
+      ],
+      "XY6_A_subgenome": [
+        "XY61A012100.1"
+      ],
+      "YM158_A_subgenome": [
+        "YM1581A004900.1"
+      ],
+      "YM33_A_subgenome": [
+        "GWHTGEPG000165.1"
+      ],
+      "Z8425B_A_subgenome": [
+        "TraesZ8425B1A01G010500.m1"
+      ],
+      "ZM16_A_subgenome": [
+        "ZM161A022200.1"
+      ],
+      "ZM22_A_subgenome": [
+        "ZM221A007800.1"
+      ],
+      "ZM366_A_subgenome": [
+        "ZM3661A003500.1"
+      ],
+      "Zang1817_A_subgenome": [
+        "TraesZN1A01G017800LC.1"
+      ],
+      "Zavitan_A_subgenome": [
+        "TrdicZAV1A01G002020.1"
+      ],
+      "spelta_A_subgenome": [
+        "TraesTSP1A01G018200.1"
+      ]
+    }
+  },
+  "rawBody": "{\"items\":{\"AK58_A_subgenome\":[\"TraesAK58CH1A01G016400.1\",\"TraesAK58CH7A01G030600.1\"],\"AMN_A_subgenome\":[\"AMN1A024300.1\"],\"Abo_A_subgenome\":[\"Abo1A012000.1\"],\"BJ8_A_subgenome\":[\"BJ81A001400.1\"],\"CM104_A_subgenome\":[\"TaestCM1041A01G0000166.1\"],\"CM42_A_subgenome\":[\"CM421A023600.1\"],\"CS-IAAS_A_subgenome\":[\"CSIAAS1AG0038200HC.mRNA1\"],\"Chinese_Spring1.0_A_subgenome\":[\"TraesCS1A01G013100.1\"],\"Chinese_Spring1.1_A_subgenome\":[\"TraesCS1A02G013100.1\"],\"Chinese_Spring2.1_A_subgenome\":[\"TraesCS1A03G0032400.1\"],\"Durum_Wheat_A_subgenome\":[\"TRITD1Av1G003280.1\"],\"Durum_Wheat_Langdon_A_subgenome\":[\"TrdurLDN1A01G008200.m1\",\"TrdurLDN4A01G432400.m1\",\"TrdurLDN7A01G026900.m1\"],\"Fielder_A_subgenome\":[\"TraesFLD1A01G020800.1\"],\"HD6172_A_subgenome\":[\"HD61721A019700.1\"],\"IG77365_A_subgenome\":[\"TraetETA1A01G002630.1\",\"TraetETA4A01G102140.1\",\"TraetETA7A01G005750.1\",\"TraetETA7A01G005910.1\"],\"IG99236_A_subgenome\":[\"TrdcoDOA1A01G002840.1\",\"TrdcoDOA4A01G097360.1\",\"TrdcoDOA4A01G097410.1\",\"TrdcoDOA4A01G097470.1\",\"TrdcoDOA4A01G097530.1\",\"TrdcoDOA4A01G097590.1\",\"TrdcoDOA4A01G097680.1\",\"TrdcoDOA7A01G006410.1\",\"TrdcoDOA7A01G006510.1\"],\"JM22_A_subgenome\":[\"JM221A020100.1\"],\"JM44_A_subgenome\":[\"TraesJM1A01G944700.m1\",\"TraesJM4A01G528680.m1\"],\"JM47_A_subgenome\":[\"JM471A013800.1\"],\"KF11_A_subgenome\":[\"KF111A022700.1\"],\"KN9204_A_subgenome\":[\"TraesKN1A01HG00510.1\"],\"Kronos_A_subgenome\":[\"TrdurKRO1A01G002550.1\",\"TrdurKRO4A01G090100.1\",\"TrdurKRO4A01G090260.1\",\"TrdurKRO4A01G090400.1\"],\"MZM_A_subgenome\":[\"MZM1A022500.1\",\"MZM4A420500.1\"],\"NC4_A_subgenome\":[\"NC41A003500.1\"],\"NU00021_A_subgenome\":[\"TrcarPEA1A01G002870.1\"],\"NU01905_A_subgenome\":[\"TrdicWEA1A01G002510.1\",\"TrdicWEA4A01G097040.1\",\"TrdicWEA4A01G097080.1\",\"TrdicWEA4A01G097130.1\",\"TrdicWEA4A01G097180.1\",\"TrdicWEA4A01G097230.1\",\"TrdicWEA4A01G097310.1\",\"TrdicWEA7A01G006220.1\",\"TrdicWEA7A01G006340.1\"],\"NU01954_A_subgenome\":[\"TrdicWEB1A01G002300.1\"],\"PI330553_A_subgenome\":[\"TrkarGEA1A01G001990.1\",\"TrkarGEA4A01G090040.1\"],\"Renan_A_subgenome\":[\"TraesRN1A0100028900.1\"],\"S4185_A_subgenome\":[\"S41851A024900.1\"],\"TA299_A_subgenome\":[\"Tm.TA299.r1.1AG0005670LC.1\",\"Tm.TA299.r1.7AG0007100.1\"],\"TaesCWI86942_A_subgenome\":[\"TraesCWI86942.1A.01G0001560.1\"],\"Triticum_monococcum_PI_306540_A_subgenome\":[\"TmPI306540.1A01G0020400\"],\"Wild_emmerV2_A_subgenome\":[\"XM_037556866.1\"],\"XM000719_A_subgenome\":[\"TrpolPOA1A01G002930.1\",\"TrpolPOA4A01G082480.1\"],\"XM000834_A_subgenome\":[\"TrturRIA1A01G002340.1\",\"TrturRIA4A01G097680.1\",\"TrturRIA7A01G006290.1\",\"TrturRIA7A01G006380.1\"],\"XM001097_A_subgenome\":[\"TrtraKHA1A01G002800.1\",\"TrtraKHA4A01G097000.1\",\"TrtraKHA4A01G097060.1\",\"TrtraKHA4A01G097130.1\",\"TrtraKHA4A01G097190.1\",\"TrtraKHA4A01G097250.1\",\"TrtraKHA4A01G097330.1\",\"TrtraKHA7A01G007450.1\",\"TrtraKHA7A01G007570.1\"],\"XN6028_A_subgenome\":[\"XN60281A003500.1\"],\"XY6_A_subgenome\":[\"XY61A012100.1\"],\"YM158_A_subgenome\":[\"YM1581A004900.1\"],\"YM33_A_subgenome\":[\"GWHTGEPG000165.1\"],\"Z8425B_A_subgenome\":[\"TraesZ8425B1A01G010500.m1\"],\"ZM16_A_subgenome\":[\"ZM161A022200.1\"],\"ZM22_A_subgenome\":[\"ZM221A007800.1\"],\"ZM366_A_subgenome\":[\"ZM3661A003500.1\"],\"Zang1817_A_subgenome\":[\"TraesZN1A01G017800LC.1\"],\"Zavitan_A_subgenome\":[\"TrdicZAV1A01G002020.1\"],\"spelta_A_subgenome\":[\"TraesTSP1A01G018200.1\"]}}"
+}

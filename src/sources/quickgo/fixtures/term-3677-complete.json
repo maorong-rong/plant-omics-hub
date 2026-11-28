@@ -1,0 +1,941 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0003677/complete",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 20180,
+  "sourceSha256": "AF6DAE648DB106B55B89D3886F014A08EC840520FCC02CBCEBC7F4F9B570E727",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:27.981Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:27.981Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，20180 B，耗时 331 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":1,\"results\":[{\"id\":\"GO:0003677\",\"isObsolete\":false,\"name\":\"DNA binding\",\"definition\":{\"text\":\"Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).\"},\"synonyms\":[{\"name\":\"microtubule/chromatin interaction\",\"type\":\"related\"},{\"name\":\"plasmid binding\",\"type\":\"narrow\"},{\"name\":\"structure specific DNA binding\",\"type\":\"related\"},{\"name\":\"structure-specific DNA binding\",\"type\":\"related\"}],\"replaces\":[{\"id\":\"GO:0003694\",\"type\":\"consider\"},{\"id\":\"GO:0008546\",\"type\":\"consider\"}],\"subsets\":[\"goslim_candida\",\"goslim_plant\",\"goslim_yeast\",\"goslim_generic\",\"goslim_prokaryote\",\"goslim_chembl\",\"goslim_mouse\",\"goslim_agr\",\"goslim_flybase_ribbon\",\"goslim_drosophila\",\"goslim_euk_cellular_processes_ribbon\",\"goslim_plant_ribbon\",\"goslim_prokaryote_ribbon\"],\"children\":[{\"id\":\"GO:0043392\",\"relation\":\"negatively_regulates\"},{\"id\":\"GO:0070336\",\"relation\":\"is_a\"},{\"id\":\"GO:0043388\",\"relation\":\"positively_regulates\"},{\"id\":\"GO:0000217\",\"relation\":\"is_a\"},{\"id\":\"GO:0010844\",\"relation\":\"is_a\"},{\"id\":\"GO:1990243\",\"relation\":\"capable_of\"},{\"id\":\"GO:0031490\",\"relation\":\"is_a\"},{\"id\":\"GO:0000497\",\"relation\":\"is_a\"},{\"id\":\"GO:0003681\",\"relation\":\"is_a\"},{\"id\":\"GO:0036411\",\"relation\":\"capable_of\"},{\"id\":\"GO:0003684\",\"relation\":\"is_a\"},{\"id\":\"GO:0043565\",\"relation\":\"is_a\"},{\"id\":\"GO:0032116\",\"relation\":\"capable_of\"},{\"id\":\"GO:0045027\",\"relation\":\"is_a\"},{\"id\":\"GO:0099077\",\"relation\":\"is_a\"},{\"id\":\"GO:0003697\",\"relation\":\"is_a\"},{\"id\":\"GO:0045142\",\"relation\":\"is_a\"},{\"id\":\"GO:0008301\",\"relation\":\"is_a\"},{\"id\":\"GO:0051101\",\"relation\":\"regulates\"},{\"id\":\"GO:0051880\",\"relation\":\"is_a\"},{\"id\":\"GO:0003690\",\"relation\":\"is_a\"}],\"secondaryIds\":[\"GO:0043566\"],\"history\":[{\"timestamp\":\"2026-09-17\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:7770122 (MCM loader activity)\"},{\"timestamp\":\"2024-03-21\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_euk_cellular_processes_ribbon\"},{\"timestamp\":\"2024-03-21\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_prokaryote_ribbon\"},{\"timestamp\":\"2024-03-21\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_plant_ribbon\"},{\"timestamp\":\"2023-12-15\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_prokaryote\"},{\"timestamp\":\"2022-04-08\",\"action\":\"Deleted\",\"category\":\"SUBSET\",\"text\":\"goslim_aspergillus\"},{\"timestamp\":\"2021-06-18\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:0140658 (ATP-dependent chromatin remodeler activity)\"},{\"timestamp\":\"2021-02-28\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:0003689 (DNA clamp loader activity)\"},{\"timestamp\":\"2021-02-24\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:0061860 (DNA clamp unloader activity)\"},{\"timestamp\":\"2020-02-28\",\"action\":\"Deleted\",\"category\":\"XREF\",\"text\":\"MIPS_funcat:16.03.01\"},{\"timestamp\":\"2019-11-09\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_drosophila\"},{\"timestamp\":\"2019-05-04\",\"action\":\"Added\",\"category\":\"XREF\",\"text\":\"MIPS_funcat:16.03.01\"},{\"timestamp\":\"2018-09-22\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_flybase_ribbon\"},{\"timestamp\":\"2017-03-04\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_agr\"},{\"timestamp\":\"2017-01-21\",\"action\":\"Added\",\"category\":\"SECONDARY\",\"text\":\"GO:0043566 (structure-specific DNA binding)\"},{\"timestamp\":\"2017-01-21\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"structure-specific DNA binding\"},{\"timestamp\":\"2017-01-21\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"structure specific DNA binding\"},{\"timestamp\":\"2016-12-17\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_mouse\"},{\"timestamp\":\"2015-05-19\",\"action\":\"Deleted\",\"category\":\"SUBSET\",\"text\":\"goslim_ChEMBL\"},{\"timestamp\":\"2015-05-19\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_chembl\"},{\"timestamp\":\"2015-05-11\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_ChEMBL\"},{\"timestamp\":\"2013-06-22\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:0015616 (DNA translocase activity)\"},{\"timestamp\":\"2013-06-22\",\"action\":\"Added\",\"category\":\"RELATION\",\"text\":\"has part GO:0003916 (DNA topoisomerase activity)\"},{\"timestamp\":\"2013-04-18\",\"action\":\"Updated\",\"category\":\"SUBSET\",\"text\":\"goslim_generic\"},{\"timestamp\":\"2013-04-18\",\"action\":\"Updated\",\"category\":\"SUBSET\",\"text\":\"goslim_candida\"},{\"timestamp\":\"2013-04-18\",\"action\":\"Updated\",\"category\":\"SUBSET\",\"text\":\"goslim_plant\"},{\"timestamp\":\"2013-04-18\",\"action\":\"Updated\",\"category\":\"SUBSET\",\"text\":\"goslim_yeast\"},{\"timestamp\":\"2013-04-18\",\"action\":\"Updated\",\"category\":\"SUBSET\",\"text\":\"goslim_aspergillus\"},{\"timestamp\":\"2012-10-19\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2012-10-19\",\"action\":\"Deleted\",\"category\":\"DEFINITION\",\"text\":\"Any molecular function by which a gene product interacts selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2012-03-29\",\"action\":\"Deleted\",\"category\":\"SUBSET\",\"text\":\"goslim_metagenomics\"},{\"timestamp\":\"2012-02-17\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_metagenomics\"},{\"timestamp\":\"2012-02-10\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_generic\"},{\"timestamp\":\"2011-11-05\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_aspergillus\"},{\"timestamp\":\"2010-12-05\",\"action\":\"Deleted\",\"category\":\"SUBSET\",\"text\":\"goslim_generic\"},{\"timestamp\":\"2009-06-11\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"Any molecular function by which a gene product interacts selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2009-06-11\",\"action\":\"Deleted\",\"category\":\"DEFINITION\",\"text\":\"Any process by which a gene product interacts selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2009-05-03\",\"action\":\"Deleted\",\"category\":\"DEFINITION\",\"text\":\"Interacting selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2009-05-03\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"Any process by which a gene product interacts selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2008-06-09\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_candida\"},{\"timestamp\":\"2008-06-09\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_plant\"},{\"timestamp\":\"2008-06-09\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_generic\"},{\"timestamp\":\"2008-06-09\",\"action\":\"Added\",\"category\":\"SUBSET\",\"text\":\"goslim_yeast\"},{\"timestamp\":\"2008-05-13\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"Interacting selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2008-05-12\",\"action\":\"Deleted\",\"category\":\"DEFINITION\",\"text\":\"Interacting selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2008-04-01\",\"action\":\"Updated\",\"category\":\"RELATION\",\"text\":\"is a GO:0003676 (nucleic acid binding)\"},{\"timestamp\":\"2007-08-09\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"plasmid binding\"},{\"timestamp\":\"2007-08-09\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"microtubule/chromatin interaction\"},{\"timestamp\":\"2007-08-09\",\"action\":\"Deleted\",\"category\":\"SYNONYM\",\"text\":\"plasmid binding\"},{\"timestamp\":\"2007-08-09\",\"action\":\"Deleted\",\"category\":\"SYNONYM\",\"text\":\"microtubule/chromatin interaction\"},{\"timestamp\":\"2005-08-10\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"plasmid binding\"},{\"timestamp\":\"2005-08-10\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"microtubule/chromatin interaction\"},{\"timestamp\":\"2003-06-10\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"DNA binding\"},{\"timestamp\":\"2003-03-26\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"Interacting selectively with DNA (deoxyribonucleic acid).\"},{\"timestamp\":\"2003-03-19\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"DNA binding activity\"},{\"timestamp\":\"2002-02-06\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"DNA binding\"},{\"timestamp\":\"2001-04-03\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"DNA binding\"},{\"timestamp\":\"2001-03-30\",\"action\":\"Added\",\"category\":\"TERM\",\"text\":\"DNA binding\"}],\"xRefs\":[{\"dbCode\":\"UniProtKB-KW\",\"dbId\":\"KW-0230\",\"name\":\"DNA invertase\"},{\"dbCode\":\"UniProtKB-KW\",\"dbId\":\"KW-0238\",\"name\":\"DNA-binding\"},{\"dbCode\":\"UniProtKB-KW\",\"dbId\":\"KW-0371\",\"name\":\"Homeobox\"}],\"xRelations\":[{\"id\":\"CHEBI:16991\",\"term\":\"deoxyribonucleic acid\",\"namespace\":\"CHEBI\",\"url\":\"https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:16991\",\"relation\":\"has_primary_input\"}],\"annotationGuidelines\":[{\"description\":\"Binding term considerations\",\"url\":\"https://wiki.geneontology.org/index.php/Annotating_binding\"},{\"description\":\"Considerations when annotating from ChiP assay results\",\"url\":\"https://wiki.geneontology.org/index.php/Annotation_consistency_:_ChIP_experiments\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\",\"blacklist\":[{\"goId\":\"GO:0003677\",\"reason\":\"To remove over-annotation from InterPro entries IPR001525 and IPR018117; for this particular C5-methyltransferase family member, there is a Ser residue in the active site that may be responsible. Reported by InterPro on 19-10-2012\",\"category\":\"IEA Review\",\"entityType\":\"protein\",\"entityId\":\"P40999\",\"taxonId\":\"284812\",\"entityName\":\"PMT1M_SCHPO\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20439429\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0A0B4KEY0\",\"taxonId\":\"7227\",\"entityName\":\"A0A0B4KEY0_DROME\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0A0G2K0G0\",\"taxonId\":\"10116\",\"entityName\":\"A0A0G2K0G0_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0A1B0GWQ8\",\"taxonId\":\"10116\",\"entityName\":\"A0A1B0GWQ8_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0A8I5Y5Z6\",\"taxonId\":\"10116\",\"entityName\":\"A0A8I5Y5Z6_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0ABK0LGH0\",\"taxonId\":\"10116\",\"entityName\":\"A0ABK0LGH0_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0ABK0M4W7\",\"taxonId\":\"10116\",\"entityName\":\"A0ABK0M4W7_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"A0ABK0M8N4\",\"taxonId\":\"10116\",\"entityName\":\"A0ABK0M8N4_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: GO_REF:0000024\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"B1AYB6\",\"taxonId\":\"10090\",\"entityName\":\"MBD5_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"D3ZCX1\",\"taxonId\":\"10116\",\"entityName\":\"D3ZCX1_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"D3ZNU1\",\"taxonId\":\"10116\",\"entityName\":\"D3ZNU1_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:37459895\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"E9PXV9\",\"taxonId\":\"10090\",\"entityName\":\"OBOX2_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"F1LZH3\",\"taxonId\":\"10116\",\"entityName\":\"F1LZH3_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"F1M816\",\"taxonId\":\"10116\",\"entityName\":\"F1M816_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20031487\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"L0T864\",\"taxonId\":\"83332\",\"entityName\":\"FPG2_MYCTU\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9099724\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"O00712-2\",\"taxonId\":\"9606\",\"entityName\":\"NFIB_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:9748262\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"O88904\",\"taxonId\":\"10090\",\"entityName\":\"HIPK1_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000304 from this reference: PMID:15771576\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"P33076\",\"taxonId\":\"9606\",\"entityName\":\"C2TA_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:16322094\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"P63058\",\"taxonId\":\"10090\",\"entityName\":\"THA_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"P63059\",\"taxonId\":\"10116\",\"entityName\":\"THA_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:19026781\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"P70351\",\"taxonId\":\"10090\",\"entityName\":\"EZH1_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:11306579\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q03701\",\"taxonId\":\"9606\",\"entityName\":\"CEBPZ_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9259561\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q13426\",\"taxonId\":\"9606\",\"entityName\":\"XRCC4_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: GO_REF:0000024\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q3TY92\",\"taxonId\":\"10090\",\"entityName\":\"MBD6_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15509789\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q61909\",\"taxonId\":\"10090\",\"entityName\":\"MTG8_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15778499\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q62504\",\"taxonId\":\"10090\",\"entityName\":\"MINT_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:12390248\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q63087-2\",\"taxonId\":\"10116\",\"entityName\":\"ALX1_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:12390248\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q63087-3\",\"taxonId\":\"10116\",\"entityName\":\"ALX1_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q641W3\",\"taxonId\":\"10116\",\"entityName\":\"NUFP1_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:7744952\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q91WM1\",\"taxonId\":\"10090\",\"entityName\":\"STRBP_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:19026781\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q92800\",\"taxonId\":\"9606\",\"entityName\":\"EZH1_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20700456\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q96DN6\",\"taxonId\":\"9606\",\"entityName\":\"MBD6_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:10581025\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9BSI4\",\"taxonId\":\"9606\",\"entityName\":\"TINF2_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:9748262\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9ERH7\",\"taxonId\":\"10090\",\"entityName\":\"HIPK3_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9JKU6\",\"taxonId\":\"10116\",\"entityName\":\"STRBP_RAT\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20700456\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9P267\",\"taxonId\":\"9606\",\"entityName\":\"MBD5_HUMAN\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9748262\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9QZR5\",\"taxonId\":\"10090\",\"entityName\":\"HIPK2_MOUSE\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:24047899\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9STF9\",\"taxonId\":\"3702\",\"entityName\":\"THA8L_ARATH\",\"ancestorGoId\":\"GO:0003677\"},{\"goId\":\"GO:0003677\",\"reason\":\"1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15107825\",\"category\":\"NOT-qualified manual\",\"entityType\":\"protein\",\"entityId\":\"Q9UHK0\",\"taxonId\":\"9606\",\"entityName\":\"NUFP1_HUMAN\",\"ancestorGoId\":\"GO:0003677\"}]}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 1,
+  "results": [
+   {
+    "id": "GO:0003677",
+    "isObsolete": false,
+    "name": "DNA binding",
+    "definition": {
+     "text": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid)."
+    },
+    "synonyms": [
+     {
+      "name": "microtubule/chromatin interaction",
+      "type": "related"
+     },
+     {
+      "name": "plasmid binding",
+      "type": "narrow"
+     },
+     {
+      "name": "structure specific DNA binding",
+      "type": "related"
+     },
+     {
+      "name": "structure-specific DNA binding",
+      "type": "related"
+     }
+    ],
+    "replaces": [
+     {
+      "id": "GO:0003694",
+      "type": "consider"
+     },
+     {
+      "id": "GO:0008546",
+      "type": "consider"
+     }
+    ],
+    "subsets": [
+     "goslim_candida",
+     "goslim_plant",
+     "goslim_yeast",
+     "goslim_generic",
+     "goslim_prokaryote",
+     "goslim_chembl",
+     "goslim_mouse",
+     "goslim_agr",
+     "goslim_flybase_ribbon",
+     "goslim_drosophila",
+     "goslim_euk_cellular_processes_ribbon",
+     "goslim_plant_ribbon",
+     "goslim_prokaryote_ribbon"
+    ],
+    "children": [
+     {
+      "id": "GO:0043392",
+      "relation": "negatively_regulates"
+     },
+     {
+      "id": "GO:0070336",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043388",
+      "relation": "positively_regulates"
+     },
+     {
+      "id": "GO:0000217",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0010844",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:1990243",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0031490",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0000497",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003681",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0036411",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0003684",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043565",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0032116",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0045027",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0099077",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003697",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0045142",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0008301",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0051101",
+      "relation": "regulates"
+     },
+     {
+      "id": "GO:0051880",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003690",
+      "relation": "is_a"
+     }
+    ],
+    "secondaryIds": [
+     "GO:0043566"
+    ],
+    "history": [
+     {
+      "timestamp": "2026-09-17",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:7770122 (MCM loader activity)"
+     },
+     {
+      "timestamp": "2024-03-21",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_euk_cellular_processes_ribbon"
+     },
+     {
+      "timestamp": "2024-03-21",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_prokaryote_ribbon"
+     },
+     {
+      "timestamp": "2024-03-21",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_plant_ribbon"
+     },
+     {
+      "timestamp": "2023-12-15",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_prokaryote"
+     },
+     {
+      "timestamp": "2022-04-08",
+      "action": "Deleted",
+      "category": "SUBSET",
+      "text": "goslim_aspergillus"
+     },
+     {
+      "timestamp": "2021-06-18",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:0140658 (ATP-dependent chromatin remodeler activity)"
+     },
+     {
+      "timestamp": "2021-02-28",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:0003689 (DNA clamp loader activity)"
+     },
+     {
+      "timestamp": "2021-02-24",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:0061860 (DNA clamp unloader activity)"
+     },
+     {
+      "timestamp": "2020-02-28",
+      "action": "Deleted",
+      "category": "XREF",
+      "text": "MIPS_funcat:16.03.01"
+     },
+     {
+      "timestamp": "2019-11-09",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_drosophila"
+     },
+     {
+      "timestamp": "2019-05-04",
+      "action": "Added",
+      "category": "XREF",
+      "text": "MIPS_funcat:16.03.01"
+     },
+     {
+      "timestamp": "2018-09-22",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_flybase_ribbon"
+     },
+     {
+      "timestamp": "2017-03-04",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_agr"
+     },
+     {
+      "timestamp": "2017-01-21",
+      "action": "Added",
+      "category": "SECONDARY",
+      "text": "GO:0043566 (structure-specific DNA binding)"
+     },
+     {
+      "timestamp": "2017-01-21",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "structure-specific DNA binding"
+     },
+     {
+      "timestamp": "2017-01-21",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "structure specific DNA binding"
+     },
+     {
+      "timestamp": "2016-12-17",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_mouse"
+     },
+     {
+      "timestamp": "2015-05-19",
+      "action": "Deleted",
+      "category": "SUBSET",
+      "text": "goslim_ChEMBL"
+     },
+     {
+      "timestamp": "2015-05-19",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_chembl"
+     },
+     {
+      "timestamp": "2015-05-11",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_ChEMBL"
+     },
+     {
+      "timestamp": "2013-06-22",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:0015616 (DNA translocase activity)"
+     },
+     {
+      "timestamp": "2013-06-22",
+      "action": "Added",
+      "category": "RELATION",
+      "text": "has part GO:0003916 (DNA topoisomerase activity)"
+     },
+     {
+      "timestamp": "2013-04-18",
+      "action": "Updated",
+      "category": "SUBSET",
+      "text": "goslim_generic"
+     },
+     {
+      "timestamp": "2013-04-18",
+      "action": "Updated",
+      "category": "SUBSET",
+      "text": "goslim_candida"
+     },
+     {
+      "timestamp": "2013-04-18",
+      "action": "Updated",
+      "category": "SUBSET",
+      "text": "goslim_plant"
+     },
+     {
+      "timestamp": "2013-04-18",
+      "action": "Updated",
+      "category": "SUBSET",
+      "text": "goslim_yeast"
+     },
+     {
+      "timestamp": "2013-04-18",
+      "action": "Updated",
+      "category": "SUBSET",
+      "text": "goslim_aspergillus"
+     },
+     {
+      "timestamp": "2012-10-19",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2012-10-19",
+      "action": "Deleted",
+      "category": "DEFINITION",
+      "text": "Any molecular function by which a gene product interacts selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2012-03-29",
+      "action": "Deleted",
+      "category": "SUBSET",
+      "text": "goslim_metagenomics"
+     },
+     {
+      "timestamp": "2012-02-17",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_metagenomics"
+     },
+     {
+      "timestamp": "2012-02-10",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_generic"
+     },
+     {
+      "timestamp": "2011-11-05",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_aspergillus"
+     },
+     {
+      "timestamp": "2010-12-05",
+      "action": "Deleted",
+      "category": "SUBSET",
+      "text": "goslim_generic"
+     },
+     {
+      "timestamp": "2009-06-11",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "Any molecular function by which a gene product interacts selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2009-06-11",
+      "action": "Deleted",
+      "category": "DEFINITION",
+      "text": "Any process by which a gene product interacts selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2009-05-03",
+      "action": "Deleted",
+      "category": "DEFINITION",
+      "text": "Interacting selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2009-05-03",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "Any process by which a gene product interacts selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2008-06-09",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_candida"
+     },
+     {
+      "timestamp": "2008-06-09",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_plant"
+     },
+     {
+      "timestamp": "2008-06-09",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_generic"
+     },
+     {
+      "timestamp": "2008-06-09",
+      "action": "Added",
+      "category": "SUBSET",
+      "text": "goslim_yeast"
+     },
+     {
+      "timestamp": "2008-05-13",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "Interacting selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2008-05-12",
+      "action": "Deleted",
+      "category": "DEFINITION",
+      "text": "Interacting selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2008-04-01",
+      "action": "Updated",
+      "category": "RELATION",
+      "text": "is a GO:0003676 (nucleic acid binding)"
+     },
+     {
+      "timestamp": "2007-08-09",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "plasmid binding"
+     },
+     {
+      "timestamp": "2007-08-09",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "microtubule/chromatin interaction"
+     },
+     {
+      "timestamp": "2007-08-09",
+      "action": "Deleted",
+      "category": "SYNONYM",
+      "text": "plasmid binding"
+     },
+     {
+      "timestamp": "2007-08-09",
+      "action": "Deleted",
+      "category": "SYNONYM",
+      "text": "microtubule/chromatin interaction"
+     },
+     {
+      "timestamp": "2005-08-10",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "plasmid binding"
+     },
+     {
+      "timestamp": "2005-08-10",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "microtubule/chromatin interaction"
+     },
+     {
+      "timestamp": "2003-06-10",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "DNA binding"
+     },
+     {
+      "timestamp": "2003-03-26",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "Interacting selectively with DNA (deoxyribonucleic acid)."
+     },
+     {
+      "timestamp": "2003-03-19",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "DNA binding activity"
+     },
+     {
+      "timestamp": "2002-02-06",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "DNA binding"
+     },
+     {
+      "timestamp": "2001-04-03",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "DNA binding"
+     },
+     {
+      "timestamp": "2001-03-30",
+      "action": "Added",
+      "category": "TERM",
+      "text": "DNA binding"
+     }
+    ],
+    "xRefs": [
+     {
+      "dbCode": "UniProtKB-KW",
+      "dbId": "KW-0230",
+      "name": "DNA invertase"
+     },
+     {
+      "dbCode": "UniProtKB-KW",
+      "dbId": "KW-0238",
+      "name": "DNA-binding"
+     },
+     {
+      "dbCode": "UniProtKB-KW",
+      "dbId": "KW-0371",
+      "name": "Homeobox"
+     }
+    ],
+    "xRelations": [
+     {
+      "id": "CHEBI:16991",
+      "term": "deoxyribonucleic acid",
+      "namespace": "CHEBI",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:16991",
+      "relation": "has_primary_input"
+     }
+    ],
+    "annotationGuidelines": [
+     {
+      "description": "Binding term considerations",
+      "url": "https://wiki.geneontology.org/index.php/Annotating_binding"
+     },
+     {
+      "description": "Considerations when annotating from ChiP assay results",
+      "url": "https://wiki.geneontology.org/index.php/Annotation_consistency_:_ChIP_experiments"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted",
+    "blacklist": [
+     {
+      "goId": "GO:0003677",
+      "reason": "To remove over-annotation from InterPro entries IPR001525 and IPR018117; for this particular C5-methyltransferase family member, there is a Ser residue in the active site that may be responsible. Reported by InterPro on 19-10-2012",
+      "category": "IEA Review",
+      "entityType": "protein",
+      "entityId": "P40999",
+      "taxonId": "284812",
+      "entityName": "PMT1M_SCHPO",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20439429",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0A0B4KEY0",
+      "taxonId": "7227",
+      "entityName": "A0A0B4KEY0_DROME",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0A0G2K0G0",
+      "taxonId": "10116",
+      "entityName": "A0A0G2K0G0_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0A1B0GWQ8",
+      "taxonId": "10116",
+      "entityName": "A0A1B0GWQ8_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0A8I5Y5Z6",
+      "taxonId": "10116",
+      "entityName": "A0A8I5Y5Z6_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0ABK0LGH0",
+      "taxonId": "10116",
+      "entityName": "A0ABK0LGH0_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0ABK0M4W7",
+      "taxonId": "10116",
+      "entityName": "A0ABK0M4W7_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "A0ABK0M8N4",
+      "taxonId": "10116",
+      "entityName": "A0ABK0M8N4_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: GO_REF:0000024",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "B1AYB6",
+      "taxonId": "10090",
+      "entityName": "MBD5_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "D3ZCX1",
+      "taxonId": "10116",
+      "entityName": "D3ZCX1_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "D3ZNU1",
+      "taxonId": "10116",
+      "entityName": "D3ZNU1_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:37459895",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "E9PXV9",
+      "taxonId": "10090",
+      "entityName": "OBOX2_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "F1LZH3",
+      "taxonId": "10116",
+      "entityName": "F1LZH3_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "F1M816",
+      "taxonId": "10116",
+      "entityName": "F1M816_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20031487",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "L0T864",
+      "taxonId": "83332",
+      "entityName": "FPG2_MYCTU",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9099724",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "O00712-2",
+      "taxonId": "9606",
+      "entityName": "NFIB_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:9748262",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "O88904",
+      "taxonId": "10090",
+      "entityName": "HIPK1_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000304 from this reference: PMID:15771576",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "P33076",
+      "taxonId": "9606",
+      "entityName": "C2TA_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:16322094",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "P63058",
+      "taxonId": "10090",
+      "entityName": "THA_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "P63059",
+      "taxonId": "10116",
+      "entityName": "THA_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:19026781",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "P70351",
+      "taxonId": "10090",
+      "entityName": "EZH1_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:11306579",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q03701",
+      "taxonId": "9606",
+      "entityName": "CEBPZ_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9259561",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q13426",
+      "taxonId": "9606",
+      "entityName": "XRCC4_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: GO_REF:0000024",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q3TY92",
+      "taxonId": "10090",
+      "entityName": "MBD6_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15509789",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q61909",
+      "taxonId": "10090",
+      "entityName": "MTG8_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15778499",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q62504",
+      "taxonId": "10090",
+      "entityName": "MINT_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:12390248",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q63087-2",
+      "taxonId": "10116",
+      "entityName": "ALX1_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000315 from this reference: PMID:12390248",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q63087-3",
+      "taxonId": "10116",
+      "entityName": "ALX1_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q641W3",
+      "taxonId": "10116",
+      "entityName": "NUFP1_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:7744952",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q91WM1",
+      "taxonId": "10090",
+      "entityName": "STRBP_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:19026781",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q92800",
+      "taxonId": "9606",
+      "entityName": "EZH1_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20700456",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q96DN6",
+      "taxonId": "9606",
+      "entityName": "MBD6_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:10581025",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9BSI4",
+      "taxonId": "9606",
+      "entityName": "TINF2_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000250 from this reference: PMID:9748262",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9ERH7",
+      "taxonId": "10090",
+      "entityName": "HIPK3_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000266 from this reference: GO_REF:0000121",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9JKU6",
+      "taxonId": "10116",
+      "entityName": "STRBP_RAT",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:20700456",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9P267",
+      "taxonId": "9606",
+      "entityName": "MBD5_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:9748262",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9QZR5",
+      "taxonId": "10090",
+      "entityName": "HIPK2_MOUSE",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:24047899",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9STF9",
+      "taxonId": "3702",
+      "entityName": "THA8L_ARATH",
+      "ancestorGoId": "GO:0003677"
+     },
+     {
+      "goId": "GO:0003677",
+      "reason": "1 NOT-qualified manual annotation exists with evidence code ECO:0000314 from this reference: PMID:15107825",
+      "category": "NOT-qualified manual",
+      "entityType": "protein",
+      "entityId": "Q9UHK0",
+      "taxonId": "9606",
+      "entityName": "NUFP1_HUMAN",
+      "ancestorGoId": "GO:0003677"
+     }
+    ]
+   }
+  ],
+  "pageInfo": null
+ }
+}

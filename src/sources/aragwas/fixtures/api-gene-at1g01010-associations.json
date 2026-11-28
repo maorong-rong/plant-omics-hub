@@ -1,0 +1,288 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/genes/AT1G01010/associations/?limit=3&significant=p",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 5174,
+  "sourceSha256": "E93EC9FD9BC9B67122EF2BBF2B6613754CAAFB8AD19290A4044B44E41F328670",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:10Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:10Z",
+  "payloadRelation": "verbatim",
+  "note": "基因区前 3 条 permutation 显著 association"
+ },
+ "payload": {
+  "links": {
+   "next": "https://aragwas.1001genomes.org/api/genes/AT1G01010/associations/?limit=3&offset=3&significant=p",
+   "previous": null
+  },
+  "count": 28,
+  "results": [
+   {
+    "mac": 1,
+    "maf": 0.00199600798403194,
+    "score": 30.3862114350649,
+    "created": "2019-09-25T15:37:10.652745",
+    "study": {
+     "id": 595,
+     "suggest": [
+      "('clim-pet12_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('clim-pet12_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 595,
+      "suggest": [
+       "clim-pet12"
+      ],
+      "name": "clim-pet12",
+      "studyName": "Lifetime fitness in Germany and Spain under rainfall manipulation",
+      "description": "Potential evapotranspiration of December (mm)",
+      "date": "2019-03-12T19:08:54.454000Z"
+     },
+     "nHitsBonf": 31,
+     "nHitsPerm": 0,
+     "nHitsThr": 1836794,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 8.250514951149334
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.949484955485353
+      },
+      {
+       "name": "bh_threshold",
+       "value": 4.219345437689526
+      },
+      {
+       "name": "total_associations",
+       "value": 8901946
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 15.954589770191001
+      }
+     ]
+    },
+    "overFDR": true,
+    "overBonferroni": true,
+    "overPermutation": true,
+    "snp": {
+     "coding": true,
+     "alt": "A",
+     "chr": "chr1",
+     "position": 4329,
+     "anc": "G",
+     "annotations": [
+      {
+       "transcriptId": "AT1G01010.1",
+       "rank": 2,
+       "geneName": "AT1G01010",
+       "effect": "INTRON",
+       "impact": "MODIFIER"
+      },
+      {
+       "transcriptId": "AT1G01010.1-Protein",
+       "rank": 2,
+       "geneName": "Exon_1_3760_3913",
+       "effect": "INTRON",
+       "impact": "MODIFIER"
+      }
+     ],
+     "ref": "G",
+     "geneName": "AT1G01010"
+    }
+   },
+   {
+    "mac": 1,
+    "maf": 0.00199600798403194,
+    "score": 30.3862114350649,
+    "created": "2019-09-25T15:37:10.656788",
+    "study": {
+     "id": 595,
+     "suggest": [
+      "('clim-pet12_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('clim-pet12_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 595,
+      "suggest": [
+       "clim-pet12"
+      ],
+      "name": "clim-pet12",
+      "studyName": "Lifetime fitness in Germany and Spain under rainfall manipulation",
+      "description": "Potential evapotranspiration of December (mm)",
+      "date": "2019-03-12T19:08:54.454000Z"
+     },
+     "nHitsBonf": 31,
+     "nHitsPerm": 0,
+     "nHitsThr": 1836794,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 8.250514951149334
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.949484955485353
+      },
+      {
+       "name": "bh_threshold",
+       "value": 4.219345437689526
+      },
+      {
+       "name": "total_associations",
+       "value": 8901946
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 15.954589770191001
+      }
+     ]
+    },
+    "overFDR": true,
+    "overBonferroni": true,
+    "overPermutation": true,
+    "snp": {
+     "coding": true,
+     "alt": "C",
+     "chr": "chr1",
+     "position": 5295,
+     "anc": "A",
+     "annotations": [
+      {
+       "function": "MISSENSE",
+       "rank": 5,
+       "geneName": "AT1G01010",
+       "impact": "MODERATE",
+       "transcriptId": "AT1G01010.1",
+       "codonChange": "cAa/cCa",
+       "aminoAcidChange": "Q356P",
+       "effect": "NON_SYNONYMOUS_CODING"
+      },
+      {
+       "function": "MISSENSE",
+       "rank": 5,
+       "geneName": "Exon_1_3760_3913",
+       "impact": "MODERATE",
+       "transcriptId": "AT1G01010.1-Protein",
+       "codonChange": "cAa/cCa",
+       "aminoAcidChange": "Q356P",
+       "effect": "NON_SYNONYMOUS_CODING"
+      }
+     ],
+     "ref": "A",
+     "geneName": "AT1G01010"
+    }
+   },
+   {
+    "mac": 1,
+    "maf": 0.00523560209424084,
+    "score": 26.870159055872016,
+    "created": "2019-09-25T14:53:46.716685",
+    "study": {
+     "id": 375,
+     "suggest": [
+      "('Mean(LRD_R)_ABA_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('Mean(LRD_R)_ABA_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 375,
+      "suggest": [
+       "Mean(LRD R) ABA"
+      ],
+      "name": "Mean(LRD R) ABA",
+      "studyName": "Abscisic acid (ABA) treatment",
+      "description": "After 3 days of treatment, plates were scanned with CCD flatbed scanners (EPSON Perfection V600 Photo, Seiko Epson, Nagano, Japan), and images used to quantify root parameters with FIJI, by using the tool ‘segmented line’ (Schindelin et al., 2012) as described in Ristova and Busch (2017). In particular, we quantified: primary root length on day 10 (P), growth rate of P after treatment (P2), branching zone or the length of P between the first and last visible lateral root (R), average lateral root length (LRL), and visible lateral root number (LR.No).",
+      "date": "2018-09-03T13:05:08.668000Z"
+     },
+     "nHitsBonf": 25,
+     "nHitsPerm": 0,
+     "nHitsThr": 1750285,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 7.955588086811639
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.654558091147658
+      },
+      {
+       "name": "bh_threshold",
+       "value": 4.451733628536273
+      },
+      {
+       "name": "total_associations",
+       "value": 4513964
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 15.954589770191001
+      }
+     ]
+    },
+    "overFDR": true,
+    "overBonferroni": true,
+    "overPermutation": true,
+    "snp": {
+     "coding": true,
+     "alt": "A",
+     "chr": "chr1",
+     "position": 4006,
+     "anc": "NA",
+     "annotations": [
+      {
+       "function": "SILENT",
+       "rank": 2,
+       "geneName": "AT1G01010",
+       "impact": "LOW",
+       "transcriptId": "AT1G01010.1",
+       "codonChange": "aaG/aaA",
+       "aminoAcidChange": "K55",
+       "effect": "SYNONYMOUS_CODING"
+      },
+      {
+       "function": "SILENT",
+       "rank": 2,
+       "geneName": "Exon_1_3760_3913",
+       "impact": "LOW",
+       "transcriptId": "AT1G01010.1-Protein",
+       "codonChange": "aaG/aaA",
+       "aminoAcidChange": "K55",
+       "effect": "SYNONYMOUS_CODING"
+      }
+     ],
+     "ref": "G",
+     "geneName": "AT1G01010"
+    }
+   }
+  ]
+ },
+ "rawBody": "{\"links\":{\"next\":\"https://aragwas.1001genomes.org/api/genes/AT1G01010/associations/?limit=3&offset=3&significant=p\",\"previous\":null},\"count\":28,\"results\":[{\"mac\":1,\"maf\":0.00199600798403194,\"score\":30.3862114350649,\"created\":\"2019-09-25T15:37:10.652745\",\"study\":{\"id\":595,\"suggest\":[\"('clim-pet12_raw_Full imputed genotype_amm',)\"],\"name\":\"('clim-pet12_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":595,\"suggest\":[\"clim-pet12\"],\"name\":\"clim-pet12\",\"studyName\":\"Lifetime fitness in Germany and Spain under rainfall manipulation\",\"description\":\"Potential evapotranspiration of December (mm)\",\"date\":\"2019-03-12T19:08:54.454000Z\"},\"nHitsBonf\":31,\"nHitsPerm\":0,\"nHitsThr\":1836794,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":8.250514951149334},{\"name\":\"bonferroni_threshold01\",\"value\":8.949484955485353},{\"name\":\"bh_threshold\",\"value\":4.219345437689526},{\"name\":\"total_associations\",\"value\":8901946},{\"name\":\"permutation_threshold\",\"value\":15.954589770191001}]},\"overFDR\":true,\"overBonferroni\":true,\"overPermutation\":true,\"snp\":{\"coding\":true,\"alt\":\"A\",\"chr\":\"chr1\",\"position\":4329,\"anc\":\"G\",\"annotations\":[{\"transcriptId\":\"AT1G01010.1\",\"rank\":2,\"geneName\":\"AT1G01010\",\"effect\":\"INTRON\",\"impact\":\"MODIFIER\"},{\"transcriptId\":\"AT1G01010.1-Protein\",\"rank\":2,\"geneName\":\"Exon_1_3760_3913\",\"effect\":\"INTRON\",\"impact\":\"MODIFIER\"}],\"ref\":\"G\",\"geneName\":\"AT1G01010\"}},{\"mac\":1,\"maf\":0.00199600798403194,\"score\":30.3862114350649,\"created\":\"2019-09-25T15:37:10.656788\",\"study\":{\"id\":595,\"suggest\":[\"('clim-pet12_raw_Full imputed genotype_amm',)\"],\"name\":\"('clim-pet12_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":595,\"suggest\":[\"clim-pet12\"],\"name\":\"clim-pet12\",\"studyName\":\"Lifetime fitness in Germany and Spain under rainfall manipulation\",\"description\":\"Potential evapotranspiration of December (mm)\",\"date\":\"2019-03-12T19:08:54.454000Z\"},\"nHitsBonf\":31,\"nHitsPerm\":0,\"nHitsThr\":1836794,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":8.250514951149334},{\"name\":\"bonferroni_threshold01\",\"value\":8.949484955485353},{\"name\":\"bh_threshold\",\"value\":4.219345437689526},{\"name\":\"total_associations\",\"value\":8901946},{\"name\":\"permutation_threshold\",\"value\":15.954589770191001}]},\"overFDR\":true,\"overBonferroni\":true,\"overPermutation\":true,\"snp\":{\"coding\":true,\"alt\":\"C\",\"chr\":\"chr1\",\"position\":5295,\"anc\":\"A\",\"annotations\":[{\"function\":\"MISSENSE\",\"rank\":5,\"geneName\":\"AT1G01010\",\"impact\":\"MODERATE\",\"transcriptId\":\"AT1G01010.1\",\"codonChange\":\"cAa/cCa\",\"aminoAcidChange\":\"Q356P\",\"effect\":\"NON_SYNONYMOUS_CODING\"},{\"function\":\"MISSENSE\",\"rank\":5,\"geneName\":\"Exon_1_3760_3913\",\"impact\":\"MODERATE\",\"transcriptId\":\"AT1G01010.1-Protein\",\"codonChange\":\"cAa/cCa\",\"aminoAcidChange\":\"Q356P\",\"effect\":\"NON_SYNONYMOUS_CODING\"}],\"ref\":\"A\",\"geneName\":\"AT1G01010\"}},{\"mac\":1,\"maf\":0.00523560209424084,\"score\":26.870159055872016,\"created\":\"2019-09-25T14:53:46.716685\",\"study\":{\"id\":375,\"suggest\":[\"('Mean(LRD_R)_ABA_raw_Full imputed genotype_amm',)\"],\"name\":\"('Mean(LRD_R)_ABA_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":375,\"suggest\":[\"Mean(LRD R) ABA\"],\"name\":\"Mean(LRD R) ABA\",\"studyName\":\"Abscisic acid (ABA) treatment\",\"description\":\"After 3 days of treatment, plates were scanned with CCD flatbed scanners (EPSON Perfection V600 Photo, Seiko Epson, Nagano, Japan), and images used to quantify root parameters with FIJI, by using the tool ‘segmented line’ (Schindelin et al., 2012) as described in Ristova and Busch (2017). In particular, we quantified: primary root length on day 10 (P), growth rate of P after treatment (P2), branching zone or the length of P between the first and last visible lateral root (R), average lateral root length (LRL), and visible lateral root number (LR.No).\",\"date\":\"2018-09-03T13:05:08.668000Z\"},\"nHitsBonf\":25,\"nHitsPerm\":0,\"nHitsThr\":1750285,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":7.955588086811639},{\"name\":\"bonferroni_threshold01\",\"value\":8.654558091147658},{\"name\":\"bh_threshold\",\"value\":4.451733628536273},{\"name\":\"total_associations\",\"value\":4513964},{\"name\":\"permutation_threshold\",\"value\":15.954589770191001}]},\"overFDR\":true,\"overBonferroni\":true,\"overPermutation\":true,\"snp\":{\"coding\":true,\"alt\":\"A\",\"chr\":\"chr1\",\"position\":4006,\"anc\":\"NA\",\"annotations\":[{\"function\":\"SILENT\",\"rank\":2,\"geneName\":\"AT1G01010\",\"impact\":\"LOW\",\"transcriptId\":\"AT1G01010.1\",\"codonChange\":\"aaG/aaA\",\"aminoAcidChange\":\"K55\",\"effect\":\"SYNONYMOUS_CODING\"},{\"function\":\"SILENT\",\"rank\":2,\"geneName\":\"Exon_1_3760_3913\",\"impact\":\"LOW\",\"transcriptId\":\"AT1G01010.1-Protein\",\"codonChange\":\"aaG/aaA\",\"aminoAcidChange\":\"K55\",\"effect\":\"SYNONYMOUS_CODING\"}],\"ref\":\"G\",\"geneName\":\"AT1G01010\"}}]}"
+}

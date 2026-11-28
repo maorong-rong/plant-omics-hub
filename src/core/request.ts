@@ -1,5 +1,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from './errors.js';
 import { DEFAULT_MAX_BYTES, provenance, truncateToBytes, utf8Bytes } from './format.js';
+import { classifyResponse } from './state.js';
+import type { DataStateEvidence } from './state.js';
 import type { HttpResult, ToolContext, ToolResult } from './types.js';
 
 export const MAX_REQUEST_BYTES = 1536;
@@ -20,6 +22,21 @@ const MARKER = '\n…（正文已按 4 KB 上限截断；请缩小查询范围�
 export const POST_ENDPOINTS: ReadonlySet<string> = new Set([
   'https://wheatomics.sdau.edu.cn/api/go',
   'https://wheatomics.sdau.edu.cn/api/kegg',
+  // WheatPanRef 的两个查询端点只接受 POST（GET 不提供业务查询），且都需要 JSON 请求体：
+  // gene-id 的基因 ID 列表与 liftover 的区间都无法放进 GET 查询串。
+  'https://wheat.cau.edu.cn/WheatPanRef/api/v1/gene-id/convert',
+  'https://wheat.cau.edu.cn/WheatPanRef/api/v1/liftover/interval',
+  // BAR 的 AIV 2.0 两个端点只按 JSON POST 设计（AIV 前端 $.ajax type:POST，body 是 AGI 列表或 loci）：
+  // get_interactions_dapseq.php 取拟南芥文献互作（reference+MI），suba4.php 取 SUBA4 定位证据 flags。
+  // 两者都不在 BAR OpenAPI 里，实测事实见 src/sources/bar/fixtures/README.md。
+  'https://bar.utoronto.ca/interactions2/cgi-bin/get_interactions_dapseq.php',
+  'https://bar.utoronto.ca/interactions2/cgi-bin/suba4.php',
+  // g:Profiler 的三个分析端点只接受 POST JSON（GET /api/gost/profile/ 实测 405 / 153 B）。
+  // 富集、ID 转换与同源映射的输入都是基因 ID 列表，放不进 GET 查询串；请求体就是服务端
+  // 真正计算的对象，因此按精确 URL 登记，未登记路径一律在联网前拒绝。
+  'https://biit.cs.ut.ee/gprofiler/api/gost/profile/',
+  'https://biit.cs.ut.ee/gprofiler/api/convert/convert/',
+  'https://biit.cs.ut.ee/gprofiler/api/orth/orth/',
 ]);
 
 export type RequestMethod = 'GET' | 'POST';
@@ -112,6 +129,16 @@ export interface FetchPreparedOptions {
   timeoutMs?: number;
   retries?: number;
   maxTotalMs?: number;
+  /** 明确要求响应按非 JSON 原文读取（Newick / FASTA）；见 HttpOptions.expectText。 */
+  expectText?: boolean;
+  /**
+   * 源级请求头（只在源明确需要时用）。
+   *
+   * 第一个真实用例：BAR 的 WAF 对共享默认 UA 返回 403（`plant-omics-mcp/0.1 …`），
+   * 换成一个带项目地址的 UA 才放行。请求头不进 `request` 证据（证据仍由 prepared 决定），
+   * 但必须由源层显式声明，不能悄悄改全局 UA 影响所有源。
+   */
+  headers?: Record<string, string>;
 }
 
 /** 两出口看到的HTTP错误同样携带完整请求（含本地选项），不透传响应正文。 */
@@ -126,6 +153,7 @@ export async function fetchPrepared(
       signal: ctx.signal,
       method: prepared.method,
       ...(prepared.body === undefined ? {} : { body: prepared.body }),
+      ...(options.headers === undefined ? {} : { headers: options.headers }),
       ...options,
     });
   } catch (error) {
@@ -150,9 +178,25 @@ export function finishResult(input: {
   if (res.url !== prepared.url) {
     throw new UpstreamShapeError('响应请求URL与预检证据不一致', { url: prepared.url, request: prepared.request });
   }
+  /**
+   * 六态判定：真实 HTTP 走的 `core/http.ts` 已经在拿到原始字节处判过；
+   * 这里兜住自定义 fetcher / fixture 回放（测试与离线重放都走这条），
+   * 保证**每条成功返回都带 data_state**，不只真实联网才有。
+   */
+  const evidence: DataStateEvidence = res.dataStateEvidence ?? classifyResponse({
+    url: prepared.url,
+    status: res.status,
+    parsed: res.data,
+    ...(res.bodyKind === undefined ? {} : { bodyKind: res.bodyKind }),
+    ...(res.bodyBytes === undefined ? {} : { bodyBytes: res.bodyBytes }),
+    ...(res.contentType === undefined ? {} : { contentType: res.contentType }),
+  });
+  const dataState = res.dataState ?? evidence.state;
   const at = new Date().toISOString();
   const tail = provenance({ sourceName: prepared.sourceName, request: prepared.request,
-    status: res.status, durationMs: res.durationMs, at, extra: input.extra });
+    status: res.status, durationMs: res.durationMs, at, extra: input.extra,
+    dataState, ...(res.bodyBytes === undefined ? {} : { bodyBytes: res.bodyBytes }),
+    ...(evidence.bodySha256 === undefined ? {} : { bodySha256: evidence.bodySha256 }) });
   if (utf8Bytes(tail) > MAX_TAIL_BYTES) {
     throw new UpstreamShapeError('响应版本/元数据使完整出处超过2560字节，拒绝返回不完整成功结果', {
       url: prepared.url, status: res.status, request: prepared.request,
@@ -164,5 +208,7 @@ export function finishResult(input: {
   if (utf8Bytes(text) > DEFAULT_MAX_BYTES) throw new Error('输出预算不变量被破坏');
   return { text, raw: input.raw, ...(input.structured ? { structured: input.structured } : {}),
     meta: { sourceId: input.sourceId, request: prepared.request,
-      url: prepared.url, status: res.status, durationMs: res.durationMs, at } };
+      url: prepared.url, status: res.status, durationMs: res.durationMs, at,
+      dataState, dataStateEvidence: evidence,
+      ...(res.bodyBytes === undefined ? {} : { bodyBytes: res.bodyBytes }) } };
 }

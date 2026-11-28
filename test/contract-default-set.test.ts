@@ -19,15 +19,15 @@ import { registry } from '../src/sources/index.js';
  * 2026-11-13 起契约的**同一个数**是「默认会话实际下发数」：
  *   - 按需展开开启（产品默认）：`tools/list` = 2 == `/catalog.budget.defaultSetTools`
  *     == `hub_status` 正文「默认下发：N 个工具」；
- *   - 回滚（`PLANTOMICS_ON_DEMAND=0`）：三处都 = 49。
- * 目录规模（49）由 `budget.catalogTools` 单独报，可展开数由 `budget.expandableTools` 报。
+ *   - 回滚（`PLANTOMICS_ON_DEMAND=0`）：三处都 = 117。
+ * 目录规模（117）由 `budget.catalogTools` 单独报，可展开数由 `budget.expandableTools` 报。
  *
  * 刻意不 import `defaultSetToolCount` 来和 `/catalog` 自比：三个读数分别走三条
  * 运行时路径（协议 / HTTP 字段 / 文本正文），任何一处另写一份数字都会让这条红。
  */
 
 const EXPECTED_ON_DEMAND_TOOLS = 2;
-const EXPECTED_CATALOG_TOOLS = 49;
+const EXPECTED_CATALOG_TOOLS = 117;
 
 const running: RunningService[] = [];
 const clients: Client[] = [];
@@ -141,7 +141,7 @@ describe('默认集契约：三处读数必须相同', () => {
     expect(readings.hubStatus).toBe(readings.toolsList);
   });
 
-  it('回滚（PLANTOMICS_ON_DEMAND=0）：三处读数都回到 49', async () => {
+  it('回滚（PLANTOMICS_ON_DEMAND=0）：三处读数都回到 117', async () => {
     const catalog = buildCatalog(registry, { version: '0.1.1+svc.test', onDemand: staticConfig() });
     const stdio = await stdioReadings(false);
     expect(stdio.toolsList).toBe(EXPECTED_CATALOG_TOOLS);

@@ -27,10 +27,10 @@ const goodTool = {
 };
 
 describe('注册表硬校验', () => {
-  it('默认注册表装配十一源47工具+2元工具并保留源级断言', () => {
+  it('默认注册表装配 32 源 117 工具并保留源级断言', () => {
     const built = createRegistry();
-    expect(built.listSources().map((bundle) => bundle.manifest.id)).toEqual(['wheatomics', 'strawberry', 'gwh', 'icg', 'ic4r', 'gramene', 'scod', 'ensemblplants', 'string', 'uniprot', 'interpro']);
-    expect(built.listTools()).toHaveLength(49);
+    expect(built.listSources().map((bundle) => bundle.manifest.id)).toEqual(['wheatomics', 'strawberry', 'gwh', 'icg', 'ic4r', 'gramene', 'scod', 'ensemblplants', 'string', 'uniprot', 'interpro', 'wheatpanref', 'gxa', 'kewpaftol', 'plantreactome', 'jaspar', 'alphafold', 'quickgo', 'bar', 'orthodb', 'planteome', 'europepmc', 'phytozome', 'panther', 'pdbe', 'gprofiler', 'plantcyc', 'aragwas', 'ncbiblast', 'thalemine', 'maizegdb', 'onekg']);
+    expect(built.listTools()).toHaveLength(117);
     const source = built.getSource('strawberry');
     expect(typeof source?.validateProbe).toBe('function');
     expect(() => source?.validateProbe?.({})).toThrow();
@@ -91,18 +91,18 @@ describe('注册表硬校验', () => {
  */
 describe('按需启用源子集', () => {
   it('不传 enabled = 全部启用', () => {
-    expect(createRegistry().listSources()).toHaveLength(11);
+    expect(createRegistry().listSources()).toHaveLength(32);
   });
 
   it('传 enabled = 只启用指定的源', () => {
     const built = createRegistry({ enabled: ['wheatomics'] });
     expect(built.listSources().map((bundle) => bundle.manifest.id)).toEqual(['wheatomics']);
-    expect(built.listTools().filter((t) => !t.name.startsWith('hub_'))).toHaveLength(15);
+    expect(built.listTools().filter((t) => !t.name.startsWith('hub_'))).toHaveLength(16);
   });
 
   it('空数组按「全启用」处理，不当成「一个都不要」', () => {
-    expect(createRegistry({ enabled: [] }).listTools()).toHaveLength(49);
-    expect(createRegistry({ enabled: ['  '] }).listTools()).toHaveLength(49);
+    expect(createRegistry({ enabled: [] }).listTools()).toHaveLength(117);
+    expect(createRegistry({ enabled: ['  '] }).listTools()).toHaveLength(117);
     expect(createRegistry({ enabled: ['strawberry'] }).listTools().filter((t) => !t.name.startsWith('hub_'))).toHaveLength(5);
   });
 

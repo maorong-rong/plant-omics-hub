@@ -1,0 +1,35 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/liftover/interval body={\"source\":\"wheatpanref\",\"target\":\"iwgsc_refseq_v1\",\"chromosome\":\"chr1A\",\"start\":1000000,\"end\":1001000}",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "CAF66121C4BF8F42B0AA5215259D98B8F88B8F9CA0FF40FC59F6C1BC74ED6A1F",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "input": {
+      "chromosome": "chr1A",
+      "coordinate_system": "1-based-closed",
+      "end": 1001000,
+      "start": 1000000
+    },
+    "mappings": [
+      {
+        "bed_end": 1005630,
+        "bed_start": 1004629,
+        "chromosome": "chr1A",
+        "end": 1005630,
+        "segment": 1,
+        "start": 1004630
+      }
+    ],
+    "source": "wheatpanref",
+    "status": "mapped",
+    "target": "iwgsc_refseq_v1",
+    "unmapped": []
+  },
+  "rawBody": "{\"input\":{\"chromosome\":\"chr1A\",\"coordinate_system\":\"1-based-closed\",\"end\":1001000,\"start\":1000000},\"mappings\":[{\"bed_end\":1005630,\"bed_start\":1004629,\"chromosome\":\"chr1A\",\"end\":1005630,\"segment\":1,\"start\":1004630}],\"source\":\"wheatpanref\",\"status\":\"mapped\",\"target\":\"iwgsc_refseq_v1\",\"unmapped\":[]}\n"
+}

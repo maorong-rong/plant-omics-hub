@@ -1,0 +1,159 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/search/pdb/select?q=organism_scientific_name%3A%22Arabidopsis+thaliana%22&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "url": "https://www.ebi.ac.uk/pdbe/search/pdb/select?q=organism_scientific_name%3A%22Arabidopsis+thaliana%22&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "status": 200,
+    "contentType": "text/plain;charset=utf-8",
+    "sourceBytes": 3075,
+    "sourceSha256": "4CBB7C08B1321A02F1150B81DCE2E498C533173349925522C8150F512BD70301",
+    "durationMs": 1218,
+    "capturedAt": "2026-11-23T15:46:57.245Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "responseHeader": {
+      "status": 0,
+      "QTime": 2,
+      "params": {
+        "q": "organism_scientific_name:\"Arabidopsis thaliana\"",
+        "group.limit": "1",
+        "fl": "pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage",
+        "start": "0",
+        "rows": "5",
+        "group.ngroups": "true",
+        "wt": "json",
+        "group.field": "pdb_id",
+        "group": "true"
+      }
+    },
+    "grouped": {
+      "pdb_id": {
+        "matches": 4906,
+        "ngroups": 2852,
+        "groups": [
+          {
+            "groupValue": "9ped",
+            "doclist": {
+              "numFound": 1,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "Electron Microscopy"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "9ped",
+                  "release_date": "2025-10-22T01:00:00Z",
+                  "resolution": 2.9,
+                  "title": "Cryo-EM structure of Arabidopsis thaliana Met1 in complex with DNA",
+                  "uniprot_coverage": [
+                    0.59
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "groupValue": "8igd",
+            "doclist": {
+              "numFound": 2,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "X-ray diffraction"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "8igd",
+                  "release_date": "2024-06-26T01:00:00Z",
+                  "resolution": 2.9,
+                  "title": "The crystal structure of the minimal interaction domains of DRB7.2:DRB4 complex",
+                  "uniprot_coverage": [
+                    0.48
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "groupValue": "8ecg",
+            "doclist": {
+              "numFound": 1,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "X-ray diffraction"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "8ecg",
+                  "release_date": "2022-09-14T01:00:00Z",
+                  "resolution": 2.13,
+                  "title": "Complex of HMG1 with pitavastatin",
+                  "uniprot_coverage": [
+                    0.8
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "groupValue": "8j4b",
+            "doclist": {
+              "numFound": 1,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "X-ray diffraction"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "8j4b",
+                  "release_date": "2024-02-28T01:00:00Z",
+                  "resolution": 2,
+                  "title": "Crystal structure of OY phytoplasma SAP05 in complex with AtSPL13",
+                  "uniprot_coverage": [
+                    0.18
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "groupValue": "7qx8",
+            "doclist": {
+              "numFound": 1,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "X-ray diffraction"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "7qx8",
+                  "release_date": "2022-08-24T01:00:00Z",
+                  "resolution": 2.74,
+                  "title": "Crystal structure of serine hydroxymethyltransferase, isoform 7 from Arabidopsis thaliana (SHM7)",
+                  "uniprot_coverage": [
+                    0.8
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rawBody": "{\n  \"responseHeader\":{\n    \"status\":0,\n    \"QTime\":2,\n    \"params\":{\n      \"q\":\"organism_scientific_name:\\\"Arabidopsis thaliana\\\"\",\n      \"group.limit\":\"1\",\n      \"fl\":\"pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage\",\n      \"start\":\"0\",\n      \"rows\":\"5\",\n      \"group.ngroups\":\"true\",\n      \"wt\":\"json\",\n      \"group.field\":\"pdb_id\",\n      \"group\":\"true\"}},\n  \"grouped\":{\n    \"pdb_id\":{\n      \"matches\":4906,\n      \"ngroups\":2852,\n      \"groups\":[{\n          \"groupValue\":\"9ped\",\n          \"doclist\":{\"numFound\":1,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"Electron Microscopy\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"9ped\",\n                \"release_date\":\"2025-10-22T01:00:00Z\",\n                \"resolution\":2.9,\n                \"title\":\"Cryo-EM structure of Arabidopsis thaliana Met1 in complex with DNA\",\n                \"uniprot_coverage\":[0.59]}]\n          }},\n        {\n          \"groupValue\":\"8igd\",\n          \"doclist\":{\"numFound\":2,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"X-ray diffraction\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"8igd\",\n                \"release_date\":\"2024-06-26T01:00:00Z\",\n                \"resolution\":2.9,\n                \"title\":\"The crystal structure of the minimal interaction domains of DRB7.2:DRB4 complex\",\n                \"uniprot_coverage\":[0.48]}]\n          }},\n        {\n          \"groupValue\":\"8ecg\",\n          \"doclist\":{\"numFound\":1,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"X-ray diffraction\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"8ecg\",\n                \"release_date\":\"2022-09-14T01:00:00Z\",\n                \"resolution\":2.13,\n                \"title\":\"Complex of HMG1 with pitavastatin\",\n                \"uniprot_coverage\":[0.8]}]\n          }},\n        {\n          \"groupValue\":\"8j4b\",\n          \"doclist\":{\"numFound\":1,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"X-ray diffraction\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"8j4b\",\n                \"release_date\":\"2024-02-28T01:00:00Z\",\n                \"resolution\":2.0,\n                \"title\":\"Crystal structure of OY phytoplasma SAP05 in complex with AtSPL13\",\n                \"uniprot_coverage\":[0.18]}]\n          }},\n        {\n          \"groupValue\":\"7qx8\",\n          \"doclist\":{\"numFound\":1,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"X-ray diffraction\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"7qx8\",\n                \"release_date\":\"2022-08-24T01:00:00Z\",\n                \"resolution\":2.74,\n                \"title\":\"Crystal structure of serine hydroxymethyltransferase, isoform 7 from Arabidopsis thaliana (SHM7)\",\n                \"uniprot_coverage\":[0.8]}]\n          }}]}}}\n"
+}

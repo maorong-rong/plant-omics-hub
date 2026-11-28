@@ -1,0 +1,58 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/graph?startIds=GO:0003677&stopIds=GO:0003674",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 449,
+  "sourceSha256": "AEFCDF7A2A793F9CF7FD176F9E3DA12B14628520005108E12B5D668AF6E299F2",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:28.599Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:28.599Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，449 B，耗时 217 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":1,\"results\":[{\"edges\":[{\"subject\":\"GO:0005488\",\"predicate\":\"is_a\",\"object\":\"GO:0003674\"},{\"subject\":\"GO:0003677\",\"predicate\":\"is_a\",\"object\":\"GO:0003676\"},{\"subject\":\"GO:0003676\",\"predicate\":\"is_a\",\"object\":\"GO:0005488\"}],\"vertices\":[{\"id\":\"GO:0003677\",\"label\":\"DNA binding\"},{\"id\":\"GO:0003676\",\"label\":\"nucleic acid binding\"},{\"id\":\"GO:0003674\",\"label\":\"molecular_function\"},{\"id\":\"GO:0005488\",\"label\":\"binding\"}]}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 1,
+  "results": [
+   {
+    "edges": [
+     {
+      "subject": "GO:0005488",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+     },
+     {
+      "subject": "GO:0003677",
+      "predicate": "is_a",
+      "object": "GO:0003676"
+     },
+     {
+      "subject": "GO:0003676",
+      "predicate": "is_a",
+      "object": "GO:0005488"
+     }
+    ],
+    "vertices": [
+     {
+      "id": "GO:0003677",
+      "label": "DNA binding"
+     },
+     {
+      "id": "GO:0003676",
+      "label": "nucleic acid binding"
+     },
+     {
+      "id": "GO:0003674",
+      "label": "molecular_function"
+     },
+     {
+      "id": "GO:0005488",
+      "label": "binding"
+     }
+    ]
+   }
+  ],
+  "pageInfo": null
+ }
+}

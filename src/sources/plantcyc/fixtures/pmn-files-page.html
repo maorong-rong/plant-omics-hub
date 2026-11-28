@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="PMN Files">
+  <meta name="author" content="Plant Metabolic Network">
+
+  <title>PMN Files</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header clearfix p-2">
+      <nav>
+        <ul class="nav nav-pills float-right">
+          <li class="nav-item">
+            <a class="nav-link active" href="https://plantcyc.org/">Back to PMN website</a>
+          </li>
+          <li class="nav-item">
+          </li>
+          <li class="nav-item">
+          </li>
+        </ul>
+      </nav>
+      <!--<h3 class="text-muted"><img src="https://plantcyc.org/sites/pmn/files/logos/pmn_logo.gif" height="128" style="">PMN Files</h3> -->
+      <h3 class="text-muted"><img src="https://plantcyc.org/wp-content/uploads/2025/06/f3734dce-8b79-490c-ac4a-07b8c20cb32c-300x122.png" height="128" style="">PMN Files</h3>
+    </div>
+
+    <div id="listing"></div>
+
+  </div> <!-- /container -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+<script type="text/javascript">
+  var BUCKET_URL = 'https://plantcyc-ftp.storage.googleapis.com';
+  var S3B_SORT = 'A2Z';
+  var EXCLUDE_FILE = ['pmn/private/'];
+</script>
+<script src="/list.js"></script>
+</body>
+</html>
+

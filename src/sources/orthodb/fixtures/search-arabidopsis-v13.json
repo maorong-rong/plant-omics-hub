@@ -1,0 +1,78 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/search?query=Arabidopsis&level=33090&take=5",
+    "status": 200,
+    "bodyBytes": 1094,
+    "timeMs": 948,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:00.731938Z",
+    "sourceSha256": "bdb14e757774ec0d9d9e00df623b6d5c7c1f6f1985b4ba52a2a315b23b67b451",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"data\": [\"389263at33090\", \"1850328at33090\", \"116483at33090\", \"1914911at33090\", \"1916905at33090\"], \"count\": \"23357\", \"status\": \"ok\", \"bigdata\": [{\"id\": \"389263at33090\", \"d2t\": 4, \"name\": \"kinase\", \"public_id\": \"389263at33090\", \"relevance\": 26289.285, \"gene_count\": \"5986\", \"level_name\": \"Viridiplantae\", \"present_in\": \"370\"}, {\"id\": \"1850328at33090\", \"d2t\": 4, \"name\": \"fiber\", \"public_id\": \"1850328at33090\", \"relevance\": 26287.186, \"gene_count\": \"2089\", \"level_name\": \"Viridiplantae\", \"present_in\": \"362\"}, {\"id\": \"116483at33090\", \"d2t\": 4, \"name\": \"F-box protein\", \"public_id\": \"116483at33090\", \"relevance\": 26285.793, \"gene_count\": \"1760\", \"level_name\": \"Viridiplantae\", \"present_in\": \"281\"}, {\"id\": \"1914911at33090\", \"d2t\": 4, \"name\": \"peroxidase\", \"public_id\": \"1914911at33090\", \"relevance\": 26285.596, \"gene_count\": \"32346\", \"level_name\": \"Viridiplantae\", \"present_in\": \"377\"}, {\"id\": \"1916905at33090\", \"d2t\": 4, \"name\": \"CYTOCHROME P450\", \"public_id\": \"1916905at33090\", \"relevance\": 26284.812, \"gene_count\": \"51646\", \"level_name\": \"Viridiplantae\", \"present_in\": \"378\"}], \"message\": null}",
+  "payload": {
+    "data": [
+      "389263at33090",
+      "1850328at33090",
+      "116483at33090",
+      "1914911at33090",
+      "1916905at33090"
+    ],
+    "count": "23357",
+    "status": "ok",
+    "bigdata": [
+      {
+        "id": "389263at33090",
+        "d2t": 4,
+        "name": "kinase",
+        "public_id": "389263at33090",
+        "relevance": 26289.285,
+        "gene_count": "5986",
+        "level_name": "Viridiplantae",
+        "present_in": "370"
+      },
+      {
+        "id": "1850328at33090",
+        "d2t": 4,
+        "name": "fiber",
+        "public_id": "1850328at33090",
+        "relevance": 26287.186,
+        "gene_count": "2089",
+        "level_name": "Viridiplantae",
+        "present_in": "362"
+      },
+      {
+        "id": "116483at33090",
+        "d2t": 4,
+        "name": "F-box protein",
+        "public_id": "116483at33090",
+        "relevance": 26285.793,
+        "gene_count": "1760",
+        "level_name": "Viridiplantae",
+        "present_in": "281"
+      },
+      {
+        "id": "1914911at33090",
+        "d2t": 4,
+        "name": "peroxidase",
+        "public_id": "1914911at33090",
+        "relevance": 26285.596,
+        "gene_count": "32346",
+        "level_name": "Viridiplantae",
+        "present_in": "377"
+      },
+      {
+        "id": "1916905at33090",
+        "d2t": 4,
+        "name": "CYTOCHROME P450",
+        "public_id": "1916905at33090",
+        "relevance": 26284.812,
+        "gene_count": "51646",
+        "level_name": "Viridiplantae",
+        "present_in": "378"
+      }
+    ],
+    "message": null
+  }
+}

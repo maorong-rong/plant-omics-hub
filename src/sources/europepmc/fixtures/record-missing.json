@@ -1,0 +1,31 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:999999999%20AND%20SRC:MED&resultType=core&format=json",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 238,
+  "sourceSha256": "3C610D6BA9C5F92779557276DFA31CC33248791A187CDEDC541DC6E8A79C9BF9",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:43:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:43:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，238 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":0,\"request\":{\"queryString\":\"EXT_ID:999999999 AND SRC:MED\",\"internalQuery\":\"EXT_ID:999999999 AND SRC:MED\",\"resultType\":\"CORE\",\"cursorMark\":\"*\",\"pageSize\":25,\"sort\":\"\",\"synonym\":false},\"resultList\":{\"result\":[]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 0,
+  "request": {
+   "queryString": "EXT_ID:999999999 AND SRC:MED",
+   "internalQuery": "EXT_ID:999999999 AND SRC:MED",
+   "resultType": "CORE",
+   "cursorMark": "*",
+   "pageSize": 25,
+   "sort": "",
+   "synonym": false
+  },
+  "resultList": {
+   "result": []
+  }
+ }
+}

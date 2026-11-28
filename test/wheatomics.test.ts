@@ -63,7 +63,7 @@ function dataRows(text: string): number {
 
 describe('wheatomics 工具', () => {
   it('每个工具名都以源 id 为前缀，且参数是 object schema', () => {
-    expect(tools).toHaveLength(15);
+    expect(tools).toHaveLength(16);
     for (const def of tools) {
       expect(def.name.startsWith('wheatomics_')).toBe(true);
       expect(def.parameters.type).toBe('object');
@@ -1404,7 +1404,7 @@ describe('WHT3-04 展示条数在首行、表格、尾行必须一致', () => {
 });
 
 
-describe('issue #77 第 6 条：同源正文可机器消费（structuredContent）', () => {
+describe('第 6 条：同源正文可机器消费（structuredContent）', () => {
   it('每条命中的 gene id / species / identity / E-value 逐字段给出，旧表格仍作摘要', async () => {
     const { ctx } = replay('homologs.json');
     const result = await tool('wheatomics_cross_species_homologs').run(
@@ -1442,7 +1442,7 @@ describe('issue #77 第 6 条：同源正文可机器消费（structuredContent�
   });
 });
 
-describe('issue #77 第 3 条：gene_version 可省，03G/02G→02G 走 resolve，01G 回退 IWGSCv1_result', () => {
+describe('第 3 条：gene_version 可省，03G/02G→02G 走 resolve，01G 回退 IWGSCv1_result', () => {
   const resolvePayload = (name: string): unknown => {
     const doc = JSON.parse(readFileSync(join(FIXTURE_DIR, name), 'utf8')) as { payload: unknown };
     return doc.payload;
@@ -1555,7 +1555,7 @@ describe('issue #77 第 3 条：gene_version 可省，03G/02G→02G 走 resolve�
   });
 });
 
-describe('issue #84 零值诊断：0 条必须带四种原因之一，且不写「没有数据 / 不存在」', () => {
+describe('此前的变更零值诊断：0 条必须带四种原因之一，且不写「没有数据 / 不存在」', () => {
   interface CapturedReplay {
     capture: { originalBytes?: number; status?: number };
     payload: unknown;

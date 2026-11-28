@@ -6,7 +6,7 @@
  * cl100k_base token 数」，与客户端实际解析到的 JSON 同形：
  *   1. 默认会话：2 个元工具；
  *   2. 最坏展开：2 个元工具 + 声明最长的 5 个业务工具（按同一份声明逐条量 token 后降序取 5）；
- *   3. 目录全量：49 个工具（作对照，说明"默认只下发 2 个"省的是哪一段）。
+ *   3. 目录全量：50 个工具（作对照，说明"默认只下发 2 个"省的是哪一段）。
  * 另附一次真实 `hub_find_sources` 展开后的实际 payload（不是估算的最坏值）。
  *
  * 旧值 472 / 3,976 / 4,448 只作对照，本脚本不复用它们。
@@ -95,7 +95,7 @@ async function main() {
     const initial = (await onDemandClient.listTools()).tools;
     const catalog = (await staticClient.listTools()).tools;
     if (initial.length !== 2) throw new Error(`默认会话应只有 2 个元工具，实测 ${initial.length}`);
-    if (catalog.length !== 49) throw new Error(`目录应有 49 个工具，实测 ${catalog.length}`);
+    if (catalog.length !== 50) throw new Error(`目录应有 50 个工具，实测 ${catalog.length}`);
 
     const metaTools = initial;
     const business = catalog.filter((tool) => !tool.name.startsWith('hub_'));

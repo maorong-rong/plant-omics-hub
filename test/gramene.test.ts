@@ -79,9 +79,10 @@ describe('Gramene 四工具契约（离线回放，不联网）', () => {
     }
     expect(Object.keys(def('search').parameters.properties ?? {})).toEqual(['q', 'rows', 'start']);
     expect(Object.keys(def('gene').parameters.properties ?? {})).toEqual(['ids', 'include_structure']);
-    for (const name of ['expression', 'taxonomy']) {
-      expect(Object.keys(def(name).parameters.properties ?? {})).toEqual(['ids']);
-    }
+    expect(Object.keys(def('expression').parameters.properties ?? {})).toEqual([
+      'ids', 'experiment_offset', 'experiment_limit', 'comparisons_per_experiment',
+    ]);
+    expect(Object.keys(def('taxonomy').parameters.properties ?? {})).toEqual(['ids']);
     expect(manifest.tier).toBe('T1');
     expect(manifest.docs).toBe('https://data.gramene.org/v69/swagger');
     expect(manifest.apiBase).toBe('https://data.gramene.org/v69');

@@ -48,6 +48,17 @@ describe('识别与归一化', () => {
     expect(result.raw.recognized.species).toContain('玉米');
     expect(result.raw.recognized.intents).toContain('reference-gene');
   });
+
+  it('显式 hint 只做增益：同题面带正确 hint 不得把候选清零（X015 回归）', async () => {
+    const q = 'PlantCyc/PMN 当前 release 有多少个 pathway database 目录？在 AraCyc 里取 PWY-6554 的名称、反应数与基因数，再对它的基因列表做 GO:BP 富集（gSCS，0.05）：显著条目数与 p 值最小的 term 是什么？';
+    const plain = await run(q);
+    const hinted = await run(q, { species_hint: 'Arabidopsis thaliana', intent_hint: '通路 / 富集' });
+    expect(plain.raw.candidates.length).toBeGreaterThan(0);
+    expect(hinted.raw.candidates.length).toBeGreaterThan(0);
+    // hint 未新增物种/意图时，回退后的候选源集合应与不带 hint 一致（顺序仍受选型层影响）。
+    expect(hinted.raw.candidates.map((c) => c.sourceId).sort())
+      .toEqual(plain.raw.candidates.map((c) => c.sourceId).sort());
+  });
 });
 
 describe('golden 题集：候选真实相关', () => {
@@ -183,22 +194,25 @@ describe('输出预算与出处', () => {
 });
 
 describe('R1 负向评测暴露的缺陷（2026-10-30 修复，逐条钉住）', () => {
-  it('未识别物种不得回落全库：大豆题不许返回任何源', async () => {
-    const result = await run('大豆里调控种子油分的基因有哪些');
+  it('未识别物种不得回落全库：油菜题不许返回任何源', async () => {
+    const result = await run('油菜里调控种子油分的基因有哪些');
     expect(candidateIds(result.text)).toEqual([]);
     // 命中意图 + 物种未识别 ≠ 可以按意图把全库工具算成命中
     expect(result.text).toMatch(/未识别出物种|不在本服务目录/);
   });
 
-  it('大豆题不得把"有哪些"这类弱意图词当成命中依据', async () => {
-    const result = await run('大豆里调控种子油分的基因有哪些');
+  it('未覆盖物种不得把"有哪些"这类弱意图词当成命中依据', async () => {
+    const result = await run('油菜里调控种子油分的基因有哪些');
     expect(result.text).not.toContain('下一步：直接调');
   });
 
-  it('已知但不覆盖的物种要点名说"不在本服务目录"，不是含糊的"没找到"', async () => {
+  it('物种有源覆盖但缺该能力时，要写"能力缺口"而不是"物种不存在"', async () => {
+    // 2026-11-23 起 Phytozome 覆盖番茄（文件目录），但没有表达工具：
+    // 这里必须区分「物种有源接」与「没有表达类工具」，不能退回“不在本服务目录”。
     const result = await run('番茄的抗病基因表达谱');
     expect(candidateIds(result.text)).toEqual([]);
     expect(result.text).toContain('番茄');
+    expect(result.text).toMatch(/有覆盖但没能力：phytozome：覆盖 番茄，但没有「表达」类工具/);
     expect(result.text).toContain('不是「该数据不存在」');
   });
 
@@ -214,11 +228,11 @@ describe('R1 负向评测暴露的缺陷（2026-10-30 修复，逐条钉住）',
     expect(result.text).not.toContain('gwh_assembly_lookup');
   });
 
-  it('混合物种逐物种交代：草莓给候选，番茄明说不在覆盖范围', async () => {
+  it('混合物种逐物种交代：草莓给候选，番茄写有源覆盖但无共线工具', async () => {
     const result = await run('用草莓的共线数据看番茄基因');
     expect(candidateIds(result.text)).toEqual(['strawberry']);
     expect(result.text).toContain('strawberry_synteny');
-    expect(result.text).toMatch(/- 番茄：不在已接源覆盖范围/);
+    expect(result.text).toMatch(/- 番茄：有源覆盖（phytozome），但没有「共线」类工具/);
   });
 
   it('计算类任务独立硬排除：命中关键词也不放行（ICG 内参引物 ≠ 设计引物）', async () => {
@@ -230,7 +244,6 @@ describe('R1 负向评测暴露的缺陷（2026-10-30 修复，逐条钉住）',
 
   it.each([
     ['帮我用这批表达数据做差异表达分析并画热图', '差异表达分析'],
-    ['对小麦这批基因做 GO 富集分析', '富集分析'],
     ['用这些基因组做比较基因组共线性图', '比较基因组/共线性作图'],
     ['帮我预测这个蛋白的三维结构', '三维结构预测'],
   ])('计算类「%s」被硬排除（规则：%s）', async (question, rule) => {
@@ -238,6 +251,18 @@ describe('R1 负向评测暴露的缺陷（2026-10-30 修复，逐条钉住）',
     expect(candidateIds(result.text)).toEqual([]);
     expect(result.text).toContain(rule);
     expect(result.text).toContain('不是数据查询');
+  });
+
+  /**
+   * GO/KEGG 富集不是"本服务不做"，`wheatomics_enrichment` 就是它的工具。
+   * 2026-11-16 检索评测 C07：旧实现把它当计算任务拦在意图识别之前，
+   * 与能力目录自相矛盾（目录里有工具，检索层却拒答）。
+   */
+  it('GO 富集是已注册能力：按查询处理并给出 wheatomics_enrichment', async () => {
+    const result = await run('对一组小麦基因做 GO 富集分析，看显著富集到哪些条目');
+    expect(result.raw.state).toBe('ok');
+    expect(result.raw.candidates[0]?.tools[0]).toBe('wheatomics_enrichment');
+    expect(result.text).not.toContain('不是数据查询');
   });
 
   it('点名了源就只答这个源：Gramene 查小麦 → 说明 gramene 未覆盖小麦', async () => {
@@ -273,6 +298,80 @@ describe('R1 负向评测暴露的缺陷（2026-10-30 修复，逐条钉住）',
   it('「已克隆」算基因搜索意图，不再回落成目录/发现', async () => {
     const result = await run('小麦里有哪些已克隆的抗旱基因');
     expect(result.text).toContain('wheatomics_search_known_genes');
+  });
+});
+
+/**
+ * 2026-11-16 检索评测 14 条缺陷的回归（`analysis/retrieval-eval/2026-11-16/`）。
+ *
+ * 断言的是**通用规则**的效果，不按题号写分支：
+ * 词表同义词、贴合度排序、物种门对 `any-by-id` 源只认标识符。
+ */
+describe('检索评测 2026-11-16 回归：词表、排序与标识符门', () => {
+  it('ID 转换词表覆盖编号/代次/MSU/RAP-DB', async () => {
+    const wheat = await run('把这个小麦基因的 02G 编号换成 01G 编号');
+    expect(wheat.raw.recognized.intents).toContain('id-convert');
+    expect(wheat.text).toContain('wheatomics_convert_gene_ids');
+
+    const rice = await run('水稻这个 locus 对应的 MSU 和 RAP-DB 编号是什么');
+    expect(rice.raw.recognized.intents).toContain('id-convert');
+    expect(rice.text).toContain('ic4r_id_convert');
+  });
+
+  it('区间里有哪些基因 → 基因搜索，并排在目录型工具之前', async () => {
+    const result = await run('甘蔗 1 号染色体某个区间里有哪些基因');
+    expect(result.raw.recognized.intents).toContain('gene-search');
+    expect(result.raw.candidates[0]?.tools[0]).toBe('scod_gene_region');
+  });
+
+  it('整文件下载与单基因序列分开排序', async () => {
+    const bulk = await run('下载水稻的参考蛋白组整文件');
+    expect(bulk.raw.candidates[0]?.tools[0]).toBe('ensemblplants_reference_proteome');
+
+    const single = await run('拟南芥某个基因的基因组序列');
+    expect(single.raw.candidates[0]?.tools[0]).toBe('ensemblplants_sequence');
+  });
+
+  it('具体查询工具优先于同源的宽登记/目录型工具', async () => {
+    const expr = await run('小麦某个基因在干旱处理下的表达量是多少');
+    expect(expr.raw.candidates[0]?.tools[0]).toBe('wheatomics_expression_query');
+
+    const tf = await run('草莓 MYB 转录因子家族有哪些成员');
+    expect(tf.raw.candidates[0]?.tools[0]).toBe('strawberry_tf_members');
+
+    const variant = await run('小麦 6A 染色体 500000000-600000000 区间有哪些变异位点');
+    expect(variant.raw.candidates[0]?.tools[0]).toBe('wheatomics_variant_query');
+  });
+
+  it('只命中「目录/发现」不算答了具体意图：水稻 SNP 必须拒答', async () => {
+    const result = await run('水稻某个基因上有哪些 SNP 变异位点');
+    expect(candidateIds(result.text)).toEqual([]);
+    expect(result.text).toContain('「变异」');
+  });
+
+  it('any-by-id 源只在按标识符为键时放行', async () => {
+    // Pfam 号 → InterPro 是唯一合法出口（物种未识别也不该拒答）
+    const pfam = await run('取 PF00319 这个 Pfam 结构域的 HMM 模型');
+    expect(pfam.text).toContain('interpro_get_hmm');
+
+    // 按物种/locus 的注释问题不是"按 Pfam 号取 HMM"，InterPro 不得混入
+    const locus = await run('水稻某个 locus 的功能注释是什么');
+    expect(locus.text).not.toContain('interpro_get_hmm');
+
+    // GWH 按组装编号作答；物种示例不构成"物种覆盖"也不该挡住按 ID 查询
+    const gwh = await run('蒲公英某个 GWH 组装编号的基因组信息');
+    expect(gwh.text).toContain('gwh_assembly_lookup');
+  });
+
+  it('tf 词表覆盖调控区/motif', async () => {
+    const result = await run('小麦某个基因的调控区 motif 汇总');
+    expect(result.raw.recognized.intents).toContain('tf');
+    expect(result.text).toContain('wheatomics_regulatory');
+  });
+
+  it('蛋白条目检索回到按名检索工具（不是单条 accession 取值）', async () => {
+    const result = await run('玉米某个基因的蛋白条目注释信息');
+    expect(result.raw.candidates[0]?.tools[0]).toBe('uniprot_search_proteins');
   });
 });
 

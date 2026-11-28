@@ -1,0 +1,22 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/thalemine/service/version?format=json",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 106,
+  "sourceSha256": "3F72DB6E91560C3CFAAD1587FC287DF8FD912D4134876ACF4D2A3C407640E63A",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-24T01:18:06Z",
+  "rawBodyCollectedAt": "2026-11-24T01:18:06Z",
+  "payloadRelation": "verbatim",
+  "note": "ThaleMine 匿名 GET 原体全文（GET /service/version?format=json）；无 token/cookie。"
+ },
+ "payload": {
+  "version": 35,
+  "executionTime": "2026.11.23 20:18::06",
+  "wasSuccessful": true,
+  "error": null,
+  "statusCode": 200
+ },
+ "rawBody": "{\"version\":\n35\n,\"executionTime\":\"2026.11.23 20:18::06\",\"wasSuccessful\":true,\"error\":null,\"statusCode\":200}"
+}

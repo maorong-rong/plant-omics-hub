@@ -1,0 +1,45 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/solr/select?q=annotation_class%3A%22PO%3A9999999%22&fq=document_category%3Aannotation&wt=json&rows=10&fl=annotation_class%2Cannotation_class_label%2Cbioentity%2Cbioentity_label%2Ctype%2Ctaxon%2Ctaxon_label%2Cassigned_by%2Cevidence_type%2Creference&facet=true&facet.field=taxon_label&facet.limit=6&facet.mincount=1",
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "sourceBytes": 515,
+  "sourceSha256": "DF8E34F86CF7C916FDB9999B21CBB5BF941ACB67D08790A50A133A8A19E24742",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "responseHeader": {
+   "status": 0,
+   "QTime": 2,
+   "params": {
+    "q": "annotation_class:\"PO:9999999\"",
+    "facet.limit": "6",
+    "facet.field": "taxon_label",
+    "fl": "annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference",
+    "fq": "document_category:annotation",
+    "facet.mincount": "1",
+    "rows": "10",
+    "wt": "json",
+    "facet": "true"
+   }
+  },
+  "response": {
+   "numFound": 0,
+   "start": 0,
+   "docs": []
+  },
+  "facet_counts": {
+   "facet_queries": {},
+   "facet_fields": {
+    "taxon_label": []
+   },
+   "facet_dates": {},
+   "facet_ranges": {}
+  }
+ },
+ "rawBody": "{\"responseHeader\":{\"status\":0,\"QTime\":2,\"params\":{\"q\":\"annotation_class:\\\"PO:9999999\\\"\",\"facet.limit\":\"6\",\"facet.field\":\"taxon_label\",\"fl\":\"annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference\",\"fq\":\"document_category:annotation\",\"facet.mincount\":\"1\",\"rows\":\"10\",\"wt\":\"json\",\"facet\":\"true\"}},\"response\":{\"numFound\":0,\"start\":0,\"docs\":[]},\"facet_counts\":{\"facet_queries\":{},\"facet_fields\":{\"taxon_label\":[]},\"facet_dates\":{},\"facet_ranges\":{}}}"
+}

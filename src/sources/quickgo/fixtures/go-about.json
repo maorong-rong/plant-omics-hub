@@ -1,0 +1,21 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/about",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 122,
+  "sourceSha256": "896A1D7281CB7DAE4C9986088FF0716299D03617DF8F6D38D1891B304A180E5E",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:30.462Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:30.462Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，122 B，耗时 217 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"go\":{\"version\":\"http://purl.obolibrary.org/obo/go/releases/2026-11-21/extensions/go-plus.owl\",\"timestamp\":\"2026-11-21\"}}",
+ "payload": {
+  "go": {
+   "version": "http://purl.obolibrary.org/obo/go/releases/2026-11-21/extensions/go-plus.owl",
+   "timestamp": "2026-11-21"
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/get_interactions_dapseq.php；body={\"loci\":\"AT3G24650\",\"recursive\":false,\"published\":true,\"querydna\":false}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 3521,
+  "sourceSha256": "AB44F17550E33F9E806175745574DF3B8313BBF5DE4EB2222BDF96D2EDBFD128",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:59.316235+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，3521 B，耗时 1112 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"At3g24650\":[{\"source\":\"At3g24650\",\"target\":\"At1g08780\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.024,\"published\":true,\"reference\":\"biogrid:334138\\npubmed:10743655\",\"mi\":\"0096\"},{\"source\":\"At3g24650\",\"target\":\"At1g14920\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.531,\"published\":true,\"reference\":\"biogrid:918310\\npubmed:24326588\",\"mi\":\"0004\"},{\"source\":\"At3g24650\",\"target\":\"At1g21700\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":0.272,\"published\":true,\"reference\":\"biogrid:1111667\\npubmed:23449474\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At1g29170\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":\"None\",\"published\":true,\"reference\":\"biogrid:1416689\\npubmed:17267444\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At2g01570\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.16,\"published\":true,\"reference\":\"biogrid:918311\\npubmed:24326588\",\"mi\":\"0004\"},{\"source\":\"At3g24650\",\"target\":\"At2g20180\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.782,\"published\":true,\"reference\":\"biogrid:521286\\npubmed:21467583\",\"mi\":\"0096\"},{\"source\":\"At3g24650\",\"target\":\"At2g22640\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":\"None\",\"published\":true,\"reference\":\"biogrid:1416688\\npubmed:17267444\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At2g36270\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":0.691,\"published\":true,\"reference\":\"pubmed:19261920\\npubmed:11489176\\n182988\\nbiogrid:332630\\nbiogrid:1520564\",\"mi\":\"0018|0018|0018\"},{\"source\":\"At3g24650\",\"target\":\"At2g40220\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":0.491,\"published\":true,\"reference\":\"biogrid:332629\\npubmed:11489176\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At2g46020\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":-0.005,\"published\":true,\"reference\":\"biogrid:1111465\\npubmed:23449474\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At3g22320\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.448,\"published\":true,\"reference\":\"biogrid:334137\\npubmed:10743655\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At3g54620\",\"index\":\"1\",\"interolog_confidence\":1,\"correlation_coefficient\":-0.238,\"published\":true,\"reference\":\"pubmed:12657652\",\"mi\":\"0064|0018\"},{\"source\":\"At3g24650\",\"target\":\"At4g02640\",\"index\":\"1\",\"interolog_confidence\":1,\"correlation_coefficient\":0.141,\"published\":true,\"reference\":\"pubmed:12657652\",\"mi\":\"0064|0018\"},{\"source\":\"At3g24650\",\"target\":\"At4g16340\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":-0.088,\"published\":true,\"reference\":\"biogrid:1416690\\npubmed:17267444\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At4g17730\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":0.734,\"published\":true,\"reference\":\"pubmed:21952135\\ndoi:10.1038\\/msb.2011.66\\nbiogrid:600594\",\"mi\":\"0018|0018\"},{\"source\":\"At3g24650\",\"target\":\"At5g15840\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":-0.106,\"published\":true,\"reference\":\"biogrid:334134\\npubmed:10743655\",\"mi\":\"0018\"},{\"source\":\"At3g24650\",\"target\":\"At5g20910\",\"index\":\"1\",\"interolog_confidence\":0,\"correlation_coefficient\":0.3,\"published\":true,\"reference\":\"pubmed:10743655\\nbiogrid:555913\\npubmed:15998807\\nbiogrid:334139\",\"mi\":\"0415|0096\"},{\"source\":\"At3g24650\",\"target\":\"At5g61380\",\"index\":\"0\",\"interolog_confidence\":0,\"correlation_coefficient\":0.132,\"published\":true,\"reference\":\"biogrid:334135\\npubmed:10743655\",\"mi\":\"0018\"}],\"AT3G24650\":[]}",
+ "payload": {
+  "At3g24650": [
+   {
+    "source": "At3g24650",
+    "target": "At1g08780",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.024,
+    "published": true,
+    "reference": "biogrid:334138\npubmed:10743655",
+    "mi": "0096"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At1g14920",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.531,
+    "published": true,
+    "reference": "biogrid:918310\npubmed:24326588",
+    "mi": "0004"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At1g21700",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.272,
+    "published": true,
+    "reference": "biogrid:1111667\npubmed:23449474",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At1g29170",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": "None",
+    "published": true,
+    "reference": "biogrid:1416689\npubmed:17267444",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g01570",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.16,
+    "published": true,
+    "reference": "biogrid:918311\npubmed:24326588",
+    "mi": "0004"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g20180",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.782,
+    "published": true,
+    "reference": "biogrid:521286\npubmed:21467583",
+    "mi": "0096"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g22640",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": "None",
+    "published": true,
+    "reference": "biogrid:1416688\npubmed:17267444",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g36270",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.691,
+    "published": true,
+    "reference": "pubmed:19261920\npubmed:11489176\n182988\nbiogrid:332630\nbiogrid:1520564",
+    "mi": "0018|0018|0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g40220",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.491,
+    "published": true,
+    "reference": "biogrid:332629\npubmed:11489176",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At2g46020",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": -0.005,
+    "published": true,
+    "reference": "biogrid:1111465\npubmed:23449474",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At3g22320",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.448,
+    "published": true,
+    "reference": "biogrid:334137\npubmed:10743655",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At3g54620",
+    "index": "1",
+    "interolog_confidence": 1,
+    "correlation_coefficient": -0.238,
+    "published": true,
+    "reference": "pubmed:12657652",
+    "mi": "0064|0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At4g02640",
+    "index": "1",
+    "interolog_confidence": 1,
+    "correlation_coefficient": 0.141,
+    "published": true,
+    "reference": "pubmed:12657652",
+    "mi": "0064|0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At4g16340",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": -0.088,
+    "published": true,
+    "reference": "biogrid:1416690\npubmed:17267444",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At4g17730",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.734,
+    "published": true,
+    "reference": "pubmed:21952135\ndoi:10.1038/msb.2011.66\nbiogrid:600594",
+    "mi": "0018|0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At5g15840",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": -0.106,
+    "published": true,
+    "reference": "biogrid:334134\npubmed:10743655",
+    "mi": "0018"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At5g20910",
+    "index": "1",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.3,
+    "published": true,
+    "reference": "pubmed:10743655\nbiogrid:555913\npubmed:15998807\nbiogrid:334139",
+    "mi": "0415|0096"
+   },
+   {
+    "source": "At3g24650",
+    "target": "At5g61380",
+    "index": "0",
+    "interolog_confidence": 0,
+    "correlation_coefficient": 0.132,
+    "published": true,
+    "reference": "biogrid:334135\npubmed:10743655",
+    "mi": "0018"
+   }
+  ],
+  "AT3G24650": []
+ }
+}

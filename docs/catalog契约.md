@@ -1,6 +1,6 @@
 # `GET /catalog` 契约（v1 · 2026-11-01）
 
-> **2026-11-08 方向纠正（issue #37，优先于本文件 v1.4 的默认集口径）**：默认集回到
+> **2026-11-08 方向纠正（此前的变更，优先于本文件 v1.4 的默认集口径）**：默认集回到
 > 「**2 个元工具 + 意图驱动按需展开**」，0.2.0 的 7 源 / 35 工具**静态服务端默认集**作废。
 > 本文件里的 `budget.defaultSources` 是**市场页面初始选中态**，不是 MCP 服务端默认集；
 > 服务端默认集目标是 2 个元工具。字段的最终拆分（`serverDefaultTools` / `expandableTools`）
@@ -86,9 +86,9 @@ GET /catalog
    三处契约读数（`/catalog.budget.defaultSetTools`、`hub_status` 正文「默认下发：N 个工具」、`tools/list` 条数）
    比较的都是这个数。
 
-## 三.1、v1.2 新增：给用户看的字段（2026-11-03 本涛定的三条）
+## 三.1、v1.2 新增：给用户看的字段（2026-11-03 作者定的三条）
 
-**本涛的三条要求**：① 数据库说明不要讲「多少个 tools」，要讲「支持哪些服务」；② 不要把「缺失/盲区」写进页面；③ 源名与内部代号改成大众熟悉的叫法。
+**作者的三条要求**：① 数据库说明不要讲「多少个 tools」，要讲「支持哪些服务」；② 不要把「缺失/盲区」写进页面；③ 源名与内部代号改成大众熟悉的叫法。
 
 **处置原则**：**数据不动、呈现变**。`toolCount`、`coverage`、`blindSpots` 仍然下发（内部统计与检索层要用），但**页面一个字都不展示**；新增给人看的字段，规则如下。
 
@@ -102,11 +102,14 @@ GET /catalog
     { "key": "interaction",  "label": "互作网络",   "hint": "蛋白互作伙伴" },
     { "key": "homology",     "label": "同源与共线", "hint": "跨物种对应关系" },
     { "key": "id-convert",   "label": "编号换算",   "hint": "不同数据库的 ID 互转" },
+    { "key": "liftover",     "label": "坐标转换",   "hint": "同一区间在不同组装/坐标体系之间换算" },
     { "key": "sequence",     "label": "序列",       "hint": "基因组或蛋白序列" },
     { "key": "taxonomy",     "label": "物种分类",   "hint": "覆盖与分类单元信息" },
     { "key": "genome",       "label": "基因组与装配", "hint": "基因组版本、组装级别与下载入口" },
     { "key": "sample-meta",  "label": "项目与样本", "hint": "项目号、样本号及其元数据" },
-    { "key": "domain",       "label": "蛋白域模型", "hint": "Pfam/InterPro 域模型的 HMM 与注释" }
+    { "key": "domain",       "label": "蛋白域模型", "hint": "Pfam/InterPro 域模型的 HMM 与注释" },
+    { "key": "motif",        "label": "TF 结合 motif", "hint": "转录因子结合矩阵（PFM/PWM）与家族成员" },
+    { "key": "enrichment",   "label": "富集分析",     "hint": "一组基因在 GO/通路等注释集上的统计富集" }
   ],
 
   "sources": [
@@ -179,11 +182,14 @@ GET /catalog
 
 | 日期 | 变更 | 依据 |
 |---|---|---|
-| 2026-11-01 | 初版：定字段、三条一致性铁律、八条验收；与前端草案两处差异（去 library*、加 defaultSetOverSoftMax） | 本涛 2026-11-01「推进 /catalog」；前端已冻结草案，本文件为其权威版本 |
+| 2026-11-01 | 初版：定字段、三条一致性铁律、八条验收；与前端草案两处差异（去 library*、加 defaultSetOverSoftMax） | 作者 2026-11-01「推进 /catalog」；前端已冻结草案，本文件为其权威版本 |
 | 2026-11-03 | v1.1：新增 `budget.defaultSources`（默认清单源 id，顺序即推荐顺序），一致性铁律加第 4 条「默认集可被页面复算」；明确 `web/` 不得写阈值字面量与读已取消的 `budget.tools` | 默认推荐集改为显式清单（7 源 35 工具、全库 41）后，页面否则无法知道"默认"是哪些源；由后端负责人定 |
 | 2026-11-03 | v1.2：服务字典补 `genome`（基因组与装配）、`sample-meta`（项目与样本），gwh 不再无处归类；`species` 明确「真相是 manifest 拉丁名、中文是单文件映射、缺映射拒绝启动」；验收第 7 条改为「`generatedAt` 恒定」，取消「与 `Date` 相差 < 2 s」这条自相矛盾的要求 | 源适配者实测 `SourceManifest` 无 `publicName`、gwh 无字典项；对抗审查者指出冻结的 `generatedAt` 不可能永远贴近响应 `Date`；由后端负责人定 |
 | 2026-11-03 | v1.3：前端注意的作用范围从 `web/` 扩到 `web/` 与 `site/`，判据从"字符串是否出现"改为"页面实际取值从哪里来"；明确字段缺失必须进入显式不可判定态，不许用自带常量兜底 | 前端审查者实测：`site/assets/market.js:22-24` 有 `40/80/280` 字面量、`web/` 已清干净，而旧条文只写 `web/`，等于挡了不发布的那份；线上 `/catalog` 三个兜底字段与响应取值恰好相同，属静默失效；由后端负责人定 |
-| 2026-11-07 | v1.4（P1 契约单一真相）：`defaultSources` 改为全部 10 源、`defaultSetTools` 统一为 41（与 `tools/list`、`hub_status` 同值）；示例与铁律 4 说明同步。P2b/0.2.0 才收紧到 7 源 35 工具 | 本涛 D1=A / D2=A：0.1.2 默认集暂保持 41，P1 只消除读数分叉；由 issue #24 派发 |
-| 2026-11-10 | v1.6：服务字典补 `domain`（蛋白域模型），第 11 源 InterPro/Pfam 不再无处归类；参考数据集不提供物种组学数据，`species` 允许为空（页面显示「未登记覆盖范围」） | issue #73（G10 参考数据集出口）：Pfam HMM 只能绕过中间层直连；新增源必须声明非空 services，而封闭词表里没有域模型这一类 |
-| 2026-11-13 | v2.0：按需展开落地（issue #139）。`defaultSetTools` 改为「默认会话实际下发数」（默认 2；回滚 49），新增 `catalogTools` / `expandableTools` / `onDemand` / `expandPerCallMax` / `sessionExpandHardMax` / `sessionExpandSoftMax`；`defaultSources` 在按需展开模式下为空数组；铁律 2 拆成「目录全量」与「默认会话下发」两条 | 本单把按需展开从设计目标变成 HTTP 服务已实现；`docs/architecture/按需展开-2026-11-13/` 有逐条验收 |
-| 2026-11-08 | v1.5：按 issue #37 纠正默认集口径——服务端默认集目标为 **2 个元工具 + 意图驱动按需展开**，0.2.0 的 7 源 / 35 工具静态默认集作废；`budget.defaultSources` 明确为**页面初始选中态**，不是 MCP 服务端默认集。响应字段拆分（`serverDefaultTools` / `expandableTools`）与 §七会话态修订待阶段 2/3 | 本涛 2026-11-08 18:13 方向纠正；PR #36 暂缓合并；方案见 `docs/架构-按需展开-2026-11-08.md` |
+| 2026-11-07 | v1.4（P1 契约单一真相）：`defaultSources` 改为全部 10 源、`defaultSetTools` 统一为 41（与 `tools/list`、`hub_status` 同值）；示例与铁律 4 说明同步。P2b/0.2.0 才收紧到 7 源 35 工具 | 作者 D1=A / D2=A：0.1.2 默认集暂保持 41，P1 只消除读数分叉；经此前的变更派发 |
+| 2026-11-10 | v1.6：服务字典补 `domain`（蛋白域模型），第 11 源 InterPro/Pfam 不再无处归类；参考数据集不提供物种组学数据，`species` 允许为空（页面显示「未登记覆盖范围」） | 此前的变更（G10 参考数据集出口）：Pfam HMM 只能绕过中间层直连；新增源必须声明非空 services，而封闭词表里没有域模型这一类 |
+| 2026-11-13 | v2.0：按需展开落地（此前的变更）。`defaultSetTools` 改为「默认会话实际下发数」（默认 2；回滚 49），新增 `catalogTools` / `expandableTools` / `onDemand` / `expandPerCallMax` / `sessionExpandHardMax` / `sessionExpandSoftMax`；`defaultSources` 在按需展开模式下为空数组；铁律 2 拆成「目录全量」与「默认会话下发」两条 | 本单把按需展开从设计目标变成 HTTP 服务已实现；`docs/architecture/按需展开-2026-11-13/` 有逐条验收 |
+| 2026-11-18 | v2.1：服务字典补 `liftover`（坐标转换），第 12 源 WheatPanRef 的装配↔泛参考单跳坐标不再无处归类；源码口径 12 源 53 工具（51 源工具 + 2 元工具），`SERVICE_REVISION` 11→12 | 此前的变更：新增源必须声明非空 services，而封闭词表里没有坐标转换这一类；`/catalog` 的 `servicesCatalog` 与逐源 `services` 都会出现新 key |
+| 2026-11-23 | v2.2：服务字典补 `motif`（TF 结合 motif），第 16 源 JASPAR 的 TF 结合矩阵不再无处归类；源码口径 16 源 67 工具（65 源工具 + 2 元工具），`SERVICE_REVISION` 15→16 | 此前的变更：新增源必须声明非空 services，而封闭词表里没有 TF motif 这一类；`/catalog` 的 `servicesCatalog` 与逐源 `services` 都会出现新 key |
+| 2026-11-08 | v1.5：按此前的变更纠正默认集口径——服务端默认集目标为 **2 个元工具 + 意图驱动按需展开**，0.2.0 的 7 源 / 35 工具静态默认集作废；`budget.defaultSources` 明确为**页面初始选中态**，不是 MCP 服务端默认集。响应字段拆分（`serverDefaultTools` / `expandableTools`）与 §七会话态修订待阶段 2/3 | 作者 2026-11-08 18:13 方向纠正；此前的合并暂缓合并；方案见 `docs/架构-按需展开-2026-11-08.md` |
+| 2026-11-24 | v2.3：服务字典补 `enrichment`（富集分析），第 26 源 g:Profiler 的 g:GOSt 结果不再无处归类；源码口径 **32 源 117 工具**（115 源工具 + 2 元工具），`SERVICE_REVISION` 25→32 | 此前的变更提出、随七源合一合入：新增源必须声明非空 services，而封闭词表里没有“一组基因的统计富集”这一类；该词表变更在 g:Profiler 原子分支上先写成 22 源/87 工具（svc.22），集成分支按此前的变更一次对齐到 32/117（svc.32），**svc.22 从未在 main 存在**；`/catalog` 的 `servicesCatalog` 与逐源 `services` 都会出现新 key |

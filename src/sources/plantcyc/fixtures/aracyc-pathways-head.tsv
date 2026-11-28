@@ -1,0 +1,61 @@
+Pathway-id	Pathway-name	Reaction-id	EC	Protein-id	Protein-name	Gene-id	Gene-name
+PWYQT-1	lysine degradation III	RXN-14932	EC-1.1.99.39	AT4G36400-MONOMER	D-2-hydroxyglutarate dehydrogenase	NIL	NIL
+PWYQT-1	lysine degradation III	1.5.1.9-RXN	EC-1.5.1.9	AT4G33150-MONOMER	saccharopine dehydrogenase (NADP+, L-glutamate-forming) [multifunctional]	AT4G33150	AT4G33150
+PWYQT-1	lysine degradation III	1.5.1.8-RXN	EC-1.5.1.8	AT4G33150-MONOMER	saccharopine dehydrogenase (NADP+, L-glutamate-forming) [multifunctional]	AT4G33150	AT4G33150
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.140-RXN	EC-2.7.1.140	AT5G61760-MONOMER	inositol-hexakisphosphate 5-kinase [multifunctional]	AT5G61760	IPK2beta
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.140-RXN	EC-2.7.1.140	AT5G07370-MONOMER	inositol-hexakisphosphate 5-kinase [multifunctional]	AT5G07370	IPK2alpha
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.133-RXN	EC-2.7.1.159	AT2G43980-MONOMER	inositol-tetrakisphosphate 1-kinase 4	AT2G43980	AT2G43980
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.133-RXN	EC-2.7.1.159	AT4G33770-MONOMER	inositol-tetrakisphosphate 1-kinase 3	AT4G33770	AT4G33770
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.133-RXN	EC-2.7.1.159	AT4G08170-MONOMER	inositol-tetrakisphosphate 1-kinase 2	AT4G08170	AT4G08170
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.133-RXN	EC-2.7.1.159	AT5G16760-MONOMER	inositol-tetrakisphosphate 1-kinase / inositol-1,3,4-trisphosphate 5/6-kinase	AT5G16760	AT5G16760
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.139-RXN	EC-2.7.1.159	AT2G43980-MONOMER	inositol-tetrakisphosphate 1-kinase 4	AT2G43980	AT2G43980
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.139-RXN	EC-2.7.1.159	AT4G33770-MONOMER	inositol-tetrakisphosphate 1-kinase 3	AT4G33770	AT4G33770
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.139-RXN	EC-2.7.1.159	AT4G08170-MONOMER	inositol-tetrakisphosphate 1-kinase 2	AT4G08170	AT4G08170
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	2.7.1.139-RXN	EC-2.7.1.159	AT5G16760-MONOMER	inositol-tetrakisphosphate 1-kinase / inositol-1,3,4-trisphosphate 5/6-kinase	AT5G16760	AT5G16760
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7184	EC-2.7.1.151	AT5G61760-MONOMER	inositol-hexakisphosphate 5-kinase [multifunctional]	AT5G61760	IPK2beta
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7184	EC-2.7.1.151	AT5G07370-MONOMER	inositol-hexakisphosphate 5-kinase [multifunctional]	AT5G07370	IPK2alpha
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT1G22100.1	AT1G22100.1	AT1G22100	AT1G22100
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT1G58643.2	AT1G58643.2	AT1G58643	AT1G58643
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT1G58936.1	AT1G58936.1	AT1G58936	AT1G58936
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT1G59171.2	AT1G59171.2	AT1G59171	AT1G59171
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT1G59312.2	AT1G59312.2	AT1G59312	AT1G59312
+PWY-6554	1D-myo-inositol hexakisphosphate biosynthesis V (from Ins(1,3,4)P3)	RXN-7163	EC-2.7.1.158	AT5G42810-MONOMER	Inositol-pentakisphosphate 2-kinase	AT5G42810	IPK1
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT2G13680.1	AT2G13680.1	AT2G13680	AT2G13680
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT2G30680.2	AT2G30680.2	AT2G30680	AT2G30680
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT2G31960.5	AT2G31960.5	AT2G31960	AT2G31960
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT2G36850.1	AT2G36850.1	AT2G36850	AT2G36850
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT3G07160.3	AT3G07160.3	AT3G07160	AT3G07160
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT3G14570.3	AT3G14570.3	AT3G14570	AT3G14570
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT3G14780.1	AT3G14780.1	AT3G14780	AT3G14780
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT3G59100.2	AT3G59100.2	AT3G59100	AT3G59100
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT4G03550.1	AT4G03550.1	AT4G03550	AT4G03550
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT4G04970.1	AT4G04970.1	AT4G04970	AT4G04970
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT5G13000.2	AT5G13000.2	AT5G13000	AT5G13000
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT5G36870.5	AT5G36870.5	AT5G36870	AT5G36870
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT1G06490-MONOMER	callose synthase	AT1G06490	AT1G06490
+PWY-6773	1,3-beta-D-glucan biosynthesis	13-BETA-GLUCAN-SYNTHASE-RXN	EC-2.4.1.34	AT1G05570-MONOMER	Callose synthase 1	AT1G05570	AT1G05570
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIB5PISOM-RXN	EC-5.3.1.6	AT1G71100.1	AT1G71100.1	AT1G71100	AT1G71100
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIB5PISOM-RXN	EC-5.3.1.6	AT3G04790.1	AT3G04790.1	AT3G04790	AT3G04790
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIB5PISOM-RXN	EC-5.3.1.6	AT3G04880.1	AT3G04880.1	AT3G04880	AT3G04880
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIB5PISOM-RXN	EC-5.3.1.6	AT5G44520.2	AT5G44520.2	AT5G44520	AT5G44520
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIB5PISOM-RXN	EC-5.3.1.6	AT2G01290-MONOMER	Probable ribose-5-phosphate isomerase 2	AT2G01290	AT2G01290
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIBULP3EPIM-RXN	EC-5.1.3.1	AT1G63290.1	AT1G63290.1	AT1G63290	AT1G63290
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIBULP3EPIM-RXN	EC-5.1.3.1	AT3G01850.4	AT3G01850.4	AT3G01850	AT3G01850
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	RIBULP3EPIM-RXN	EC-5.1.3.1	AT5G61410.2	AT5G61410.2	AT5G61410	AT5G61410
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	1TRANSKETO-RXN	EC-2.2.1.1	AT2G45290-MONOMER	transketolase 2	AT2G45290	AT2G45290
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	1TRANSKETO-RXN	EC-2.2.1.1	AT3G60750-MONOMER	transketolase 1	AT3G60750	AT3G60750
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	2TRANSKETO-RXN	EC-2.2.1.1	AT3G60750-MONOMER	transketolase 1	AT3G60750	AT3G60750
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	TRANSALDOL-RXN	EC-2.2.1.2	AT1G12230.2	AT1G12230.2	AT1G12230	AT1G12230
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	TRANSALDOL-RXN	EC-2.2.1.2	AT5G13420.1	AT5G13420.1	AT5G13420	AT5G13420
+NONOXIPENT-PWY	pentose phosphate pathway (non-oxidative branch) I	TRANSALDOL-RXN	EC-2.2.1.2	AT2G45290-MONOMER	transketolase 2	AT2G45290	AT2G45290
+PWY-5337	stachyose biosynthesis	2.4.1.82-RXN	EC-2.4.1.82	AT3G57520-MONOMER	raffinose alpha-galactosidase	AT3G57520	SIP2
+PWY-5337	stachyose biosynthesis	2.4.1.82-RXN	EC-2.4.1.82	AT1G55740.1	AT1G55740.1	AT1G55740	AT1G55740
+PWY-5337	stachyose biosynthesis	2.4.1.82-RXN	EC-2.4.1.82	AT4G01970.2	AT4G01970.2	AT4G01970	AT4G01970
+PWY-5337	stachyose biosynthesis	2.4.1.82-RXN	EC-2.4.1.82	AT5G20250.4	AT5G20250.4	AT5G20250	AT5G20250
+PWY-5337	stachyose biosynthesis	2.4.1.82-RXN	EC-2.4.1.82	AT5G40390-MONOMER	Probable galactinol--sucrose galactosyltransferase 5	AT5G40390	SIP1
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT1G60450.1	AT1G60450.1	AT1G60450	AT1G60450
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT4G26250.1	AT4G26250.1	AT4G26250	AT4G26250
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT5G30500.2	AT5G30500.2	AT5G30500	AT5G30500
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT5G23790-MONOMER	inositol 3-alpha-galactosyltransferase	AT5G23790	GolS5
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT1G60470-MONOMER	Galactinol synthase 4	AT1G60470	GolS4
+PWY-5337	stachyose biosynthesis	2.4.1.123-RXN	EC-2.4.1.123	AT1G09350-MONOMER	Galactinol synthase 3	AT1G09350	GolS3

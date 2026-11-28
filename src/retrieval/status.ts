@@ -46,8 +46,9 @@ const TRUNCATE_MARKER = '\n…（正文已按预算截断；来源与免责行�
  */
 const EST_TOKENS_PER_TOOL = 280;
 
-/** 每个源在表格里最多展示的物种数（manifest 物种数一般 ≤4，这里防异常长列表）。 */
-const MAX_SPECIES_PER_ROW = 6;
+/** 每个源在表格里最多展示的物种数：32 源要在 4 KB 内保住每个源行，只列前 2 个，
+ * 其余用「等 N 种」概括；compact 模式只报种数。完整名单始终在 raw.sourceList。 */
+const MAX_SPECIES_PER_ROW = 2;
 
 export interface StatusSourceView {
   readonly id: string;
@@ -223,7 +224,7 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
   lines.push(`服务端版本：${snapshot.version}`);
   lines.push('');
   /**
-   * 展示口径按 v2.3「源市场制」（2026-10-31 本涛确认）：
+   * 展示口径按 v2.3「源市场制」（2026-10-31 作者确认）：
    *   - **全库只报统计，不带 "/20" "/40" 这类像上限的分母**——全库本来就没有上限；
    *   - 唯一硬阈值是**单次订阅集 ≤80 工具**，并给出 token 代价；
    *   - 默认推荐集 ≤40 是**软建议**，超了只警示；
@@ -272,24 +273,49 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
     };
   });
 
-  lines.push('| 源 | 语义 | 工具数 | 物种（manifest 口径） |');
-  lines.push('| --- | --- | --- | --- |');
-  for (const entry of entries) {
+  const tableHeader = '| 源 | 语义 | 工具数 | 物种（manifest 口径） |';
+  const tableHead = [tableHeader, '| --- | --- | --- | --- |'];
+  /**
+   * 表格里的显示名默认压到 18 字、compact 模式压到 12 字：32 源时全名会把 4 KB 正文顶爆，
+   * 最后一行被截掉。完整 displayName 仍在 `raw.sourceList`，这里只压缩展示层。
+   */
+  const shortName = (name: string, compact: boolean): string => (name.length > 120
+    ? name // 异常长名不压：留给截断保护去处理，避免掩盖上游 manifest 写坏的情况
+    : name.length > (compact ? 12 : 18) ? `${name.slice(0, compact ? 12 : 18)}…` : name);
+  /**
+   * 每行两种写法：`full` 列物种名（默认，最多 MAX_SPECIES_PER_ROW 个），`compact` 只列种数。
+   *
+   * 为什么要 compact：`hub_status` 正文受 4 KB 上限约束，32 源时 full 写法仍会超出约 0.9 KB，
+   * 末尾源行会被截掉（「每个源都出现在表里」的契约随之失效）。compact 只在 full 放不下时启用，
+   * 完整物种名单仍由 `raw.sourceList` 提供，不丢事实。
+   */
+  const renderRow = (entry: StatusSourceEntry, compact: boolean): string => {
     // example-only / any-by-id 必须显式标出来，否则读者会把它当覆盖承诺
     const policyNote = entry.policy === 'example-only' ? '（示例非承诺）'
       : entry.policy === 'any-by-id' ? '（按精确 ID，不限物种）'
         : '';
-    const shown = entry.species.slice(0, MAX_SPECIES_PER_ROW);
-    const species = shown.length > 0
-      ? `${shown.join('、')}${entry.species.length > shown.length ? `等 ${entry.species.length} 种` : ''}`
-      : '未知';
-    lines.push(`| ${entry.id}（${entry.displayName}） | ${entry.semantics}${policyNote} | ${entry.toolCount} | ${species} |`);
-  }
+    let species: string;
+    if (compact) {
+      // compact 只保留种数：完整物种名单在 raw.sourceList，正文这里只守住「每个源都在表里」。
+      species = entry.species.length > 0 ? `${entry.species.length} 种` : '未知';
+    } else {
+      const shown = entry.species.slice(0, MAX_SPECIES_PER_ROW);
+      species = shown.length > 0
+        ? `${shown.join('、')}${entry.species.length > shown.length ? `等 ${entry.species.length} 种` : ''}`
+        : '未知';
+    }
+    return `| ${entry.id}（${shortName(entry.displayName, compact)}） | ${entry.semantics}${policyNote} | ${entry.toolCount} | ${species} |`;
+  };
+  const rowsFull = entries.map((entry) => renderRow(entry, false));
+  const rowsCompact = entries.map((entry) => renderRow(entry, true));
 
-  lines.push('');
+  const prefix = [...lines];
+  const after: string[] = [];
+
+  after.push('');
   const counts = intentCounts(enabled);
-  lines.push(`意图覆盖（${counts.length} 类，共 ${counts.reduce((s, c) => s + c.toolCount, 0)} 个工具挂载，按当前启用工具统计）：`);
-  lines.push(counts.map((c) => `${c.label}×${c.toolCount}`).join('、'));
+  after.push(`意图覆盖（${counts.length} 类，共 ${counts.reduce((s, c) => s + c.toolCount, 0)} 个工具挂载，按当前启用工具统计）：`);
+  after.push(counts.map((c) => `${c.label}×${c.toolCount}`).join('、'));
 
   // 目录里登记了物种、但当前启用集里没有任何工具覆盖的：这是"该补源"的信号，不是"没这个数据"
   const known = new Set<string>();
@@ -302,18 +328,18 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
       return scope.some((entry) => scopeCovers(entry, species));
     }));
   if (uncovered.length > 0) {
-    lines.push('');
-    lines.push(`目录里出现但当前无工具覆盖的物种：${uncovered.join('、')}（需要覆盖请走源接入流程）`);
+    after.push('');
+    after.push(`目录里出现但当前无工具覆盖的物种：${uncovered.join('、')}（需要覆盖请走源接入流程）`);
   }
 
   const notEnabled = TOOL_CAPABILITIES.length - enabled.length;
   if (notEnabled > 0) {
-    lines.push('');
-    lines.push(`另有 ${notEnabled} 条能力目录条目因所属源未启用而不计入（目录总数 ${TOOL_CAPABILITIES.length}）。`);
+    after.push('');
+    after.push(`另有 ${notEnabled} 条能力目录条目因所属源未启用而不计入（目录总数 ${TOOL_CAPABILITIES.length}）。`);
   }
 
-  lines.push('');
-  lines.push('元工具：' + (snapshot.metaToolNames.length > 0 ? snapshot.metaToolNames.join('、') : '（无）'));
+  after.push('');
+  after.push('元工具：' + (snapshot.metaToolNames.length > 0 ? snapshot.metaToolNames.join('、') : '（无）'));
 
   // ── 不可截部分：免责行 + 完整尾注（RETR-09）────────────────────────────
   const disclaimer = '说明：以上是**本地目录与预算事实**，不是上游可用性；本工具不访问任何上游，也不代表某个源此刻能查通。';
@@ -324,10 +350,52 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
   if (bodyBudget <= 0) {
     throw new Error('hub_status 尾注与免责行已超出 4 KB 预算，无法保证出处完整');
   }
-  const clipped = truncateToBytes(lines.join('\n'), bodyBudget);
+  const build = (rows: readonly string[]): string => [...prefix, ...tableHead, ...rows, ...after].join('\n');
+  const essential = (rows: readonly string[]): string => [...prefix, ...tableHead, ...rows].join('\n');
+  /**
+   * 逐源表是 hub_status 的核心事实：先保证「表头 + 全部源行」完整，再按剩余预算追加
+   * 意图覆盖 / 缺口 / 元工具等可选段。源数增加时宁可少报可选段、把物种列收成种数，
+   * 也不截断源行——否则新加的源会在体检表里静默消失（2026-11-24 接入第 32 源时实测触发）。
+   */
+  const appendSections = (base: string): string => {
+    let body = base;
+    // 可选段按「空行分隔的整段」追加：宁可整段不出现，也不留下“意图覆盖（…）：”却没有列表的半截。
+    const groups: string[][] = [];
+    let group: string[] = [];
+    for (const line of after) {
+      if (line === '') {
+        if (group.length > 0) { groups.push(group); group = []; }
+      } else {
+        group.push(line);
+      }
+    }
+    if (group.length > 0) groups.push(group);
+    for (const section of groups) {
+      const candidate = `${body}\n\n${section.join('\n')}`;
+      if (utf8Bytes(candidate) > bodyBudget) break;
+      body = candidate;
+    }
+    return body;
+  };
+  let bodyText: string;
+  let bodyTruncated = false;
+  if (utf8Bytes(build(rowsFull)) <= bodyBudget) {
+    bodyText = build(rowsFull);
+  } else if (utf8Bytes(build(rowsCompact)) <= bodyBudget) {
+    bodyText = build(rowsCompact);
+  } else {
+    const compactEssential = essential(rowsCompact);
+    if (utf8Bytes(compactEssential) > bodyBudget) {
+      const clipped = truncateToBytes(compactEssential, bodyBudget);
+      bodyText = clipped.text;
+      bodyTruncated = clipped.truncated;
+    } else {
+      bodyText = appendSections(compactEssential);
+    }
+  }
   const text = [
-    clipped.text,
-    clipped.truncated ? TRUNCATE_MARKER : '',
+    bodyText,
+    bodyTruncated ? TRUNCATE_MARKER : '',
     disclaimer,
     tail,
   ].filter((part) => part !== '').join('\n');

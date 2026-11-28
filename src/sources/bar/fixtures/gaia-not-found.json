@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gaia/aliases/zzzznotexist",
+  "status": 404,
+  "contentType": "application/json",
+  "sourceBytes": 51,
+  "sourceSha256": "40AE413BC4BE1161BFDDB09A1E1F001EC989125E241D3D544E9D7EF020FE6753",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:50.068525+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 404，51 B，耗时 867 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": false, \"error\": \"Nothing found\"}\n",
+ "payload": {
+  "wasSuccessful": false,
+  "error": "Nothing found"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0016915/complete",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 2589,
+  "sourceSha256": "4C65A124333B9CD3332DBFE0A414A62967093AEF3A32D1A782875B72C4D18BBA",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:29.226Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:29.226Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，2589 B，耗时 225 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":1,\"results\":[{\"id\":\"GO:0016915\",\"isObsolete\":true,\"name\":\"obsolete activin\",\"definition\":{\"text\":\"OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone.\",\"xrefs\":[{\"dbCode\":\"ISBN\",\"dbId\":\"0198506732\"},{\"dbCode\":\"ISBN\",\"dbId\":\"0721662544\"}]},\"comment\":\"This term was made obsolete because it represents a gene product.\",\"synonyms\":[{\"name\":\"activin\",\"type\":\"exact\"}],\"replacements\":[{\"id\":\"GO:0005160\",\"type\":\"consider\"},{\"id\":\"GO:0046881\",\"type\":\"consider\"}],\"history\":[{\"timestamp\":\"2015-06-18\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"obsolete activin\"},{\"timestamp\":\"2015-06-18\",\"action\":\"Added\",\"category\":\"SYNONYM\",\"text\":\"activin\"},{\"timestamp\":\"2010-06-08\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"activin\"},{\"timestamp\":\"2010-06-08\",\"action\":\"Deleted\",\"category\":\"RELATION\",\"text\":\"is a GO:0008369 (obsolete molecular function)\"},{\"timestamp\":\"2008-06-03\",\"action\":\"Added\",\"category\":\"OBSOLETION\",\"text\":\"consider GO:0005160 (transforming growth factor beta receptor binding)\"},{\"timestamp\":\"2008-06-03\",\"action\":\"Added\",\"category\":\"OBSOLETION\",\"text\":\"consider GO:0046881 (positive regulation of follicle-stimulating hormone secretion)\"},{\"timestamp\":\"2008-05-13\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone.\"},{\"timestamp\":\"2008-05-12\",\"action\":\"Deleted\",\"category\":\"DEFINITION\",\"text\":\"OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone.\"},{\"timestamp\":\"2008-04-01\",\"action\":\"Updated\",\"category\":\"RELATION\",\"text\":\"is a GO:0008369 (obsolete molecular function)\"},{\"timestamp\":\"2003-03-26\",\"action\":\"Added\",\"category\":\"DEFINITION\",\"text\":\"OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone.\"},{\"timestamp\":\"2002-02-06\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"activin\"},{\"timestamp\":\"2001-04-03\",\"action\":\"Updated\",\"category\":\"TERM\",\"text\":\"activin\"},{\"timestamp\":\"2001-03-30\",\"action\":\"Added\",\"category\":\"TERM\",\"text\":\"activin\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 1,
+  "results": [
+   {
+    "id": "GO:0016915",
+    "isObsolete": true,
+    "name": "obsolete activin",
+    "definition": {
+     "text": "OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone.",
+     "xrefs": [
+      {
+       "dbCode": "ISBN",
+       "dbId": "0198506732"
+      },
+      {
+       "dbCode": "ISBN",
+       "dbId": "0721662544"
+      }
+     ]
+    },
+    "comment": "This term was made obsolete because it represents a gene product.",
+    "synonyms": [
+     {
+      "name": "activin",
+      "type": "exact"
+     }
+    ],
+    "replacements": [
+     {
+      "id": "GO:0005160",
+      "type": "consider"
+     },
+     {
+      "id": "GO:0046881",
+      "type": "consider"
+     }
+    ],
+    "history": [
+     {
+      "timestamp": "2015-06-18",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "obsolete activin"
+     },
+     {
+      "timestamp": "2015-06-18",
+      "action": "Added",
+      "category": "SYNONYM",
+      "text": "activin"
+     },
+     {
+      "timestamp": "2010-06-08",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "activin"
+     },
+     {
+      "timestamp": "2010-06-08",
+      "action": "Deleted",
+      "category": "RELATION",
+      "text": "is a GO:0008369 (obsolete molecular function)"
+     },
+     {
+      "timestamp": "2008-06-03",
+      "action": "Added",
+      "category": "OBSOLETION",
+      "text": "consider GO:0005160 (transforming growth factor beta receptor binding)"
+     },
+     {
+      "timestamp": "2008-06-03",
+      "action": "Added",
+      "category": "OBSOLETION",
+      "text": "consider GO:0046881 (positive regulation of follicle-stimulating hormone secretion)"
+     },
+     {
+      "timestamp": "2008-05-13",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone."
+     },
+     {
+      "timestamp": "2008-05-12",
+      "action": "Deleted",
+      "category": "DEFINITION",
+      "text": "OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone."
+     },
+     {
+      "timestamp": "2008-04-01",
+      "action": "Updated",
+      "category": "RELATION",
+      "text": "is a GO:0008369 (obsolete molecular function)"
+     },
+     {
+      "timestamp": "2003-03-26",
+      "action": "Added",
+      "category": "DEFINITION",
+      "text": "OBSOLETE. A nonsteroidal regulator, composed of two covalently linked beta subunits, that is synthesized in the pituitary gland and gonads and stimulates the secretion of follicle-stimulating hormone."
+     },
+     {
+      "timestamp": "2002-02-06",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "activin"
+     },
+     {
+      "timestamp": "2001-04-03",
+      "action": "Updated",
+      "category": "TERM",
+      "text": "activin"
+     },
+     {
+      "timestamp": "2001-03-30",
+      "action": "Added",
+      "category": "TERM",
+      "text": "activin"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   }
+  ],
+  "pageInfo": null
+ }
+}

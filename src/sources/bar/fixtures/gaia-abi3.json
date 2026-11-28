@@ -1,0 +1,65 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gaia/aliases/ABI3",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 659,
+  "sourceSha256": "71F5DA7BC589AC7D3A0CA5F29605AB8D631A54DDCF8CB66B796EDDD807DEF4FF",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:49.200931+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，659 B，耗时 865 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": [{\"species\": \"Arabidopsis_thaliana\", \"locus\": \"At3g24650\", \"geneid\": \"822061\", \"aliases\": [\"ABA INSENSITIVE 3\", \"ABI3\", \"ABSCISIC ACID INSENSITIVE 3\", \"AtABI3\", \"SIS10\", \"SUGAR INSENSITIVE 10\", \"NM_113376\", \"Q01593\", \"ABI3_ARATH\", \"locus:2093166\", \"gene:2093165\"]}, {\"species\": \"Populus_trichocarpa\", \"locus\": null, \"geneid\": \"7471190\", \"aliases\": [\"LOC7471190\", \"POPTR_002G252000v3\", \"ABI3\"]}, {\"species\": \"Solanum_lycopersicum\", \"locus\": null, \"geneid\": \"778203\", \"aliases\": [\"ABI3\"]}, {\"species\": \"Zea_mays\", \"locus\": \"GRMZM2G405699\", \"geneid\": \"103628923\", \"aliases\": [\"LOC103628923\", \"ZEAMMB73_Zm00001d034965\", \"ABI3\"]}]}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": [
+   {
+    "species": "Arabidopsis_thaliana",
+    "locus": "At3g24650",
+    "geneid": "822061",
+    "aliases": [
+     "ABA INSENSITIVE 3",
+     "ABI3",
+     "ABSCISIC ACID INSENSITIVE 3",
+     "AtABI3",
+     "SIS10",
+     "SUGAR INSENSITIVE 10",
+     "NM_113376",
+     "Q01593",
+     "ABI3_ARATH",
+     "locus:2093166",
+     "gene:2093165"
+    ]
+   },
+   {
+    "species": "Populus_trichocarpa",
+    "locus": null,
+    "geneid": "7471190",
+    "aliases": [
+     "LOC7471190",
+     "POPTR_002G252000v3",
+     "ABI3"
+    ]
+   },
+   {
+    "species": "Solanum_lycopersicum",
+    "locus": null,
+    "geneid": "778203",
+    "aliases": [
+     "ABI3"
+    ]
+   },
+   {
+    "species": "Zea_mays",
+    "locus": "GRMZM2G405699",
+    "geneid": "103628923",
+    "aliases": [
+     "LOC103628923",
+     "ZEAMMB73_Zm00001d034965",
+     "ABI3"
+    ]
+   }
+  ]
+ }
+}

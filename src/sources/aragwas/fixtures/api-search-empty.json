@@ -1,0 +1,37 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/search/search_results/zzzznotfound/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 145,
+  "sourceSha256": "FB9E51CC10893C08BFB267280306C22C11B5B6DB1285C7361BA221C1BFAFA88F",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:12Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:12Z",
+  "payloadRelation": "verbatim",
+  "note": "全局搜索无命中"
+ },
+ "payload": {
+  "results": {
+   "studySearchResults": [],
+   "phenotypeSearchResults": [],
+   "geneSearchResults": [],
+   "pageCounts": [
+    0,
+    0,
+    0
+   ]
+  },
+  "count": [
+   0,
+   0,
+   0
+  ],
+  "pageCount": [
+   0,
+   0,
+   0
+  ]
+ },
+ "rawBody": "{\"results\":{\"studySearchResults\":[],\"phenotypeSearchResults\":[],\"geneSearchResults\":[],\"pageCounts\":[0,0,0]},\"count\":[0,0,0],\"pageCount\":[0,0,0]}"
+}

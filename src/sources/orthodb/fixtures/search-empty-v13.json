@@ -1,0 +1,21 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/search?query=zzzz_no_such_term_orthodb_xyz&level=33090&take=5",
+    "status": 200,
+    "bodyBytes": 78,
+    "timeMs": 6005,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:06.751968Z",
+    "sourceSha256": "09b12c0c93d099dd5fe8a467682e26fda0d04ef31259af6a9203e0d4d2421df9",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"data\": null, \"count\": \"0\", \"status\": \"ok\", \"bigdata\": null, \"message\": null}",
+  "payload": {
+    "data": null,
+    "count": "0",
+    "status": "ok",
+    "bigdata": null,
+    "message": null
+  }
+}

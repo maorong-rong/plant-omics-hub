@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://sftp.kew.org/pub/treeoflife/current_release/tree/species/",
+  "status": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "sourceBytes": 1330,
+  "sourceSha256": "8FB4607E369F74DB52120EA9A50A7E95891700014BD1D6387B8154493A1010D9",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-22T12:15:10Z",
+  "rawBodyCollectedAt": "2026-11-22T12:15:10Z",
+  "payloadRelation": "verbatim",
+  "note": "Index of .../tree/species/ 原体全文；含 6 个 .tree 文件条目与其 Last modified / Size 列。"
+ },
+ "payload": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n<html>\n <head>\n  <title>Index of /pub/treeoflife/current_release/tree/species</title>\n </head>\n <body>\n<h1>Index of /pub/treeoflife/current_release/tree/species</h1>\n<pre><a href=\"?C=N;O=D\">Name</a>                                       <a href=\"?C=M;O=A\">Last modified</a>      <a href=\"?C=S;O=A\">Size</a>  <a href=\"?C=D;O=A\">Description</a><hr><a href=\"/pub/treeoflife/current_release/tree/\">Parent Directory</a>                                                -   \n<a href=\"treeoflife.4.0.family.tree\">treeoflife.4.0.family.tree</a>                 2026-04-17 09:23   12K  \n<a href=\"treeoflife.4.0.order.tree\">treeoflife.4.0.order.tree</a>                  2026-04-17 09:23  1.0K  \n<a href=\"treeoflife.4.0.tree\">treeoflife.4.0.tree</a>                        2026-04-16 14:39  1.2M  \n<a href=\"treeoflife.all_support_values.4.0.tree\">treeoflife.all_support_values.4.0.tree</a>     2026-04-16 14:39  4.1M  \n<a href=\"treeoflife.all_support_values.current.tree\">treeoflife.all_support_values.current.tree</a> 2026-04-16 14:39  4.1M  \n<a href=\"treeoflife.current.tree\">treeoflife.current.tree</a>                    2026-04-16 14:39  1.2M  \n<a href=\"treeoflife.wastral.4.0.tree\">treeoflife.wastral.4.0.tree</a>                2026-04-17 11:11  1.2M  \n<hr></pre>\n</body></html>\n",
+ "rawBody": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n<html>\n <head>\n  <title>Index of /pub/treeoflife/current_release/tree/species</title>\n </head>\n <body>\n<h1>Index of /pub/treeoflife/current_release/tree/species</h1>\n<pre><a href=\"?C=N;O=D\">Name</a>                                       <a href=\"?C=M;O=A\">Last modified</a>      <a href=\"?C=S;O=A\">Size</a>  <a href=\"?C=D;O=A\">Description</a><hr><a href=\"/pub/treeoflife/current_release/tree/\">Parent Directory</a>                                                -   \n<a href=\"treeoflife.4.0.family.tree\">treeoflife.4.0.family.tree</a>                 2026-04-17 09:23   12K  \n<a href=\"treeoflife.4.0.order.tree\">treeoflife.4.0.order.tree</a>                  2026-04-17 09:23  1.0K  \n<a href=\"treeoflife.4.0.tree\">treeoflife.4.0.tree</a>                        2026-04-16 14:39  1.2M  \n<a href=\"treeoflife.all_support_values.4.0.tree\">treeoflife.all_support_values.4.0.tree</a>     2026-04-16 14:39  4.1M  \n<a href=\"treeoflife.all_support_values.current.tree\">treeoflife.all_support_values.current.tree</a> 2026-04-16 14:39  4.1M  \n<a href=\"treeoflife.current.tree\">treeoflife.current.tree</a>                    2026-04-16 14:39  1.2M  \n<a href=\"treeoflife.wastral.4.0.tree\">treeoflife.wastral.4.0.tree</a>                2026-04-17 11:11  1.2M  \n<hr></pre>\n</body></html>\n"
+}

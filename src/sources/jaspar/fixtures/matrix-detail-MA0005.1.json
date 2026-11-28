@@ -1,0 +1,110 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/matrix/MA0005.1/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 811,
+  "simulated": false,
+  "note": "MADS box factors / Type II 的 AG 矩阵（PFM 11 列，拟南芥 3702）；用于家族口径回归。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "B7D6804FB4CDF2EBF848E91472457F6CD1DE329B3691FB5BFCC7D96D2806AE15",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "matrix_id": "MA0005.1",
+  "name": "AG",
+  "base_id": "MA0005",
+  "version": 1,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0005.1.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0005/versions",
+  "sites_url": null,
+  "pfm": {
+   "A": [
+    0.0,
+    2.0,
+    38.0,
+    61.0,
+    73.0,
+    31.0,
+    23.0,
+    20.0,
+    22.0,
+    1.0,
+    27.0
+   ],
+   "C": [
+    87.0,
+    86.0,
+    9.0,
+    5.0,
+    1.0,
+    3.0,
+    16.0,
+    13.0,
+    0.0,
+    0.0,
+    25.0
+   ],
+   "G": [
+    2.0,
+    0.0,
+    7.0,
+    2.0,
+    1.0,
+    4.0,
+    17.0,
+    26.0,
+    64.0,
+    82.0,
+    9.0
+   ],
+   "T": [
+    1.0,
+    2.0,
+    36.0,
+    22.0,
+    15.0,
+    52.0,
+    34.0,
+    31.0,
+    4.0,
+    7.0,
+    29.0
+   ]
+  },
+  "class": [
+   "MADS box factors"
+  ],
+  "family": [
+   "Type II"
+  ],
+  "tfe_id": [],
+  "medline": [
+   "7901838"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "AG",
+  "tax_group": "plants",
+  "tfbs_shape_id": "12",
+  "type": "SELEX",
+  "tfe_ids": [],
+  "pubmed_ids": [
+   "7901838"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+   "P17839"
+  ],
+  "species": [
+   {
+    "tax_id": 3702,
+    "name": "Arabidopsis thaliana"
+   }
+  ],
+  "tffm": null
+ },
+ "rawBody": "{\"matrix_id\":\"MA0005.1\",\"name\":\"AG\",\"base_id\":\"MA0005\",\"version\":1,\"collection\":\"CORE\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA0005.1.svg\",\"versions_url\":\"https://jaspar.elixir.no/api/v1/matrix/MA0005/versions\",\"sites_url\":null,\"pfm\":{\"A\":[0.0,2.0,38.0,61.0,73.0,31.0,23.0,20.0,22.0,1.0,27.0],\"C\":[87.0,86.0,9.0,5.0,1.0,3.0,16.0,13.0,0.0,0.0,25.0],\"G\":[2.0,0.0,7.0,2.0,1.0,4.0,17.0,26.0,64.0,82.0,9.0],\"T\":[1.0,2.0,36.0,22.0,15.0,52.0,34.0,31.0,4.0,7.0,29.0]},\"class\":[\"MADS box factors\"],\"family\":[\"Type II\"],\"tfe_id\":[],\"medline\":[\"7901838\"],\"pazar_tf_id\":[],\"remap_tf_name\":\"AG\",\"tax_group\":\"plants\",\"tfbs_shape_id\":\"12\",\"type\":\"SELEX\",\"tfe_ids\":[],\"pubmed_ids\":[\"7901838\"],\"pazar_tf_ids\":[],\"uniprot_ids\":[\"P17839\"],\"species\":[{\"tax_id\":3702,\"name\":\"Arabidopsis thaliana\"}],\"tffm\":null}"
+}

@@ -1,0 +1,18 @@
+{
+  "capture": {
+    "date": "2026-11-23",
+    "request": "GET https://alphafold.ebi.ac.uk/api/prediction/NOTANACC",
+    "status": 400,
+    "contentType": "application/json",
+    "sourceBytes": 101,
+    "sourceSha256": "7d852982aa15df11e9f49715a30540091585db875ec248414b9f79674c2196b3",
+    "capturedAt": "2026-11-23T07:36:37.000Z",
+    "rawBodySource": "re-collected",
+    "client": "curl 8.x anonymous, no token/cookie",
+    "simulated": false
+  },
+  "rawBody": "{\"error\":\"Invalid identifier format. Please use a UniProt accession or a supported AlphaFold DB ID.\"}",
+  "payload": {
+    "error": "Invalid identifier format. Please use a UniProt accession or a supported AlphaFold DB ID."
+  }
+}

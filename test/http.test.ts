@@ -254,6 +254,24 @@ describe('createFetcher', () => {
     await expect(fetchJson('https://example.org/x')).rejects.toThrow(/不是合法 JSON/);
   });
 
+  it('expectText：明确声明非 JSON 正文时按原文返回，不 parse、不误判为上游不可达', async () => {
+    const fetchImpl = (async () => response(200, '((A:1,B:1):1,C:1);', { 'content-type': 'text/plain' })) as unknown as typeof fetch;
+    const fetchJson = createFetcher({ timeoutMs: 500, retries: 0 }, fetchImpl);
+    const out = await fetchJson<string>('https://example.org/tree', { expectText: true });
+    expect(out.data).toBe('((A:1,B:1):1,C:1);');
+    expect(out.bodyKind).toBe('text');
+    expect(out.dataState).toBe('DATA');
+    expect(out.dataStateEvidence?.shape).toBe('plain_text');
+  });
+
+  it('expectText + 零字节正文仍是 AMBIGUOUS_NO_DATA，不是有数据', async () => {
+    const fetchImpl = (async () => response(200, '', { 'content-type': 'text/plain' })) as unknown as typeof fetch;
+    const fetchJson = createFetcher({ timeoutMs: 500, retries: 0 }, fetchImpl);
+    const out = await fetchJson<string>('https://example.org/tree', { expectText: true });
+    expect(out.bodyKind).toBe('empty');
+    expect(out.dataState).toBe('AMBIGUOUS_NO_DATA');
+  });
+
   it('总时长上限真的生效：剩余预算不够退避时不再硬等', async () => {
     let calls = 0;
     const fetchImpl = (async () => {
@@ -393,6 +411,26 @@ describe('白名单与源层读取项必须对齐（2026-11-01 后端负责人�
         file: 'interpro/tools.ts',
         expect: ['headers', 'response.headers', 'response.headers', 'response.headers', 'headers', 'response.headers', 'response.headers'],
         reason: 'interpro_get_hmm 用 Web Fetch/Headers API 取 application/gzip 的 HMM 二进制（core JSON fetcher 解析不了），必须读 `interpro-version` / `interpro-version-minor` 两个非 x-* 的版本头，以及 content-type/etag/last-modified 三个标准元数据；正文放 structuredContent，不接 RESPONSE_HEADER_ALLOWLIST。',
+      },
+      {
+        file: 'wheatpanref/download-state.ts',
+        expect: ['response.headers', 'response.headers', 'response.headers', 'response.headers'],
+        reason: 'WheatPanRef 大文件下载用 Web Fetch HEAD 只读 content-length / etag / last-modified / accept-ranges 四个标准 HTTP 元数据做版本锁与 Range 探测；HEAD 响应不进入工具上下文，也不接 RESPONSE_HEADER_ALLOWLIST（那张表约束进入 HttpResult 的自定义 x-* 头）。Headers 不是普通对象，不能改写成 headers["x"] 字面量下标。',
+      },
+      {
+        file: 'gxa/tools.ts',
+        expect: ['headers'],
+        reason: 'gxa_expression_matrix 给 13 MB raw counts 加 HTTP Range **请求头**做断点续传（HttpOptions.headers 写入请求头，不读取响应头）；不读任何响应头，因此不涉及 RESPONSE_HEADER_ALLOWLIST。',
+      },
+      {
+        file: 'bar/tools.ts',
+        expect: ['headers', 'headers'],
+        reason: 'BAR 的 WAF 对共享默认 UA 返回 403；getJson/postJson 通过 HttpOptions.headers 写 user-agent **请求头**（两处），不读取任何响应头，因此不涉及 RESPONSE_HEADER_ALLOWLIST。',
+      },
+      {
+        file: 'thalemine/tools.ts',
+        expect: ['headers'],
+        reason: 'ThaleMine 与 BAR 同主机，WAF 对共享默认 UA 返回 403 HTML；getJson 通过 HttpOptions.headers 写 user-agent **请求头**（一处），不读取任何响应头，因此不涉及 RESPONSE_HEADER_ALLOWLIST。',
       },
       {
         file: 'uniprot/tools.ts',

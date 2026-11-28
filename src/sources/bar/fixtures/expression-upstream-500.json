@@ -1,0 +1,17 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gene_expression/expression/atgenexp/AT1G01010",
+  "status": 500,
+  "contentType": "application/json",
+  "sourceBytes": 37,
+  "sourceSha256": "414F3A41E9625FB1CD27A5371A4AE06ECC2029147D6935FF9A2F9CDE8351F0C8",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:48.334381+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 500，37 B，耗时 825 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"message\": \"Internal Server Error\"}\n",
+ "payload": {
+  "message": "Internal Server Error"
+ }
+}

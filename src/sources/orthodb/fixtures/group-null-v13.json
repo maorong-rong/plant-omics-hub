@@ -1,0 +1,15 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/group?id=643341at33090",
+    "status": 200,
+    "bodyBytes": 4,
+    "timeMs": 890,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:08.581631Z",
+    "sourceSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "null",
+  "payload": null
+}

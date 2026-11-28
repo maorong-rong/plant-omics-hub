@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gene_expression/expression/embryo/AT5G99999",
+  "status": 404,
+  "contentType": "application/json",
+  "sourceBytes": 106,
+  "sourceSha256": "A126D2FAF2D15979B58A3992478A37920C4F1458F5647667780B45508497F948",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:46.712543+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 404，106 B，耗时 1464 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": false, \"error\": \"No expression data found for AT5G99999 (query identifier: AT5G99999)\"}\n",
+ "payload": {
+  "wasSuccessful": false,
+  "error": "No expression data found for AT5G99999 (query identifier: AT5G99999)"
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/solr/select?q=annotation_class%3A%22TO%3A0000396%22&fq=document_category%3Aannotation&wt=json&rows=10&fl=annotation_class%2Cannotation_class_label%2Cbioentity%2Cbioentity_label%2Ctype%2Ctaxon%2Ctaxon_label%2Cassigned_by%2Cevidence_type%2Creference&facet=true&facet.field=taxon_label&facet.limit=6&facet.mincount=1",
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "sourceBytes": 3511,
+  "sourceSha256": "20E03002D280DDEEC0E0C97E39B5D699B3154D5AA103C4FA0AE27AF79269676D",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "responseHeader": {
+   "status": 0,
+   "QTime": 1,
+   "params": {
+    "q": "annotation_class:\"TO:0000396\"",
+    "facet.limit": "6",
+    "facet.field": "taxon_label",
+    "fl": "annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference",
+    "fq": "document_category:annotation",
+    "facet.mincount": "1",
+    "rows": "10",
+    "wt": "json",
+    "facet": "true"
+   }
+  },
+  "response": {
+   "numFound": 614,
+   "start": 0,
+   "docs": [
+    {
+     "bioentity": "GR_QTL:AQFS1083",
+     "bioentity_label": "AQFS1083",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9458"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1082",
+     "bioentity_label": "AQFS1082",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9458"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1081",
+     "bioentity_label": "AQFS1081",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9458"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1080",
+     "bioentity_label": "AQFS1080",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9458"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1079",
+     "bioentity_label": "AQFS1079",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9458"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1050",
+     "bioentity_label": "AQFS1050",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9457"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1049",
+     "bioentity_label": "AQFS1049",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9457"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1048",
+     "bioentity_label": "AQFS1048",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9457"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQFS1047",
+     "bioentity_label": "AQFS1047",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4577",
+     "taxon_label": "Zea mays",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:9457"
+     ]
+    },
+    {
+     "bioentity": "GR_QTL:AQF081",
+     "bioentity_label": "AQF081",
+     "annotation_class": "TO:0000396",
+     "annotation_class_label": "grain yield trait",
+     "type": "QTL",
+     "assigned_by": "Gramene|TO:Cooperl",
+     "taxon": "NCBITaxon:4530",
+     "taxon_label": "Oryza sativa",
+     "evidence_type": "EXP",
+     "reference": [
+      "GR_REF:7750",
+      "PMID:12582574"
+     ]
+    }
+   ]
+  },
+  "facet_counts": {
+   "facet_queries": {},
+   "facet_fields": {
+    "taxon_label": [
+     "Zea mays",
+     198,
+     "Sorghum bicolor",
+     178,
+     "Oryza sativa",
+     120,
+     "Avena sativa",
+     79,
+     "Cenchrus americanus",
+     19,
+     "Hordeum vulgare",
+     13
+    ]
+   },
+   "facet_dates": {},
+   "facet_ranges": {}
+  }
+ },
+ "rawBody": "{\"responseHeader\":{\"status\":0,\"QTime\":1,\"params\":{\"q\":\"annotation_class:\\\"TO:0000396\\\"\",\"facet.limit\":\"6\",\"facet.field\":\"taxon_label\",\"fl\":\"annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference\",\"fq\":\"document_category:annotation\",\"facet.mincount\":\"1\",\"rows\":\"10\",\"wt\":\"json\",\"facet\":\"true\"}},\"response\":{\"numFound\":614,\"start\":0,\"docs\":[{\"bioentity\":\"GR_QTL:AQFS1083\",\"bioentity_label\":\"AQFS1083\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9458\"]},{\"bioentity\":\"GR_QTL:AQFS1082\",\"bioentity_label\":\"AQFS1082\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9458\"]},{\"bioentity\":\"GR_QTL:AQFS1081\",\"bioentity_label\":\"AQFS1081\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9458\"]},{\"bioentity\":\"GR_QTL:AQFS1080\",\"bioentity_label\":\"AQFS1080\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9458\"]},{\"bioentity\":\"GR_QTL:AQFS1079\",\"bioentity_label\":\"AQFS1079\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9458\"]},{\"bioentity\":\"GR_QTL:AQFS1050\",\"bioentity_label\":\"AQFS1050\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9457\"]},{\"bioentity\":\"GR_QTL:AQFS1049\",\"bioentity_label\":\"AQFS1049\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9457\"]},{\"bioentity\":\"GR_QTL:AQFS1048\",\"bioentity_label\":\"AQFS1048\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9457\"]},{\"bioentity\":\"GR_QTL:AQFS1047\",\"bioentity_label\":\"AQFS1047\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4577\",\"taxon_label\":\"Zea mays\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:9457\"]},{\"bioentity\":\"GR_QTL:AQF081\",\"bioentity_label\":\"AQF081\",\"annotation_class\":\"TO:0000396\",\"annotation_class_label\":\"grain yield trait\",\"type\":\"QTL\",\"assigned_by\":\"Gramene|TO:Cooperl\",\"taxon\":\"NCBITaxon:4530\",\"taxon_label\":\"Oryza sativa\",\"evidence_type\":\"EXP\",\"reference\":[\"GR_REF:7750\",\"PMID:12582574\"]}]},\"facet_counts\":{\"facet_queries\":{},\"facet_fields\":{\"taxon_label\":[\"Zea mays\",198,\"Sorghum bicolor\",178,\"Oryza sativa\",120,\"Avena sativa\",79,\"Cenchrus americanus\",19,\"Hordeum vulgare\",13]},\"facet_dates\":{},\"facet_ranges\":{}}}"
+}

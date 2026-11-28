@@ -15,6 +15,7 @@
 
 import { UpstreamError } from './errors.js';
 import { utf8Bytes } from './format.js';
+import { classifyResponse, classifyTransportFailure } from './state.js';
 import type { Fetcher, HttpOptions, HttpResult } from './types.js';
 
 /** 唯一 UA。带上工具名，出问题时对方站点日志里能看出是我们。 */
@@ -275,6 +276,9 @@ export function createFetcher(
           // 日后若确实需要「参数怎么改」的提示，按固定顺序接：先本地校验早知道 → 再考虑
           // **允许清单**清洗（长度上限、仅可打印字符、剥离换行与控制字符、不含 URL 与命令形态），
           // 不许写成「去掉几个坏字符」的黑名单。
+          // 六态必须随返回体一起走，不能只写日志。这里在**拿到原始字节的位置**判定，
+          // 因为 §4.3 的规则依赖状态码、字节数、是否空数组/空分页信封与源特有哨兵。
+          const evidence = classifyResponse({ url, status: response.status, body, contentType });
           const error = new UpstreamError(message, {
             url,
             status: response.status,
@@ -286,6 +290,8 @@ export function createFetcher(
             ...captureRawBody(body),
             retryAfter: response.headers.get('retry-after'),
             contentType,
+            dataState: evidence.state,
+            dataStateEvidence: evidence as unknown as Record<string, unknown>,
           });
           if (isRetryableStatus(response.status) && attempt < attemptsAllowed) {
             lastError = error;
@@ -294,10 +300,24 @@ export function createFetcher(
           throw error;
         }
 
+        if (opts.expectText) {
+          const textEvidence = classifyResponse({
+            url, status: response.status, body, contentType,
+            bodyKind: body.length === 0 ? 'empty' : 'text',
+          });
+          return { data: body as T, url, status: response.status, durationMs, attempts: attempt, contentType,
+            headers: responseHeaders(response.headers),
+            bodyKind: body.length === 0 ? 'empty' : 'text',
+            bodyBytes: utf8Bytes(body),
+            dataState: textEvidence.state,
+            dataStateEvidence: textEvidence };
+        }
+
         let parsed: T;
         try {
           parsed = (body.length ? JSON.parse(body) : {}) as T;
         } catch {
+          const evidence = classifyResponse({ url, status: response.status, body, contentType });
           throw new UpstreamError('上游返回的不是合法 JSON', {
             url,
             status: response.status,
@@ -305,25 +325,32 @@ export function createFetcher(
             bodySnippet: snippet(body),
             ...captureRawBody(body),
             contentType,
+            dataState: evidence.state,
+            dataStateEvidence: evidence as unknown as Record<string, unknown>,
           });
         }
 
+        const evidence = classifyResponse({ url, status: response.status, body, parsed, contentType });
         return { data: parsed, url, status: response.status, durationMs, attempts: attempt, contentType,
           headers: responseHeaders(response.headers),
-          bodyKind: body.length === 0 ? 'empty' : 'json' };
+          bodyKind: body.length === 0 ? 'empty' : 'json',
+          bodyBytes: utf8Bytes(body),
+          dataState: evidence.state,
+          dataStateEvidence: evidence };
       } catch (error) {
         if (error instanceof UpstreamError) throw error;
 
         // 分清「调用方取消」「超时」「连不上」——三种情况该采取的动作完全不同
         const cancelled = opts.signal?.aborted === true;
-        const wrapped = new UpstreamError(
-          cancelled ? '调用方已取消本次请求' : combined.timedOut() ? '上游请求超时' : '无法连接上游',
-          {
-            url,
-            attempts: attempt,
-            bodySnippet: error instanceof Error ? error.message : String(error),
-          },
-        );
+        const failureMessage = cancelled ? '调用方已取消本次请求' : combined.timedOut() ? '上游请求超时' : '无法连接上游';
+        const evidence = classifyTransportFailure({ url, message: failureMessage });
+        const wrapped = new UpstreamError(failureMessage, {
+          url,
+          attempts: attempt,
+          bodySnippet: error instanceof Error ? error.message : String(error),
+          dataState: evidence.state,
+          dataStateEvidence: evidence as unknown as Record<string, unknown>,
+        });
 
         if (!cancelled && attempt < attemptsAllowed) {
           lastError = wrapped;

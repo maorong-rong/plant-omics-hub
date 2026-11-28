@@ -1,0 +1,30 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=zzzznotarealtermqqq&resultType=core&format=json&pageSize=10",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 182,
+  "sourceSha256": "45B4F34CBF8D9892B40ECC320EBB0ABDDD1E25EA13D42ED9DDA4FCA55595BF36",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:55:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:55:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，182 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":0,\"request\":{\"queryString\":\"zzzznotarealtermqqq\",\"resultType\":\"core\",\"cursorMark\":\"*\",\"pageSize\":10,\"sort\":\"\",\"synonym\":false},\"resultList\":{\"result\":[]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 0,
+  "request": {
+   "queryString": "zzzznotarealtermqqq",
+   "resultType": "core",
+   "cursorMark": "*",
+   "pageSize": 10,
+   "sort": "",
+   "synonym": false
+  },
+  "resultList": {
+   "result": []
+  }
+ }
+}

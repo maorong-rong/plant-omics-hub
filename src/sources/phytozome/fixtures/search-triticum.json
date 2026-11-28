@@ -1,0 +1,1627 @@
+{
+  "capture": {
+    "url": "https://files.jgi.doe.gov/phytozome_file_list/?api_version=2&d=asc&q=Triticum%20aestivum&x=1",
+    "status": 200,
+    "bodyBytes": 32927,
+    "timeMs": 1846,
+    "contentType": "application/json",
+    "capturedAt": "2026-11-23T14:32:02.166431Z",
+    "sourceSha256": "535F92FFB19DF1D4EF763C32388284FBD6F4DEB5F9436E2E222742DA176B1F17",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"timings\":{\"total\":\"0.006\",\"file_fetch\":\"0.001\",\"organisms\":\"0.000\",\"facets\":\"0.000\",\"count_file_total\":\"0.000\"},\"hits_total\":787,\"file_total\":75,\"unique_file_total\":75,\"total\":3,\"prioritized_file_total\":75,\"prioritized_total\":3,\"num_tape_files\":5,\"score_threshold\":8.0,\"start\":1,\"end\":1,\"next_page\":2,\"max_page_size\":50,\"cursor_id\":\"e6273b3ca4932b99363912fbc2fb7488a8b0c47b39eb59ee9de1d370a3056159:1\",\"organisms\":[{\"agg\":\"Phytozome\",\"agg_id\":991,\"kingdom\":\"phytozome\",\"label\":\"Genome\",\"top_hit\":{\"_id\":\"695c2ef187a5a856eba498f2\",\"_highlight\":null,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_species\":\"Triticum aestivum\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_genome_id\":991,\"version\":\"V1\"}},\"added_date\":\"2026-01-05T13:36:49.559000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.hardmasked.fa.gz\",\"user\":\"plant\"},\"pi\":null,\"proposal_acceptance_date\":null,\"work_completion_date\":null,\"status\":null,\"id\":\"Phytozome-991\",\"grouped_by\":\"metadata.phytozome.phytozome_genome_id\",\"score\":{\"count\":17,\"min\":288.68487548828125,\"max\":297.2576904296875,\"avg\":293.7907140395221,\"sum\":4994.442138671875},\"grouped_count\":17,\"name\":\"Triticum aestivum cv. Thatcher V1\",\"title\":\"Triticum aestivum\",\"file_total\":17,\"files\":[{\"_id\":\"695c2ef187a5a856eba498ee\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"structural\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/repeat\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"DNA,repeats\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:49.256000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.repeatmasked_assembly.gff3.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-10-28T19:58:02.142000\",\"dt_to_purge\":\"2026-11-11T00:00:00\",\"file_size\":39818303,\"file_date\":\"2025-12-27T04:59:06\",\"file_type\":\"gff\",\"md5sum\":\"2a86d74333c8cd25b099f2be3cfda4b4\",\"file_id\":26356175,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498df\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"assembly\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"unmasked\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:48.577000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-05T01:12:34.724000\",\"dt_to_purge\":\"2026-11-12T01:12:34\",\"file_size\":4270908381,\"file_date\":\"2025-12-27T03:56:14\",\"file_type\":\"fasta\",\"md5sum\":\"fe80e75452131e73095034aecd23e5d6\",\"file_id\":26356168,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"69af1da1b51fdcf286f4b1c4\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"other\",\"ncbi_taxon_id\":\"4565\",\"source\":\"other\",\"collection\":\"all\",\"type\":\"info\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\"],\"TaestivumcvThatcher\":[\"V1\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"proteome_id\":991,\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"other\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-03-09T12:21:05.192000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.readme.txt\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-05T01:12:42.582000\",\"dt_to_purge\":\"2026-11-12T01:12:42\",\"file_size\":5722,\"file_date\":\"2026-03-09T12:21:05\",\"file_type\":\"text\",\"md5sum\":\"b35066c3f317e0c4562c1bb74270ce50\",\"file_id\":26914120,\"file_group\":\"phillips\",\"user\":\"plant\",\"file_permissions\":\"0o100644\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498e3\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"protein\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:48.805000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.protein_primaryTranscriptOnly.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-07T01:06:31.495000\",\"dt_to_purge\":\"2026-11-14T01:06:31\",\"file_size\":28795001,\"file_date\":\"2025-12-27T03:46:25\",\"file_type\":\"fasta\",\"md5sum\":\"e7a0bbff7d61d9cb439059e9e6bbfd60\",\"file_id\":26356171,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695d786187a5a856eba67497\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/analysis\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"functional\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"analysis\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"analysis\"],\"TaestivumcvThatcher\":[\"V1\",\"analysis\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"analysis\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"project\":[\"phytozome\"],\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"unclassified\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-06T13:02:25.330000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.P14.analysis.xml.gz\",\"file_owner\":\"suz11001\",\"modified_date\":\"2026-10-28T21:28:02.899000\",\"dt_to_purge\":\"2026-11-11T00:00:00\",\"file_size\":80694073,\"file_date\":\"2026-01-05T23:03:53\",\"file_type\":\"misc_file\",\"md5sum\":\"541b188a65ffd1590fffa136faf97288\",\"file_id\":26396772,\"file_group\":\"suz11001\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498db\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"structural\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"genes\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:48.341000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.gene_exon.gff3.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-05T01:12:34.714000\",\"dt_to_purge\":\"2026-11-12T01:12:34\",\"file_size\":24241053,\"file_date\":\"2025-12-27T03:27:18\",\"file_type\":\"gff\",\"md5sum\":\"026ca3c1832b3a50e814ad2d49ff77b0\",\"file_id\":26356166,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100644\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef187a5a856eba498ea\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"transcript\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:49.027000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.transcript_primaryTranscriptOnly.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-05T01:12:34.757000\",\"dt_to_purge\":\"2026-11-12T01:12:34\",\"file_size\":56656508,\"file_date\":\"2025-12-27T03:35:22\",\"file_type\":\"fasta\",\"md5sum\":\"b3c1ea9b888157ddedcb7c29a79c8794\",\"file_id\":26356173,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498d9\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":10,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"CDS\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"PURGED\",\"added_date\":\"2026-01-05T13:36:48.212000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.cds.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-06T01:06:14.763000\",\"dt_to_purge\":\"2026-11-06T00:17:44\",\"file_size\":48918958,\"file_date\":\"2025-12-27T03:40:23\",\"file_type\":\"fasta\",\"md5sum\":\"e2935b66f50695f5bfbb6fd8e4186c29\",\"file_id\":26356165,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498e8\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":8,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"structural\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"genes\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"BACKUP_COMPLETE\",\"added_date\":\"2026-11-07T16:03:59.915000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.gene.gff3.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-07T21:24:20.013000\",\"dt_to_purge\":\"2027-04-06T16:03:59.915000\",\"file_size\":16956808,\"file_date\":\"2026-11-07T16:03:57\",\"file_type\":\"gff\",\"md5sum\":\"dbebb1cf1ecb3229ef7dee0e82240368\",\"file_id\":26356174,\"file_group\":\"phillips\",\"user\":\"plant\",\"file_permissions\":\"0o100644\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef187a5a856eba498f2\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/assembly\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"assembly\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"assembly\"],\"TaestivumcvThatcher\":[\"V1\",\"assembly\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"assembly\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"masked,repeats\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:49.559000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.hardmasked.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-10-28T19:57:45.897000\",\"dt_to_purge\":\"2026-11-11T00:00:00\",\"file_size\":654091262,\"file_date\":\"2025-12-27T04:54:44\",\"file_type\":\"fasta\",\"md5sum\":\"c49a6f7b658bbea3a06776b56339cc52\",\"file_id\":26356177,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498e1\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"CDS\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-05T13:36:48.689000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.cds_primaryTranscriptOnly.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-05T01:12:34.731000\",\"dt_to_purge\":\"2026-11-12T01:12:34\",\"file_size\":44161960,\"file_date\":\"2025-12-27T03:44:55\",\"file_type\":\"fasta\",\"md5sum\":\"9ce7ef4bc469c01a0553b42201afce4d\",\"file_id\":26356169,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695d786187a5a856eba67499\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/analysis\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"unclassified\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"analysis\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"analysis\"],\"TaestivumcvThatcher\":[\"V1\",\"analysis\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"analysis\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"project\":[\"phytozome\"],\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"unclassified\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-01-06T13:02:25.449000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.P14.analysis.tsv.gz\",\"file_owner\":\"suz11001\",\"modified_date\":\"2026-11-05T01:12:34.855000\",\"dt_to_purge\":\"2026-11-12T01:12:34\",\"file_size\":27098771,\"file_date\":\"2026-01-05T23:04:49\",\"file_type\":\"tsv\",\"md5sum\":\"e743e08bfa866abcd1c9b8660d4fe6a6\",\"file_id\":26396775,\"file_group\":\"suz11001\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"69a76207b51fdcf286f24896\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":13,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"functional\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"gene,deflines\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"RESTORED\",\"added_date\":\"2026-03-03T14:34:47.900000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.P14.defline.txt.gz\",\"file_owner\":\"suz11001\",\"modified_date\":\"2026-11-05T01:12:42.567000\",\"dt_to_purge\":\"2026-11-12T01:12:42\",\"file_size\":2462316,\"file_date\":\"2026-01-06T01:30:50\",\"file_type\":\"text\",\"md5sum\":\"dbae13229530f9672b98efa846e7b35a\",\"file_id\":26837086,\"file_group\":\"suz11001\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef087a5a856eba498dd\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":10,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"transcript\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"PURGED\",\"added_date\":\"2026-01-05T13:36:48.456000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.transcript.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-08T01:04:25.057000\",\"dt_to_purge\":\"2026-11-08T00:07:21\",\"file_size\":64416737,\"file_date\":\"2025-12-27T03:30:48\",\"file_type\":\"fasta\",\"md5sum\":\"e5351d10914c3e7506471175638b6f19\",\"file_id\":26356167,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef187a5a856eba498ec\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":10,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"protein\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"PURGED\",\"added_date\":\"2026-01-05T13:36:49.143000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.protein.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-06T01:06:14.767000\",\"dt_to_purge\":\"2026-11-06T00:17:44\",\"file_size\":31039073,\"file_date\":\"2025-12-27T03:45:48\",\"file_type\":\"fasta\",\"md5sum\":\"78a6fcf49924daf85c5e28a795409629\",\"file_id\":26356172,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695c2ef187a5a856eba498f0\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/assembly\",\"file_status_id\":10,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"sequence\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"assembly\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"assembly\"],\"TaestivumcvThatcher\":[\"V1\",\"assembly\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"assembly\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"13\",\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"masked,repeats\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"PURGED\",\"added_date\":\"2026-01-05T13:36:49.444000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.softmasked.fa.gz\",\"file_owner\":\"phillips\",\"modified_date\":\"2026-11-06T01:06:15.025000\",\"dt_to_purge\":\"2026-11-06T00:17:44\",\"file_size\":4399662267,\"file_date\":\"2025-12-27T04:25:26\",\"file_type\":\"fasta\",\"md5sum\":\"8aad4c2e279e34e1e3f8399de0cbf4da\",\"file_id\":26356176,\"file_group\":\"genome\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"},{\"_id\":\"695d786187a5a856eba67495\",\"_highlight\":null,\"file_path\":\"/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation\",\"file_status_id\":10,\"metadata\":{\"ncbi_taxon\":{\"ncbi_taxon_class\":\"Magnoliopsida\",\"ncbi_taxon_order\":\"Poales\",\"ncbi_taxon_family\":\"Poaceae\",\"ncbi_taxon_species\":\"Triticum aestivum\",\"ncbi_taxon_genus\":\"Triticum\"},\"subtype\":\"functional,other\",\"ncbi_taxon_id\":4565,\"source\":\"nuclear\",\"collection\":\"all\",\"type\":\"annotation/gene\",\"portal\":{\"display_location\":{\"PhytozomeV14\":[\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"],\"TaestivumcvThatcher\":[\"V1\",\"annotation\"],\"Phytozome\":[\"PhytozomeV14\",\"Taestivumcv_Thatcher\",\"V1\",\"annotation\"]},\"identifier\":[\"Phytozome\",\"PhytozomeV14\",\"TaestivumcvThatcher\"],\"jdp_kingdom\":\"phytozome\"},\"phytozome\":{\"proteome_name\":\"Triticum aestivum cv. Thatcher\",\"annotation_version\":\"V1\",\"phytozome_release_id\":[\"14\",\"current\"],\"proteome_id\":991,\"phytozome_genome_id\":991,\"Gspecies\":\"TaestivumcvThatcher\",\"data_release_policy\":\"restricted\",\"project\":[\"phytozome\"],\"version\":\"V1\",\"assembly_version\":\"V1\"},\"content\":\"GO,KEGG,KOG,IPR,genes,deflines\",\"data_utilization_status\":\"Unrestricted\"},\"_es_public_data\":true,\"file_status\":\"PURGED\",\"added_date\":\"2026-01-06T13:02:25.207000\",\"file_name\":\"Taestivumcv_Thatcher_991_V1.P14.annotation_info.txt.gz\",\"file_owner\":\"suz11001\",\"modified_date\":\"2026-11-06T01:06:16.846000\",\"dt_to_purge\":\"2026-11-06T00:17:45\",\"file_size\":7099382,\"file_date\":\"2026-01-06T01:01:58\",\"file_type\":\"text\",\"md5sum\":\"7fd6f3e115b644baa383f66b2fa4bb03\",\"file_id\":26396773,\"file_group\":\"suz11001\",\"user\":\"plant\",\"file_permissions\":\"0o100664\",\"data_group\":\"Analysis\",\"portal_detail_id\":\"TaestivumcvThatcher_V1\"}],\"fileSize\":9797026575,\"highlight\":{},\"pubs\":[],\"portal_detail_id\":\"TaestivumcvThatcher_V1\",\"data_utilization_status\":\"Unrestricted\",\"visibility\":\"public\",\"project_manager\":null,\"build_time\":0.0014116764068603516}],\"missing_organisms\":[],\"num_missing_files\":0,\"proposals\":[],\"facets\":{\"meta_type\":{\"annotation/gene\":42,\"assembly\":14,\"analysis\":9,\"info\":5,\"annotation/repeat\":4,\"orthology\":1},\"meta_subtype\":{\"sequence\":38,\"functional\":13,\"structural\":12,\"functional,other\":5,\"other\":3,\"policy\":2,\"pairwise\":1,\"unclassified\":1},\"meta_content\":{\"transcript\":12,\"genes\":9,\"InterProScan,E2P2,Pathologic\":7,\"CDS\":6,\"masked\":6,\"protein\":6,\"GO,KEGG,KOG,IPR,genes,deflines\":5,\"other\":5,\"DNA,repeats\":4,\"gene,deflines\":4,\"masked,repeats\":4,\"unmasked\":3,\"unclassified\":2,\"genes,deflines\":1,\"unmashed\":1},\"meta_source\":{\"nuclear\":70,\"other\":5},\"meta_collection\":{\"all\":75},\"meta_file_format\":{},\"file_status\":{\"RESTORED\":66,\"PURGED\":7,\"BACKUP_COMPLETE\":2},\"file_type\":{\"fasta\":38,\"text\":13,\"gff\":12,\"misc_file\":5,\"tsv\":4,\"html\":2,\"tar\":1},\"data_type\":{},\"phytozome_version\":{\"14\":55,\"current\":55,\"13\":48,\"10\":31},\"data_group\":{\"Analysis\":75,\"Sequencing\":0,\"Other\":0},\"data_utilization_status\":{\"Restricted\":0,\"Unrestricted\":75},\"dataset_type\":{\"Draft Assembly\":4},\"ecosystem\":{},\"ecosystem_category\":{},\"ecosystem_subtype\":{},\"ecosystem_type\":{},\"specific_ecosystem\":{},\"ncbi_taxon_order\":{\"Poales\":62,\"Funariales\":13},\"ncbi_taxon_class\":{\"Magnoliopsida\":62,\"Bryopsida\":13},\"ncbi_taxon_family\":{\"Poaceae\":62,\"Funariaceae\":13},\"ncbi_taxon_genus\":{\"Triticum\":62,\"Physcomitrium\":13},\"phytozome_policy\":{\"unrestricted\":58,\"restricted\":17},\"phytozome_project\":{\"phytozome\":48},\"superseded\":{}},\"fields\":[\"added_date\",\"dce\",\"dt_to_purge\",\"file_*\",\"md5sum\",\"metadata.data_utilization_status\",\"metadata.analysis_project.external\",\"metadata.analysis_project.status*\",\"metadata.analysis_project_id\",\"metadata.collection\",\"metadata.content\",\"metadata.content_type\",\"metadata.file_format\",\"metadata.file_superseded_by\",\"metadata.filter_reads_count\",\"metadata.final_deliv_project.default_project_manager_id\",\"metadata.final_deliv_project.product_search_category\",\"metadata.final_deliv_project_id\",\"metadata.gold_data.display_name\",\"metadata.gold_data.ecosystem\",\"metadata.gold_data.ecosystem_category\",\"metadata.gold_data.ecosystem_subtype\",\"metadata.gold_data.ecosystem_type\",\"metadata.gold_data.gold_project_url\",\"metadata.gold_data.gold_stamp_id\",\"metadata.gold_data.latitude\",\"metadata.gold_data.longitude\",\"metadata.gold_data.organism_name\",\"metadata.gold_data.specific_ecosystem\",\"metadata.img\",\"metadata.input_read_count\",\"metadata.jat_label\",\"metadata.library_name\",\"metadata.mycocosm_portal*\",\"metadata.ncbi_taxon.ncbi_taxon_class\",\"metadata.ncbi_taxon.ncbi_taxon_family\",\"metadata.ncbi_taxon.ncbi_taxon_genus\",\"metadata.ncbi_taxon.ncbi_taxon_order\",\"metadata.ncbi_taxon.ncbi_taxon_species\",\"metadata.ncbi_taxon_id\",\"metadata.n_reads\",\"metadata.num_final_reads\",\"metadata.num_input_reads\",\"metadata.phycocosm_portal*\",\"metadata.physical_run.is_externally_seq\",\"metadata.phytozome\",\"metadata.pi_name\",\"metadata.pmo_project.name\",\"metadata.pmo_project.pi_name\",\"metadata.pmo_project.scientific_program\",\"metadata.pmo_project_id\",\"metadata.portal\",\"metadata.proposal_id\",\"metadata.proposal.award_doi\",\"metadata.proposal.date_approved\",\"metadata.proposal.doi\",\"metadata.proposal.id\",\"metadata.proposal.lay_description\",\"metadata.proposal.pi\",\"metadata.proposal.type\",\"metadata.read_stats.file_num_reads\",\"metadata.read_count\",\"metadata.read_input_n\",\"metadata.readcount\",\"metadata.readcount_input\",\"metadata.seq_unit_name\",\"metadata.sequencing_project.scientific_program_name\",\"metadata.sequencing_project_id\",\"metadata.source\",\"metadata.sow_segment.latitude_of_sample_collection\",\"metadata.sow_segment.longitude_of_sample_collection\",\"metadata.sow_segment.sequencing_project_name\",\"metadata.subsampled_read_count\",\"metadata.subtype\",\"metadata.superseded_by\",\"metadata.template_name\",\"metadata.type\",\"modified_date\",\"user\",\"_es_public_data\"],\"timeout\":180}",
+  "payload": {
+    "timings": {
+      "total": "0.006",
+      "file_fetch": "0.001",
+      "organisms": "0.000",
+      "facets": "0.000",
+      "count_file_total": "0.000"
+    },
+    "hits_total": 787,
+    "file_total": 75,
+    "unique_file_total": 75,
+    "total": 3,
+    "prioritized_file_total": 75,
+    "prioritized_total": 3,
+    "num_tape_files": 5,
+    "score_threshold": 8.0,
+    "start": 1,
+    "end": 1,
+    "next_page": 2,
+    "max_page_size": 50,
+    "cursor_id": "e6273b3ca4932b99363912fbc2fb7488a8b0c47b39eb59ee9de1d370a3056159:1",
+    "organisms": [
+      {
+        "agg": "Phytozome",
+        "agg_id": 991,
+        "kingdom": "phytozome",
+        "label": "Genome",
+        "top_hit": {
+          "_id": "695c2ef187a5a856eba498f2",
+          "_highlight": null,
+          "metadata": {
+            "ncbi_taxon": {
+              "ncbi_taxon_species": "Triticum aestivum"
+            },
+            "phytozome": {
+              "proteome_name": "Triticum aestivum cv. Thatcher",
+              "annotation_version": "V1",
+              "phytozome_genome_id": 991,
+              "version": "V1"
+            }
+          },
+          "added_date": "2026-01-05T13:36:49.559000",
+          "file_name": "Taestivumcv_Thatcher_991_V1.hardmasked.fa.gz",
+          "user": "plant"
+        },
+        "pi": null,
+        "proposal_acceptance_date": null,
+        "work_completion_date": null,
+        "status": null,
+        "id": "Phytozome-991",
+        "grouped_by": "metadata.phytozome.phytozome_genome_id",
+        "score": {
+          "count": 17,
+          "min": 288.68487548828125,
+          "max": 297.2576904296875,
+          "avg": 293.7907140395221,
+          "sum": 4994.442138671875
+        },
+        "grouped_count": 17,
+        "name": "Triticum aestivum cv. Thatcher V1",
+        "title": "Triticum aestivum",
+        "file_total": 17,
+        "files": [
+          {
+            "_id": "695c2ef187a5a856eba498ee",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "structural",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/repeat",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "DNA,repeats",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:49.256000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.repeatmasked_assembly.gff3.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-10-28T19:58:02.142000",
+            "dt_to_purge": "2026-11-11T00:00:00",
+            "file_size": 39818303,
+            "file_date": "2025-12-27T04:59:06",
+            "file_type": "gff",
+            "md5sum": "2a86d74333c8cd25b099f2be3cfda4b4",
+            "file_id": 26356175,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498df",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "assembly",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "unmasked",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:48.577000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-05T01:12:34.724000",
+            "dt_to_purge": "2026-11-12T01:12:34",
+            "file_size": 4270908381,
+            "file_date": "2025-12-27T03:56:14",
+            "file_type": "fasta",
+            "md5sum": "fe80e75452131e73095034aecd23e5d6",
+            "file_id": 26356168,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "69af1da1b51fdcf286f4b1c4",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "other",
+              "ncbi_taxon_id": "4565",
+              "source": "other",
+              "collection": "all",
+              "type": "info",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "proteome_id": 991,
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "other",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-03-09T12:21:05.192000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.readme.txt",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-05T01:12:42.582000",
+            "dt_to_purge": "2026-11-12T01:12:42",
+            "file_size": 5722,
+            "file_date": "2026-03-09T12:21:05",
+            "file_type": "text",
+            "md5sum": "b35066c3f317e0c4562c1bb74270ce50",
+            "file_id": 26914120,
+            "file_group": "phillips",
+            "user": "plant",
+            "file_permissions": "0o100644",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498e3",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "protein",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:48.805000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.protein_primaryTranscriptOnly.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-07T01:06:31.495000",
+            "dt_to_purge": "2026-11-14T01:06:31",
+            "file_size": 28795001,
+            "file_date": "2025-12-27T03:46:25",
+            "file_type": "fasta",
+            "md5sum": "e7a0bbff7d61d9cb439059e9e6bbfd60",
+            "file_id": 26356171,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695d786187a5a856eba67497",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/analysis",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "functional",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "analysis",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "analysis"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "analysis"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "analysis"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "project": [
+                  "phytozome"
+                ],
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "unclassified",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-06T13:02:25.330000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.P14.analysis.xml.gz",
+            "file_owner": "suz11001",
+            "modified_date": "2026-10-28T21:28:02.899000",
+            "dt_to_purge": "2026-11-11T00:00:00",
+            "file_size": 80694073,
+            "file_date": "2026-01-05T23:03:53",
+            "file_type": "misc_file",
+            "md5sum": "541b188a65ffd1590fffa136faf97288",
+            "file_id": 26396772,
+            "file_group": "suz11001",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498db",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "structural",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "genes",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:48.341000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.gene_exon.gff3.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-05T01:12:34.714000",
+            "dt_to_purge": "2026-11-12T01:12:34",
+            "file_size": 24241053,
+            "file_date": "2025-12-27T03:27:18",
+            "file_type": "gff",
+            "md5sum": "026ca3c1832b3a50e814ad2d49ff77b0",
+            "file_id": 26356166,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100644",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef187a5a856eba498ea",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "transcript",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:49.027000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.transcript_primaryTranscriptOnly.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-05T01:12:34.757000",
+            "dt_to_purge": "2026-11-12T01:12:34",
+            "file_size": 56656508,
+            "file_date": "2025-12-27T03:35:22",
+            "file_type": "fasta",
+            "md5sum": "b3c1ea9b888157ddedcb7c29a79c8794",
+            "file_id": 26356173,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498d9",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 10,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "CDS",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "PURGED",
+            "added_date": "2026-01-05T13:36:48.212000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.cds.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-06T01:06:14.763000",
+            "dt_to_purge": "2026-11-06T00:17:44",
+            "file_size": 48918958,
+            "file_date": "2025-12-27T03:40:23",
+            "file_type": "fasta",
+            "md5sum": "e2935b66f50695f5bfbb6fd8e4186c29",
+            "file_id": 26356165,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498e8",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 8,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "structural",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "genes",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "BACKUP_COMPLETE",
+            "added_date": "2026-11-07T16:03:59.915000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.gene.gff3.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-07T21:24:20.013000",
+            "dt_to_purge": "2027-04-06T16:03:59.915000",
+            "file_size": 16956808,
+            "file_date": "2026-11-07T16:03:57",
+            "file_type": "gff",
+            "md5sum": "dbebb1cf1ecb3229ef7dee0e82240368",
+            "file_id": 26356174,
+            "file_group": "phillips",
+            "user": "plant",
+            "file_permissions": "0o100644",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef187a5a856eba498f2",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/assembly",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "assembly",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "assembly"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "assembly"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "assembly"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "masked,repeats",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:49.559000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.hardmasked.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-10-28T19:57:45.897000",
+            "dt_to_purge": "2026-11-11T00:00:00",
+            "file_size": 654091262,
+            "file_date": "2025-12-27T04:54:44",
+            "file_type": "fasta",
+            "md5sum": "c49a6f7b658bbea3a06776b56339cc52",
+            "file_id": 26356177,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498e1",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "CDS",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-05T13:36:48.689000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.cds_primaryTranscriptOnly.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-05T01:12:34.731000",
+            "dt_to_purge": "2026-11-12T01:12:34",
+            "file_size": 44161960,
+            "file_date": "2025-12-27T03:44:55",
+            "file_type": "fasta",
+            "md5sum": "9ce7ef4bc469c01a0553b42201afce4d",
+            "file_id": 26356169,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695d786187a5a856eba67499",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/analysis",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "unclassified",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "analysis",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "analysis"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "analysis"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "analysis"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "project": [
+                  "phytozome"
+                ],
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "unclassified",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-01-06T13:02:25.449000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.P14.analysis.tsv.gz",
+            "file_owner": "suz11001",
+            "modified_date": "2026-11-05T01:12:34.855000",
+            "dt_to_purge": "2026-11-12T01:12:34",
+            "file_size": 27098771,
+            "file_date": "2026-01-05T23:04:49",
+            "file_type": "tsv",
+            "md5sum": "e743e08bfa866abcd1c9b8660d4fe6a6",
+            "file_id": 26396775,
+            "file_group": "suz11001",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "69a76207b51fdcf286f24896",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 13,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "functional",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "gene,deflines",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "RESTORED",
+            "added_date": "2026-03-03T14:34:47.900000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.P14.defline.txt.gz",
+            "file_owner": "suz11001",
+            "modified_date": "2026-11-05T01:12:42.567000",
+            "dt_to_purge": "2026-11-12T01:12:42",
+            "file_size": 2462316,
+            "file_date": "2026-01-06T01:30:50",
+            "file_type": "text",
+            "md5sum": "dbae13229530f9672b98efa846e7b35a",
+            "file_id": 26837086,
+            "file_group": "suz11001",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef087a5a856eba498dd",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 10,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "transcript",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "PURGED",
+            "added_date": "2026-01-05T13:36:48.456000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.transcript.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-08T01:04:25.057000",
+            "dt_to_purge": "2026-11-08T00:07:21",
+            "file_size": 64416737,
+            "file_date": "2025-12-27T03:30:48",
+            "file_type": "fasta",
+            "md5sum": "e5351d10914c3e7506471175638b6f19",
+            "file_id": 26356167,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef187a5a856eba498ec",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 10,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "protein",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "PURGED",
+            "added_date": "2026-01-05T13:36:49.143000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.protein.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-06T01:06:14.767000",
+            "dt_to_purge": "2026-11-06T00:17:44",
+            "file_size": 31039073,
+            "file_date": "2025-12-27T03:45:48",
+            "file_type": "fasta",
+            "md5sum": "78a6fcf49924daf85c5e28a795409629",
+            "file_id": 26356172,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695c2ef187a5a856eba498f0",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/assembly",
+            "file_status_id": 10,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "sequence",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "assembly",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "assembly"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "assembly"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "assembly"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "13",
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "masked,repeats",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "PURGED",
+            "added_date": "2026-01-05T13:36:49.444000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.softmasked.fa.gz",
+            "file_owner": "phillips",
+            "modified_date": "2026-11-06T01:06:15.025000",
+            "dt_to_purge": "2026-11-06T00:17:44",
+            "file_size": 4399662267,
+            "file_date": "2025-12-27T04:25:26",
+            "file_type": "fasta",
+            "md5sum": "8aad4c2e279e34e1e3f8399de0cbf4da",
+            "file_id": 26356176,
+            "file_group": "genome",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          },
+          {
+            "_id": "695d786187a5a856eba67495",
+            "_highlight": null,
+            "file_path": "/global/dna/dm_archive/plant/phytozome/TaestivumcvThatcher/V1/annotation",
+            "file_status_id": 10,
+            "metadata": {
+              "ncbi_taxon": {
+                "ncbi_taxon_class": "Magnoliopsida",
+                "ncbi_taxon_order": "Poales",
+                "ncbi_taxon_family": "Poaceae",
+                "ncbi_taxon_species": "Triticum aestivum",
+                "ncbi_taxon_genus": "Triticum"
+              },
+              "subtype": "functional,other",
+              "ncbi_taxon_id": 4565,
+              "source": "nuclear",
+              "collection": "all",
+              "type": "annotation/gene",
+              "portal": {
+                "display_location": {
+                  "PhytozomeV14": [
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ],
+                  "TaestivumcvThatcher": [
+                    "V1",
+                    "annotation"
+                  ],
+                  "Phytozome": [
+                    "PhytozomeV14",
+                    "Taestivumcv_Thatcher",
+                    "V1",
+                    "annotation"
+                  ]
+                },
+                "identifier": [
+                  "Phytozome",
+                  "PhytozomeV14",
+                  "TaestivumcvThatcher"
+                ],
+                "jdp_kingdom": "phytozome"
+              },
+              "phytozome": {
+                "proteome_name": "Triticum aestivum cv. Thatcher",
+                "annotation_version": "V1",
+                "phytozome_release_id": [
+                  "14",
+                  "current"
+                ],
+                "proteome_id": 991,
+                "phytozome_genome_id": 991,
+                "Gspecies": "TaestivumcvThatcher",
+                "data_release_policy": "restricted",
+                "project": [
+                  "phytozome"
+                ],
+                "version": "V1",
+                "assembly_version": "V1"
+              },
+              "content": "GO,KEGG,KOG,IPR,genes,deflines",
+              "data_utilization_status": "Unrestricted"
+            },
+            "_es_public_data": true,
+            "file_status": "PURGED",
+            "added_date": "2026-01-06T13:02:25.207000",
+            "file_name": "Taestivumcv_Thatcher_991_V1.P14.annotation_info.txt.gz",
+            "file_owner": "suz11001",
+            "modified_date": "2026-11-06T01:06:16.846000",
+            "dt_to_purge": "2026-11-06T00:17:45",
+            "file_size": 7099382,
+            "file_date": "2026-01-06T01:01:58",
+            "file_type": "text",
+            "md5sum": "7fd6f3e115b644baa383f66b2fa4bb03",
+            "file_id": 26396773,
+            "file_group": "suz11001",
+            "user": "plant",
+            "file_permissions": "0o100664",
+            "data_group": "Analysis",
+            "portal_detail_id": "TaestivumcvThatcher_V1"
+          }
+        ],
+        "fileSize": 9797026575,
+        "highlight": {},
+        "pubs": [],
+        "portal_detail_id": "TaestivumcvThatcher_V1",
+        "data_utilization_status": "Unrestricted",
+        "visibility": "public",
+        "project_manager": null,
+        "build_time": 0.0014116764068603516
+      }
+    ],
+    "missing_organisms": [],
+    "num_missing_files": 0,
+    "proposals": [],
+    "facets": {
+      "meta_type": {
+        "annotation/gene": 42,
+        "assembly": 14,
+        "analysis": 9,
+        "info": 5,
+        "annotation/repeat": 4,
+        "orthology": 1
+      },
+      "meta_subtype": {
+        "sequence": 38,
+        "functional": 13,
+        "structural": 12,
+        "functional,other": 5,
+        "other": 3,
+        "policy": 2,
+        "pairwise": 1,
+        "unclassified": 1
+      },
+      "meta_content": {
+        "transcript": 12,
+        "genes": 9,
+        "InterProScan,E2P2,Pathologic": 7,
+        "CDS": 6,
+        "masked": 6,
+        "protein": 6,
+        "GO,KEGG,KOG,IPR,genes,deflines": 5,
+        "other": 5,
+        "DNA,repeats": 4,
+        "gene,deflines": 4,
+        "masked,repeats": 4,
+        "unmasked": 3,
+        "unclassified": 2,
+        "genes,deflines": 1,
+        "unmashed": 1
+      },
+      "meta_source": {
+        "nuclear": 70,
+        "other": 5
+      },
+      "meta_collection": {
+        "all": 75
+      },
+      "meta_file_format": {},
+      "file_status": {
+        "RESTORED": 66,
+        "PURGED": 7,
+        "BACKUP_COMPLETE": 2
+      },
+      "file_type": {
+        "fasta": 38,
+        "text": 13,
+        "gff": 12,
+        "misc_file": 5,
+        "tsv": 4,
+        "html": 2,
+        "tar": 1
+      },
+      "data_type": {},
+      "phytozome_version": {
+        "14": 55,
+        "current": 55,
+        "13": 48,
+        "10": 31
+      },
+      "data_group": {
+        "Analysis": 75,
+        "Sequencing": 0,
+        "Other": 0
+      },
+      "data_utilization_status": {
+        "Restricted": 0,
+        "Unrestricted": 75
+      },
+      "dataset_type": {
+        "Draft Assembly": 4
+      },
+      "ecosystem": {},
+      "ecosystem_category": {},
+      "ecosystem_subtype": {},
+      "ecosystem_type": {},
+      "specific_ecosystem": {},
+      "ncbi_taxon_order": {
+        "Poales": 62,
+        "Funariales": 13
+      },
+      "ncbi_taxon_class": {
+        "Magnoliopsida": 62,
+        "Bryopsida": 13
+      },
+      "ncbi_taxon_family": {
+        "Poaceae": 62,
+        "Funariaceae": 13
+      },
+      "ncbi_taxon_genus": {
+        "Triticum": 62,
+        "Physcomitrium": 13
+      },
+      "phytozome_policy": {
+        "unrestricted": 58,
+        "restricted": 17
+      },
+      "phytozome_project": {
+        "phytozome": 48
+      },
+      "superseded": {}
+    },
+    "fields": [
+      "added_date",
+      "dce",
+      "dt_to_purge",
+      "file_*",
+      "md5sum",
+      "metadata.data_utilization_status",
+      "metadata.analysis_project.external",
+      "metadata.analysis_project.status*",
+      "metadata.analysis_project_id",
+      "metadata.collection",
+      "metadata.content",
+      "metadata.content_type",
+      "metadata.file_format",
+      "metadata.file_superseded_by",
+      "metadata.filter_reads_count",
+      "metadata.final_deliv_project.default_project_manager_id",
+      "metadata.final_deliv_project.product_search_category",
+      "metadata.final_deliv_project_id",
+      "metadata.gold_data.display_name",
+      "metadata.gold_data.ecosystem",
+      "metadata.gold_data.ecosystem_category",
+      "metadata.gold_data.ecosystem_subtype",
+      "metadata.gold_data.ecosystem_type",
+      "metadata.gold_data.gold_project_url",
+      "metadata.gold_data.gold_stamp_id",
+      "metadata.gold_data.latitude",
+      "metadata.gold_data.longitude",
+      "metadata.gold_data.organism_name",
+      "metadata.gold_data.specific_ecosystem",
+      "metadata.img",
+      "metadata.input_read_count",
+      "metadata.jat_label",
+      "metadata.library_name",
+      "metadata.mycocosm_portal*",
+      "metadata.ncbi_taxon.ncbi_taxon_class",
+      "metadata.ncbi_taxon.ncbi_taxon_family",
+      "metadata.ncbi_taxon.ncbi_taxon_genus",
+      "metadata.ncbi_taxon.ncbi_taxon_order",
+      "metadata.ncbi_taxon.ncbi_taxon_species",
+      "metadata.ncbi_taxon_id",
+      "metadata.n_reads",
+      "metadata.num_final_reads",
+      "metadata.num_input_reads",
+      "metadata.phycocosm_portal*",
+      "metadata.physical_run.is_externally_seq",
+      "metadata.phytozome",
+      "metadata.pi_name",
+      "metadata.pmo_project.name",
+      "metadata.pmo_project.pi_name",
+      "metadata.pmo_project.scientific_program",
+      "metadata.pmo_project_id",
+      "metadata.portal",
+      "metadata.proposal_id",
+      "metadata.proposal.award_doi",
+      "metadata.proposal.date_approved",
+      "metadata.proposal.doi",
+      "metadata.proposal.id",
+      "metadata.proposal.lay_description",
+      "metadata.proposal.pi",
+      "metadata.proposal.type",
+      "metadata.read_stats.file_num_reads",
+      "metadata.read_count",
+      "metadata.read_input_n",
+      "metadata.readcount",
+      "metadata.readcount_input",
+      "metadata.seq_unit_name",
+      "metadata.sequencing_project.scientific_program_name",
+      "metadata.sequencing_project_id",
+      "metadata.source",
+      "metadata.sow_segment.latitude_of_sample_collection",
+      "metadata.sow_segment.longitude_of_sample_collection",
+      "metadata.sow_segment.sequencing_project_name",
+      "metadata.subsampled_read_count",
+      "metadata.subtype",
+      "metadata.superseded_by",
+      "metadata.template_name",
+      "metadata.type",
+      "modified_date",
+      "user",
+      "_es_public_data"
+    ],
+    "timeout": 180
+  }
+}

@@ -43,7 +43,7 @@ WARNS=0
 say() { [ "$QUIET" -eq 1 ] && return 0; printf '%s\n' "$*"; }
 ok()   { say "  ✓ $*"; }
 bad()  { FAILS=$((FAILS + 1)); printf '  ✗ %s\n' "$*"; }
-# warn：已知且已获知情的待办（如 ufw 等本涛授权）。不算通过，也不算失败——
+# warn：已知且已获知情的待办（如 ufw 等作者授权）。不算通过，也不算失败——
 # 但必须带"待授权"标签，避免哪天变了却没人注意。
 warn() { WARNS=$((WARNS + 1)); printf '  ⚠ %s\n' "$*"; }
 

@@ -1,0 +1,147 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0000155,GO:0009881,GO:0031516,GO:0042803",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 2414,
+  "sourceSha256": "5C8D96FA49063F4B7664BFD55673F5D728D72A1FE02AF7D4FFF360FD0FA20074",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:45:43.637Z",
+  "rawBodyCollectedAt": "2026-11-23T07:45:43.637Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，2414 B，耗时 1075 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":4,\"results\":[{\"id\":\"GO:0042803\",\"isObsolete\":false,\"name\":\"protein homodimerization activity\",\"definition\":{\"text\":\"Binding to an identical protein to form a homodimer.\"},\"synonyms\":[{\"name\":\"dimerization activity\",\"type\":\"broad\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0031516\",\"isObsolete\":false,\"name\":\"far-red light photoreceptor activity\",\"definition\":{\"text\":\"The function of absorbing and responding to electromagnetic radiation with a wavelength of approximately 730nm. The response may involve a change in conformation.\"},\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0000155\",\"isObsolete\":false,\"name\":\"phosphorelay sensor kinase activity\",\"definition\":{\"text\":\"Catalysis of the phosphorylation of a histidine residue in response to detection of an extracellular signal such as a chemical ligand or change in environment, to initiate a change in cell state or activity. The two-component sensor is a histidine kinase that autophosphorylates a histidine residue in its active site. The phosphate is then transferred to an aspartate residue in a downstream response regulator, to trigger a response.\",\"xrefs\":[{\"dbCode\":\"PMID\",\"dbId\":\"10966457\"},{\"dbCode\":\"PMID\",\"dbId\":\"20223701\"},{\"dbCode\":\"PMID\",\"dbId\":\"31386843\"},{\"dbCode\":\"PMID\",\"dbId\":\"9191038\"}]},\"synonyms\":[{\"name\":\"two-component sensor activity\",\"type\":\"narrow\"},{\"name\":\"two-component sensor molecule\",\"type\":\"narrow\"},{\"name\":\"two-component system sensor activity\",\"type\":\"narrow\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0009881\",\"isObsolete\":false,\"name\":\"photoreceptor activity\",\"definition\":{\"text\":\"The function of absorbing and responding to incidental electromagnetic radiation, particularly visible light. The response may involve a change in conformation.\"},\"synonyms\":[{\"name\":\"blue-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"green-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"long-wave-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"opsin\",\"type\":\"narrow\"},{\"name\":\"red-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"short-wave-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"UV-sensitive opsin\",\"type\":\"narrow\"},{\"name\":\"violet-sensitive opsin\",\"type\":\"narrow\"}],\"children\":[{\"id\":\"GO:0008020\",\"relation\":\"is_a\"},{\"id\":\"GO:0009882\",\"relation\":\"is_a\"},{\"id\":\"GO:0009883\",\"relation\":\"is_a\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 4,
+  "results": [
+   {
+    "id": "GO:0042803",
+    "isObsolete": false,
+    "name": "protein homodimerization activity",
+    "definition": {
+     "text": "Binding to an identical protein to form a homodimer."
+    },
+    "synonyms": [
+     {
+      "name": "dimerization activity",
+      "type": "broad"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0031516",
+    "isObsolete": false,
+    "name": "far-red light photoreceptor activity",
+    "definition": {
+     "text": "The function of absorbing and responding to electromagnetic radiation with a wavelength of approximately 730nm. The response may involve a change in conformation."
+    },
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0000155",
+    "isObsolete": false,
+    "name": "phosphorelay sensor kinase activity",
+    "definition": {
+     "text": "Catalysis of the phosphorylation of a histidine residue in response to detection of an extracellular signal such as a chemical ligand or change in environment, to initiate a change in cell state or activity. The two-component sensor is a histidine kinase that autophosphorylates a histidine residue in its active site. The phosphate is then transferred to an aspartate residue in a downstream response regulator, to trigger a response.",
+     "xrefs": [
+      {
+       "dbCode": "PMID",
+       "dbId": "10966457"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "20223701"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "31386843"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "9191038"
+      }
+     ]
+    },
+    "synonyms": [
+     {
+      "name": "two-component sensor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "two-component sensor molecule",
+      "type": "narrow"
+     },
+     {
+      "name": "two-component system sensor activity",
+      "type": "narrow"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0009881",
+    "isObsolete": false,
+    "name": "photoreceptor activity",
+    "definition": {
+     "text": "The function of absorbing and responding to incidental electromagnetic radiation, particularly visible light. The response may involve a change in conformation."
+    },
+    "synonyms": [
+     {
+      "name": "blue-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "green-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "long-wave-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "red-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "short-wave-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "UV-sensitive opsin",
+      "type": "narrow"
+     },
+     {
+      "name": "violet-sensitive opsin",
+      "type": "narrow"
+     }
+    ],
+    "children": [
+     {
+      "id": "GO:0008020",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0009882",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0009883",
+      "relation": "is_a"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   }
+  ],
+  "pageInfo": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/matrix/?tax_group=plants&version=latest&name=NO_SUCH_TF_XYZ",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 52,
+  "simulated": false,
+  "note": "不存在的 TF 名：200 + count=0 + results=[]（AMBIGUOUS_NO_DATA 形态，不是「不存在」的证明）。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "0595424161EA863805D9B92C0E52D7AA1E3C46EC58CD8F0D6933759006A5FB74",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "rawBody": "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}"
+}

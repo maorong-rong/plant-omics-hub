@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/gxa/json/experiments/E-MTAB-9999999",
+  "status": 400,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 72,
+  "sourceSha256": "32E57D5A483A35EE2647E0E12DAD3E2CA566EF607DB8989DC0B0C516B8F4CF85",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-22T08:24:00Z",
+  "rawBodyCollectedAt": "2026-11-22T08:24:00Z",
+  "payloadRelation": "verbatim",
+  "note": "不存在的 accession 返回 400 + 固定 error 句；用于核验有文档的 not-found 哨兵。原体 72 B。"
+ },
+ "rawBody": "{\"error\":\"Experiment with accession E-MTAB-9999999 could not be found\"}\n",
+ "payload": {
+  "error": "Experiment with accession E-MTAB-9999999 could not be found"
+ }
+}

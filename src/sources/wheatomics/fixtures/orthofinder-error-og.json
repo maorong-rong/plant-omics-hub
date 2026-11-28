@@ -1,0 +1,17 @@
+{
+  "capture": {
+    "request": "GET https://wheatomics.sdau.edu.cn/api/orthofinder/search?action=members&og=OG9999999&sub=A",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "4D6D7EB2292AA4E433E7B6B3D41F51AB6C7BC9713BEE2AB64085F957B268BDB3",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-16T11:33:00Z",
+    "rawBodyCollectedAt": "2026-11-16T11:33:00Z",
+    "payloadRelation": "verbatim",
+    "note": "不存在的 OG 查 members：HTTP 200 + {\"error\":\"Orthogroup not found\"}；32 B，115 ms（2026-11-16 实测）"
+  },
+  "payload": {
+    "error": "Orthogroup not found"
+  },
+  "rawBody": "{\"error\":\"Orthogroup not found\"}"
+}

@@ -1,0 +1,19 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/gene-id/convert body={\"source\":\"iwgsc_refseq_v1\",\"target\":\"IWGSC_v2\",\"gene_ids\":[\"TraesCS1A02G001400\"]}",
+    "status": 422,
+    "contentType": "application/json",
+    "sourceSha256": "1BB058F465CEA1A309DE156DC54C17DEE258C9AB194310FE6C100953627CAF7F",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "error": {
+      "code": "invalid_genome",
+      "message": "Unknown source or target genome."
+    }
+  },
+  "rawBody": "{\"error\":{\"code\":\"invalid_genome\",\"message\":\"Unknown source or target genome.\"}}\n"
+}

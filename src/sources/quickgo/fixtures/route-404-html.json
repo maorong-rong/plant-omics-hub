@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/annotation/nope",
+  "status": 404,
+  "contentType": "text/html;charset=UTF-8",
+  "sourceBytes": 275,
+  "sourceSha256": "314A1B7CD3DDD5B86071116EA65E98D258FC371E9A1B036F59A0CF057FF82EDC",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:31.738Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:31.738Z",
+  "payloadRelation": "non-json-raw-body",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 404，275 B，耗时 244 ms；非 JSON：payload=rawBody 原文。"
+ },
+ "rawBody": "<html><body><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p><div id='created'>Mon Nov 23 07:39:31 GMT 2026</div><div>There was an unexpected error (type=Not Found, status=404).</div></body></html>",
+ "payload": "<html><body><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p><div id='created'>Mon Nov 23 07:39:31 GMT 2026</div><div>There was an unexpected error (type=Not Found, status=404).</div></body></html>"
+}

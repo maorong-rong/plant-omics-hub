@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/search/query?query=zzzznotexist&species=Oryza%20sativa",
+  "status": 404,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 163,
+  "sourceSha256": "16FD6DF62148DBE9279644F814D31BE20B5E540722967F1E5EB1B3E657E13EDE",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:28.982724+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:28.982724+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 404，163 B，耗时 1160 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "\"{\\\"code\\\":404,\\\"reason\\\":\\\"NOT_FOUND\\\",\\\"url\\\":\\\"http://localhost:8080/ContentService/search/query\\\",\\\"messages\\\":[\\\"No entries found for query: zzzznotexist\\\"]}\"",
+ "payload": "{\"code\":404,\"reason\":\"NOT_FOUND\",\"url\":\"http://localhost:8080/ContentService/search/query\",\"messages\":[\"No entries found for query: zzzznotexist\"]}"
+}

@@ -1,0 +1,224 @@
+{
+  "capture": {
+    "request": "GET https://wheat.cau.edu.cn/WheatPanRef/api/v1/gene-id/meta",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "1728F262E9C5BD5F12FCF706AD92DA76A7A4D334138708BF29D75AFDA2D52F6F",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "built_at": "2026-10-26T14:28:13.161671+00:00",
+    "genomes": [
+      {
+        "example": "TraesCSNP1A01G0000001",
+        "id": "WheatPanRef_ID",
+        "label": "WheatPanRef v1.3"
+      },
+      {
+        "example": "TraesCS1A02G001400",
+        "id": "IWGSC_v1",
+        "label": "IWGSC_v1"
+      },
+      {
+        "example": "TraesCS1A03G0002200",
+        "id": "IWGSC_v2",
+        "label": "IWGSC_v2"
+      },
+      {
+        "example": "TraesCSC1A01G000100",
+        "id": "CS_CAU",
+        "label": "CS_CAU"
+      },
+      {
+        "example": "CSIAAS1AG0000200HC",
+        "id": "CS_IAAS",
+        "label": "CS_IAAS"
+      },
+      {
+        "example": "CM421A000300",
+        "id": "CM42",
+        "label": "CM42"
+      },
+      {
+        "example": "ZM161A000100",
+        "id": "ZM16",
+        "label": "ZM16"
+      },
+      {
+        "example": "MZM1A000100",
+        "id": "MZM",
+        "label": "MZM"
+      },
+      {
+        "example": "XN6028Ctg21000100",
+        "id": "XN6028",
+        "label": "XN6028"
+      },
+      {
+        "example": "NC4Ctg58000100",
+        "id": "NC4",
+        "label": "NC4"
+      },
+      {
+        "example": "KF111A000100",
+        "id": "KF11",
+        "label": "KF11"
+      },
+      {
+        "example": "HD61721A005000",
+        "id": "HD6172",
+        "label": "HD6172"
+      },
+      {
+        "example": "S41851A000100",
+        "id": "S4185",
+        "label": "S4185"
+      },
+      {
+        "example": "TraesKAR7A01G0361470",
+        "id": "Kariega",
+        "label": "Kariega"
+      },
+      {
+        "example": "ZM366Ctg31000100",
+        "id": "ZM366",
+        "label": "ZM366"
+      },
+      {
+        "example": "JM221A000300",
+        "id": "JM22",
+        "label": "JM22"
+      },
+      {
+        "example": "ZM221A000200",
+        "id": "ZM22",
+        "label": "ZM22"
+      },
+      {
+        "example": "Abo1A000300",
+        "id": "Abo",
+        "label": "Abo"
+      },
+      {
+        "example": "YM158Ctg18015600",
+        "id": "YM158",
+        "label": "YM158"
+      },
+      {
+        "example": "XY61A000300",
+        "id": "XY6",
+        "label": "XY6"
+      },
+      {
+        "example": "AMN1A000100",
+        "id": "AMN",
+        "label": "AMN"
+      },
+      {
+        "example": "JM471A001600",
+        "id": "JM47",
+        "label": "JM47"
+      },
+      {
+        "example": "TraesFLD1A01G000100",
+        "id": "Fielder",
+        "label": "Fielder"
+      },
+      {
+        "example": "BJ8Ctg173000100",
+        "id": "BJ8",
+        "label": "BJ8"
+      },
+      {
+        "example": "TraesKN1A01HG00020",
+        "id": "KN9204",
+        "label": "KN9204"
+      },
+      {
+        "example": "evm.TU.contig523.263",
+        "id": "AK58",
+        "label": "AK58"
+      },
+      {
+        "example": "TraesTSP1A01G000100",
+        "id": "spelt",
+        "label": "spelt"
+      },
+      {
+        "example": "TraesARI1A01G004600",
+        "id": "ArinaLrFor",
+        "label": "ArinaLrFor"
+      },
+      {
+        "example": "TraesSYM1A01G000200",
+        "id": "SY_Mattis",
+        "label": "SY_Mattis"
+      },
+      {
+        "example": "TraesLAC1A01G000100",
+        "id": "Lancer",
+        "label": "Lancer"
+      },
+      {
+        "example": "TraesNOR1A01G003900",
+        "id": "Norin61",
+        "label": "Norin61"
+      },
+      {
+        "example": "TraesJUL1A01G036700",
+        "id": "Julius",
+        "label": "Julius"
+      },
+      {
+        "example": "TraesLDM1A01G000200",
+        "id": "CDC_Landmark",
+        "label": "CDC_Landmark"
+      },
+      {
+        "example": "TraesJAG1A01G000200",
+        "id": "Jagger",
+        "label": "Jagger"
+      },
+      {
+        "example": "TraesMAC1A01G002700",
+        "id": "Mace",
+        "label": "Mace"
+      },
+      {
+        "example": "TraesSTA1A01G009000",
+        "id": "CDC_Stanley",
+        "label": "CDC_Stanley"
+      },
+      {
+        "example": "TraesZN1A01G000100",
+        "id": "Zang1817",
+        "label": "Zang1817"
+      },
+      {
+        "example": "Tae_YM33_1AG000020",
+        "id": "YM33",
+        "label": "YM33"
+      },
+      {
+        "example": "TraesJIN501A01HG000080",
+        "id": "JM50",
+        "label": "JM50"
+      }
+    ],
+    "limits": {
+      "max_gene_ids": 200,
+      "max_id_length": 200
+    },
+    "membership_count": 5045262,
+    "multi_id_cells": 22195,
+    "row_count": 456615,
+    "schema_version": 1,
+    "source_bytes": 17911403,
+    "source_file": "WheatPanRef_all38_ID_correspondence.tsv.gz",
+    "source_sha256": "79832757bb80b3072d9d1392871316fe23e5d38b8cf3680d99269e01e7fc059d"
+  },
+  "rawBody": "{\"built_at\":\"2026-10-26T14:28:13.161671+00:00\",\"genomes\":[{\"example\":\"TraesCSNP1A01G0000001\",\"id\":\"WheatPanRef_ID\",\"label\":\"WheatPanRef v1.3\"},{\"example\":\"TraesCS1A02G001400\",\"id\":\"IWGSC_v1\",\"label\":\"IWGSC_v1\"},{\"example\":\"TraesCS1A03G0002200\",\"id\":\"IWGSC_v2\",\"label\":\"IWGSC_v2\"},{\"example\":\"TraesCSC1A01G000100\",\"id\":\"CS_CAU\",\"label\":\"CS_CAU\"},{\"example\":\"CSIAAS1AG0000200HC\",\"id\":\"CS_IAAS\",\"label\":\"CS_IAAS\"},{\"example\":\"CM421A000300\",\"id\":\"CM42\",\"label\":\"CM42\"},{\"example\":\"ZM161A000100\",\"id\":\"ZM16\",\"label\":\"ZM16\"},{\"example\":\"MZM1A000100\",\"id\":\"MZM\",\"label\":\"MZM\"},{\"example\":\"XN6028Ctg21000100\",\"id\":\"XN6028\",\"label\":\"XN6028\"},{\"example\":\"NC4Ctg58000100\",\"id\":\"NC4\",\"label\":\"NC4\"},{\"example\":\"KF111A000100\",\"id\":\"KF11\",\"label\":\"KF11\"},{\"example\":\"HD61721A005000\",\"id\":\"HD6172\",\"label\":\"HD6172\"},{\"example\":\"S41851A000100\",\"id\":\"S4185\",\"label\":\"S4185\"},{\"example\":\"TraesKAR7A01G0361470\",\"id\":\"Kariega\",\"label\":\"Kariega\"},{\"example\":\"ZM366Ctg31000100\",\"id\":\"ZM366\",\"label\":\"ZM366\"},{\"example\":\"JM221A000300\",\"id\":\"JM22\",\"label\":\"JM22\"},{\"example\":\"ZM221A000200\",\"id\":\"ZM22\",\"label\":\"ZM22\"},{\"example\":\"Abo1A000300\",\"id\":\"Abo\",\"label\":\"Abo\"},{\"example\":\"YM158Ctg18015600\",\"id\":\"YM158\",\"label\":\"YM158\"},{\"example\":\"XY61A000300\",\"id\":\"XY6\",\"label\":\"XY6\"},{\"example\":\"AMN1A000100\",\"id\":\"AMN\",\"label\":\"AMN\"},{\"example\":\"JM471A001600\",\"id\":\"JM47\",\"label\":\"JM47\"},{\"example\":\"TraesFLD1A01G000100\",\"id\":\"Fielder\",\"label\":\"Fielder\"},{\"example\":\"BJ8Ctg173000100\",\"id\":\"BJ8\",\"label\":\"BJ8\"},{\"example\":\"TraesKN1A01HG00020\",\"id\":\"KN9204\",\"label\":\"KN9204\"},{\"example\":\"evm.TU.contig523.263\",\"id\":\"AK58\",\"label\":\"AK58\"},{\"example\":\"TraesTSP1A01G000100\",\"id\":\"spelt\",\"label\":\"spelt\"},{\"example\":\"TraesARI1A01G004600\",\"id\":\"ArinaLrFor\",\"label\":\"ArinaLrFor\"},{\"example\":\"TraesSYM1A01G000200\",\"id\":\"SY_Mattis\",\"label\":\"SY_Mattis\"},{\"example\":\"TraesLAC1A01G000100\",\"id\":\"Lancer\",\"label\":\"Lancer\"},{\"example\":\"TraesNOR1A01G003900\",\"id\":\"Norin61\",\"label\":\"Norin61\"},{\"example\":\"TraesJUL1A01G036700\",\"id\":\"Julius\",\"label\":\"Julius\"},{\"example\":\"TraesLDM1A01G000200\",\"id\":\"CDC_Landmark\",\"label\":\"CDC_Landmark\"},{\"example\":\"TraesJAG1A01G000200\",\"id\":\"Jagger\",\"label\":\"Jagger\"},{\"example\":\"TraesMAC1A01G002700\",\"id\":\"Mace\",\"label\":\"Mace\"},{\"example\":\"TraesSTA1A01G009000\",\"id\":\"CDC_Stanley\",\"label\":\"CDC_Stanley\"},{\"example\":\"TraesZN1A01G000100\",\"id\":\"Zang1817\",\"label\":\"Zang1817\"},{\"example\":\"Tae_YM33_1AG000020\",\"id\":\"YM33\",\"label\":\"YM33\"},{\"example\":\"TraesJIN501A01HG000080\",\"id\":\"JM50\",\"label\":\"JM50\"}],\"limits\":{\"max_gene_ids\":200,\"max_id_length\":200},\"membership_count\":5045262,\"multi_id_cells\":22195,\"row_count\":456615,\"schema_version\":1,\"source_bytes\":17911403,\"source_file\":\"WheatPanRef_all38_ID_correspondence.tsv.gz\",\"source_sha256\":\"79832757bb80b3072d9d1392871316fe23e5d38b8cf3680d99269e01e7fc059d\"}\n"
+}

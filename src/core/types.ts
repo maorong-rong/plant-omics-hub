@@ -1,4 +1,5 @@
 import type { CatalogServiceKey } from './catalog-services.js';
+import type { DataState, DataStateEvidence } from './state.js';
 
 /**
  * 核心契约 —— 整个仓库只有这一份「什么是源 / 什么是工具」的定义。
@@ -105,6 +106,14 @@ export interface HttpOptions {
   body?: string;
   /** 单次调用（含重试与退避）的总时长上限；缺省沿用共享层默认值。 */
   maxTotalMs?: number;
+  /**
+   * 明确要求正文**不是 JSON**（如 Newick / FASTA 文本出口）。
+   *
+   * 缺省 false：保持既有「解析 JSON，失败即报错」的行为逐字不变。
+   * true 时 `data` 是响应正文原文，不再 JSON.parse；data_state 由 text 形态判定。
+   * 不按 content-type 自动推断——上游常把 JSON 标成 text/plain，反过来也有。
+   */
+  expectText?: boolean;
 }
 
 export interface HttpResult<T = unknown> {
@@ -126,8 +135,14 @@ export interface HttpResult<T = unknown> {
    * 可选字段：已有 fixture 与自定义 Fetcher 不必提供。
    */
   headers?: Readonly<Record<string, string>>;
-  /** empty仅指读取后零长度正文；json表示解析成功。缺字段表示未知，不等于empty。 */
-  bodyKind?: 'empty' | 'json';
+  /** empty仅指读取后零长度正文；json表示解析成功；text表示按原文返回的非 JSON 正文。缺字段表示未知，不等于empty。 */
+  bodyKind?: 'empty' | 'json' | 'text';
+  /** 实际读取到的正文字节数（UTF-8，解码后）；缺字段表示未知，不等于 0。 */
+  bodyBytes?: number;
+  /** §4.3 六态判定结果；每次真实 HTTP 响应都必须有。 */
+  dataState?: DataState;
+  /** 判定依据（状态、字节数、body sha256、命中的哨兵），用于复现与审计。 */
+  dataStateEvidence?: DataStateEvidence;
 }
 
 export type Fetcher = <T = unknown>(url: string, opts?: HttpOptions) => Promise<HttpResult<T>>;
@@ -148,6 +163,12 @@ export interface ToolResultMeta {
   durationMs: number;
   /** 查询时刻，ISO 8601 */
   at: string;
+  /** §4.3 六态判定结果（机器可读；模型可见的那份在正文尾注的 data_state= 里）。 */
+  dataState?: DataState;
+  /** 判定依据（状态、字节数、body sha256、命中的哨兵）。 */
+  dataStateEvidence?: DataStateEvidence;
+  /** 响应正文字节数（UTF-8，解码后）；缺省表示未知。 */
+  bodyBytes?: number;
 }
 
 export interface ToolResult {

@@ -1,0 +1,249 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/studies/1/associations/?limit=3",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 3931,
+  "sourceSha256": "E9914B449B1913E2100CE43F7300CC87C84E2B6F0CF2C15817553D045B754E52",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:09Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:09Z",
+  "payloadRelation": "verbatim",
+  "note": "study 的前 3 条 association"
+ },
+ "payload": {
+  "links": {
+   "next": "https://aragwas.1001genomes.org/api/studies/1/associations/?limit=3&page=2",
+   "previous": null
+  },
+  "count": 205,
+  "pageCount": 9,
+  "currentPage": 1,
+  "results": [
+   {
+    "mac": 15,
+    "maf": 0.0833333333333333,
+    "score": 5.938922250439786,
+    "created": "2019-09-25T20:09:32.614133",
+    "study": {
+     "id": 1,
+     "suggest": [
+      "('FT_Diameter_Field_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('FT_Diameter_Field_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 1,
+      "suggest": [
+       "FT Diameter Field"
+      ],
+      "name": "FT Diameter Field",
+      "studyName": "Atwell et. al, Nature 2010",
+      "description": "Longest diameter of the plant measured on the day the first flower was observed",
+      "date": "2016-06-27T14:14:00.607000Z"
+     },
+     "nHitsBonf": 0,
+     "nHitsPerm": 0,
+     "nHitsThr": 1748430,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 7.977998266822039
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.676968271158058
+      },
+      {
+       "name": "bh_threshold",
+       "value": 7.97799826682204
+      },
+      {
+       "name": "total_associations",
+       "value": 4753005
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 7.071521915227535
+      }
+     ]
+    },
+    "overFDR": false,
+    "overBonferroni": false,
+    "overPermutation": false,
+    "snp": {
+     "coding": false,
+     "alt": "T",
+     "chr": "chr1",
+     "position": 13884206,
+     "anc": "NA",
+     "annotations": [
+      {
+       "effect": "INTERGENIC",
+       "impact": "MODIFIER"
+      }
+     ],
+     "ref": "A"
+    }
+   },
+   {
+    "mac": 57,
+    "maf": 0.316666666666667,
+    "score": 5.849282822528594,
+    "created": "2019-09-25T20:09:32.980724",
+    "study": {
+     "id": 1,
+     "suggest": [
+      "('FT_Diameter_Field_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('FT_Diameter_Field_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 1,
+      "suggest": [
+       "FT Diameter Field"
+      ],
+      "name": "FT Diameter Field",
+      "studyName": "Atwell et. al, Nature 2010",
+      "description": "Longest diameter of the plant measured on the day the first flower was observed",
+      "date": "2016-06-27T14:14:00.607000Z"
+     },
+     "nHitsBonf": 0,
+     "nHitsPerm": 0,
+     "nHitsThr": 1748430,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 7.977998266822039
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.676968271158058
+      },
+      {
+       "name": "bh_threshold",
+       "value": 7.97799826682204
+      },
+      {
+       "name": "total_associations",
+       "value": 4753005
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 7.071521915227535
+      }
+     ]
+    },
+    "overFDR": false,
+    "overBonferroni": false,
+    "overPermutation": false,
+    "snp": {
+     "coding": false,
+     "alt": "T",
+     "chr": "chr5",
+     "position": 15075194,
+     "anc": "NA",
+     "annotations": [
+      {
+       "effect": "INTERGENIC",
+       "impact": "MODIFIER"
+      }
+     ],
+     "ref": "C"
+    }
+   },
+   {
+    "mac": 77,
+    "maf": 0.427777777777778,
+    "score": 5.463662663576933,
+    "created": "2019-09-25T20:09:33.023987",
+    "study": {
+     "id": 1,
+     "suggest": [
+      "('FT_Diameter_Field_raw_Full imputed genotype_amm',)"
+     ],
+     "name": "('FT_Diameter_Field_raw_Full imputed genotype_amm',)",
+     "transformation": "raw",
+     "method": "amm",
+     "genotype": {
+      "id": 4,
+      "name": "Full imputed genotype",
+      "description": "250k and 1001genomes dataset combined for 2029 accessions",
+      "version": "1.0.0"
+     },
+     "phenotype": {
+      "id": 1,
+      "suggest": [
+       "FT Diameter Field"
+      ],
+      "name": "FT Diameter Field",
+      "studyName": "Atwell et. al, Nature 2010",
+      "description": "Longest diameter of the plant measured on the day the first flower was observed",
+      "date": "2016-06-27T14:14:00.607000Z"
+     },
+     "nHitsBonf": 0,
+     "nHitsPerm": 0,
+     "nHitsThr": 1748430,
+     "thresholds": [
+      {
+       "name": "bonferroni_threshold05",
+       "value": 7.977998266822039
+      },
+      {
+       "name": "bonferroni_threshold01",
+       "value": 8.676968271158058
+      },
+      {
+       "name": "bh_threshold",
+       "value": 7.97799826682204
+      },
+      {
+       "name": "total_associations",
+       "value": 4753005
+      },
+      {
+       "name": "permutation_threshold",
+       "value": 7.071521915227535
+      }
+     ]
+    },
+    "overFDR": false,
+    "overBonferroni": false,
+    "overPermutation": false,
+    "snp": {
+     "coding": true,
+     "alt": "G",
+     "chr": "chr5",
+     "position": 26863892,
+     "anc": "NA",
+     "annotations": [
+      {
+       "transcriptId": "AT5G67330.1",
+       "rank": 3,
+       "geneName": "AT5G67330",
+       "effect": "UTR_3_PRIME",
+       "impact": "MODIFIER"
+      }
+     ],
+     "ref": "T",
+     "geneName": "AT5G67330"
+    }
+   }
+  ]
+ },
+ "rawBody": "{\"links\":{\"next\":\"https://aragwas.1001genomes.org/api/studies/1/associations/?limit=3&page=2\",\"previous\":null},\"count\":205,\"pageCount\":9,\"currentPage\":1,\"results\":[{\"mac\":15,\"maf\":0.0833333333333333,\"score\":5.938922250439786,\"created\":\"2019-09-25T20:09:32.614133\",\"study\":{\"id\":1,\"suggest\":[\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\"],\"name\":\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":1,\"suggest\":[\"FT Diameter Field\"],\"name\":\"FT Diameter Field\",\"studyName\":\"Atwell et. al, Nature 2010\",\"description\":\"Longest diameter of the plant measured on the day the first flower was observed\",\"date\":\"2016-06-27T14:14:00.607000Z\"},\"nHitsBonf\":0,\"nHitsPerm\":0,\"nHitsThr\":1748430,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":7.977998266822039},{\"name\":\"bonferroni_threshold01\",\"value\":8.676968271158058},{\"name\":\"bh_threshold\",\"value\":7.97799826682204},{\"name\":\"total_associations\",\"value\":4753005},{\"name\":\"permutation_threshold\",\"value\":7.071521915227535}]},\"overFDR\":false,\"overBonferroni\":false,\"overPermutation\":false,\"snp\":{\"coding\":false,\"alt\":\"T\",\"chr\":\"chr1\",\"position\":13884206,\"anc\":\"NA\",\"annotations\":[{\"effect\":\"INTERGENIC\",\"impact\":\"MODIFIER\"}],\"ref\":\"A\"}},{\"mac\":57,\"maf\":0.316666666666667,\"score\":5.849282822528594,\"created\":\"2019-09-25T20:09:32.980724\",\"study\":{\"id\":1,\"suggest\":[\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\"],\"name\":\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":1,\"suggest\":[\"FT Diameter Field\"],\"name\":\"FT Diameter Field\",\"studyName\":\"Atwell et. al, Nature 2010\",\"description\":\"Longest diameter of the plant measured on the day the first flower was observed\",\"date\":\"2016-06-27T14:14:00.607000Z\"},\"nHitsBonf\":0,\"nHitsPerm\":0,\"nHitsThr\":1748430,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":7.977998266822039},{\"name\":\"bonferroni_threshold01\",\"value\":8.676968271158058},{\"name\":\"bh_threshold\",\"value\":7.97799826682204},{\"name\":\"total_associations\",\"value\":4753005},{\"name\":\"permutation_threshold\",\"value\":7.071521915227535}]},\"overFDR\":false,\"overBonferroni\":false,\"overPermutation\":false,\"snp\":{\"coding\":false,\"alt\":\"T\",\"chr\":\"chr5\",\"position\":15075194,\"anc\":\"NA\",\"annotations\":[{\"effect\":\"INTERGENIC\",\"impact\":\"MODIFIER\"}],\"ref\":\"C\"}},{\"mac\":77,\"maf\":0.427777777777778,\"score\":5.463662663576933,\"created\":\"2019-09-25T20:09:33.023987\",\"study\":{\"id\":1,\"suggest\":[\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\"],\"name\":\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\",\"transformation\":\"raw\",\"method\":\"amm\",\"genotype\":{\"id\":4,\"name\":\"Full imputed genotype\",\"description\":\"250k and 1001genomes dataset combined for 2029 accessions\",\"version\":\"1.0.0\"},\"phenotype\":{\"id\":1,\"suggest\":[\"FT Diameter Field\"],\"name\":\"FT Diameter Field\",\"studyName\":\"Atwell et. al, Nature 2010\",\"description\":\"Longest diameter of the plant measured on the day the first flower was observed\",\"date\":\"2016-06-27T14:14:00.607000Z\"},\"nHitsBonf\":0,\"nHitsPerm\":0,\"nHitsThr\":1748430,\"thresholds\":[{\"name\":\"bonferroni_threshold05\",\"value\":7.977998266822039},{\"name\":\"bonferroni_threshold01\",\"value\":8.676968271158058},{\"name\":\"bh_threshold\",\"value\":7.97799826682204},{\"name\":\"total_associations\",\"value\":4753005},{\"name\":\"permutation_threshold\",\"value\":7.071521915227535}]},\"overFDR\":false,\"overBonferroni\":false,\"overPermutation\":false,\"snp\":{\"coding\":true,\"alt\":\"G\",\"chr\":\"chr5\",\"position\":26863892,\"anc\":\"NA\",\"annotations\":[{\"transcriptId\":\"AT5G67330.1\",\"rank\":3,\"geneName\":\"AT5G67330\",\"effect\":\"UTR_3_PRIME\",\"impact\":\"MODIFIER\"}],\"ref\":\"T\",\"geneName\":\"AT5G67330\"}}]}"
+}

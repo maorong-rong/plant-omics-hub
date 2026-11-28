@@ -11,7 +11,7 @@
  *   - **按需展开开启（默认）**：有状态。`initialize` 签发 `Mcp-Session-Id`，同一会话复用
  *     一个 server+transport；`hub_find_sources` 展开后通知能沿该会话的 SSE 流送达。
  *     `PLANTOMICS_ON_DEMAND=0` 时回到切换前的**无状态**路径（每请求新建 server+transport，
- *     全量 49 工具），两条路径的读数与行为各自可复现。
+ *     全量 81 工具），两条路径的读数与行为各自可复现。
  *   - 会话表有 TTL 与数量上限（`src/service/sessions.ts`），并发会话不共享工具集。
  */
 

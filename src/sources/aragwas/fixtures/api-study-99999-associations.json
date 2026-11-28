@@ -1,0 +1,25 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/studies/99999/associations/?limit=3",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 92,
+  "sourceSha256": "EDB71E517323871B4D2CA29BA98BCF1E5318CD55B79BBD729A3BF6B7EEF7C0B8",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:13Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:13Z",
+  "payloadRelation": "verbatim",
+  "note": "不存在的 study 的关联：200 + 空分页信封"
+ },
+ "payload": {
+  "links": {
+   "next": null,
+   "previous": null
+  },
+  "count": 0,
+  "pageCount": 1,
+  "currentPage": 1,
+  "results": []
+ },
+ "rawBody": "{\"links\":{\"next\":null,\"previous\":null},\"count\":0,\"pageCount\":1,\"currentPage\":1,\"results\":[]}"
+}

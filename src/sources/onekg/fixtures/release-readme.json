@@ -1,0 +1,15 @@
+{
+  "capture": {
+    "request": "GET https://1001genomes.org/data/GMI-MPI/releases/v3.1/README",
+    "status": 200,
+    "contentType": "text/plain",
+    "sourceBytes": 569,
+    "sourceSha256": "80f81736657e2946fe7b3df7dd23adb1b4d85d8e4a9576c4542a0813d39eb018",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-24T02:03:00Z",
+    "payloadRelation": "verbatim; no fields removed",
+    "note": "1001G v3.1 release README；probe 路径与发布说明（VCF/SnpEff/individual-level 目录）。"
+  },
+  "payload": "All the data released in this folder are based on intersection of SHORE and GATK pipeline.\nOnly the quality reference is based on SHORE, since GATK not supports this feature.\n\nPopulation level:\n1001genomes_snp-short-indel_only_ACGTN.vcf.gz (VCF)\n1001genomes_snpeff_v3.1 (SnpEff VCF)\n1001genomes_snp-short-indel_with_tair10_only_ACGTN.vcf.gz (Full Genome VCF)\n\nIndividual level:\nintersection_snp_short_indel_vcf\nintersection_snp_short_indel_vcf_with_quality_reference (quality reference is based on SHORE but not the intersection, since GATK not supports this feature)\n\n",
+  "rawBody": "All the data released in this folder are based on intersection of SHORE and GATK pipeline.\nOnly the quality reference is based on SHORE, since GATK not supports this feature.\n\nPopulation level:\n1001genomes_snp-short-indel_only_ACGTN.vcf.gz (VCF)\n1001genomes_snpeff_v3.1 (SnpEff VCF)\n1001genomes_snp-short-indel_with_tair10_only_ACGTN.vcf.gz (Full Genome VCF)\n\nIndividual level:\nintersection_snp_short_indel_vcf\nintersection_snp_short_indel_vcf_with_quality_reference (quality reference is based on SHORE but not the intersection, since GATK not supports this feature)\n\n"
+}

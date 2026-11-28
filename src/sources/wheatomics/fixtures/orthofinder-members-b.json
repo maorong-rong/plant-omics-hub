@@ -1,0 +1,103 @@
+{
+  "capture": {
+    "request": "GET https://wheatomics.sdau.edu.cn/api/orthofinder/search?action=members&og=OG0022445&sub=B",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "BC6470C33D20C1901319C53CB9747606B13D4052A635415D8C0929CA7DB7630C",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-16T11:33:00Z",
+    "rawBodyCollectedAt": "2026-11-16T11:33:00Z",
+    "payloadRelation": "verbatim",
+    "note": "OG0022445 的 B 亚基因组成员；1364 B，134 ms（2026-11-16 实测）"
+  },
+  "payload": {
+    "items": {
+      "CS-IAAS_B_subgenome": [
+        "CSIAAS1BG0041400HC.mRNA1"
+      ],
+      "Durum_Wheat_B_subgenome": [
+        "TRITD1Bv1G003050.1"
+      ],
+      "Durum_Wheat_Langdon_B_subgenome": [
+        "TrdurLDN1B01G009200.m1"
+      ],
+      "HD6172_B_subgenome": [
+        "HD61721B008600.1"
+      ],
+      "IG77365_B_subgenome": [
+        "TraetETA1B01G003970.1"
+      ],
+      "IG99236_B_subgenome": [
+        "TrdcoDOA1B01G003990.1"
+      ],
+      "JM44_B_subgenome": [
+        "TraesJM1B01G457600.m1"
+      ],
+      "KF11_B_subgenome": [
+        "KF111B009300.1"
+      ],
+      "KN9204_B_subgenome": [
+        "TraesKN1B01HG00790.1"
+      ],
+      "Kronos_B_subgenome": [
+        "TrdurKRO1B01G002840.1"
+      ],
+      "NU00021_B_subgenome": [
+        "TrcarPEA1B01G004240.1"
+      ],
+      "NU01905_B_subgenome": [
+        "TrdicWEA1B01G003010.1"
+      ],
+      "NU01954_B_subgenome": [
+        "TrdicWEB1B01G003400.1"
+      ],
+      "PI294478_B_subgenome": [
+        "TrispISA1B01G003440.1"
+      ],
+      "PI330553_B_subgenome": [
+        "TrkarGEA1B01G003380.1"
+      ],
+      "S4185_B_subgenome": [
+        "S41851B009200.1"
+      ],
+      "Wild_emmerV2_B_subgenome": [
+        "XM_037576482.1"
+      ],
+      "XM000719_B_subgenome": [
+        "TrpolPOA1B01G003000.1"
+      ],
+      "XM000834_B_subgenome": [
+        "TrturRIA1B01G002910.1"
+      ],
+      "XM001097_B_subgenome": [
+        "TrtraKHA1B01G002910.1"
+      ],
+      "XN6028_B_subgenome": [
+        "XN60281B016600.1"
+      ],
+      "YM33_B_subgenome": [
+        "GWHTGEPG005222.1"
+      ],
+      "ZM16_B_subgenome": [
+        "ZM161B008100.1"
+      ],
+      "ZM22_B_subgenome": [
+        "ZM221B008900.1"
+      ],
+      "ZM366_B_subgenome": [
+        "ZM3661B015400.1"
+      ],
+      "Zang1817_B_subgenome": [
+        "TraesZN1B01G009700LC.1"
+      ],
+      "Zavitan_B_subgenome": [
+        "TrdicZAV1B01G002750.1"
+      ],
+      "ae.speltoides.TS01_B_subgenome": [
+        "Ae.speltoides.TS01.1B01G0011800.1",
+        "Ae.speltoides.TS01.7B01G0056100.1"
+      ]
+    }
+  },
+  "rawBody": "{\"items\":{\"CS-IAAS_B_subgenome\":[\"CSIAAS1BG0041400HC.mRNA1\"],\"Durum_Wheat_B_subgenome\":[\"TRITD1Bv1G003050.1\"],\"Durum_Wheat_Langdon_B_subgenome\":[\"TrdurLDN1B01G009200.m1\"],\"HD6172_B_subgenome\":[\"HD61721B008600.1\"],\"IG77365_B_subgenome\":[\"TraetETA1B01G003970.1\"],\"IG99236_B_subgenome\":[\"TrdcoDOA1B01G003990.1\"],\"JM44_B_subgenome\":[\"TraesJM1B01G457600.m1\"],\"KF11_B_subgenome\":[\"KF111B009300.1\"],\"KN9204_B_subgenome\":[\"TraesKN1B01HG00790.1\"],\"Kronos_B_subgenome\":[\"TrdurKRO1B01G002840.1\"],\"NU00021_B_subgenome\":[\"TrcarPEA1B01G004240.1\"],\"NU01905_B_subgenome\":[\"TrdicWEA1B01G003010.1\"],\"NU01954_B_subgenome\":[\"TrdicWEB1B01G003400.1\"],\"PI294478_B_subgenome\":[\"TrispISA1B01G003440.1\"],\"PI330553_B_subgenome\":[\"TrkarGEA1B01G003380.1\"],\"S4185_B_subgenome\":[\"S41851B009200.1\"],\"Wild_emmerV2_B_subgenome\":[\"XM_037576482.1\"],\"XM000719_B_subgenome\":[\"TrpolPOA1B01G003000.1\"],\"XM000834_B_subgenome\":[\"TrturRIA1B01G002910.1\"],\"XM001097_B_subgenome\":[\"TrtraKHA1B01G002910.1\"],\"XN6028_B_subgenome\":[\"XN60281B016600.1\"],\"YM33_B_subgenome\":[\"GWHTGEPG005222.1\"],\"ZM16_B_subgenome\":[\"ZM161B008100.1\"],\"ZM22_B_subgenome\":[\"ZM221B008900.1\"],\"ZM366_B_subgenome\":[\"ZM3661B015400.1\"],\"Zang1817_B_subgenome\":[\"TraesZN1B01G009700LC.1\"],\"Zavitan_B_subgenome\":[\"TrdicZAV1B01G002750.1\"],\"ae.speltoides.TS01_B_subgenome\":[\"Ae.speltoides.TS01.1B01G0011800.1\",\"Ae.speltoides.TS01.7B01G0056100.1\"]}}"
+}

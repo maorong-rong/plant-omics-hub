@@ -15,11 +15,17 @@ export const CATALOG_SERVICE_KEYS = [
   'interaction',
   'homology',
   'id-convert',
+  'liftover',
   'sequence',
   'taxonomy',
   'genome',
   'sample-meta',
   'domain',
+  // 2026-11-23 为第 16 源 JASPAR 新增：TF 结合矩阵（PFM/PWM）与家族。
+  'motif',
+  // 2026-11-24 为第 22 源 g:Profiler 新增：一组基因的功能富集（g:GOSt）。
+  // 不能并进 gene/annotation：单基因注释与“一组基因的富集”是不同问题。
+  'enrichment',
 ] as const;
 
 export type CatalogServiceKey = (typeof CATALOG_SERVICE_KEYS)[number];
@@ -38,11 +44,14 @@ export const SERVICES_CATALOG: readonly CatalogServiceEntry[] = [
   { key: 'interaction', label: '互作网络', hint: '蛋白或基因之间的互作伙伴' },
   { key: 'homology', label: '同源与共线', hint: '跨物种同源基因或共线区块' },
   { key: 'id-convert', label: '编号换算', hint: '同一对象在不同数据库里的 ID 对照' },
+  { key: 'liftover', label: '坐标转换', hint: '同一区间在不同组装/坐标体系之间换算' },
   { key: 'sequence', label: '序列', hint: '按 ID 取核酸或蛋白序列' },
   { key: 'taxonomy', label: '物种分类', hint: '物种分类单元与谱系' },
   { key: 'genome', label: '基因组与装配', hint: '基因组、组装版本与下载入口' },
   { key: 'sample-meta', label: '项目与样本', hint: '项目（PRJCA）与样本（SAMC）元数据' },
   { key: 'domain', label: '蛋白域模型', hint: 'Pfam/InterPro 域模型的 HMM 与注释' },
+  { key: 'motif', label: 'TF 结合 motif', hint: '转录因子结合矩阵（PFM/PWM）与家族成员' },
+  { key: 'enrichment', label: '富集分析', hint: '一组基因在 GO/通路等注释集上的统计富集' },
 ];
 
 export function isCatalogServiceKey(value: string): value is CatalogServiceKey {

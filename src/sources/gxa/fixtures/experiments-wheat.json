@@ -1,0 +1,373 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/gxa/json/experiments",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 2610109,
+  "simulated": false,
+  "cropping": "只保留 18 个 Triticum aestivum 目录条目（每条的 experimentAccession/description/species/kingdom/loadDate/lastUpdate/rawExperimentType/technologyType/numberOfAssays/experimentalFactors/experimentProjects/experimentType 原样保留）；未保留其他 4,544 个实验，也未存 rawBody。",
+  "note": "payload-only（来源未核实），仅供列表工具解析与过滤回归；完整原体 2,610,109 B，未入库。"
+ },
+ "payload": {
+  "experiments": [
+   {
+    "experimentAccession": "E-MTAB-2137",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of wheat starchy endosperm, aleurone layer and transfer cells at three different developmental stages",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "08-01-2019",
+    "lastUpdate": "08-01-2019",
+    "rawExperimentType": "RNASEQ_MRNA_BASELINE",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 30,
+    "experimentalFactors": [
+     "developmental stage",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Baseline"
+   },
+   {
+    "experimentAccession": "E-MTAB-4260",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of wheat developing grains at 4, 8 and 12 days after pollination",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "08-01-2019",
+    "lastUpdate": "08-01-2019",
+    "rawExperimentType": "RNASEQ_MRNA_BASELINE",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 6,
+    "experimentalFactors": [
+     "organism part",
+     "sampling time point"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Baseline"
+   },
+   {
+    "experimentAccession": "E-GEOD-38344",
+    "experimentDescription": "RNA-seq of wheat aleurone and starchy layers at 6, 9 and 14 days post anthesis",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "08-01-2019",
+    "lastUpdate": "08-01-2019",
+    "rawExperimentType": "RNASEQ_MRNA_BASELINE",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 6,
+    "experimentalFactors": [
+     "developmental stage",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Baseline"
+   },
+   {
+    "experimentAccession": "E-MTAB-861",
+    "experimentDescription": "RNA-seq of developing starchy endosperm of Triticum aestivum at five stages during grain fill",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "08-01-2019",
+    "lastUpdate": "08-01-2019",
+    "rawExperimentType": "RNASEQ_MRNA_BASELINE",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 5,
+    "experimentalFactors": [
+     "developmental stage"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Baseline"
+   },
+   {
+    "experimentAccession": "E-MTAB-4484",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of five different organs of wheat (leaf, shoot, root, spike, and grain) at three developmental stages each",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "09-01-2019",
+    "lastUpdate": "09-01-2019",
+    "rawExperimentType": "RNASEQ_MRNA_BASELINE",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 36,
+    "experimentalFactors": [
+     "developmental stage",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Baseline"
+   },
+   {
+    "experimentAccession": "E-GEOD-25759",
+    "experimentDescription": "Effect of downregulation of the high grain protein content (GPC) gene on the wheat transcriptome during monocarpic senescence",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "17-10-2016",
+    "lastUpdate": "17-10-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 7,
+    "experimentalFactors": [
+     "genotype"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 1
+   },
+   {
+    "experimentAccession": "E-GEOD-58805",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of wheat in response to low temperature",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "24-10-2016",
+    "lastUpdate": "24-10-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 6,
+    "experimentalFactors": [
+     "age",
+     "environmental stress"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 1
+   },
+   {
+    "experimentAccession": "E-MTAB-1729",
+    "experimentDescription": "RNA-seq of coding RNA from near-isogenic lines, harboring either the resistant or the susceptible allele for Fhb1 and Qfhs.ifa-5A, in response to F. graminearum",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "21-03-2017",
+    "lastUpdate": "31-03-2020",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 60,
+    "experimentalFactors": [
+     "genotype",
+     "infect",
+     "time"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 10
+   },
+   {
+    "experimentAccession": "E-MTAB-4222",
+    "experimentDescription": "RNA-seq of coding RNA of wheat heads from 3, 6, 12, 24, 36, and 48 hours after inoculation of fungal pathogen Fusarium graminearum or mock inoculation",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "10-11-2016",
+    "lastUpdate": "10-11-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 72,
+    "experimentalFactors": [
+     "cultivar",
+     "infect",
+     "time"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 12
+   },
+   {
+    "experimentAccession": "E-MTAB-4245",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of wheat cultivar Chinese Spring seedlings maintained without phosphate for 10 days",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "17-10-2016",
+    "lastUpdate": "17-10-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 12,
+    "experimentalFactors": [
+     "environmental stress",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 2
+   },
+   {
+    "experimentAccession": "E-MTAB-4289",
+    "experimentDescription": "Transcription profiling by high throughput sequencing of the hexaploid wheat line N9134 inoculated with Stripe rust and powdery mildew",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "17-10-2016",
+    "lastUpdate": "17-10-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 21,
+    "experimentalFactors": [
+     "infect",
+     "time"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 6
+   },
+   {
+    "experimentAccession": "E-MTAB-4308",
+    "experimentDescription": "Transcription profiling by high throughput sequencing in Fusarium crown rot resistance in bread wheat",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "20-10-2016",
+    "lastUpdate": "20-10-2016",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 89,
+    "experimentalFactors": [
+     "block",
+     "infect",
+     "phenotype",
+     "time"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 4
+   },
+   {
+    "experimentAccession": "E-MTAB-5891",
+    "experimentDescription": "RNA-seq of wheat leaves and roots in response to Xanthomonas translucens infection",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "10-10-2017",
+    "lastUpdate": "10-10-2017",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 12,
+    "experimentalFactors": [
+     "infect",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 2
+   },
+   {
+    "experimentAccession": "E-MTAB-5898",
+    "experimentDescription": "RNAseq of roots and leaves of tender wheat (Triticum aestivum cv chinese Spring) during interactions with mycorhizal fungi (Funneliformis mossae) with and without a pathogen attack by Xanthomonas translucens",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "10-10-2017",
+    "lastUpdate": "10-10-2017",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 12,
+    "experimentalFactors": [
+     "infect",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 2
+   },
+   {
+    "experimentAccession": "E-MTAB-6383",
+    "experimentDescription": "Transcriptomic analysis of F. graminearum disease response in near-isogenic resistant and susceptible hexaploid wheat lines",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "18-10-2019",
+    "lastUpdate": "18-10-2019",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 12,
+    "experimentalFactors": [
+     "cultivar",
+     "infect",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 2
+   },
+   {
+    "experimentAccession": "E-MTAB-8237",
+    "experimentDescription": "RNAseq from endosperm and pericarp of 3 wheat genotypes: Cadenza, triple stack of TaiRX9b knock-out alleles, null segregant control",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "04-09-2019",
+    "lastUpdate": "04-09-2019",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 36,
+    "experimentalFactors": [
+     "genotype",
+     "organism part"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 6
+   },
+   {
+    "experimentAccession": "E-MTAB-8520",
+    "experimentDescription": "Effect of heat stress on developing wheat grain",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "10-01-2020",
+    "lastUpdate": "10-01-2020",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 12,
+    "experimentalFactors": [
+     "age",
+     "environmental stress"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 2
+   },
+   {
+    "experimentAccession": "E-MTAB-9791",
+    "experimentDescription": "Transcriptome analysis in the old Brazilian wheat variety Toropi in response to infection with Puccinia triticina, the causal pathogen of leaf rust",
+    "species": "Triticum aestivum",
+    "kingdom": "plants",
+    "loadDate": "07-03-2023",
+    "lastUpdate": "16-06-2023",
+    "rawExperimentType": "RNASEQ_MRNA_DIFFERENTIAL",
+    "technologyType": [
+     "RNA-Seq mRNA"
+    ],
+    "numberOfAssays": 24,
+    "experimentalFactors": [
+     "infect",
+     "time"
+    ],
+    "experimentProjects": [],
+    "experimentType": "Differential",
+    "numberOfContrasts": 4
+   }
+  ]
+ }
+}

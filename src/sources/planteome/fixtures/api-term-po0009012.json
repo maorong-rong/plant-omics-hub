@@ -1,0 +1,136 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/api/entity/terms?entity=PO%3A0009012",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "sourceBytes": 6038,
+  "sourceSha256": "70A4E71D31882F131D63C91E2F24A23A58D6ECE8DB6D98F698D2B866CB67868C",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "service": "/api/entity/terms",
+  "status": "success",
+  "arguments": {
+   "entity": [
+    "PO:0009012"
+   ]
+  },
+  "comments": [
+   "Found information for all 1 terms."
+  ],
+  "data": [
+   {
+    "document_category": "ontology_class",
+    "id": "PO:0009012",
+    "annotation_class": "PO:0009012",
+    "annotation_class_label": "plant structure development stage",
+    "annotation_class_label_searchable": "plant structure development stage",
+    "description": "A stage in the life of a plant structure (PO:0009011) during which the plant structure undergoes developmental processes.",
+    "description_searchable": "A stage in the life of a plant structure (PO:0009011) during which the plant structure undergoes developmental processes.",
+    "source": "plant_structure_development_stage",
+    "idspace": "PO",
+    "is_obsolete": false,
+    "topology_graph_json": "{\"nodes\":[{\"id\":\"PO:0025571\",\"lbl\":\"multi-tissue plant structure development stage\"},{\"id\":\"PO:0009012\",\"lbl\":\"plant structure development stage\"},{\"id\":\"PO:0025368\",\"lbl\":\"trichome development stage\"},{\"id\":\"PO:0025423\",\"lbl\":\"plant tissue development stage\"},{\"id\":\"BFO:0000015\",\"lbl\":\"process\"},{\"id\":\"PO:0007033\",\"lbl\":\"whole plant development stage\"},{\"id\":\"PO:0025338\",\"lbl\":\"collective plant organ structure development stage\"},{\"id\":\"BFO:0000001\",\"lbl\":\"entity\"},{\"id\":\"BFO:0000003\",\"lbl\":\"occurrent\"}],\"edges\":[{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000015\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025571\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025368\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025423\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"BFO:0000003\",\"obj\":\"BFO:0000003\",\"pred\":\"part of\"},{\"sub\":\"PO:0007033\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025338\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"BFO:0000015\",\"obj\":\"BFO:0000003\",\"pred\":\"is_a\"},{\"sub\":\"BFO:0000003\",\"obj\":\"BFO:0000001\",\"pred\":\"is_a\"}],\"meta\":{}}",
+    "regulates_transitivity_graph_json": "{\"nodes\":[{\"id\":\"PO:0009012\",\"lbl\":\"plant structure development stage\"},{\"id\":\"BFO:0000015\",\"lbl\":\"process\"},{\"id\":\"BFO:0000001\",\"lbl\":\"entity\"},{\"id\":\"BFO:0000003\",\"lbl\":\"occurrent\"}],\"edges\":[{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000015\",\"pred\":\"is_a\"},{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000001\",\"pred\":\"is_a\"},{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000003\",\"pred\":\"is_a\"}],\"meta\":{}}",
+    "neighborhood_graph_json": "{\"nodes\":[{\"id\":\"PO:0025571\",\"lbl\":\"multi-tissue plant structure development stage\"},{\"id\":\"PO:0009012\",\"lbl\":\"plant structure development stage\"},{\"id\":\"PO:0025423\",\"lbl\":\"plant tissue development stage\"},{\"id\":\"PO:0025368\",\"lbl\":\"trichome development stage\"},{\"id\":\"BFO:0000015\",\"lbl\":\"process\"},{\"id\":\"PO:0007033\",\"lbl\":\"whole plant development stage\"},{\"id\":\"PO:0025338\",\"lbl\":\"collective plant organ structure development stage\"}],\"edges\":[{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000015\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025571\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025423\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025368\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0007033\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025338\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"}],\"meta\":{}}",
+    "neighborhood_limited_graph_json": "{\"nodes\":[{\"id\":\"PO:0025571\",\"lbl\":\"multi-tissue plant structure development stage\"},{\"id\":\"PO:0009012\",\"lbl\":\"plant structure development stage\"},{\"id\":\"PO:0025423\",\"lbl\":\"plant tissue development stage\"},{\"id\":\"PO:0025368\",\"lbl\":\"trichome development stage\"},{\"id\":\"BFO:0000015\",\"lbl\":\"process\"},{\"id\":\"PO:0007033\",\"lbl\":\"whole plant development stage\"},{\"id\":\"PO:0025338\",\"lbl\":\"collective plant organ structure development stage\"}],\"edges\":[{\"sub\":\"PO:0009012\",\"obj\":\"BFO:0000015\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025571\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025423\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025368\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0007033\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"},{\"sub\":\"PO:0025338\",\"obj\":\"PO:0009012\",\"pred\":\"is_a\"}],\"meta\":{}}",
+    "isa_partof_closure_label": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "definition_xref": [
+     "POC:curators",
+     "BFO:0000003",
+     "GO:0032502",
+     "POC:curators",
+     "BFO:0000003",
+     "GO:0032502"
+    ],
+    "synonym_searchable": [
+     "etapa de desarrollo de estructura vegetal (Spanish, exact)",
+     "plant growth and development stage (exact)",
+     "Arabidopsis growth (related)"
+    ],
+    "isa_partof_closure_label_searchable": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "isa_closure_label_searchable": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "isa_closure_label": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "database_xref": [
+     "TAIR:0000205",
+     "PO_GIT:185"
+    ],
+    "comment_searchable": [
+     "Refers to GO:0032502 'developmental process', which includes growth, differentiation, and senescence, and BFO:0000003 'ocurrent'."
+    ],
+    "synonym": [
+     "etapa de desarrollo de estructura vegetal (Spanish, exact)",
+     "plant growth and development stage (exact)",
+     "Arabidopsis growth (related)"
+    ],
+    "regulates_closure": [
+     "PO:0009012",
+     "BFO:0000003",
+     "BFO:0000015",
+     "BFO:0000001"
+    ],
+    "regulates_closure_label_searchable": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "regulates_closure_label": [
+     "plant structure development stage",
+     "occurrent",
+     "process",
+     "entity"
+    ],
+    "comment": [
+     "Refers to GO:0032502 'developmental process', which includes growth, differentiation, and senescence, and BFO:0000003 'ocurrent'."
+    ],
+    "isa_partof_closure": [
+     "PO:0009012",
+     "BFO:0000003",
+     "BFO:0000015",
+     "BFO:0000001"
+    ],
+    "isa_closure": [
+     "PO:0009012",
+     "BFO:0000003",
+     "BFO:0000015",
+     "BFO:0000001"
+    ],
+    "alternate_id": [
+     "PO:0007021"
+    ],
+    "subset": [
+     "TraitNet"
+    ],
+    "score": 11.267806
+   }
+  ],
+  "time": 0,
+  "date": "2026-11-22T20:11:50"
+ },
+ "rawBody": "{\"service\":\"/api/entity/terms\",\"status\":\"success\",\"arguments\":{\"entity\":[\"PO:0009012\"]},\"comments\":[\"Found information for all 1 terms.\"],\"data\":[{\"document_category\":\"ontology_class\",\"id\":\"PO:0009012\",\"annotation_class\":\"PO:0009012\",\"annotation_class_label\":\"plant structure development stage\",\"annotation_class_label_searchable\":\"plant structure development stage\",\"description\":\"A stage in the life of a plant structure (PO:0009011) during which the plant structure undergoes developmental processes.\",\"description_searchable\":\"A stage in the life of a plant structure (PO:0009011) during which the plant structure undergoes developmental processes.\",\"source\":\"plant_structure_development_stage\",\"idspace\":\"PO\",\"is_obsolete\":false,\"topology_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"PO:0025571\\\",\\\"lbl\\\":\\\"multi-tissue plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0009012\\\",\\\"lbl\\\":\\\"plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0025368\\\",\\\"lbl\\\":\\\"trichome development stage\\\"},{\\\"id\\\":\\\"PO:0025423\\\",\\\"lbl\\\":\\\"plant tissue development stage\\\"},{\\\"id\\\":\\\"BFO:0000015\\\",\\\"lbl\\\":\\\"process\\\"},{\\\"id\\\":\\\"PO:0007033\\\",\\\"lbl\\\":\\\"whole plant development stage\\\"},{\\\"id\\\":\\\"PO:0025338\\\",\\\"lbl\\\":\\\"collective plant organ structure development stage\\\"},{\\\"id\\\":\\\"BFO:0000001\\\",\\\"lbl\\\":\\\"entity\\\"},{\\\"id\\\":\\\"BFO:0000003\\\",\\\"lbl\\\":\\\"occurrent\\\"}],\\\"edges\\\":[{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000015\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025571\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025368\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025423\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"BFO:0000003\\\",\\\"obj\\\":\\\"BFO:0000003\\\",\\\"pred\\\":\\\"part of\\\"},{\\\"sub\\\":\\\"PO:0007033\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025338\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"BFO:0000015\\\",\\\"obj\\\":\\\"BFO:0000003\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"BFO:0000003\\\",\\\"obj\\\":\\\"BFO:0000001\\\",\\\"pred\\\":\\\"is_a\\\"}],\\\"meta\\\":{}}\",\"regulates_transitivity_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"PO:0009012\\\",\\\"lbl\\\":\\\"plant structure development stage\\\"},{\\\"id\\\":\\\"BFO:0000015\\\",\\\"lbl\\\":\\\"process\\\"},{\\\"id\\\":\\\"BFO:0000001\\\",\\\"lbl\\\":\\\"entity\\\"},{\\\"id\\\":\\\"BFO:0000003\\\",\\\"lbl\\\":\\\"occurrent\\\"}],\\\"edges\\\":[{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000015\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000001\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000003\\\",\\\"pred\\\":\\\"is_a\\\"}],\\\"meta\\\":{}}\",\"neighborhood_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"PO:0025571\\\",\\\"lbl\\\":\\\"multi-tissue plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0009012\\\",\\\"lbl\\\":\\\"plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0025423\\\",\\\"lbl\\\":\\\"plant tissue development stage\\\"},{\\\"id\\\":\\\"PO:0025368\\\",\\\"lbl\\\":\\\"trichome development stage\\\"},{\\\"id\\\":\\\"BFO:0000015\\\",\\\"lbl\\\":\\\"process\\\"},{\\\"id\\\":\\\"PO:0007033\\\",\\\"lbl\\\":\\\"whole plant development stage\\\"},{\\\"id\\\":\\\"PO:0025338\\\",\\\"lbl\\\":\\\"collective plant organ structure development stage\\\"}],\\\"edges\\\":[{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000015\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025571\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025423\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025368\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0007033\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025338\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"}],\\\"meta\\\":{}}\",\"neighborhood_limited_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"PO:0025571\\\",\\\"lbl\\\":\\\"multi-tissue plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0009012\\\",\\\"lbl\\\":\\\"plant structure development stage\\\"},{\\\"id\\\":\\\"PO:0025423\\\",\\\"lbl\\\":\\\"plant tissue development stage\\\"},{\\\"id\\\":\\\"PO:0025368\\\",\\\"lbl\\\":\\\"trichome development stage\\\"},{\\\"id\\\":\\\"BFO:0000015\\\",\\\"lbl\\\":\\\"process\\\"},{\\\"id\\\":\\\"PO:0007033\\\",\\\"lbl\\\":\\\"whole plant development stage\\\"},{\\\"id\\\":\\\"PO:0025338\\\",\\\"lbl\\\":\\\"collective plant organ structure development stage\\\"}],\\\"edges\\\":[{\\\"sub\\\":\\\"PO:0009012\\\",\\\"obj\\\":\\\"BFO:0000015\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025571\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025423\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025368\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0007033\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"},{\\\"sub\\\":\\\"PO:0025338\\\",\\\"obj\\\":\\\"PO:0009012\\\",\\\"pred\\\":\\\"is_a\\\"}],\\\"meta\\\":{}}\",\"isa_partof_closure_label\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"definition_xref\":[\"POC:curators\",\"BFO:0000003\",\"GO:0032502\",\"POC:curators\",\"BFO:0000003\",\"GO:0032502\"],\"synonym_searchable\":[\"etapa de desarrollo de estructura vegetal (Spanish, exact)\",\"plant growth and development stage (exact)\",\"Arabidopsis growth (related)\"],\"isa_partof_closure_label_searchable\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"isa_closure_label_searchable\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"isa_closure_label\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"database_xref\":[\"TAIR:0000205\",\"PO_GIT:185\"],\"comment_searchable\":[\"Refers to GO:0032502 'developmental process', which includes growth, differentiation, and senescence, and BFO:0000003 'ocurrent'.\"],\"synonym\":[\"etapa de desarrollo de estructura vegetal (Spanish, exact)\",\"plant growth and development stage (exact)\",\"Arabidopsis growth (related)\"],\"regulates_closure\":[\"PO:0009012\",\"BFO:0000003\",\"BFO:0000015\",\"BFO:0000001\"],\"regulates_closure_label_searchable\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"regulates_closure_label\":[\"plant structure development stage\",\"occurrent\",\"process\",\"entity\"],\"comment\":[\"Refers to GO:0032502 'developmental process', which includes growth, differentiation, and senescence, and BFO:0000003 'ocurrent'.\"],\"isa_partof_closure\":[\"PO:0009012\",\"BFO:0000003\",\"BFO:0000015\",\"BFO:0000001\"],\"isa_closure\":[\"PO:0009012\",\"BFO:0000003\",\"BFO:0000015\",\"BFO:0000001\"],\"alternate_id\":[\"PO:0007021\"],\"subset\":[\"TraitNet\"],\"score\":11.267806}],\"time\":0,\"date\":\"2026-11-22T20:11:50\"}"
+}

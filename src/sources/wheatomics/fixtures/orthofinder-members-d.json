@@ -1,0 +1,70 @@
+{
+  "capture": {
+    "request": "GET https://wheatomics.sdau.edu.cn/api/orthofinder/search?action=members&og=OG0022445&sub=D",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "468709FBD5140D0F9C8FC163DD38C2DC3BA6D8BAA8086B138C491468E34642FE",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-16T11:33:00Z",
+    "rawBodyCollectedAt": "2026-11-16T11:33:00Z",
+    "payloadRelation": "verbatim",
+    "note": "OG0022445 的 D 亚基因组成员；960 B，125 ms（2026-11-16 实测）"
+  },
+  "payload": {
+    "items": {
+      "AK58_D_subgenome": [
+        "TraesAK58CH1D01G012700.1"
+      ],
+      "AMN_D_subgenome": [
+        "AMN7D008800.1"
+      ],
+      "Ae_tauschii_Aet6_D_subgenome": [
+        "rna-XM_020333682.4"
+      ],
+      "Aegilops_tauschii_AY17_D_subgenome": [
+        "AetAY17_1Dv1G018900.1"
+      ],
+      "Aegilops_tauschii_AY61_D_subgenome": [
+        "AetAY61_1Dv1G0030600.1"
+      ],
+      "Aegilops_tauschii_TA10171_D_subgenome": [
+        "Aet.TA10171.r1.1D001260.t1"
+      ],
+      "Aegilops_tauschii_TA1675_D_subgenome": [
+        "Aet.TA1675.r1.1D001530.t1"
+      ],
+      "Aegilops_tauschii_TA2576_D_subgenome": [
+        "Aet.TA2576.r1.1D003690.t1",
+        "Aet.TA2576.r1.7D004270.t1"
+      ],
+      "Aegilops_tauschii_XJ02_D_subgenome": [
+        "AetXJ02_1Dv1G019400.1"
+      ],
+      "CS-Gapless_D_subgenome": [
+        "TraesCSC1D01G017200.1"
+      ],
+      "CS-IAAS_D_subgenome": [
+        "CSIAAS1DG0029600HC.mRNA1"
+      ],
+      "Fielder_D_subgenome": [
+        "TraesFLD1D01G015400.1"
+      ],
+      "KN9204_D_subgenome": [
+        "TraesKN1D01HG00900.1"
+      ],
+      "YM33_D_subgenome": [
+        "GWHTGEPG011050.1"
+      ],
+      "Z8425B_D_subgenome": [
+        "TraesZ8425B1D01G010100.m1"
+      ],
+      "Zang1817_D_subgenome": [
+        "TraesZN1D01G009700LC.1"
+      ],
+      "spelta_D_subgenome": [
+        "TraesTSP1D01G014700.1"
+      ]
+    }
+  },
+  "rawBody": "{\"items\":{\"AK58_D_subgenome\":[\"TraesAK58CH1D01G012700.1\"],\"AMN_D_subgenome\":[\"AMN7D008800.1\"],\"Ae_tauschii_Aet6_D_subgenome\":[\"rna-XM_020333682.4\"],\"Aegilops_tauschii_AY17_D_subgenome\":[\"AetAY17_1Dv1G018900.1\"],\"Aegilops_tauschii_AY61_D_subgenome\":[\"AetAY61_1Dv1G0030600.1\"],\"Aegilops_tauschii_TA10171_D_subgenome\":[\"Aet.TA10171.r1.1D001260.t1\"],\"Aegilops_tauschii_TA1675_D_subgenome\":[\"Aet.TA1675.r1.1D001530.t1\"],\"Aegilops_tauschii_TA2576_D_subgenome\":[\"Aet.TA2576.r1.1D003690.t1\",\"Aet.TA2576.r1.7D004270.t1\"],\"Aegilops_tauschii_XJ02_D_subgenome\":[\"AetXJ02_1Dv1G019400.1\"],\"CS-Gapless_D_subgenome\":[\"TraesCSC1D01G017200.1\"],\"CS-IAAS_D_subgenome\":[\"CSIAAS1DG0029600HC.mRNA1\"],\"Fielder_D_subgenome\":[\"TraesFLD1D01G015400.1\"],\"KN9204_D_subgenome\":[\"TraesKN1D01HG00900.1\"],\"YM33_D_subgenome\":[\"GWHTGEPG011050.1\"],\"Z8425B_D_subgenome\":[\"TraesZ8425B1D01G010100.m1\"],\"Zang1817_D_subgenome\":[\"TraesZN1D01G009700LC.1\"],\"spelta_D_subgenome\":[\"TraesTSP1D01G014700.1\"]}}"
+}

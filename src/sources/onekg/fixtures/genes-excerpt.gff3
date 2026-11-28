@@ -1,0 +1,7 @@
+##gff-version 3
+##sequence-region   1 1 30427671
+##sequence-region   Mt 1 366924
+1	araport11	gene	3631	5899	.	+	.	ID=gene:AT1G01010;Name=NAC001;biotype=protein_coding;description=NAC domain containing protein 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:839580];gene_id=AT1G01010;logic_name=araport11
+1	araport11	gene	6788	9130	.	-	.	ID=gene:AT1G01020;Name=ARV1;biotype=protein_coding;description=ARV1 family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:839569];gene_id=AT1G01020;logic_name=araport11
+1	araport11	gene	11649	13714	.	-	.	ID=gene:AT1G01030;Name=NGA3;biotype=protein_coding;description=AP2/B3-like transcriptional factor family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:839321];gene_id=AT1G01030;logic_name=araport11
+Mt	araport11	gene	273	734	.	-	.	ID=gene:ATMG00010;biotype=protein_coding;gene_id=ATMG00010;logic_name=araport11

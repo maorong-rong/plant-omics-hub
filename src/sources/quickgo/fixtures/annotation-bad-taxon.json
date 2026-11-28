@@ -1,0 +1,21 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/annotation/search?taxonId=abc&limit=2",
+  "status": 400,
+  "contentType": "application/json",
+  "sourceBytes": 146,
+  "sourceSha256": "D77340A16E8D071920F6ED90C246C2585C0256122A2D2D197027B95A235D94AB",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:25.350Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:25.350Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 400，146 B，耗时 262 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"url\":\"http://www.ebi.ac.uk/QuickGO/services/annotation/search\",\"messages\":[\"The 'Taxonomic identifier' parameter contains invalid values: abc\"]}",
+ "payload": {
+  "url": "http://www.ebi.ac.uk/QuickGO/services/annotation/search",
+  "messages": [
+   "The 'Taxonomic identifier' parameter contains invalid values: abc"
+  ]
+ }
+}

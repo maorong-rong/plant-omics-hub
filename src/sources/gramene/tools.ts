@@ -1,8 +1,9 @@
-﻿import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
+import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
 import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
+import { emptyRowsText } from '../outcome.js';
 import { diagnoseZero, endpointOf, renderZeroDiagnosis, zeroStructured } from './diagnosis.js';
 import { manifest } from './manifest.js';
 
@@ -14,8 +15,6 @@ const MAX_IDS = 10;
 const BODY_BUDGET = MAX_BODY_BYTES - 128;
 const DESCRIPTION_LIMIT = 120;
 const SEARCH_DOCS_SHOWN = 10;
-const EXPRESSION_GROUPS_SHOWN = 2;
-const EXPRESSION_EXPERIMENTS_SHOWN = 3;
 const TAXON_SYNONYMS_SHOWN = 3;
 /** 正文里外显子/功能域各最多展示前 N 条；完整结构走 structuredContent。 */
 const EXONS_SHOWN = 8;
@@ -679,10 +678,25 @@ const gene = checked({
 const expression = checked({
   name: 'gramene_expression',
   description:
-    '按精确基因文档 ID 取 Gramene v69 的差异表达记录（/expression 的 idList 入口）：按实验列出 group、p_value、l2fc，最多展示 3 个实验、每实验 2 个比较。数值是上游原值，本工具不做显著性判定、不做跨实验合并；查无是 200 + 空数组。',
-  parameters: { type: 'object', properties: { ids: string('一个或多个基因文档 ID，逗号或空白分隔，最多10个，例如 BGIOSGA001967') }, required: ['ids'], additionalProperties: false },
+    '按精确基因文档 ID 取 Gramene v69 的差异表达记录（/expression 的 idList 入口）：按实验列出 group、p_value、l2fc。'
+    + '默认每基因展示 3 个实验、每实验 2 个比较，可用 experiment_offset（0 起）/experiment_limit（1–50）/comparisons_per_experiment（1–10）翻页与展开；'
+    + '上游一次返回全部实验，本工具只做本地分页，不丢实验。数值是上游原值，本工具不做显著性判定、不做跨实验合并；查无是 200 + 空数组。',
+  parameters: {
+    type: 'object',
+    properties: {
+      ids: string('一个或多个基因文档 ID，逗号或空白分隔，最多10个，例如 BGIOSGA001967'),
+      experiment_offset: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER, default: 0, description: '从第几个实验开始展示（0 起，默认 0），用于翻页' },
+      experiment_limit: { type: 'integer', minimum: 1, maximum: 50, default: 3, description: '每个基因最多展示几个实验（1–50，默认 3）' },
+      comparisons_per_experiment: { type: 'integer', minimum: 1, maximum: 10, default: 2, description: '每个实验最多展示几个比较（1–10，默认 2）' },
+    },
+    required: ['ids'],
+    additionalProperties: false,
+  },
   async run(args, ctx) {
     const ids = idsArg(args);
+    const experimentOffset = intArg(args.experiment_offset, 0, 0, Number.MAX_SAFE_INTEGER, 'experiment_offset');
+    const experimentLimit = intArg(args.experiment_limit, 3, 1, 50, 'experiment_limit');
+    const comparisons = intArg(args.comparisons_per_experiment, 2, 1, 10, 'comparisons_per_experiment');
     const { query, duplicated } = idListQuery(ids);
     const { prepared, res } = await request(ctx, `/expression?${query}`);
     if (!Array.isArray(res.data)) {
@@ -695,13 +709,14 @@ const expression = checked({
     const header = [
       `表达查询：请求 ${ids.length} 个 ID；本次返回 ${docs.length} 条${duplicated ? '（单个 ID 按数组语义重复发送，已按 _id 去重）' : ''}。`,
       missing.length > 0 ? `未返回的 ID：${missing.map((id) => safeEcho(id)).join('、')}（上游数组里没有这些 _id）` : '',
+      `每个基因展示实验 offset=${experimentOffset}、limit=${experimentLimit}；每个实验展示 ${comparisons} 个比较（上游一次返回全部实验，本工具只做本地分页）。`,
       '数值是上游 p_value / l2fc 原值，不做显著性判定，也不跨实验合并。',
     ]
       .filter(Boolean)
       .join('\n');
 
     if (unique.length === 0) {
-      const text = `${header}\n本次未返回表达记录（上游空数组，本次返回 0 条）。`;
+      const text = `${emptyRowsText({ tool: 'gramene_expression', query: { ids: ids.join(','), experiment_offset: experimentOffset, experiment_limit: experimentLimit, comparisons_per_experiment: comparisons } })}\n${header}\n本次未返回表达记录（上游空数组，本次返回 0 条）。`;
       return finish(text, res, { requested: ids, returned: 0, ids: [] }, prepared, '数据版本 v69（Swagger basePath）');
     }
 
@@ -709,19 +724,25 @@ const expression = checked({
     for (const doc of unique) {
       const id = nonEmptyString(doc._id, prepared.url, '表达文档 _id');
       const experiments = Object.entries(doc).filter(([key]) => key.startsWith('E-'));
-      const lines = [`- ${id}：本次返回 ${experiments.length} 个实验`];
-      for (const [name, value] of experiments.slice(0, EXPRESSION_EXPERIMENTS_SHOWN)) {
+      const page = experiments.slice(experimentOffset, experimentOffset + experimentLimit);
+      const range = page.length === 0
+        ? `experiment_offset=${experimentOffset} 已越过末尾`
+        : `展示第 ${experimentOffset + 1}–${experimentOffset + page.length} 个`;
+      const lines = [`- ${id}：本次返回 ${experiments.length} 个实验；${range}`];
+      for (const [name, value] of page) {
         if (!Array.isArray(value)) throw new UpstreamShapeError(`实验 ${name} 的记录不是数组`, { url: prepared.url });
         lines.push(`  ${name}：${value.length} 个比较`);
-        for (const row of value.slice(0, EXPRESSION_GROUPS_SHOWN)) {
+        for (const row of value.slice(0, comparisons)) {
           const entry = object(row, prepared.url, '表达比较');
           lines.push(
             `    ${safe(optString(entry, 'group', prepared.url)) ?? '（无 group）'}｜p_value ${String(optScalar(entry, 'p_value', prepared.url) ?? '?')}｜l2fc ${String(optScalar(entry, 'l2fc', prepared.url) ?? '?')}`,
           );
         }
-        if (value.length > EXPRESSION_GROUPS_SHOWN) lines.push(`    …该实验另有 ${value.length - EXPRESSION_GROUPS_SHOWN} 个比较未展示`);
+        if (value.length > comparisons) lines.push(`    …该实验另有 ${value.length - comparisons} 个比较未展示（comparisons_per_experiment）`);
       }
-      if (experiments.length > EXPRESSION_EXPERIMENTS_SHOWN) lines.push(`  …另有 ${experiments.length - EXPRESSION_EXPERIMENTS_SHOWN} 个实验未展示`);
+      if (experimentOffset + page.length < experiments.length) {
+        lines.push(`  …另有 ${experiments.length - experimentOffset - page.length} 个实验未展示（用 experiment_offset 翻页）`);
+      }
       blocks.push(lines.join('\n'));
     }
 
@@ -731,7 +752,8 @@ const expression = checked({
     return finish(
       body,
       res,
-      { requested: ids, returned: docs.length, ids: unique.map((doc) => String(doc._id)), missingIds: missing, droppedBlocks: fitted.dropped },
+      { requested: ids, returned: docs.length, ids: unique.map((doc) => String(doc._id)), missingIds: missing,
+        experimentOffset, experimentLimit, comparisonsPerExperiment: comparisons, droppedBlocks: fitted.dropped },
       prepared,
       '数据版本 v69（Swagger basePath）；p_value/l2fc 为上游原值',
     );

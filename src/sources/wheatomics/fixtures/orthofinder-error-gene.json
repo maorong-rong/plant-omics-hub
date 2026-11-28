@@ -1,0 +1,17 @@
+{
+  "capture": {
+    "request": "GET https://wheatomics.sdau.edu.cn/api/orthofinder/search?action=search&q=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E5%9F%BA%E5%9B%A0",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "DEFE5A5F721CDB3AC0D271B9F73AA2B87EBDA3178C73C237DF9D19F0C1A1B2B8",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-16T11:33:00Z",
+    "rawBodyCollectedAt": "2026-11-16T11:33:00Z",
+    "payloadRelation": "verbatim",
+    "note": "不存在的基因/OG 查询：HTTP 200 + {\"error\":\"Orthogroup was not found.\"}；37 B，122 ms（2026-11-16 实测）"
+  },
+  "payload": {
+    "error": "Orthogroup was not found."
+  },
+  "rawBody": "{\"error\":\"Orthogroup was not found.\"}"
+}

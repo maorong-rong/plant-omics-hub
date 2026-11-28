@@ -59,6 +59,10 @@
     "install:dsh": "node scripts/install-dsh.mjs",
     "check": "npm run typecheck && npm run test && npm run build && npm run check:counts && npm run check:site && npm run check:wording && npm run stats && npm run check:contracts",
     "mcp": "node dist/mcp/cli.js",
+    "download": "node dist/download/cli.js",
+    "panther:index": "node dist/sources/panther/index-cli.js",
+    "maizegdb:index": "node dist/sources/maizegdb/index-cli.js",
+    "onekg:index": "node dist/sources/onekg/index-cli.js",
     "serve": "node dist/service/cli.js"
   },
   "keywords": [

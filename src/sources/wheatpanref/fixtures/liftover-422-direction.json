@@ -1,0 +1,19 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/liftover/interval body={\"source\":\"IWGSC_v1\",\"target\":\"wheatpanref\",\"chromosome\":\"chr1A\",\"start\":1000000,\"end\":1001000}",
+    "status": 422,
+    "contentType": "application/json",
+    "sourceSha256": "9DA4088D440E99D143371495EFE119E133510D85FFA673A789DD5E9911FF1409",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "error": {
+      "code": "unsupported_direction",
+      "message": "Select a supported genome ↔ WheatPanRef direction."
+    }
+  },
+  "rawBody": "{\"error\":{\"code\":\"unsupported_direction\",\"message\":\"Select a supported genome \\u2194 WheatPanRef direction.\"}}\n"
+}

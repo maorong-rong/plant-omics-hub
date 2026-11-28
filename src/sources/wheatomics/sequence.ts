@@ -61,13 +61,13 @@ interface BatchRecord {
 
 export const geneSequence: ToolDefinition = {
   name: 'wheatomics_sequence',
-  description: '按小麦基因ID取基因或蛋白序列：单基因按offset/length本地分块；或多个基因（≤50）批量取、逐条容错并报成功/失败清单；或列出某个BLAST库的全部序列ID（仅限具体物种库，拒绝all_protein等超大聚合库）。批量与列库的完整记录只在include_records=true时放进structuredContent，正文只给计数与失败清单。不接区间序列；offset是所选去重序列的本地1起位置，不是基因组坐标。',
+  description: '按小麦基因ID取基因或蛋白序列：单基因按offset/length本地分块；或多个基因（≤50）批量取、逐条容错并报成功/失败清单；或列出某个BLAST库的全部序列ID（仅限具体物种库，拒绝all_protein等超大聚合库）。不支持 CDS（转录本编码序列）：上游 by-gene 端点只回 gene（基因组基因序列）与 protein，CDS 需回 WheatOmics 网站或换源，本工具不拿 gene/protein 冒充 CDS。批量与列库的完整记录只在include_records=true时放进structuredContent，正文只给计数与失败清单。不接区间序列；offset是所选去重序列的本地1起位置，不是基因组坐标。',
   parameters: {
     type: 'object',
     properties: {
       gene_id: { type: 'string', description: '单个小麦基因ID，例如TraesCS5A02G391700；可带转录本后缀.1' },
       gene_ids: { type: 'string', description: `批量基因ID（空格/逗号分隔，最多${BATCH_LIMIT}个）；与gene_id互斥` },
-      sequence_type: { type: 'string', enum: ['gene', 'protein'], default: 'gene', description: 'gene=基因序列（碱基）；protein=蛋白（氨基酸残基），默认gene' },
+      sequence_type: { type: 'string', enum: ['gene', 'protein'], default: 'gene', description: 'gene=基因序列（碱基）；protein=蛋白（氨基酸残基），默认gene。不支持 CDS（上游不提供该通道）' },
       offset: { type: 'integer', minimum: 1, maximum: Number.MAX_SAFE_INTEGER, default: 1, description: '单基因模式下所选去重序列的本地1起位置，不是基因组坐标' },
       length: { type: 'integer', minimum: 1, maximum: 1000, default: 1000, description: '单基因模式本地最多返回长度，1–1000，默认1000；不发给上游，不是上游分页' },
       database: { type: 'string', description: 'list_ids=true时必填：具体物种BLAST库名，例如AABBDD_Chinese_Spring2.1.add_Description.pep' },
@@ -82,7 +82,13 @@ export const geneSequence: ToolDefinition = {
       if (!allowed.includes(key)) throw new InvalidArgumentError(`序列工具仅接受${allowed.join('、')}，不开放区间`);
     }
     const kind = args.sequence_type === undefined ? 'gene' : args.sequence_type;
-    if (kind !== 'gene' && kind !== 'protein') throw new InvalidArgumentError('sequence_type仅接受gene或protein');
+    if (kind === 'cds') {
+      throw new InvalidArgumentError(
+        'sequence_type 不支持 CDS：上游 by-gene 端点只提供 gene（基因组基因序列）与 protein，不提供转录本编码序列；'
+          + '需要 CDS 请回 WheatOmics 网站或换源，本工具不用 gene/protein 冒充 CDS',
+      );
+    }
+    if (kind !== 'gene' && kind !== 'protein') throw new InvalidArgumentError('sequence_type仅接受gene或protein（不支持CDS）');
     const listIds = flag(args, 'list_ids');
     const includeRecords = flag(args, 'include_records');
     const hasSingle = args.gene_id !== undefined && args.gene_id !== null && args.gene_id !== '';

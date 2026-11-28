@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/css/normalize.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/css/bootstrapValidator.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/css/bootstrap.min.css">
+
+
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/css/font-awesome.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/css/jquery-ui.min.css">
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/layout.css"/>
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/my.css"/>
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/main.css"/>
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/gsa.css"/>
+
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/hint.min.css"/>
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/select2/select2.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/datepicker/bootstrap-datetimepicker.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/jstree/themes/default/style.min.css">
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/default.css"/>
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/css/ladda-themeless.min.css"/>
+
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/media/css/dataTables.bootstrap.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Responsive/css/responsive.dataTables.min.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/uploadify/uploadify.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/step/jquery.step.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/bootstrap-treeview/css/bootstrap-treeview.css">
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/js/lib/font-awesome/css/font-awesome.min.css">
+  <link href="https://ngdc.cncb.ac.cn/gwh/js/bootstrap-table/bootstrap-table.min.css" rel="stylesheet">
+
+  <link rel='stylesheet' type='text/css' href="https://ngdc.cncb.ac.cn/gwh/semantic/semantic.min.css">
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Buttons/css/buttons.dataTables.min.css">
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Select/css/select.dataTables.min.css">
+  <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/FixedHeader/css/fixedHeader.dataTables.min.css">
+
+
+
+
+  <script>
+    window.host = "https://ngdc.cncb.ac.cn/gwh"
+  </script>
+
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery-1.11.3.min.js"></script>
+
+  <script src="https://ngdc.cncb.ac.cn/cdn/js/cncb-nav.min.js" data-email="gwh@big.ac.cn" data-phone="+86-10-84097243" data-header="1200px" data-footer="1200px"></script>
+
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/bootstrapValidator.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery-ui.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/jcarousel.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/bootstrap.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/moment.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/kindeditor/kindeditor-all-min.js"></script>
+
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/echarts/echarts.min.js"></script>
+
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery.bootstrap.newsbox.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/menu.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/jstree/jstree.min.js"></script>
+  <!--<script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/bootstrap-autocomplete.min.js"></script>-->
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/media/js/jquery.dataTables.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/media/js/dataTables.bootstrap.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Buttons/js/dataTables.buttons.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Select/js/dataTables.select.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/Buttons/js/buttons.bootstrap4.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/DataTables-1.10.15/extensions/FixedHeader/js/dataTables.fixedHeader.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/datepicker/bootstrap-datetimepicker.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/kindeditor/kindeditor-all-min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/select2/select2.full.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/user/user.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/cdn/js/nsti.statistics.js"></script>
+
+
+
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/sliding.form.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/uploadify/jquery.uploadify.min.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/step/jquery.step.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery.steps/jquery.steps.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/bootstrap-treeview/js/bootstrap-treeview.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/layer/layer.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/common.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/cdn/js/bigsearch.js"></script>
+
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/bootstrap-table/bootstrap-table.min.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/tablesort.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/semantic/semantic.min.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery-validation-1.19.1/jquery.validate.js"></script>
+  <script type="text/javascript" src="https://ngdc.cncb.ac.cn/gwh/js/lib/jquery-validation-1.19.1/additional-methods.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/spin.min.js"></script>
+  <script src="https://ngdc.cncb.ac.cn/gwh/js/lib/ladda.min.js"></script>
+
+
+
+        <title>Genome Warehouse</title>
+  </head>
+<body>
+<div class="container">
+  <header style="margin-bottom: 20px;margin-top: 12px;">
+    <div class="page-header">
+
+
+    <div class="ui stackable grid" style="width: 100%;margin-left: 0px;margin-right: 0px">
+        <div class="three wide column right aligned" style="margin: auto;">
+            <a href="https://ngdc.cncb.ac.cn/gwh"><img style="width: 80%; display: inline-block;" src="https://ngdc.cncb.ac.cn/gwh/image/GWH_logo.png" alt="logo"></a>
+        </div>
+        <div class="eight wide column" style="margin: auto;margin-right: 0px;padding-right: 0px;margin-left: 0px">
+            <div class="ui stackable grid" style="width:100%;margin-top: 30px;">
+                <div class="thirteen wide column right aligned" style="width: 100%">
+                    <span id="bigsearch" style="color: white;margin-right: -48px;width: 100%" data-db="gwh" data-tip="Find an assembly" data-example="panda, TKS, SAMC012932, PRJCA000437,GWHAAAA00000000" class="text-center"></span>
+                </div>
+                <div class="three wide column" style="width: 100%">
+                    <a class="btn btn-primary " style="margin-left: -48px" href="https://ngdc.cncb.ac.cn/gwh/search/advanced" role="button">Advanced</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="five wide column">
+            <div id="carousel-example-generic" class="carousel slide head_swiper" style="margin-right: 0px;padding-right: 0px;height:105px">
+                <ol class="carousel-indicators">
+                </ol>
+                <div class="carousel-inner head_swiper1" id="swiper_content" style="height: 110px;margin-left: 0px;margin-right: 0px;margin-top:10px;margin-bottom: 10px;width: 100%;font-size: 9px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <nav class="navbar navbar-subnav" style="margin-top: 0;padding-right: 0px">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#target-menu" aria-expanded="false">
+                    <span class="sr-only">GWH</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+            </div>
+            <div class="navbar-collapse collapse" id="target-menu" style="height: 1px; padding-left: 8px;padding-right: 8px" aria-expanded="false">
+                <ul class="nav navbar-nav">
+                    <li><a style="padding-left:0px;padding-right: 0px;padding-top: 13px" href="https://ngdc.cncb.ac.cn/" target="_blank"><img style="width: auto;height: 22px;" src="https://ngdc.cncb.ac.cn/gwh/image/ngdcSmallLogo.jpg"></a></li>
+                    <li class="dropdown"><a href="https://ngdc.cncb.ac.cn/gwh"><i class="fa fa-home"></i> Home </a></li>
+                    <li class="dropdown">
+                        <a href="https://ngdc.cncb.ac.cn/gwh/browse/genome"><i class="fa fa-safari"></i> Browse</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/browse/genome">Genome</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/browse/assembly">Assembly</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/browse/virus/coronaviridae">Coronaviridae</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/browse/virus/poxviridae">Poxviridae</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="https://ngdc.cncb.ac.cn/gwh/search/advanced"><i class="fa fa-search"></i> Search</a></li>
+
+                    <li class="dropdown">
+                        <a href="https://download.cncb.ac.cn/gwh/"><i class="fa fa-cloud-download"></i> Download</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://download.cncb.ac.cn/gwh/">Direct Assemblies</a></li>
+                            <li><a href="https://download.cncb.ac.cn/assembly/">Integrated NCBI Assemblies</a></li>
+                            <li><a href="https://download.cncb.ac.cn/gwh/Reannotation/">GWH Reannotation Assemblies</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="https://ngdc.cncb.ac.cn/gwh/submit/submission"><i class="fa fa-cloud-upload"></i>Submission</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/submit/submission"></i>Submission</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/submit/prepartion"></i>Submission Preparation</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="https://ngdc.cncb.ac.cn/gwh"><i class="fa fa-wrench"></i> Tools </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/browser/index/Zea_mays/GWHAAJX00000000/GWHAAJX00000002/1/200"> Genome Browser </a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/blast/">BLAST</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="https://ngdc.cncb.ac.cn/gwh/statistics/total"><i class="fa fa-bar-chart"></i>
+                            Statistics</a>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="https://ngdc.cncb.ac.cn/gwh/documents"><i class="fa fa-question"></i> Documentation 
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/documents">Submission Tutorials</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/tool_documents">Tool Tutorials</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/api_documents">API Tutorials</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/reannotation_documents">Reannotation Documents</a></li>
+                            <li><a href="https://ngdc.cncb.ac.cn/gwh/use_case_documents">GWH Case Study</a></li>
+                        </ul>
+                    </li>
+                                    </ul>
+                <ul class="nav navbar-nav navbar-right">
+                                            <li><a href="https://ngdc.cncb.ac.cn/gwh/login">
+                            <i class="fa fa-user fa-fw"></i>
+                            Login                        </a>
+                        </li>
+                        <li>
+                            <a href="https://sso.cncb.ac.cn/account/register/personal">
+                                <i class="fa  fa-sign-in fa-fw"></i>
+                                Sign up                            </a>
+                        </li>
+                                        <li class="dropdown">
+                        <a href="#"> 语言/Language</a>
+                        <ul class="dropdown-menu newtesting" id="locales">
+                            <li><a href="#" data-lang="zh_CN"><i class="cn flag"></i> 中文</a></li>
+                            <li><a href="#" data-lang="en_US"><i class="gb flag"></i> English</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+        </nav>
+    </div>
+
+    <form action="https://ngdc.cncb.ac.cn/gwh/logout" id="logoutform" method="post" style="display: none">
+        
+
+        <input type="button" id="sub" value="logout"/>
+    </form>
+</header>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $(".newtesting a").click(function(e) {
+            e.preventDefault();
+            var selectedLanguage = $(this).data("lang");
+            document.cookie = "preferredLanguage=" + selectedLanguage + ";path=/;max-age=31536000";
+            location.reload();
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $("#logout").click(function (e) {
+            e.preventDefault();
+            $("#logoutform").submit();
+        });
+
+        $("body").on('click','.swiper_closed',function () {
+            $(".head_swiper").hide();
+        });
+
+        $.ajax({
+            url: "https://ngdc.cncb.ac.cn/gwh/ajax/getNews",
+            type: "GET",
+            dataType: "json",
+            async: false,
+            cache: false,
+            success: function (data) {
+
+                if (data !== null && data.length > 0) {
+
+                    let indicators = "";
+                    if (data.length !== 1) {
+                        indicators = "<li data-target=\"#carousel-example-generic\" data-slide-to=\"0\" class=\"active\"  ></li>";
+                    }
+                    let content = "<div class=\"item active head_swiper_li\" style=\"padding: 1rem;padding-top: 0.5rem; font-size: 10px;\"><div class=\"swiper_closed\"><span>X</span></div><div>";
+
+                    for (let i = 0; i < data.length; i++) {
+
+                        if (i > 0) {
+                            indicators += "<li data-target=\"#carousel-example-generic\" data-slide-to=" + i + "></li>"
+                            content += "<div class=\"item head_swiper_li\"><div class=\"swiper_closed\"><span>X</span></div><div>";
+                        }
+                        content += "<div style=\"font-size: 12px;\">" + data[i].title + "</div>";
+                        content += "</div><div style=\"margin-top: 1px; font-size: 11px;\">" + data[i].content + "</div></div>";
+                    }
+
+                    $(".carousel-indicators").html(indicators);
+                    $("#swiper_content").html(content);
+                    $('.carousel').carousel('next');
+                }
+            },
+            error: function () {
+            }
+        });
+
+        $.ajax({
+            url: "https://ngdc.cncb.ac.cn/gwh/ajax/getTips",
+            type: "GET",
+            dataType: "json",
+            async: false,
+            cache: false,
+            success: function (data) {
+
+                if (data !== null && data.length > 0) {
+
+                    let content = "";
+
+                    for (let i = 0; i < data.length; i++) {
+                        content += data[i].content;
+                    }
+
+                    let topTip = "<div id='top-tip' style='position:absolute;top:0; z-index:100000000;width:100%; min-height:100px;" +
+                            " padding: 15px; background:#ffef9f;'>" +
+                            "<button type='button' class='close' aria-label='Close' id='tip-button'>" +
+                            "<span aria-hidden='true'>&times;</span></button>" +
+                            "<div style='max-width: 1200px; margin:0 auto;'>" +
+                            "<p style='background:#ffef9f;color:#8b1c45;'>" + content +
+                            "</p>" +
+                            "</div>" +
+                            "</div>";
+
+                    $("body").prepend(topTip);
+                    $("body").css("padding-top", '100px');
+
+                    $("#tip-button").click(function () {
+                        $("#top-tip").css("display", "none");
+                        $("body").css("padding-top", '0');
+                    });
+                }
+            },
+            error: function () {
+            }
+        });
+
+    });
+
+
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?1bd60852a5b498e2a227c3b7e557213e";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+
+</script>  <pre>
+  Sat Nov 14 12:06:58 CST 2026
+  404
+  Not Found
+  No message available
+</pre>
+</div>
+
+
+</body>
+</html>

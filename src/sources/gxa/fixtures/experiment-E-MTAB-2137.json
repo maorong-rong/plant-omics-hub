@@ -1,0 +1,978 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/gxa/json/experiments/E-MTAB-2137",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 12435,
+  "sourceSha256": "EC84881D23856B99201D47B9EAD8D008814AEA143BCF442D01806171F5E89B89",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-22T08:13:00Z",
+  "rawBodyCollectedAt": "2026-11-22T08:13:00Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-22 本机 curl --compressed 直连；原体 12,435 B，sha256 对 UTF-8 原体计算。payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"columnHeaders\":[{\"assayGroupId\":\"g1\",\"factorValue\":\"10 days post anthesis, endosperm\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"10 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"endosperm\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"10 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g4\",\"factorValue\":\"20 days post anthesis, endosperm\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"20 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"endosperm\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"20 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g3\",\"factorValue\":\"20 days post anthesis, central endosperm\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"20 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"central endosperm\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"20 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g5\",\"factorValue\":\"20 days post anthesis, transfer cell\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"20 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"transfer cell\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"20 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g2\",\"factorValue\":\"20 days post anthesis, aleurone layer\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"20 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"aleurone layer\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"20 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g7\",\"factorValue\":\"30 days post anthesis, central endosperm\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"30 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"central endosperm\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"30 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}},{\"assayGroupId\":\"g6\",\"factorValue\":\"30 days post anthesis, aleurone layer and central endosperm\",\"factorValueOntologyTermId\":\"PO_0007016\",\"assayGroupSummary\":{\"replicates\":4,\"properties\":[{\"propertyName\":\"developmental stage\",\"testValue\":\"30 days post anthesis\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"organism part\",\"testValue\":\"aleurone layer and central endosperm\",\"contrastPropertyType\":\"FACTOR\"},{\"propertyName\":\"age\",\"testValue\":\"30 day\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"cultivar\",\"testValue\":\"Chinese Spring\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"initial time point\",\"testValue\":\"whole plant flowering stage\",\"contrastPropertyType\":\"SAMPLE\"},{\"propertyName\":\"organism\",\"testValue\":\"Triticum aestivum\",\"contrastPropertyType\":\"SAMPLE\"}]}}],\"columnGroupings\":[],\"profiles\":{\"searchResultTotal\":\"4934\",\"rows\":[{\"id\":\"TraesCS3B02G605300\",\"name\":\"TraesCS3B02G605300\",\"expressions\":[{\"value\":47.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS3B02G605300\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS2A02G449561\",\"name\":\"TraesCS2A02G449561\",\"expressions\":[{\"value\":18.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS2A02G449561\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS2A02G349500\",\"name\":\"TraesCS2A02G349500\",\"expressions\":[{\"value\":15.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS2A02G349500\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5B02G570900\",\"name\":\"TraesCS5B02G570900\",\"expressions\":[{\"value\":13.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS5B02G570900\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3D02G080900\",\"name\":\"TraesCS3D02G080900\",\"expressions\":[{\"value\":11.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS3D02G080900\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3D02G444400\",\"name\":\"TraesCS3D02G444400\",\"expressions\":[{\"value\":11.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS3D02G444400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3D02G444200\",\"name\":\"TraesCS3D02G444200\",\"expressions\":[{\"value\":10.0},{},{},{},{},{},{}],\"uri\":\"genes/TraesCS3D02G444200\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS1A02G268400\",\"name\":\"TraesCS1A02G268400\",\"expressions\":[{},{\"value\":2.0},{},{},{},{},{}],\"uri\":\"genes/TraesCS1A02G268400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS1B02G087100\",\"name\":\"TraesCS1B02G087100\",\"expressions\":[{},{\"value\":1.0},{\"value\":1.0},{\"value\":0.7},{\"value\":0.9},{},{}],\"uri\":\"genes/TraesCS1B02G087100\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS4A02G311600\",\"name\":\"TraesCS4A02G311600\",\"expressions\":[{},{},{},{\"value\":2.0},{},{},{}],\"uri\":\"genes/TraesCS4A02G311600\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3B02G038600\",\"name\":\"TraesCS3B02G038600\",\"expressions\":[{},{},{},{\"value\":7.0},{},{},{}],\"uri\":\"genes/TraesCS3B02G038600\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3A02G397300\",\"name\":\"TraesCS3A02G397300\",\"expressions\":[{},{},{},{\"value\":1.0},{},{},{}],\"uri\":\"genes/TraesCS3A02G397300\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3D02G034000\",\"name\":\"TraesCS3D02G034000\",\"expressions\":[{},{},{},{\"value\":1.0},{},{},{}],\"uri\":\"genes/TraesCS3D02G034000\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5A02G077400\",\"name\":\"TraesCS5A02G077400\",\"expressions\":[{},{},{},{\"value\":0.9},{},{},{}],\"uri\":\"genes/TraesCS5A02G077400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS1B02G340200\",\"name\":\"TraesCS1B02G340200\",\"expressions\":[{},{},{},{\"value\":6.0},{},{},{}],\"uri\":\"genes/TraesCS1B02G340200\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3B02G036400\",\"name\":\"TraesCS3B02G036400\",\"expressions\":[{},{},{},{\"value\":6.0},{},{},{}],\"uri\":\"genes/TraesCS3B02G036400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5B02G045100\",\"name\":\"WIR1A\",\"expressions\":[{},{},{},{},{\"value\":2.0},{},{}],\"uri\":\"genes/TraesCS5B02G045100\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5B02G458500\",\"name\":\"TraesCS5B02G458500\",\"expressions\":[{},{},{},{},{\"value\":1.0},{},{}],\"uri\":\"genes/TraesCS5B02G458500\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS4A02G068700\",\"name\":\"TraesCS4A02G068700\",\"expressions\":[{},{},{},{},{\"value\":2.0},{},{}],\"uri\":\"genes/TraesCS4A02G068700\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5A02G558000\",\"name\":\"TraesCS5A02G558000\",\"expressions\":[{},{\"value\":0.8},{},{},{\"value\":16.0},{},{}],\"uri\":\"genes/TraesCS5A02G558000\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5D02G049200\",\"name\":\"TraesCS5D02G049200\",\"expressions\":[{},{},{},{},{\"value\":2.0},{},{}],\"uri\":\"genes/TraesCS5D02G049200\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS7A02G443700\",\"name\":\"TraesCS7A02G443700\",\"expressions\":[{},{},{},{},{\"value\":2.0},{},{}],\"uri\":\"genes/TraesCS7A02G443700\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS2A02G408100\",\"name\":\"TraesCS2A02G408100\",\"expressions\":[{},{},{},{},{\"value\":0.9},{},{}],\"uri\":\"genes/TraesCS2A02G408100\",\"expressionUnit\":\"tpms\"},{\"id\":\"ENSRNA050023745\",\"name\":\"U4\",\"expressions\":[{},{},{},{},{},{\"value\":1.0},{}],\"uri\":\"genes/ENSRNA050023745\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS4A02G250400\",\"name\":\"TraesCS4A02G250400\",\"expressions\":[{},{},{},{\"value\":0.8},{},{\"value\":20.0},{}],\"uri\":\"genes/TraesCS4A02G250400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS3B02G553700\",\"name\":\"TraesCS3B02G553700\",\"expressions\":[{},{},{},{},{},{\"value\":2.0},{}],\"uri\":\"genes/TraesCS3B02G553700\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5D02G479300\",\"name\":\"TraesCS5D02G479300\",\"expressions\":[{},{},{},{\"value\":0.7},{},{\"value\":6.0},{}],\"uri\":\"genes/TraesCS5D02G479300\",\"expressionUnit\":\"tpms\"},{\"id\":\"ENSRNA050020840\",\"name\":\"U2\",\"expressions\":[{},{},{},{},{},{\"value\":2.0},{}],\"uri\":\"genes/ENSRNA050020840\",\"expressionUnit\":\"tpms\"},{\"id\":\"ENSRNA050020839\",\"name\":\"U2\",\"expressions\":[{},{},{},{},{},{\"value\":3.0},{}],\"uri\":\"genes/ENSRNA050020839\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5B02G498800\",\"name\":\"TraesCS5B02G498800\",\"expressions\":[{},{},{},{},{},{\"value\":1.0},{}],\"uri\":\"genes/TraesCS5B02G498800\",\"expressionUnit\":\"tpms\"},{\"id\":\"ENSRNA050010724\",\"name\":\"tRNA-Val\",\"expressions\":[{},{},{},{},{},{},{\"value\":0.7}],\"uri\":\"genes/ENSRNA050010724\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS1A02G199700\",\"name\":\"TraesCS1A02G199700\",\"expressions\":[{},{},{},{},{},{},{\"value\":0.9}],\"uri\":\"genes/TraesCS1A02G199700\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5A02G466400\",\"name\":\"TraesCS5A02G466400\",\"expressions\":[{},{},{},{},{},{},{\"value\":2.0}],\"uri\":\"genes/TraesCS5A02G466400\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5A02G531600\",\"name\":\"TraesCS5A02G531600\",\"expressions\":[{},{},{},{},{},{},{\"value\":0.9}],\"uri\":\"genes/TraesCS5A02G531600\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS5B02G252100\",\"name\":\"TraesCS5B02G252100\",\"expressions\":[{},{},{},{},{},{},{\"value\":1.0}],\"uri\":\"genes/TraesCS5B02G252100\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS2D02G287300\",\"name\":\"TraesCS2D02G287300\",\"expressions\":[{},{},{},{},{},{},{\"value\":2.0}],\"uri\":\"genes/TraesCS2D02G287300\",\"expressionUnit\":\"tpms\"},{\"id\":\"TraesCS6D02G208500\",\"name\":\"TraesCS6D02G208500\",\"expressions\":[{},{},{},{},{},{},{\"value\":2.0}],\"uri\":\"genes/TraesCS6D02G208500\",\"expressionUnit\":\"tpms\"}]},\"anatomogram\":{\"species\":\"triticum_aestivum\",\"allSvgPathIds\":[\"PO_0009089\",\"PO_0009089\",\"PO_0006220\",\"PO_0000078\",\"PO_0005360\",\"PO_0006220\"]},\"experiment\":{\"accession\":\"E-MTAB-2137\",\"type\":\"rnaseq_mrna_baseline\",\"urls\":{\"main_page\":\"experiments/E-MTAB-2137?geneQuery\\u003d%255B%257B%2522value%2522%253A%2522protein_coding%2522%252C%2522category%2522%253A%2522gene_biotype%2522%257D%255D\",\"genome_browsers\":\"experiments/E-MTAB-2137/redirect/genome-browsers\",\"download\":\"experiments-content/E-MTAB-2137/download/RNASEQ_MRNA_BASELINE?geneQuery\\u003d%5B%7B%22value%22%3A%22protein_coding%22%2C%22category%22%3A%22gene_biotype%22%7D%5D\\u0026unit\\u003dtpms\\u0026cutoff\\u003d0.5\\u0026heatmapMatrixSize\\u003d50\\u0026selectedColumnIds\\u003d\\u0026type\\u003dRNASEQ_MRNA_BASELINE\"},\"description\":\"Transcription profiling by high throughput sequencing of wheat starchy endosperm, aleurone layer and transfer cells at three different developmental stages\",\"species\":\"Triticum aestivum\"},\"config\":{\"geneQuery\":\"%5B%7B%22value%22%3A%22protein_coding%22%2C%22category%22%3A%22gene_biotype%22%7D%5D\",\"species\":\"Triticum aestivum\",\"genomeBrowsers\":[\"Ensembl Genomes\"],\"disclaimer\":\"\",\"columnType\":\"\",\"conditionQuery\":\"\"}}",
+ "payload": {
+  "columnHeaders": [
+   {
+    "assayGroupId": "g1",
+    "factorValue": "10 days post anthesis, endosperm",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "10 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "endosperm",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "10 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g4",
+    "factorValue": "20 days post anthesis, endosperm",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "20 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "endosperm",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "20 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g3",
+    "factorValue": "20 days post anthesis, central endosperm",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "20 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "central endosperm",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "20 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g5",
+    "factorValue": "20 days post anthesis, transfer cell",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "20 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "transfer cell",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "20 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g2",
+    "factorValue": "20 days post anthesis, aleurone layer",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "20 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "aleurone layer",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "20 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g7",
+    "factorValue": "30 days post anthesis, central endosperm",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "30 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "central endosperm",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "30 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   },
+   {
+    "assayGroupId": "g6",
+    "factorValue": "30 days post anthesis, aleurone layer and central endosperm",
+    "factorValueOntologyTermId": "PO_0007016",
+    "assayGroupSummary": {
+     "replicates": 4,
+     "properties": [
+      {
+       "propertyName": "developmental stage",
+       "testValue": "30 days post anthesis",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "organism part",
+       "testValue": "aleurone layer and central endosperm",
+       "contrastPropertyType": "FACTOR"
+      },
+      {
+       "propertyName": "age",
+       "testValue": "30 day",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "cultivar",
+       "testValue": "Chinese Spring",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "initial time point",
+       "testValue": "whole plant flowering stage",
+       "contrastPropertyType": "SAMPLE"
+      },
+      {
+       "propertyName": "organism",
+       "testValue": "Triticum aestivum",
+       "contrastPropertyType": "SAMPLE"
+      }
+     ]
+    }
+   }
+  ],
+  "columnGroupings": [],
+  "profiles": {
+   "searchResultTotal": "4934",
+   "rows": [
+    {
+     "id": "TraesCS3B02G605300",
+     "name": "TraesCS3B02G605300",
+     "expressions": [
+      {
+       "value": 47.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3B02G605300",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS2A02G449561",
+     "name": "TraesCS2A02G449561",
+     "expressions": [
+      {
+       "value": 18.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS2A02G449561",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS2A02G349500",
+     "name": "TraesCS2A02G349500",
+     "expressions": [
+      {
+       "value": 15.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS2A02G349500",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5B02G570900",
+     "name": "TraesCS5B02G570900",
+     "expressions": [
+      {
+       "value": 13.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5B02G570900",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3D02G080900",
+     "name": "TraesCS3D02G080900",
+     "expressions": [
+      {
+       "value": 11.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3D02G080900",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3D02G444400",
+     "name": "TraesCS3D02G444400",
+     "expressions": [
+      {
+       "value": 11.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3D02G444400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3D02G444200",
+     "name": "TraesCS3D02G444200",
+     "expressions": [
+      {
+       "value": 10.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3D02G444200",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS1A02G268400",
+     "name": "TraesCS1A02G268400",
+     "expressions": [
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS1A02G268400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS1B02G087100",
+     "name": "TraesCS1B02G087100",
+     "expressions": [
+      {},
+      {
+       "value": 1.0
+      },
+      {
+       "value": 1.0
+      },
+      {
+       "value": 0.7
+      },
+      {
+       "value": 0.9
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS1B02G087100",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS4A02G311600",
+     "name": "TraesCS4A02G311600",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS4A02G311600",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3B02G038600",
+     "name": "TraesCS3B02G038600",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 7.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3B02G038600",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3A02G397300",
+     "name": "TraesCS3A02G397300",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3A02G397300",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3D02G034000",
+     "name": "TraesCS3D02G034000",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3D02G034000",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5A02G077400",
+     "name": "TraesCS5A02G077400",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 0.9
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5A02G077400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS1B02G340200",
+     "name": "TraesCS1B02G340200",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 6.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS1B02G340200",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3B02G036400",
+     "name": "TraesCS3B02G036400",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 6.0
+      },
+      {},
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS3B02G036400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5B02G045100",
+     "name": "WIR1A",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5B02G045100",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5B02G458500",
+     "name": "TraesCS5B02G458500",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5B02G458500",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS4A02G068700",
+     "name": "TraesCS4A02G068700",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS4A02G068700",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5A02G558000",
+     "name": "TraesCS5A02G558000",
+     "expressions": [
+      {},
+      {
+       "value": 0.8
+      },
+      {},
+      {},
+      {
+       "value": 16.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5A02G558000",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5D02G049200",
+     "name": "TraesCS5D02G049200",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS5D02G049200",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS7A02G443700",
+     "name": "TraesCS7A02G443700",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS7A02G443700",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS2A02G408100",
+     "name": "TraesCS2A02G408100",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 0.9
+      },
+      {},
+      {}
+     ],
+     "uri": "genes/TraesCS2A02G408100",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "ENSRNA050023745",
+     "name": "U4",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      },
+      {}
+     ],
+     "uri": "genes/ENSRNA050023745",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS4A02G250400",
+     "name": "TraesCS4A02G250400",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 0.8
+      },
+      {},
+      {
+       "value": 20.0
+      },
+      {}
+     ],
+     "uri": "genes/TraesCS4A02G250400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS3B02G553700",
+     "name": "TraesCS3B02G553700",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {}
+     ],
+     "uri": "genes/TraesCS3B02G553700",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5D02G479300",
+     "name": "TraesCS5D02G479300",
+     "expressions": [
+      {},
+      {},
+      {},
+      {
+       "value": 0.7
+      },
+      {},
+      {
+       "value": 6.0
+      },
+      {}
+     ],
+     "uri": "genes/TraesCS5D02G479300",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "ENSRNA050020840",
+     "name": "U2",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      },
+      {}
+     ],
+     "uri": "genes/ENSRNA050020840",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "ENSRNA050020839",
+     "name": "U2",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 3.0
+      },
+      {}
+     ],
+     "uri": "genes/ENSRNA050020839",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5B02G498800",
+     "name": "TraesCS5B02G498800",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      },
+      {}
+     ],
+     "uri": "genes/TraesCS5B02G498800",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "ENSRNA050010724",
+     "name": "tRNA-Val",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 0.7
+      }
+     ],
+     "uri": "genes/ENSRNA050010724",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS1A02G199700",
+     "name": "TraesCS1A02G199700",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 0.9
+      }
+     ],
+     "uri": "genes/TraesCS1A02G199700",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5A02G466400",
+     "name": "TraesCS5A02G466400",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      }
+     ],
+     "uri": "genes/TraesCS5A02G466400",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5A02G531600",
+     "name": "TraesCS5A02G531600",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 0.9
+      }
+     ],
+     "uri": "genes/TraesCS5A02G531600",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS5B02G252100",
+     "name": "TraesCS5B02G252100",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 1.0
+      }
+     ],
+     "uri": "genes/TraesCS5B02G252100",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS2D02G287300",
+     "name": "TraesCS2D02G287300",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      }
+     ],
+     "uri": "genes/TraesCS2D02G287300",
+     "expressionUnit": "tpms"
+    },
+    {
+     "id": "TraesCS6D02G208500",
+     "name": "TraesCS6D02G208500",
+     "expressions": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": 2.0
+      }
+     ],
+     "uri": "genes/TraesCS6D02G208500",
+     "expressionUnit": "tpms"
+    }
+   ]
+  },
+  "anatomogram": {
+   "species": "triticum_aestivum",
+   "allSvgPathIds": [
+    "PO_0009089",
+    "PO_0009089",
+    "PO_0006220",
+    "PO_0000078",
+    "PO_0005360",
+    "PO_0006220"
+   ]
+  },
+  "experiment": {
+   "accession": "E-MTAB-2137",
+   "type": "rnaseq_mrna_baseline",
+   "urls": {
+    "main_page": "experiments/E-MTAB-2137?geneQuery=%255B%257B%2522value%2522%253A%2522protein_coding%2522%252C%2522category%2522%253A%2522gene_biotype%2522%257D%255D",
+    "genome_browsers": "experiments/E-MTAB-2137/redirect/genome-browsers",
+    "download": "experiments-content/E-MTAB-2137/download/RNASEQ_MRNA_BASELINE?geneQuery=%5B%7B%22value%22%3A%22protein_coding%22%2C%22category%22%3A%22gene_biotype%22%7D%5D&unit=tpms&cutoff=0.5&heatmapMatrixSize=50&selectedColumnIds=&type=RNASEQ_MRNA_BASELINE"
+   },
+   "description": "Transcription profiling by high throughput sequencing of wheat starchy endosperm, aleurone layer and transfer cells at three different developmental stages",
+   "species": "Triticum aestivum"
+  },
+  "config": {
+   "geneQuery": "%5B%7B%22value%22%3A%22protein_coding%22%2C%22category%22%3A%22gene_biotype%22%7D%5D",
+   "species": "Triticum aestivum",
+   "genomeBrowsers": [
+    "Ensembl Genomes"
+   ],
+   "disclaimer": "",
+   "columnType": "",
+   "conditionQuery": ""
+  }
+ }
+}

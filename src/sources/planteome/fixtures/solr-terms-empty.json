@@ -1,0 +1,35 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/solr/select?q=zzzznotaterm&defType=edismax&qf=annotation_class_label_searchable%5E3+description_searchable%5E1+synonym_searchable%5E2&fq=document_category%3Aontology_class&wt=json&rows=10&fl=id%2Cannotation_class_label%2Cdescription%2Cidspace%2Cis_obsolete%2Creplaced_by",
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "sourceBytes": 367,
+  "sourceSha256": "47E9FCFBA59AC729DE7BBBA4B2F0CAEF4857B06C84EDC23472434FD587C055E3",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "responseHeader": {
+   "status": 0,
+   "QTime": 4,
+   "params": {
+    "q": "zzzznotaterm",
+    "defType": "edismax",
+    "qf": "annotation_class_label_searchable^3 description_searchable^1 synonym_searchable^2",
+    "fl": "id,annotation_class_label,description,idspace,is_obsolete,replaced_by",
+    "fq": "document_category:ontology_class",
+    "rows": "10",
+    "wt": "json"
+   }
+  },
+  "response": {
+   "numFound": 0,
+   "start": 0,
+   "docs": []
+  }
+ },
+ "rawBody": "{\"responseHeader\":{\"status\":0,\"QTime\":4,\"params\":{\"q\":\"zzzznotaterm\",\"defType\":\"edismax\",\"qf\":\"annotation_class_label_searchable^3 description_searchable^1 synonym_searchable^2\",\"fl\":\"id,annotation_class_label,description,idspace,is_obsolete,replaced_by\",\"fq\":\"document_category:ontology_class\",\"rows\":\"10\",\"wt\":\"json\"}},\"response\":{\"numFound\":0,\"start\":0,\"docs\":[]}}"
+}

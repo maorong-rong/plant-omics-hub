@@ -1,0 +1,17 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/P43247",
+    "url": "https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/P43247",
+    "status": 404,
+    "contentType": "application/json",
+    "sourceBytes": 58,
+    "sourceSha256": "BFCFC5F99948C8BB91701ED43B6343E0FF35B747DE68DB58971D8AF560DFAE33",
+    "durationMs": 283,
+    "capturedAt": "2026-11-23T15:47:01.819Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "message": "Requested endpoint does not contain any data"
+  },
+  "rawBody": "{\"message\":\"Requested endpoint does not contain any data\"}"
+}

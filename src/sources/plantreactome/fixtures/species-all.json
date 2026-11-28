@@ -1,0 +1,1632 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/species/all",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 24179,
+  "sourceSha256": "3B665858BF613C27A71FA4D301CFE89DDE2C29997A471EE8BEE1077769E78669",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:42:58.114348+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:42:58.114348+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，24179 B，耗时 1526 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "[{\"dbId\":9638293,\"displayName\":\"Actinidia chinensis\",\"name\":[\"Actinidia chinensis\"],\"taxId\":\"3625\",\"abbreviation\":\"ACH\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029789,\"displayName\":\"Aegilops tauschii\",\"name\":[\"Aegilops tauschii\"],\"taxId\":\"37682\",\"abbreviation\":\"ATA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933480,\"displayName\":\"Aegilops umbellulata\",\"name\":[\"Aegilops umbellulata\"],\"taxId\":\"4491\",\"abbreviation\":\"AUM\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029816,\"displayName\":\"Amborella trichopoda\",\"name\":[\"Amborella trichopoda\"],\"taxId\":\"13333\",\"abbreviation\":\"ATR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689284,\"displayName\":\"Ananas comosus\",\"name\":[\"Ananas comosus\"],\"taxId\":\"4615\",\"abbreviation\":\"ACO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9634275,\"displayName\":\"Arabidopsis halleri\",\"name\":[\"Arabidopsis halleri\"],\"taxId\":\"81970\",\"abbreviation\":\"AHA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029799,\"displayName\":\"Arabidopsis lyrata\",\"name\":[\"Arabidopsis lyrata\"],\"taxId\":\"59689\",\"abbreviation\":\"ALY\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":170905,\"displayName\":\"Arabidopsis thaliana\",\"name\":[\"Arabidopsis thaliana\",\"thale-cress\",\"mouse-ear cress\"],\"taxId\":\"3702\",\"abbreviation\":\"ATH\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029800,\"displayName\":\"Arachis duranensis\",\"name\":[\"Arachis duranensis\"],\"taxId\":\"130453\",\"abbreviation\":\"ADU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933487,\"displayName\":\"Arachis hypogaea\",\"name\":[\"Arachis hypogaea\"],\"taxId\":\"3818\",\"abbreviation\":\"AHY\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029794,\"displayName\":\"Arachis ipaensis\",\"name\":[\"Arachis ipaensis\"],\"taxId\":\"130454\",\"abbreviation\":\"AIP\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659015,\"displayName\":\"Asparagus officinalis\",\"name\":[\"Asparagus officinalis\"],\"taxId\":\"4686\",\"abbreviation\":\"AOF\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933464,\"displayName\":\"Avena sativa\",\"name\":[\"Avena sativa\"],\"taxId\":\"4498\",\"abbreviation\":\"ASA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029809,\"displayName\":\"Beta vulgaris\",\"name\":[\"Beta vulgaris\"],\"taxId\":\"161934\",\"abbreviation\":\"BVU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029858,\"displayName\":\"Brachypodium distachyon\",\"name\":[\"Brachypodium distachyon\"],\"taxId\":\"15368\",\"abbreviation\":\"BDI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823440,\"displayName\":\"Brassica juncea\",\"name\":[\"Brassica juncea\"],\"taxId\":\"3707\",\"abbreviation\":\"BJU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029842,\"displayName\":\"Brassica napus\",\"name\":[\"Brassica napus\"],\"taxId\":\"3708\",\"abbreviation\":\"BNA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029848,\"displayName\":\"Brassica oleracea\",\"name\":[\"Brassica oleracea\"],\"taxId\":\"3712\",\"abbreviation\":\"BOL\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029829,\"displayName\":\"Brassica rapa\",\"name\":[\"Brassica rapa\"],\"taxId\":\"3711\",\"abbreviation\":\"BRA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029840,\"displayName\":\"Cajanus cajan\",\"name\":[\"Cajanus cajan\"],\"taxId\":\"3821\",\"abbreviation\":\"CCA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764195,\"displayName\":\"Camelina sativa\",\"name\":[\"Camelina sativa\"],\"taxId\":\"90675\",\"abbreviation\":\"CST\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9658999,\"displayName\":\"Cannabis sativa\",\"name\":[\"Cannabis sativa\"],\"taxId\":\"3483\",\"abbreviation\":\"CSC\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659007,\"displayName\":\"Cannabis sativa subsp. indica\",\"name\":[\"Cannabis sativa subsp. indica\",\"Cannabis sativa Purple Kush\"],\"taxId\":\"1302822\",\"abbreviation\":\"CSK\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659019,\"displayName\":\"Capsella rubella\",\"name\":[\"Capsella rubella\"],\"taxId\":\"81985\",\"abbreviation\":\"CRU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029830,\"displayName\":\"Capsicum annuum\",\"name\":[\"Capsicum annuum\"],\"taxId\":\"4072\",\"abbreviation\":\"CAN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689234,\"displayName\":\"Chara braunii\",\"name\":[\"Chara braunii\"],\"taxId\":\"69332\",\"abbreviation\":\"CBA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764178,\"displayName\":\"Chenopodium quinoa\",\"name\":[\"Chenopodium quinoa\"],\"taxId\":\"63459\",\"abbreviation\":\"CQI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029849,\"displayName\":\"Chlamydomonas reinhardtii\",\"name\":[\"Chlamydomonas reinhardtii\"],\"taxId\":\"3055\",\"abbreviation\":\"CRE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029955,\"displayName\":\"Chondrus crispus\",\"name\":[\"Chondrus crispus\"],\"taxId\":\"2769\",\"abbreviation\":\"CCR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029970,\"displayName\":\"Cicer arietinum\",\"name\":[\"Cicer arietinum\"],\"taxId\":\"3827\",\"abbreviation\":\"CAR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659002,\"displayName\":\"Citrullus lanatus\",\"name\":[\"Citrullus lanatus\"],\"taxId\":\"3654\",\"abbreviation\":\"CLA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689253,\"displayName\":\"Citrus clementina\",\"name\":[\"Citrus clementina\"],\"taxId\":\"85681\",\"abbreviation\":\"CCL\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029928,\"displayName\":\"Citrus sinensis\",\"name\":[\"Citrus sinensis\"],\"taxId\":\"2711\",\"abbreviation\":\"CSI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029942,\"displayName\":\"Coffea canephora\",\"name\":[\"Coffea canephora\"],\"taxId\":\"49390\",\"abbreviation\":\"CCN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029886,\"displayName\":\"Corchorus capsularis\",\"name\":[\"Corchorus capsularis\"],\"taxId\":\"210143\",\"abbreviation\":\"CCP\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659005,\"displayName\":\"Corchorus olitorius\",\"name\":[\"Corchorus olitorius\"],\"taxId\":\"93759\",\"abbreviation\":\"COL\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823442,\"displayName\":\"Corymbia citriodora\",\"name\":[\"Corymbia citriodora\"],\"taxId\":\"34329\",\"abbreviation\":\"CCI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764158,\"displayName\":\"Cucumis melo\",\"name\":[\"Cucumis melo\"],\"taxId\":\"3656\",\"abbreviation\":\"CML\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029938,\"displayName\":\"Cucumis sativus\",\"name\":[\"Cucumis sativus\"],\"taxId\":\"3659\",\"abbreviation\":\"CSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":176783,\"displayName\":\"Cyanidioschyzon merolae\",\"name\":[\"Cyanidioschyzon merolae\"],\"taxId\":\"45157\",\"abbreviation\":\"CME\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659218,\"displayName\":\"Cynara cardunculus\",\"name\":[\"Cynara cardunculus\"],\"taxId\":\"4265\",\"abbreviation\":\"CCD\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659259,\"displayName\":\"Cynara cardunculus subsp. cardunculus\",\"name\":[\"Cynara cardunculus subsp. cardunculus\"],\"taxId\":\"309979\",\"abbreviation\":\"CCD\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659240,\"displayName\":\"Cynara cardunculus var. scolymus\",\"name\":[\"Cynara cardunculus var. scolymus\"],\"taxId\":\"59895\",\"abbreviation\":\"CCD\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9617171,\"displayName\":\"Daucus carota\",\"name\":[\"Daucus carota\"],\"taxId\":\"4039\",\"abbreviation\":\"DCA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823416,\"displayName\":\"Digitaria exilis\",\"name\":[\"Digitaria exilis\"],\"taxId\":\"1010633\",\"abbreviation\":\"DEX\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029909,\"displayName\":\"Dioscorea rotundata\",\"name\":[\"Dioscorea rotundata\"],\"taxId\":\"55577\",\"abbreviation\":\"DRO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823402,\"displayName\":\"Echinochloa crus-galli\",\"name\":[\"Echinochloa crus-galli\"],\"taxId\":\"90397\",\"abbreviation\":\"ECG\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689261,\"displayName\":\"Eragrostis curvula\",\"name\":[\"Eragrostis curvula\"],\"taxId\":\"38414\",\"abbreviation\":\"ECU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659258,\"displayName\":\"Eragrostis tef\",\"name\":[\"Eragrostis tef\"],\"taxId\":\"110835\",\"abbreviation\":\"ETE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030083,\"displayName\":\"Erythranthe guttata\",\"name\":[\"Erythranthe guttata\",\"Mimulus guttatus\"],\"taxId\":\"4155\",\"abbreviation\":\"MGU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029945,\"displayName\":\"Eucalyptus grandis\",\"name\":[\"Eucalyptus grandis\"],\"taxId\":\"71139\",\"abbreviation\":\"EGR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764181,\"displayName\":\"Ficus carica\",\"name\":[\"Ficus carica\"],\"taxId\":\"3494\",\"abbreviation\":\"FCR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9029959,\"displayName\":\"Fragaria vesca\",\"name\":[\"Fragaria vesca\"],\"taxId\":\"57918\",\"abbreviation\":\"FVE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933481,\"displayName\":\"Fraxinus excelsior (European ash)\",\"name\":[\"Fraxinus excelsior (European ash)\"],\"taxId\":\"38873\",\"abbreviation\":\"FEX\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030171,\"displayName\":\"Galdieria sulphuraria\",\"name\":[\"Galdieria sulphuraria\"],\"taxId\":\"130081\",\"abbreviation\":\"GSU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030184,\"displayName\":\"Glycine max\",\"name\":[\"Glycine max\"],\"taxId\":\"3847\",\"abbreviation\":\"GMA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933483,\"displayName\":\"Glycine soja\",\"name\":[\"Glycine soja\"],\"taxId\":\"3848\",\"abbreviation\":\"GSO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030136,\"displayName\":\"Gossypium raimondii\",\"name\":[\"Gossypium raimondii\"],\"taxId\":\"29730\",\"abbreviation\":\"GRA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030090,\"displayName\":\"Helianthus annuus\",\"name\":[\"Helianthus annuus\"],\"taxId\":\"4232\",\"abbreviation\":\"HAN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":48887,\"displayName\":\"Homo sapiens\",\"name\":[\"Homo sapiens\",\"H. sapiens\",\"Hs\",\"human\",\"man\"],\"taxId\":\"9606\",\"abbreviation\":\"HSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030156,\"displayName\":\"Hordeum vulgare\",\"name\":[\"Hordeum vulgare\"],\"taxId\":\"4513\",\"abbreviation\":\"HVU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659256,\"displayName\":\"Humulus lupulus\",\"name\":[\"Humulus lupulus\",\"Humulus lupulus haplotig\"],\"taxId\":\"3486\",\"abbreviation\":\"HLH\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659299,\"displayName\":\"Humulus lupulus var. lupulus\",\"name\":[\"Humulus lupulus var. lupulus\",\"Humulus lupulus primary\"],\"taxId\":\"1571165\",\"abbreviation\":\"HLP\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689266,\"displayName\":\"Ipomoea triloba\",\"name\":[\"Ipomoea triloba\"],\"taxId\":\"35885\",\"abbreviation\":\"ITR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030097,\"displayName\":\"Jatropha curcas\",\"name\":[\"Jatropha curcas\"],\"taxId\":\"180498\",\"abbreviation\":\"JCU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764205,\"displayName\":\"Juglans regia\",\"name\":[\"Juglans regia\"],\"taxId\":\"51240\",\"abbreviation\":\"JRE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764170,\"displayName\":\"Lactuca sativa\",\"name\":[\"Lactuca sativa\"],\"taxId\":\"4236\",\"abbreviation\":\"LSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933452,\"displayName\":\"Lathyrus sativus\",\"name\":[\"Lathyrus sativus\"],\"taxId\":\"3860\",\"abbreviation\":\"LST\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030016,\"displayName\":\"Leersia perrieri\",\"name\":[\"Leersia perrieri\"],\"taxId\":\"77586\",\"abbreviation\":\"LPE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823393,\"displayName\":\"Lolium perenne\",\"name\":[\"Lolium perenne\"],\"taxId\":\"4522\",\"abbreviation\":\"LPR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030174,\"displayName\":\"Lupinus angustifolius\",\"name\":[\"Lupinus angustifolius\"],\"taxId\":\"3871\",\"abbreviation\":\"LAN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030106,\"displayName\":\"Malus domestica\",\"name\":[\"Malus domestica\"],\"taxId\":\"3750\",\"abbreviation\":\"MDO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030186,\"displayName\":\"Manihot esculenta\",\"name\":[\"Manihot esculenta\"],\"taxId\":\"3983\",\"abbreviation\":\"MES\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659282,\"displayName\":\"Marchantia polymorpha\",\"name\":[\"Marchantia polymorpha\"],\"taxId\":\"3197\",\"abbreviation\":\"MPO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030180,\"displayName\":\"Medicago truncatula\",\"name\":[\"Medicago truncatula\"],\"taxId\":\"3880\",\"abbreviation\":\"MTR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030066,\"displayName\":\"Musa acuminata\",\"name\":[\"Musa acuminata\"],\"taxId\":\"4641\",\"abbreviation\":\"MAC\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659286,\"displayName\":\"Nelumbo nucifera\",\"name\":[\"Nelumbo nucifera\"],\"taxId\":\"4432\",\"abbreviation\":\"NNU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030188,\"displayName\":\"Nicotiana attenuata\",\"name\":[\"Nicotiana attenuata\"],\"taxId\":\"49451\",\"abbreviation\":\"NAT\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764228,\"displayName\":\"Nymphaea colorata\",\"name\":[\"Nymphaea colorata\"],\"taxId\":\"210225\",\"abbreviation\":\"NCO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764163,\"displayName\":\"Olea europaea\",\"name\":[\"Olea europaea\"],\"taxId\":\"4146\",\"abbreviation\":\"OEU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689245,\"displayName\":\"Olea europaea var. sylvestris\",\"name\":[\"Olea europaea var. sylvestris\"],\"taxId\":\"158386\",\"abbreviation\":\"OES\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030064,\"displayName\":\"Oryza australiensis\",\"name\":[\"Oryza australiensis\"],\"taxId\":\"4532\",\"abbreviation\":\"OAU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030142,\"displayName\":\"Oryza barthii\",\"name\":[\"Oryza barthii\"],\"taxId\":\"65489\",\"abbreviation\":\"OBA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030168,\"displayName\":\"Oryza brachyantha\",\"name\":[\"Oryza brachyantha\"],\"taxId\":\"4533\",\"abbreviation\":\"OBR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":3901728,\"displayName\":\"Oryza glaberrima\",\"name\":[\"Oryza glaberrima\"],\"taxId\":\"4538\",\"abbreviation\":\"OGL\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030053,\"displayName\":\"Oryza glumaepatula\",\"name\":[\"Oryza glumaepatula\"],\"taxId\":\"40148\",\"abbreviation\":\"OGU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030039,\"displayName\":\"Oryza longistaminata\",\"name\":[\"Oryza longistaminata\"],\"taxId\":\"4528\",\"abbreviation\":\"OLO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030157,\"displayName\":\"Oryza meridionalis\",\"name\":[\"Oryza meridionalis\"],\"taxId\":\"40149\",\"abbreviation\":\"OME\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030108,\"displayName\":\"Oryza meyeriana var. granulata\",\"name\":[\"Oryza meyeriana var. granulata\",\"Oryza granulata\"],\"taxId\":\"110450\",\"abbreviation\":\"OGR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030195,\"displayName\":\"Oryza minuta\",\"name\":[\"Oryza minuta\"],\"taxId\":\"63629\",\"abbreviation\":\"OMI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030058,\"displayName\":\"Oryza nivara\",\"name\":[\"Oryza nivara\"],\"taxId\":\"4536\",\"abbreviation\":\"ONI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030094,\"displayName\":\"Oryza officinalis\",\"name\":[\"Oryza officinalis\"],\"taxId\":\"4535\",\"abbreviation\":\"OOF\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030159,\"displayName\":\"Oryza punctata\",\"name\":[\"Oryza punctata\"],\"taxId\":\"4537\",\"abbreviation\":\"OPU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030189,\"displayName\":\"Oryza rufipogon\",\"name\":[\"Oryza rufipogon\"],\"taxId\":\"4529\",\"abbreviation\":\"ORU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":186860,\"displayName\":\"Oryza sativa\",\"name\":[\"Oryza sativa\",\"rice\"],\"taxId\":\"4530\",\"abbreviation\":\"OSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":2672107,\"displayName\":\"Oryza sativa Indica Group\",\"name\":[\"Oryza sativa Indica Group\",\"Oryza sativa subsp. indica\"],\"taxId\":\"39946\",\"abbreviation\":\"OSI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030178,\"displayName\":\"Oryza sativa aus subgroup\",\"name\":[\"Oryza sativa aus subgroup\",\"Oryza kasalath\"],\"taxId\":\"1736659\",\"abbreviation\":\"OKA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":1250427,\"displayName\":\"Oryza sativa subsp. japonica\",\"name\":[\"Oryza sativa subsp. japonica\"],\"taxId\":\"39947\",\"abbreviation\":\"OSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030014,\"displayName\":\"Ostreococcus lucimarinus\",\"name\":[\"Ostreococcus lucimarinus\"],\"taxId\":\"242159\",\"abbreviation\":\"OLU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9638281,\"displayName\":\"Panicum hallii (\\\"FIL2\\\")\",\"name\":[\"Panicum hallii (\\\"FIL2\\\")\"],\"taxId\":\"206008\",\"abbreviation\":\"PHA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9640352,\"displayName\":\"Panicum hallii var. hallii (\\\"HAL2\\\")\",\"name\":[\"Panicum hallii var. hallii (\\\"HAL2\\\")\"],\"taxId\":\"1504633\",\"abbreviation\":\"PHH\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764232,\"displayName\":\"Papaver somniferum\",\"name\":[\"Papaver somniferum\"],\"taxId\":\"3469\",\"abbreviation\":\"PSO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030118,\"displayName\":\"Phaseolus vulgaris\",\"name\":[\"Phaseolus vulgaris\"],\"taxId\":\"3885\",\"abbreviation\":\"PVU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030049,\"displayName\":\"Phoenix dactylifera\",\"name\":[\"Phoenix dactylifera\"],\"taxId\":\"42345\",\"abbreviation\":\"PDA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659277,\"displayName\":\"Phyllostachys edulis\",\"name\":[\"Phyllostachys edulis\",\"Phyllostachys heterocycla\"],\"taxId\":\"38705\",\"abbreviation\":\"PED\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030120,\"displayName\":\"Physcomitrella patens\",\"name\":[\"Physcomitrella patens\",\"Physcomitrium Patens\"],\"taxId\":\"3218\",\"abbreviation\":\"PPA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030062,\"displayName\":\"Picea abies\",\"name\":[\"Picea abies\"],\"taxId\":\"3329\",\"abbreviation\":\"PAB\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030101,\"displayName\":\"Pinus taeda\",\"name\":[\"Pinus taeda\"],\"taxId\":\"3352\",\"abbreviation\":\"PTA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689249,\"displayName\":\"Pistacia vera\",\"name\":[\"Pistacia vera\"],\"taxId\":\"55513\",\"abbreviation\":\"PVE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823412,\"displayName\":\"Pisum sativum\",\"name\":[\"Pisum sativum\"],\"taxId\":\"3888\",\"abbreviation\":\"PSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030218,\"displayName\":\"Populus trichocarpa\",\"name\":[\"Populus trichocarpa\"],\"taxId\":\"3694\",\"abbreviation\":\"PTI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689230,\"displayName\":\"Prunus avium\",\"name\":[\"Prunus avium\"],\"taxId\":\"42229\",\"abbreviation\":\"PAV\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030258,\"displayName\":\"Prunus persica\",\"name\":[\"Prunus persica\"],\"taxId\":\"3760\",\"abbreviation\":\"PPE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823406,\"displayName\":\"Quercus lobata\",\"name\":[\"Quercus lobata\"],\"taxId\":\"97700\",\"abbreviation\":\"QLO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823405,\"displayName\":\"Quercus suber\",\"name\":[\"Quercus suber\"],\"taxId\":\"58331\",\"abbreviation\":\"QSU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764215,\"displayName\":\"Rosa chinensis\",\"name\":[\"Rosa chinensis\"],\"taxId\":\"74649\",\"abbreviation\":\"RCH\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9689251,\"displayName\":\"Saccharum spontaneum\",\"name\":[\"Saccharum spontaneum\"],\"taxId\":\"62335\",\"abbreviation\":\"SSP\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659233,\"displayName\":\"Salvia hispanica\",\"name\":[\"Salvia hispanica\"],\"taxId\":\"49212\",\"abbreviation\":\"SHI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823417,\"displayName\":\"Secale cereale\",\"name\":[\"Secale cereale\"],\"taxId\":\"4550\",\"abbreviation\":\"SCR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030241,\"displayName\":\"Selaginella moellendorffii\",\"name\":[\"Selaginella moellendorffii\"],\"taxId\":\"88036\",\"abbreviation\":\"SMO\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764192,\"displayName\":\"Sesamum indicum\",\"name\":[\"Sesamum indicum\"],\"taxId\":\"4182\",\"abbreviation\":\"SIN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030295,\"displayName\":\"Setaria italica\",\"name\":[\"Setaria italica\"],\"taxId\":\"4555\",\"abbreviation\":\"SIT\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9764219,\"displayName\":\"Setaria viridis\",\"name\":[\"Setaria viridis\"],\"taxId\":\"4556\",\"abbreviation\":\"SVI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030266,\"displayName\":\"Solanum lycopersicum\",\"name\":[\"Solanum lycopersicum\"],\"taxId\":\"4081\",\"abbreviation\":\"SLY\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030246,\"displayName\":\"Solanum tuberosum\",\"name\":[\"Solanum tuberosum\"],\"taxId\":\"4113\",\"abbreviation\":\"STU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030244,\"displayName\":\"Sorghum bicolor\",\"name\":[\"Sorghum bicolor\"],\"taxId\":\"4558\",\"abbreviation\":\"SBI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030252,\"displayName\":\"Synechocystis sp. PCC 6803\",\"name\":[\"Synechocystis sp. PCC 6803\",\"Synechocystis pcc6803\"],\"taxId\":\"1148\",\"abbreviation\":\"SPC\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030224,\"displayName\":\"Theobroma cacao\",\"name\":[\"Theobroma cacao\"],\"taxId\":\"3641\",\"abbreviation\":\"TCA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030292,\"displayName\":\"Trifolium pratense\",\"name\":[\"Trifolium pratense\"],\"taxId\":\"57577\",\"abbreviation\":\"TPR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":2408547,\"displayName\":\"Triticum aestivum\",\"name\":[\"Triticum aestivum\"],\"taxId\":\"4565\",\"abbreviation\":\"TAE\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9622673,\"displayName\":\"Triticum dicoccoides\",\"name\":[\"Triticum dicoccoides\",\"wild emmer wheat\"],\"taxId\":\"85692\",\"abbreviation\":\"TDI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933457,\"displayName\":\"Triticum spelta subsp. spelta\",\"name\":[\"Triticum spelta subsp. spelta\"],\"taxId\":\"2529948\",\"abbreviation\":\"TSP\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933460,\"displayName\":\"Triticum timopheevii\",\"name\":[\"Triticum timopheevii\"],\"taxId\":\"4570\",\"abbreviation\":\"TTI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933479,\"displayName\":\"Triticum timopheevii subsp. timopheevii\",\"name\":[\"Triticum timopheevii subsp. timopheevii\"],\"taxId\":\"58932\",\"abbreviation\":\"TTI\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030261,\"displayName\":\"Triticum turgidum\",\"name\":[\"Triticum turgidum\"],\"taxId\":\"4571\",\"abbreviation\":\"TTU\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030253,\"displayName\":\"Triticum urartu\",\"name\":[\"Triticum urartu\"],\"taxId\":\"4572\",\"abbreviation\":\"TUR\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933453,\"displayName\":\"Vicia faba\",\"name\":[\"Vicia faba\"],\"taxId\":\"3906\",\"abbreviation\":\"VFA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9933478,\"displayName\":\"Vicia faba var. faba\",\"name\":[\"Vicia faba var. faba\"],\"taxId\":\"1706215\",\"abbreviation\":\"VFA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9617169,\"displayName\":\"Vigna angularis\",\"name\":[\"Vigna angularis\"],\"taxId\":\"3914\",\"abbreviation\":\"VAN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":6793564,\"displayName\":\"Vigna radiata\",\"name\":[\"Vigna radiata\"],\"taxId\":\"157791\",\"abbreviation\":\"VRA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9823415,\"displayName\":\"Vigna unguiculata\",\"name\":[\"Vigna unguiculata\"],\"taxId\":\"3917\",\"abbreviation\":\"VUN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030216,\"displayName\":\"Vitis vinifera\",\"name\":[\"Vitis vinifera\"],\"taxId\":\"29760\",\"abbreviation\":\"VVN\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9030233,\"displayName\":\"Zea mays\",\"name\":[\"Zea mays\"],\"taxId\":\"4577\",\"abbreviation\":\"ZMA\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9728693,\"displayName\":\"Zea mays ver5\",\"name\":[\"Zea mays ver5\",\"Zea mays subsp. mays\"],\"taxId\":\"381124\",\"abbreviation\":\"ZMY\",\"schemaClass\":\"Species\",\"className\":\"Species\"},{\"dbId\":9659284,\"displayName\":\"Zoysia japonica\",\"name\":[\"Zoysia japonica\",\"Zoysia japonica var. Nagirizaki\"],\"taxId\":\"309978\",\"abbreviation\":\"ZJA\",\"schemaClass\":\"Species\",\"className\":\"Species\"}]",
+ "payload": [
+  {
+   "dbId": 9638293,
+   "displayName": "Actinidia chinensis",
+   "name": [
+    "Actinidia chinensis"
+   ],
+   "taxId": "3625",
+   "abbreviation": "ACH",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029789,
+   "displayName": "Aegilops tauschii",
+   "name": [
+    "Aegilops tauschii"
+   ],
+   "taxId": "37682",
+   "abbreviation": "ATA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933480,
+   "displayName": "Aegilops umbellulata",
+   "name": [
+    "Aegilops umbellulata"
+   ],
+   "taxId": "4491",
+   "abbreviation": "AUM",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029816,
+   "displayName": "Amborella trichopoda",
+   "name": [
+    "Amborella trichopoda"
+   ],
+   "taxId": "13333",
+   "abbreviation": "ATR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689284,
+   "displayName": "Ananas comosus",
+   "name": [
+    "Ananas comosus"
+   ],
+   "taxId": "4615",
+   "abbreviation": "ACO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9634275,
+   "displayName": "Arabidopsis halleri",
+   "name": [
+    "Arabidopsis halleri"
+   ],
+   "taxId": "81970",
+   "abbreviation": "AHA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029799,
+   "displayName": "Arabidopsis lyrata",
+   "name": [
+    "Arabidopsis lyrata"
+   ],
+   "taxId": "59689",
+   "abbreviation": "ALY",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 170905,
+   "displayName": "Arabidopsis thaliana",
+   "name": [
+    "Arabidopsis thaliana",
+    "thale-cress",
+    "mouse-ear cress"
+   ],
+   "taxId": "3702",
+   "abbreviation": "ATH",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029800,
+   "displayName": "Arachis duranensis",
+   "name": [
+    "Arachis duranensis"
+   ],
+   "taxId": "130453",
+   "abbreviation": "ADU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933487,
+   "displayName": "Arachis hypogaea",
+   "name": [
+    "Arachis hypogaea"
+   ],
+   "taxId": "3818",
+   "abbreviation": "AHY",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029794,
+   "displayName": "Arachis ipaensis",
+   "name": [
+    "Arachis ipaensis"
+   ],
+   "taxId": "130454",
+   "abbreviation": "AIP",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659015,
+   "displayName": "Asparagus officinalis",
+   "name": [
+    "Asparagus officinalis"
+   ],
+   "taxId": "4686",
+   "abbreviation": "AOF",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933464,
+   "displayName": "Avena sativa",
+   "name": [
+    "Avena sativa"
+   ],
+   "taxId": "4498",
+   "abbreviation": "ASA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029809,
+   "displayName": "Beta vulgaris",
+   "name": [
+    "Beta vulgaris"
+   ],
+   "taxId": "161934",
+   "abbreviation": "BVU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029858,
+   "displayName": "Brachypodium distachyon",
+   "name": [
+    "Brachypodium distachyon"
+   ],
+   "taxId": "15368",
+   "abbreviation": "BDI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823440,
+   "displayName": "Brassica juncea",
+   "name": [
+    "Brassica juncea"
+   ],
+   "taxId": "3707",
+   "abbreviation": "BJU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029842,
+   "displayName": "Brassica napus",
+   "name": [
+    "Brassica napus"
+   ],
+   "taxId": "3708",
+   "abbreviation": "BNA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029848,
+   "displayName": "Brassica oleracea",
+   "name": [
+    "Brassica oleracea"
+   ],
+   "taxId": "3712",
+   "abbreviation": "BOL",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029829,
+   "displayName": "Brassica rapa",
+   "name": [
+    "Brassica rapa"
+   ],
+   "taxId": "3711",
+   "abbreviation": "BRA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029840,
+   "displayName": "Cajanus cajan",
+   "name": [
+    "Cajanus cajan"
+   ],
+   "taxId": "3821",
+   "abbreviation": "CCA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764195,
+   "displayName": "Camelina sativa",
+   "name": [
+    "Camelina sativa"
+   ],
+   "taxId": "90675",
+   "abbreviation": "CST",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9658999,
+   "displayName": "Cannabis sativa",
+   "name": [
+    "Cannabis sativa"
+   ],
+   "taxId": "3483",
+   "abbreviation": "CSC",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659007,
+   "displayName": "Cannabis sativa subsp. indica",
+   "name": [
+    "Cannabis sativa subsp. indica",
+    "Cannabis sativa Purple Kush"
+   ],
+   "taxId": "1302822",
+   "abbreviation": "CSK",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659019,
+   "displayName": "Capsella rubella",
+   "name": [
+    "Capsella rubella"
+   ],
+   "taxId": "81985",
+   "abbreviation": "CRU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029830,
+   "displayName": "Capsicum annuum",
+   "name": [
+    "Capsicum annuum"
+   ],
+   "taxId": "4072",
+   "abbreviation": "CAN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689234,
+   "displayName": "Chara braunii",
+   "name": [
+    "Chara braunii"
+   ],
+   "taxId": "69332",
+   "abbreviation": "CBA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764178,
+   "displayName": "Chenopodium quinoa",
+   "name": [
+    "Chenopodium quinoa"
+   ],
+   "taxId": "63459",
+   "abbreviation": "CQI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029849,
+   "displayName": "Chlamydomonas reinhardtii",
+   "name": [
+    "Chlamydomonas reinhardtii"
+   ],
+   "taxId": "3055",
+   "abbreviation": "CRE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029955,
+   "displayName": "Chondrus crispus",
+   "name": [
+    "Chondrus crispus"
+   ],
+   "taxId": "2769",
+   "abbreviation": "CCR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029970,
+   "displayName": "Cicer arietinum",
+   "name": [
+    "Cicer arietinum"
+   ],
+   "taxId": "3827",
+   "abbreviation": "CAR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659002,
+   "displayName": "Citrullus lanatus",
+   "name": [
+    "Citrullus lanatus"
+   ],
+   "taxId": "3654",
+   "abbreviation": "CLA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689253,
+   "displayName": "Citrus clementina",
+   "name": [
+    "Citrus clementina"
+   ],
+   "taxId": "85681",
+   "abbreviation": "CCL",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029928,
+   "displayName": "Citrus sinensis",
+   "name": [
+    "Citrus sinensis"
+   ],
+   "taxId": "2711",
+   "abbreviation": "CSI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029942,
+   "displayName": "Coffea canephora",
+   "name": [
+    "Coffea canephora"
+   ],
+   "taxId": "49390",
+   "abbreviation": "CCN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029886,
+   "displayName": "Corchorus capsularis",
+   "name": [
+    "Corchorus capsularis"
+   ],
+   "taxId": "210143",
+   "abbreviation": "CCP",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659005,
+   "displayName": "Corchorus olitorius",
+   "name": [
+    "Corchorus olitorius"
+   ],
+   "taxId": "93759",
+   "abbreviation": "COL",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823442,
+   "displayName": "Corymbia citriodora",
+   "name": [
+    "Corymbia citriodora"
+   ],
+   "taxId": "34329",
+   "abbreviation": "CCI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764158,
+   "displayName": "Cucumis melo",
+   "name": [
+    "Cucumis melo"
+   ],
+   "taxId": "3656",
+   "abbreviation": "CML",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029938,
+   "displayName": "Cucumis sativus",
+   "name": [
+    "Cucumis sativus"
+   ],
+   "taxId": "3659",
+   "abbreviation": "CSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 176783,
+   "displayName": "Cyanidioschyzon merolae",
+   "name": [
+    "Cyanidioschyzon merolae"
+   ],
+   "taxId": "45157",
+   "abbreviation": "CME",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659218,
+   "displayName": "Cynara cardunculus",
+   "name": [
+    "Cynara cardunculus"
+   ],
+   "taxId": "4265",
+   "abbreviation": "CCD",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659259,
+   "displayName": "Cynara cardunculus subsp. cardunculus",
+   "name": [
+    "Cynara cardunculus subsp. cardunculus"
+   ],
+   "taxId": "309979",
+   "abbreviation": "CCD",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659240,
+   "displayName": "Cynara cardunculus var. scolymus",
+   "name": [
+    "Cynara cardunculus var. scolymus"
+   ],
+   "taxId": "59895",
+   "abbreviation": "CCD",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9617171,
+   "displayName": "Daucus carota",
+   "name": [
+    "Daucus carota"
+   ],
+   "taxId": "4039",
+   "abbreviation": "DCA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823416,
+   "displayName": "Digitaria exilis",
+   "name": [
+    "Digitaria exilis"
+   ],
+   "taxId": "1010633",
+   "abbreviation": "DEX",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029909,
+   "displayName": "Dioscorea rotundata",
+   "name": [
+    "Dioscorea rotundata"
+   ],
+   "taxId": "55577",
+   "abbreviation": "DRO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823402,
+   "displayName": "Echinochloa crus-galli",
+   "name": [
+    "Echinochloa crus-galli"
+   ],
+   "taxId": "90397",
+   "abbreviation": "ECG",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689261,
+   "displayName": "Eragrostis curvula",
+   "name": [
+    "Eragrostis curvula"
+   ],
+   "taxId": "38414",
+   "abbreviation": "ECU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659258,
+   "displayName": "Eragrostis tef",
+   "name": [
+    "Eragrostis tef"
+   ],
+   "taxId": "110835",
+   "abbreviation": "ETE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030083,
+   "displayName": "Erythranthe guttata",
+   "name": [
+    "Erythranthe guttata",
+    "Mimulus guttatus"
+   ],
+   "taxId": "4155",
+   "abbreviation": "MGU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029945,
+   "displayName": "Eucalyptus grandis",
+   "name": [
+    "Eucalyptus grandis"
+   ],
+   "taxId": "71139",
+   "abbreviation": "EGR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764181,
+   "displayName": "Ficus carica",
+   "name": [
+    "Ficus carica"
+   ],
+   "taxId": "3494",
+   "abbreviation": "FCR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9029959,
+   "displayName": "Fragaria vesca",
+   "name": [
+    "Fragaria vesca"
+   ],
+   "taxId": "57918",
+   "abbreviation": "FVE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933481,
+   "displayName": "Fraxinus excelsior (European ash)",
+   "name": [
+    "Fraxinus excelsior (European ash)"
+   ],
+   "taxId": "38873",
+   "abbreviation": "FEX",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030171,
+   "displayName": "Galdieria sulphuraria",
+   "name": [
+    "Galdieria sulphuraria"
+   ],
+   "taxId": "130081",
+   "abbreviation": "GSU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030184,
+   "displayName": "Glycine max",
+   "name": [
+    "Glycine max"
+   ],
+   "taxId": "3847",
+   "abbreviation": "GMA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933483,
+   "displayName": "Glycine soja",
+   "name": [
+    "Glycine soja"
+   ],
+   "taxId": "3848",
+   "abbreviation": "GSO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030136,
+   "displayName": "Gossypium raimondii",
+   "name": [
+    "Gossypium raimondii"
+   ],
+   "taxId": "29730",
+   "abbreviation": "GRA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030090,
+   "displayName": "Helianthus annuus",
+   "name": [
+    "Helianthus annuus"
+   ],
+   "taxId": "4232",
+   "abbreviation": "HAN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 48887,
+   "displayName": "Homo sapiens",
+   "name": [
+    "Homo sapiens",
+    "H. sapiens",
+    "Hs",
+    "human",
+    "man"
+   ],
+   "taxId": "9606",
+   "abbreviation": "HSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030156,
+   "displayName": "Hordeum vulgare",
+   "name": [
+    "Hordeum vulgare"
+   ],
+   "taxId": "4513",
+   "abbreviation": "HVU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659256,
+   "displayName": "Humulus lupulus",
+   "name": [
+    "Humulus lupulus",
+    "Humulus lupulus haplotig"
+   ],
+   "taxId": "3486",
+   "abbreviation": "HLH",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659299,
+   "displayName": "Humulus lupulus var. lupulus",
+   "name": [
+    "Humulus lupulus var. lupulus",
+    "Humulus lupulus primary"
+   ],
+   "taxId": "1571165",
+   "abbreviation": "HLP",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689266,
+   "displayName": "Ipomoea triloba",
+   "name": [
+    "Ipomoea triloba"
+   ],
+   "taxId": "35885",
+   "abbreviation": "ITR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030097,
+   "displayName": "Jatropha curcas",
+   "name": [
+    "Jatropha curcas"
+   ],
+   "taxId": "180498",
+   "abbreviation": "JCU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764205,
+   "displayName": "Juglans regia",
+   "name": [
+    "Juglans regia"
+   ],
+   "taxId": "51240",
+   "abbreviation": "JRE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764170,
+   "displayName": "Lactuca sativa",
+   "name": [
+    "Lactuca sativa"
+   ],
+   "taxId": "4236",
+   "abbreviation": "LSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933452,
+   "displayName": "Lathyrus sativus",
+   "name": [
+    "Lathyrus sativus"
+   ],
+   "taxId": "3860",
+   "abbreviation": "LST",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030016,
+   "displayName": "Leersia perrieri",
+   "name": [
+    "Leersia perrieri"
+   ],
+   "taxId": "77586",
+   "abbreviation": "LPE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823393,
+   "displayName": "Lolium perenne",
+   "name": [
+    "Lolium perenne"
+   ],
+   "taxId": "4522",
+   "abbreviation": "LPR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030174,
+   "displayName": "Lupinus angustifolius",
+   "name": [
+    "Lupinus angustifolius"
+   ],
+   "taxId": "3871",
+   "abbreviation": "LAN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030106,
+   "displayName": "Malus domestica",
+   "name": [
+    "Malus domestica"
+   ],
+   "taxId": "3750",
+   "abbreviation": "MDO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030186,
+   "displayName": "Manihot esculenta",
+   "name": [
+    "Manihot esculenta"
+   ],
+   "taxId": "3983",
+   "abbreviation": "MES",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659282,
+   "displayName": "Marchantia polymorpha",
+   "name": [
+    "Marchantia polymorpha"
+   ],
+   "taxId": "3197",
+   "abbreviation": "MPO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030180,
+   "displayName": "Medicago truncatula",
+   "name": [
+    "Medicago truncatula"
+   ],
+   "taxId": "3880",
+   "abbreviation": "MTR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030066,
+   "displayName": "Musa acuminata",
+   "name": [
+    "Musa acuminata"
+   ],
+   "taxId": "4641",
+   "abbreviation": "MAC",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659286,
+   "displayName": "Nelumbo nucifera",
+   "name": [
+    "Nelumbo nucifera"
+   ],
+   "taxId": "4432",
+   "abbreviation": "NNU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030188,
+   "displayName": "Nicotiana attenuata",
+   "name": [
+    "Nicotiana attenuata"
+   ],
+   "taxId": "49451",
+   "abbreviation": "NAT",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764228,
+   "displayName": "Nymphaea colorata",
+   "name": [
+    "Nymphaea colorata"
+   ],
+   "taxId": "210225",
+   "abbreviation": "NCO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764163,
+   "displayName": "Olea europaea",
+   "name": [
+    "Olea europaea"
+   ],
+   "taxId": "4146",
+   "abbreviation": "OEU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689245,
+   "displayName": "Olea europaea var. sylvestris",
+   "name": [
+    "Olea europaea var. sylvestris"
+   ],
+   "taxId": "158386",
+   "abbreviation": "OES",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030064,
+   "displayName": "Oryza australiensis",
+   "name": [
+    "Oryza australiensis"
+   ],
+   "taxId": "4532",
+   "abbreviation": "OAU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030142,
+   "displayName": "Oryza barthii",
+   "name": [
+    "Oryza barthii"
+   ],
+   "taxId": "65489",
+   "abbreviation": "OBA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030168,
+   "displayName": "Oryza brachyantha",
+   "name": [
+    "Oryza brachyantha"
+   ],
+   "taxId": "4533",
+   "abbreviation": "OBR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 3901728,
+   "displayName": "Oryza glaberrima",
+   "name": [
+    "Oryza glaberrima"
+   ],
+   "taxId": "4538",
+   "abbreviation": "OGL",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030053,
+   "displayName": "Oryza glumaepatula",
+   "name": [
+    "Oryza glumaepatula"
+   ],
+   "taxId": "40148",
+   "abbreviation": "OGU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030039,
+   "displayName": "Oryza longistaminata",
+   "name": [
+    "Oryza longistaminata"
+   ],
+   "taxId": "4528",
+   "abbreviation": "OLO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030157,
+   "displayName": "Oryza meridionalis",
+   "name": [
+    "Oryza meridionalis"
+   ],
+   "taxId": "40149",
+   "abbreviation": "OME",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030108,
+   "displayName": "Oryza meyeriana var. granulata",
+   "name": [
+    "Oryza meyeriana var. granulata",
+    "Oryza granulata"
+   ],
+   "taxId": "110450",
+   "abbreviation": "OGR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030195,
+   "displayName": "Oryza minuta",
+   "name": [
+    "Oryza minuta"
+   ],
+   "taxId": "63629",
+   "abbreviation": "OMI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030058,
+   "displayName": "Oryza nivara",
+   "name": [
+    "Oryza nivara"
+   ],
+   "taxId": "4536",
+   "abbreviation": "ONI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030094,
+   "displayName": "Oryza officinalis",
+   "name": [
+    "Oryza officinalis"
+   ],
+   "taxId": "4535",
+   "abbreviation": "OOF",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030159,
+   "displayName": "Oryza punctata",
+   "name": [
+    "Oryza punctata"
+   ],
+   "taxId": "4537",
+   "abbreviation": "OPU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030189,
+   "displayName": "Oryza rufipogon",
+   "name": [
+    "Oryza rufipogon"
+   ],
+   "taxId": "4529",
+   "abbreviation": "ORU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 186860,
+   "displayName": "Oryza sativa",
+   "name": [
+    "Oryza sativa",
+    "rice"
+   ],
+   "taxId": "4530",
+   "abbreviation": "OSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 2672107,
+   "displayName": "Oryza sativa Indica Group",
+   "name": [
+    "Oryza sativa Indica Group",
+    "Oryza sativa subsp. indica"
+   ],
+   "taxId": "39946",
+   "abbreviation": "OSI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030178,
+   "displayName": "Oryza sativa aus subgroup",
+   "name": [
+    "Oryza sativa aus subgroup",
+    "Oryza kasalath"
+   ],
+   "taxId": "1736659",
+   "abbreviation": "OKA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 1250427,
+   "displayName": "Oryza sativa subsp. japonica",
+   "name": [
+    "Oryza sativa subsp. japonica"
+   ],
+   "taxId": "39947",
+   "abbreviation": "OSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030014,
+   "displayName": "Ostreococcus lucimarinus",
+   "name": [
+    "Ostreococcus lucimarinus"
+   ],
+   "taxId": "242159",
+   "abbreviation": "OLU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9638281,
+   "displayName": "Panicum hallii (\"FIL2\")",
+   "name": [
+    "Panicum hallii (\"FIL2\")"
+   ],
+   "taxId": "206008",
+   "abbreviation": "PHA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9640352,
+   "displayName": "Panicum hallii var. hallii (\"HAL2\")",
+   "name": [
+    "Panicum hallii var. hallii (\"HAL2\")"
+   ],
+   "taxId": "1504633",
+   "abbreviation": "PHH",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764232,
+   "displayName": "Papaver somniferum",
+   "name": [
+    "Papaver somniferum"
+   ],
+   "taxId": "3469",
+   "abbreviation": "PSO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030118,
+   "displayName": "Phaseolus vulgaris",
+   "name": [
+    "Phaseolus vulgaris"
+   ],
+   "taxId": "3885",
+   "abbreviation": "PVU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030049,
+   "displayName": "Phoenix dactylifera",
+   "name": [
+    "Phoenix dactylifera"
+   ],
+   "taxId": "42345",
+   "abbreviation": "PDA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659277,
+   "displayName": "Phyllostachys edulis",
+   "name": [
+    "Phyllostachys edulis",
+    "Phyllostachys heterocycla"
+   ],
+   "taxId": "38705",
+   "abbreviation": "PED",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030120,
+   "displayName": "Physcomitrella patens",
+   "name": [
+    "Physcomitrella patens",
+    "Physcomitrium Patens"
+   ],
+   "taxId": "3218",
+   "abbreviation": "PPA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030062,
+   "displayName": "Picea abies",
+   "name": [
+    "Picea abies"
+   ],
+   "taxId": "3329",
+   "abbreviation": "PAB",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030101,
+   "displayName": "Pinus taeda",
+   "name": [
+    "Pinus taeda"
+   ],
+   "taxId": "3352",
+   "abbreviation": "PTA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689249,
+   "displayName": "Pistacia vera",
+   "name": [
+    "Pistacia vera"
+   ],
+   "taxId": "55513",
+   "abbreviation": "PVE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823412,
+   "displayName": "Pisum sativum",
+   "name": [
+    "Pisum sativum"
+   ],
+   "taxId": "3888",
+   "abbreviation": "PSA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030218,
+   "displayName": "Populus trichocarpa",
+   "name": [
+    "Populus trichocarpa"
+   ],
+   "taxId": "3694",
+   "abbreviation": "PTI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689230,
+   "displayName": "Prunus avium",
+   "name": [
+    "Prunus avium"
+   ],
+   "taxId": "42229",
+   "abbreviation": "PAV",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030258,
+   "displayName": "Prunus persica",
+   "name": [
+    "Prunus persica"
+   ],
+   "taxId": "3760",
+   "abbreviation": "PPE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823406,
+   "displayName": "Quercus lobata",
+   "name": [
+    "Quercus lobata"
+   ],
+   "taxId": "97700",
+   "abbreviation": "QLO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823405,
+   "displayName": "Quercus suber",
+   "name": [
+    "Quercus suber"
+   ],
+   "taxId": "58331",
+   "abbreviation": "QSU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764215,
+   "displayName": "Rosa chinensis",
+   "name": [
+    "Rosa chinensis"
+   ],
+   "taxId": "74649",
+   "abbreviation": "RCH",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9689251,
+   "displayName": "Saccharum spontaneum",
+   "name": [
+    "Saccharum spontaneum"
+   ],
+   "taxId": "62335",
+   "abbreviation": "SSP",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659233,
+   "displayName": "Salvia hispanica",
+   "name": [
+    "Salvia hispanica"
+   ],
+   "taxId": "49212",
+   "abbreviation": "SHI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823417,
+   "displayName": "Secale cereale",
+   "name": [
+    "Secale cereale"
+   ],
+   "taxId": "4550",
+   "abbreviation": "SCR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030241,
+   "displayName": "Selaginella moellendorffii",
+   "name": [
+    "Selaginella moellendorffii"
+   ],
+   "taxId": "88036",
+   "abbreviation": "SMO",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764192,
+   "displayName": "Sesamum indicum",
+   "name": [
+    "Sesamum indicum"
+   ],
+   "taxId": "4182",
+   "abbreviation": "SIN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030295,
+   "displayName": "Setaria italica",
+   "name": [
+    "Setaria italica"
+   ],
+   "taxId": "4555",
+   "abbreviation": "SIT",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9764219,
+   "displayName": "Setaria viridis",
+   "name": [
+    "Setaria viridis"
+   ],
+   "taxId": "4556",
+   "abbreviation": "SVI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030266,
+   "displayName": "Solanum lycopersicum",
+   "name": [
+    "Solanum lycopersicum"
+   ],
+   "taxId": "4081",
+   "abbreviation": "SLY",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030246,
+   "displayName": "Solanum tuberosum",
+   "name": [
+    "Solanum tuberosum"
+   ],
+   "taxId": "4113",
+   "abbreviation": "STU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030244,
+   "displayName": "Sorghum bicolor",
+   "name": [
+    "Sorghum bicolor"
+   ],
+   "taxId": "4558",
+   "abbreviation": "SBI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030252,
+   "displayName": "Synechocystis sp. PCC 6803",
+   "name": [
+    "Synechocystis sp. PCC 6803",
+    "Synechocystis pcc6803"
+   ],
+   "taxId": "1148",
+   "abbreviation": "SPC",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030224,
+   "displayName": "Theobroma cacao",
+   "name": [
+    "Theobroma cacao"
+   ],
+   "taxId": "3641",
+   "abbreviation": "TCA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030292,
+   "displayName": "Trifolium pratense",
+   "name": [
+    "Trifolium pratense"
+   ],
+   "taxId": "57577",
+   "abbreviation": "TPR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 2408547,
+   "displayName": "Triticum aestivum",
+   "name": [
+    "Triticum aestivum"
+   ],
+   "taxId": "4565",
+   "abbreviation": "TAE",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9622673,
+   "displayName": "Triticum dicoccoides",
+   "name": [
+    "Triticum dicoccoides",
+    "wild emmer wheat"
+   ],
+   "taxId": "85692",
+   "abbreviation": "TDI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933457,
+   "displayName": "Triticum spelta subsp. spelta",
+   "name": [
+    "Triticum spelta subsp. spelta"
+   ],
+   "taxId": "2529948",
+   "abbreviation": "TSP",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933460,
+   "displayName": "Triticum timopheevii",
+   "name": [
+    "Triticum timopheevii"
+   ],
+   "taxId": "4570",
+   "abbreviation": "TTI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933479,
+   "displayName": "Triticum timopheevii subsp. timopheevii",
+   "name": [
+    "Triticum timopheevii subsp. timopheevii"
+   ],
+   "taxId": "58932",
+   "abbreviation": "TTI",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030261,
+   "displayName": "Triticum turgidum",
+   "name": [
+    "Triticum turgidum"
+   ],
+   "taxId": "4571",
+   "abbreviation": "TTU",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030253,
+   "displayName": "Triticum urartu",
+   "name": [
+    "Triticum urartu"
+   ],
+   "taxId": "4572",
+   "abbreviation": "TUR",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933453,
+   "displayName": "Vicia faba",
+   "name": [
+    "Vicia faba"
+   ],
+   "taxId": "3906",
+   "abbreviation": "VFA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9933478,
+   "displayName": "Vicia faba var. faba",
+   "name": [
+    "Vicia faba var. faba"
+   ],
+   "taxId": "1706215",
+   "abbreviation": "VFA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9617169,
+   "displayName": "Vigna angularis",
+   "name": [
+    "Vigna angularis"
+   ],
+   "taxId": "3914",
+   "abbreviation": "VAN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 6793564,
+   "displayName": "Vigna radiata",
+   "name": [
+    "Vigna radiata"
+   ],
+   "taxId": "157791",
+   "abbreviation": "VRA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9823415,
+   "displayName": "Vigna unguiculata",
+   "name": [
+    "Vigna unguiculata"
+   ],
+   "taxId": "3917",
+   "abbreviation": "VUN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030216,
+   "displayName": "Vitis vinifera",
+   "name": [
+    "Vitis vinifera"
+   ],
+   "taxId": "29760",
+   "abbreviation": "VVN",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9030233,
+   "displayName": "Zea mays",
+   "name": [
+    "Zea mays"
+   ],
+   "taxId": "4577",
+   "abbreviation": "ZMA",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9728693,
+   "displayName": "Zea mays ver5",
+   "name": [
+    "Zea mays ver5",
+    "Zea mays subsp. mays"
+   ],
+   "taxId": "381124",
+   "abbreviation": "ZMY",
+   "schemaClass": "Species",
+   "className": "Species"
+  },
+  {
+   "dbId": 9659284,
+   "displayName": "Zoysia japonica",
+   "name": [
+    "Zoysia japonica",
+    "Zoysia japonica var. Nagirizaki"
+   ],
+   "taxId": "309978",
+   "abbreviation": "ZJA",
+   "schemaClass": "Species",
+   "className": "Species"
+  }
+ ]
+}

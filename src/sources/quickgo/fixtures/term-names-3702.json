@@ -1,0 +1,251 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0003729,GO:0005634",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 2894,
+  "sourceSha256": "A102861095B5263E5895FD562A95F4DA563EFA0821477277547102FF5750A4A3",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:45:42.511Z",
+  "rawBodyCollectedAt": "2026-11-23T07:45:42.511Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，2894 B，耗时 1368 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":2,\"results\":[{\"id\":\"GO:0005634\",\"isObsolete\":false,\"name\":\"nucleus\",\"definition\":{\"text\":\"A membrane-bounded organelle of eukaryotic cells in which chromosomes are housed and replicated. In most cells, the nucleus contains all of the cell's chromosomes except the organellar chromosomes, and is the site of RNA synthesis and processing. In some species, or in specialized cell types, RNA metabolism or DNA replication may be absent.\"},\"synonyms\":[{\"name\":\"cell nucleus\",\"type\":\"exact\"},{\"name\":\"horsetail nucleus\",\"type\":\"narrow\"}],\"children\":[{\"id\":\"GO:0110093\",\"relation\":\"part_of\"},{\"id\":\"GO:0110092\",\"relation\":\"part_of\"},{\"id\":\"GO:0048556\",\"relation\":\"is_a\"},{\"id\":\"GO:0048555\",\"relation\":\"is_a\"},{\"id\":\"GO:0046818\",\"relation\":\"part_of\"},{\"id\":\"GO:0005880\",\"relation\":\"part_of\"},{\"id\":\"GO:0005640\",\"relation\":\"part_of\"},{\"id\":\"GO:0031965\",\"relation\":\"part_of\"},{\"id\":\"GO:0043596\",\"relation\":\"part_of\"},{\"id\":\"GO:0031981\",\"relation\":\"part_of\"},{\"id\":\"GO:0034753\",\"relation\":\"part_of\"},{\"id\":\"GO:0140510\",\"relation\":\"part_of\"},{\"id\":\"GO:0033260\",\"relation\":\"occurs_in\"},{\"id\":\"GO:0097571\",\"relation\":\"is_a\"},{\"id\":\"GO:0097572\",\"relation\":\"is_a\"},{\"id\":\"GO:0140513\",\"relation\":\"part_of\"},{\"id\":\"GO:0000794\",\"relation\":\"part_of\"},{\"id\":\"GO:0000943\",\"relation\":\"part_of\"},{\"id\":\"GO:0043599\",\"relation\":\"part_of\"},{\"id\":\"GO:0000176\",\"relation\":\"part_of\"},{\"id\":\"GO:0048353\",\"relation\":\"is_a\"},{\"id\":\"GO:0000152\",\"relation\":\"part_of\"},{\"id\":\"GO:0042405\",\"relation\":\"part_of\"},{\"id\":\"GO:0031040\",\"relation\":\"is_a\"},{\"id\":\"GO:0045120\",\"relation\":\"is_a\"},{\"id\":\"GO:0043224\",\"relation\":\"part_of\"},{\"id\":\"GO:0031039\",\"relation\":\"is_a\"},{\"id\":\"GO:0043073\",\"relation\":\"is_a\"},{\"id\":\"GO:0043076\",\"relation\":\"is_a\"},{\"id\":\"GO:0071027\",\"relation\":\"occurs_in\"},{\"id\":\"GO:0005635\",\"relation\":\"part_of\"},{\"id\":\"GO:0051457\",\"relation\":\"occurs_in\"},{\"id\":\"GO:0071028\",\"relation\":\"occurs_in\"},{\"id\":\"GO:0000228\",\"relation\":\"part_of\"},{\"id\":\"GO:1905754\",\"relation\":\"is_a\"},{\"id\":\"GO:0019908\",\"relation\":\"part_of\"}],\"aspect\":\"cellular_component\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0003729\",\"isObsolete\":false,\"name\":\"mRNA binding\",\"definition\":{\"text\":\"Binding to messenger RNA (mRNA), an intermediate molecule between DNA and protein. mRNA includes UTR and coding sequences, but does not contain introns.\",\"xrefs\":[{\"dbCode\":\"SO\",\"dbId\":\"0000234\"}]},\"synonyms\":[{\"name\":\"base pairing with mRNA\",\"type\":\"narrow\"}],\"children\":[{\"id\":\"GO:0003730\",\"relation\":\"is_a\"},{\"id\":\"GO:0030533\",\"relation\":\"is_a\"},{\"id\":\"GO:0048027\",\"relation\":\"is_a\"},{\"id\":\"GO:0098808\",\"relation\":\"is_a\"},{\"id\":\"GO:0030350\",\"relation\":\"is_a\"},{\"id\":\"GO:1902416\",\"relation\":\"positively_regulates\"},{\"id\":\"GO:1902415\",\"relation\":\"regulates\"},{\"id\":\"GO:1990825\",\"relation\":\"is_a\"},{\"id\":\"GO:0035368\",\"relation\":\"is_a\"},{\"id\":\"GO:1990715\",\"relation\":\"is_a\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 2,
+  "results": [
+   {
+    "id": "GO:0005634",
+    "isObsolete": false,
+    "name": "nucleus",
+    "definition": {
+     "text": "A membrane-bounded organelle of eukaryotic cells in which chromosomes are housed and replicated. In most cells, the nucleus contains all of the cell's chromosomes except the organellar chromosomes, and is the site of RNA synthesis and processing. In some species, or in specialized cell types, RNA metabolism or DNA replication may be absent."
+    },
+    "synonyms": [
+     {
+      "name": "cell nucleus",
+      "type": "exact"
+     },
+     {
+      "name": "horsetail nucleus",
+      "type": "narrow"
+     }
+    ],
+    "children": [
+     {
+      "id": "GO:0110093",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0110092",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0048556",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0048555",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0046818",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0005880",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0005640",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0031965",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0043596",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0031981",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0034753",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0140510",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0033260",
+      "relation": "occurs_in"
+     },
+     {
+      "id": "GO:0097571",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0097572",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0140513",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0000794",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0000943",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0043599",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0000176",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0048353",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0000152",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0042405",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0031040",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0045120",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043224",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0031039",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043073",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043076",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0071027",
+      "relation": "occurs_in"
+     },
+     {
+      "id": "GO:0005635",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:0051457",
+      "relation": "occurs_in"
+     },
+     {
+      "id": "GO:0071028",
+      "relation": "occurs_in"
+     },
+     {
+      "id": "GO:0000228",
+      "relation": "part_of"
+     },
+     {
+      "id": "GO:1905754",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0019908",
+      "relation": "part_of"
+     }
+    ],
+    "aspect": "cellular_component",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0003729",
+    "isObsolete": false,
+    "name": "mRNA binding",
+    "definition": {
+     "text": "Binding to messenger RNA (mRNA), an intermediate molecule between DNA and protein. mRNA includes UTR and coding sequences, but does not contain introns.",
+     "xrefs": [
+      {
+       "dbCode": "SO",
+       "dbId": "0000234"
+      }
+     ]
+    },
+    "synonyms": [
+     {
+      "name": "base pairing with mRNA",
+      "type": "narrow"
+     }
+    ],
+    "children": [
+     {
+      "id": "GO:0003730",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0030533",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0048027",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0098808",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0030350",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:1902416",
+      "relation": "positively_regulates"
+     },
+     {
+      "id": "GO:1902415",
+      "relation": "regulates"
+     },
+     {
+      "id": "GO:1990825",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0035368",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:1990715",
+      "relation": "is_a"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   }
+  ],
+  "pageInfo": null
+ }
+}

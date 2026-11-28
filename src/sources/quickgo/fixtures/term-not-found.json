@@ -1,0 +1,20 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:9999999",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 47,
+  "sourceSha256": "07920D8594AEC48D49AD0F36504E8C658EEBF70A2E03F274E61899A21CC4C8ED",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:29.844Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:29.844Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，47 B，耗时 217 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":0,\"results\":[],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 0,
+  "results": [],
+  "pageInfo": null
+ }
+}

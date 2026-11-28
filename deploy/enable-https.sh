@@ -8,7 +8,7 @@
 # 为什么先卡 DNS：Let's Encrypt 的 HTTP-01 校验走域名解析。域名还指着别的机器时，
 # 签发必然失败并消耗失败配额（每小时 5 次）。所以这里先查，不指本机直接退出。
 #
-# 改 DNS 属本涛授权范围：本脚本不改 DNS，只检查；没切就停下来报人。
+# 改 DNS 属作者授权范围：本脚本不改 DNS，只检查；没切就停下来报人。
 set -euo pipefail
 
 EMAIL=""
@@ -53,7 +53,7 @@ DNS_IPS="$(getent ahostsv4 "$PROXY_HOST" | awk '{print $1}' | sort -u | tr '\n' 
 log "  解析结果：${DNS_IPS:-无}"
 case " $DNS_IPS " in
   *" $EXPECTED_IP "*) log "  ✓ 含 $EXPECTED_IP" ;;
-  *) die "DNS 还没指过来（解析到 ${DNS_IPS:-无}，需要 $EXPECTED_IP）。改 A 记录属本涛授权，先报再动。" 4 ;;
+  *) die "DNS 还没指过来（解析到 ${DNS_IPS:-无}，需要 $EXPECTED_IP）。改 A 记录属作者授权，先报再动。" 4 ;;
 esac
 
 # ── 2. 前置：80 端口对本机可用、Nginx 在跑 ───────────────────────────────────

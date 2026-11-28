@@ -1,0 +1,138 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/genes/AT1G01010/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1663,
+  "sourceSha256": "485D5397317D10FEC54B7C4A33DE31D91FE05C4ECBCEC12A8C2DFF418DE016E2",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:09Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:09Z",
+  "payloadRelation": "verbatim",
+  "note": "AGI 基因详情"
+ },
+ "payload": {
+  "strand": "+",
+  "name": "AT1G01010",
+  "isoforms": [
+   {
+    "name": "AT1G01010.1",
+    "positions": {
+     "gte": 3631,
+     "lte": 5899
+    },
+    "shortDescription": "NAC domain containing protein 1",
+    "threePrime_UTR": [
+     {
+      "positions": {
+       "gte": 5631,
+       "lte": 5899
+      }
+     }
+    ],
+    "fivePrime_UTR": [
+     {
+      "positions": {
+       "gte": 3631,
+       "lte": 3759
+      }
+     }
+    ],
+    "strand": "+",
+    "type": "mRNA",
+    "exons": [
+     {
+      "positions": {
+       "gte": 3631,
+       "lte": 3913
+      }
+     },
+     {
+      "positions": {
+       "gte": 3996,
+       "lte": 4276
+      }
+     },
+     {
+      "positions": {
+       "gte": 4486,
+       "lte": 4605
+      }
+     },
+     {
+      "positions": {
+       "gte": 4706,
+       "lte": 5095
+      }
+     },
+     {
+      "positions": {
+       "gte": 5174,
+       "lte": 5326
+      }
+     },
+     {
+      "positions": {
+       "gte": 5439,
+       "lte": 5899
+      }
+     }
+    ],
+    "description": "NAC domain containing protein 1 (NAC001); FUNCTIONS IN: sequence-specific DNA binding transcription factor activity; INVOLVED IN: multicellular organismal development, regulation of transcription; LOCATED IN: cellular_component unknown; EXPRESSED IN: 7 plant structures; EXPRESSED DURING: 4 anthesis, C globular stage, petal differentiation and expansion stage; CONTAINS InterPro DOMAIN/s: No apical meristem (NAM) protein (InterPro:IPR003441); BEST Arabidopsis thaliana protein match is: NAC domain containing protein 69 (TAIR:AT4G01550.1); Has 2503 Blast hits to 2496 proteins in 69 species: Archae - 0; Bacteria - 0; Metazoa - 0; Fungi - 0; Plants - 2502; Viruses - 0; Other Eukaryotes - 1 (source: NCBI BLink).",
+    "cds": [
+     {
+      "frame": 0,
+      "positions": {
+       "gte": 3760,
+       "lte": 3913
+      }
+     },
+     {
+      "frame": 2,
+      "positions": {
+       "gte": 3996,
+       "lte": 4276
+      }
+     },
+     {
+      "frame": 0,
+      "positions": {
+       "gte": 4486,
+       "lte": 4605
+      }
+     },
+     {
+      "frame": 0,
+      "positions": {
+       "gte": 4706,
+       "lte": 5095
+      }
+     },
+     {
+      "frame": 0,
+      "positions": {
+       "gte": 5174,
+       "lte": 5326
+      }
+     },
+     {
+      "frame": 0,
+      "positions": {
+       "gte": 5439,
+       "lte": 5630
+      }
+     }
+    ]
+   }
+  ],
+  "positions": {
+   "gte": 3631,
+   "lte": 5899
+  },
+  "chr": "chr1",
+  "type": "gene",
+  "id": "AT1G01010",
+  "koAssociations": []
+ },
+ "rawBody": "{\"strand\":\"+\",\"name\":\"AT1G01010\",\"isoforms\":[{\"name\":\"AT1G01010.1\",\"positions\":{\"gte\":3631,\"lte\":5899},\"shortDescription\":\"NAC domain containing protein 1\",\"threePrime_UTR\":[{\"positions\":{\"gte\":5631,\"lte\":5899}}],\"fivePrime_UTR\":[{\"positions\":{\"gte\":3631,\"lte\":3759}}],\"strand\":\"+\",\"type\":\"mRNA\",\"exons\":[{\"positions\":{\"gte\":3631,\"lte\":3913}},{\"positions\":{\"gte\":3996,\"lte\":4276}},{\"positions\":{\"gte\":4486,\"lte\":4605}},{\"positions\":{\"gte\":4706,\"lte\":5095}},{\"positions\":{\"gte\":5174,\"lte\":5326}},{\"positions\":{\"gte\":5439,\"lte\":5899}}],\"description\":\"NAC domain containing protein 1 (NAC001); FUNCTIONS IN: sequence-specific DNA binding transcription factor activity; INVOLVED IN: multicellular organismal development, regulation of transcription; LOCATED IN: cellular_component unknown; EXPRESSED IN: 7 plant structures; EXPRESSED DURING: 4 anthesis, C globular stage, petal differentiation and expansion stage; CONTAINS InterPro DOMAIN/s: No apical meristem (NAM) protein (InterPro:IPR003441); BEST Arabidopsis thaliana protein match is: NAC domain containing protein 69 (TAIR:AT4G01550.1); Has 2503 Blast hits to 2496 proteins in 69 species: Archae - 0; Bacteria - 0; Metazoa - 0; Fungi - 0; Plants - 2502; Viruses - 0; Other Eukaryotes - 1 (source: NCBI BLink).\",\"cds\":[{\"frame\":0,\"positions\":{\"gte\":3760,\"lte\":3913}},{\"frame\":2,\"positions\":{\"gte\":3996,\"lte\":4276}},{\"frame\":0,\"positions\":{\"gte\":4486,\"lte\":4605}},{\"frame\":0,\"positions\":{\"gte\":4706,\"lte\":5095}},{\"frame\":0,\"positions\":{\"gte\":5174,\"lte\":5326}},{\"frame\":0,\"positions\":{\"gte\":5439,\"lte\":5630}}]}],\"positions\":{\"gte\":3631,\"lte\":5899},\"chr\":\"chr1\",\"type\":\"gene\",\"id\":\"AT1G01010\",\"koAssociations\":[]}"
+}

@@ -55,6 +55,23 @@ export async function invokeTool(
   args: Record<string, unknown>,
   options: InvokeOptions = {},
 ): Promise<ToolResult> {
-  validateArgs(tool, args);
-  return tool.run(args, { http: options.http ?? fetchJson, signal: options.signal });
+  /**
+   * 记录是否真的发过请求：§4.3 的 `PARAM_ERROR` 定义是**本地校验失败、没有发请求**。
+   * 少数工具会在取数之后再校验（如分页参数），那种错误不能冒充 PARAM_ERROR，
+   * 所以这里只在 fetcher 一次都没被调用时打标。
+   */
+  let requested = false;
+  const baseHttp = options.http ?? fetchJson;
+  const http: ToolContext['http'] = (url, opts) => {
+    requested = true;
+    return baseHttp(url, opts);
+  };
+  try {
+    validateArgs(tool, args);
+    return await tool.run(args, { http, signal: options.signal });
+  } catch (error) {
+    // §4.3 第 (1) 条：本地参数校验失败 → PARAM_ERROR，且**没有发过请求**。
+    if (error instanceof InvalidArgumentError && !requested) error.dataState ??= 'PARAM_ERROR';
+    throw error;
+  }
 }

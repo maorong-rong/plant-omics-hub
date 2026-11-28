@@ -1,0 +1,72 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/api/pdb/entry/experiment/1rwt",
+    "url": "https://www.ebi.ac.uk/pdbe/api/pdb/entry/experiment/1rwt",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 1305,
+    "sourceSha256": "4C969B287A158CF314172C5F79874C0CC6724C3259A33C5F25886A75C43A1259",
+    "durationMs": 244,
+    "capturedAt": "2026-11-23T15:47:00.553Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "1rwt": [
+      {
+        "experimental_method": "X-ray diffraction",
+        "r_factor": 0.207,
+        "r_free": 0.221,
+        "experimental_method_class": "x-ray",
+        "completeness": null,
+        "refinement_software": "CNS",
+        "num_reflections": null,
+        "resolution_low": 10,
+        "resolution_high": 2.72,
+        "resolution": 2.72,
+        "r_free_percent_reflections": 4.9,
+        "percent_reflections_observed": 83,
+        "r_free_selection_details": "RANDOM",
+        "structure_determination_method": "SIR in combination with real-space averaging refinement and extension",
+        "r_work": 0.194,
+        "starting_model": null,
+        "spacegroup": "H 3 2",
+        "experiment_data_available": "Y",
+        "phasing_method": null,
+        "cell": {
+          "a": 261.787,
+          "b": 261.787,
+          "c": 660.498,
+          "alpha": 90,
+          "beta": 90,
+          "gamma": 120
+        },
+        "expression_host_scientific_name": [],
+        "crystal_growth": [
+          {
+            "grow_details": "Citrate trisodium, beta-nonyl-glucoside, deoxy-bigchap, DGDG, Hepes, pH 7.5, VAPOR DIFFUSION, temperature 291K",
+            "grow_temperature": 291,
+            "grow_ph": 7.5,
+            "grow_method": "VAPOR DIFFUSION"
+          }
+        ],
+        "diffraction_experiment": [
+          {
+            "diffraction_protocol": "Single wavelength",
+            "wavelength": 1,
+            "beam_source_type": "PHOTON FACTORY BEAMLINE BL-6B",
+            "beam_source_name": "Synchrotron",
+            "synchrotron_site": "Photon Factory",
+            "synchrotron_beamline": "BL-6B",
+            "source_details": null,
+            "wavelength_list": "1.0",
+            "detector_type": "RIGAKU RAXIS IV",
+            "detector": "Image plate",
+            "detector_details": null,
+            "ambient_temp": 100
+          }
+        ]
+      }
+    ]
+  },
+  "rawBody": "{\"1rwt\":[{\"experimental_method\":\"X-ray diffraction\",\"r_factor\":0.207,\"r_free\":0.221,\"experimental_method_class\":\"x-ray\",\"completeness\":null,\"refinement_software\":\"CNS\",\"num_reflections\":null,\"resolution_low\":10,\"resolution_high\":2.72,\"resolution\":2.72,\"r_free_percent_reflections\":4.9,\"percent_reflections_observed\":83,\"r_free_selection_details\":\"RANDOM\",\"structure_determination_method\":\"SIR in combination with real-space averaging refinement and extension\",\"r_work\":0.194,\"starting_model\":null,\"spacegroup\":\"H 3 2\",\"experiment_data_available\":\"Y\",\"phasing_method\":null,\"cell\":{\"a\":261.787,\"b\":261.787,\"c\":660.498,\"alpha\":90.0,\"beta\":90.0,\"gamma\":120.0},\"expression_host_scientific_name\":[],\"crystal_growth\":[{\"grow_details\":\"Citrate trisodium, beta-nonyl-glucoside, deoxy-bigchap, DGDG, Hepes, pH 7.5, VAPOR DIFFUSION, temperature 291K\",\"grow_temperature\":291.0,\"grow_ph\":7.5,\"grow_method\":\"VAPOR DIFFUSION\"}],\"diffraction_experiment\":[{\"diffraction_protocol\":\"Single wavelength\",\"wavelength\":1.0,\"beam_source_type\":\"PHOTON FACTORY BEAMLINE BL-6B\",\"beam_source_name\":\"Synchrotron\",\"synchrotron_site\":\"Photon Factory\",\"synchrotron_beamline\":\"BL-6B\",\"source_details\":null,\"wavelength_list\":\"1.0\",\"detector_type\":\"RIGAKU RAXIS IV\",\"detector\":\"Image plate\",\"detector_details\":null,\"ambient_temp\":100.0}]}]}"
+}

@@ -74,7 +74,7 @@ export interface CatalogResponse {
      * 「这些源的工具数之和 + totals.metaTools」，两种模式都成立。
      */
     defaultSources: readonly string[];
-    /** 默认会话实际下发工具数：按需展开 = 元工具数（2）；回滚 = 目录默认集（49） */
+    /** 默认会话实际下发工具数：按需展开 = 元工具数（2）；回滚 = 目录默认集（50） */
     defaultSetTools: number;
     /** 目录全量工具数（= totals.tools）；不再与 defaultSetTools 混用 */
     catalogTools: number;
@@ -209,7 +209,7 @@ export function buildCatalog(
    *
    * 2026-11-13 起两种模式：
    *   - 按需展开：= 元工具数（2），`defaultSources` 为空（默认不预选任何源）；
-   *   - 回滚：= `defaultSetToolCount(registry)`（清单内源 + 元工具，= 目录全量 49）。
+   *   - 回滚：= `defaultSetToolCount(registry)`（清单内源 + 元工具，= 目录全量 50）。
    * 目录规模由 `catalogTools` 单独报，`defaultSetTools` 不再兼职两个含义。
    */
   const catalogTools = tools.length;

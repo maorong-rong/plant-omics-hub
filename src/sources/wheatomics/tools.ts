@@ -21,6 +21,7 @@ import type { HttpResult, ToolContext, ToolDefinition, ToolResult } from '../../
 import { manifest } from './manifest.js';
 import { geneAnnotation } from './annotation.js';
 import { geneSequence } from './sequence.js';
+import { orthofinderLookup } from './orthofinder.js';
 import {
   diagnoseZero,
   generationLabel,
@@ -167,7 +168,7 @@ function fitLines(
 /**
  * 表达值的 three-state：上游没有 missing 标记，`value=0` 既可能是真 0，也可能是没测。
  *
- * 这条是 #75 真跑暴露的：302×15 矩阵里 34 个基因全 0，分析层只能把 0 留白。
+ * 这条是真跑暴露的：302×15 矩阵里 34 个基因全 0，分析层只能把 0 留白。
  * 工具层不许把 0 当 0 —— 分不清就标 `zero_or_unmeasured`，由调用方决定怎么用。
  */
 type ExpressionStatus = 'measured' | 'zero_or_unmeasured' | 'missing' | 'unknown';
@@ -1031,7 +1032,7 @@ const convertGeneIds: ToolDefinition = {
         direction: 'WheatOmics 只有 →02G 单向、站内无 02G→01G 端点；官方 IWGSC 对应表存在但本仓未接入（未知/未实现），本工具不推算',
         resolve_scope: 'resolve 逐 ID 扫描 Genefunc 表，返回 gene_primary（输入代次）与 gene_secondary / chinese_spring_02g（02G）',
         id_form: '03G/02G 用基因级 ID（不带 .1）；01G 转录本需 .1 后缀并回退 IWGSCv1_result',
-        // #77 补充事实（v2 报告 E19）：/api/id-conversion 明确不认 03G，原文错误串照抄；03G→02G 走的是 resolve。
+        // 补充事实（v2 报告 E19）：/api/id-conversion 明确不认 03G，原文错误串照抄；03G→02G 走的是 resolve。
         id_conversion_03g: 'GET /api/id-conversion?gene_version=03G 实测 HTTP 400，原文 {"detail":"Unsupported id conversion table: 03G"}；'
           + '03G→02G 由 /api/genes/resolve 完成（本工具），02G→01G 上游无端点（未知）。',
       },
@@ -1342,7 +1343,7 @@ const crossSpeciesHomologs: ToolDefinition = {
     );
     const tail = shown < rows.length ? `\n（本次正文展示 ${shown} 条，另有 ${rows.length - shown} 条未展示；可减小 max_targets 或按物种分开查询）` : '';
     /**
-     * 机器可消费形态（issue #77 第 6 条）：每条命中的 gene id / species / identity / E-value
+     * 机器可消费形态（第 6 条）：每条命中的 gene id / species / identity / E-value
      * 都在这里逐字段给出，正文表格只当摘要。字段名沿用上游原名（identity/qcovs/evalue/score），
      * 不做单位换算、不补上游没给的 ortholog/paralog 分类。
      */
@@ -1454,7 +1455,7 @@ const SYNTENY_COUNTERPART_KEYS = [
 ] as const;
 
 /**
- * issue #77 第 1 条：让「对照物种没有 bp 坐标」这件事**有字段、有证据**，而不是留白。
+ * 第 1 条：让「对照物种没有 bp 坐标」这件事**有字段、有证据**，而不是留白。
  *
  * 实测（2026-11-10）：`/api/synteny/search` 的五列对照物种只有基因 ID（一列还可能是
  * 逗号分隔的多个 ID），不含坐标；再拿 4 个真实对照 ID 去问 `/api/genes/resolve`，
@@ -3003,7 +3004,7 @@ const wheatEnrichment: ToolDefinition = {
       jsonBody: { genes, padj_threshold: threshold },
     });
     /**
-     * 超时策略（issue #77 第 5 条）：**显式上限 + 不重试**，默认 45 s（GO 4 基因实测 32.5 s，
+     * 超时策略（第 5 条）：**显式上限 + 不重试**，默认 45 s（GO 4 基因实测 32.5 s，
      * 20 基因 33–39 s，50 基因会超）。timeout_ms 可下调到 5 s 做快速失败；
      * 超限时把上游/时限原文交给调用方，不静默降级成空结果。
      */
@@ -3043,7 +3044,7 @@ const wheatEnrichment: ToolDefinition = {
       .sort((a, b) => a.padj - b.padj || a.pvalue - b.pvalue || a.id.localeCompare(b.id));
 
     /**
-     * gene→GO / gene→KEGG 明细（issue #77 第 5 条）。
+     * gene→GO / gene→KEGG 明细（第 5 条）。
      *
      * 上游富集响应只有 k/K，没有「谁命中了哪个条目」；明细要另调
      * `/api/go/genes`（或 `/api/kegg/genes`）逐条目回查送检基因。
@@ -3161,7 +3162,7 @@ const wheatEnrichment: ToolDefinition = {
         endpoint: `/api/${mode}`,
         generation: generationLabel(enrichmentGeneration),
         support: generationSupport(enrichmentGeneration, ['02'], ['03']),
-        supportBasis: 'GO/KEGG 实测 02G（通常带 .1）有结果、03G 静默 0（#75 302/302）；01G 未测',
+        supportBasis: 'GO/KEGG 实测 02G（通常带 .1）有结果、03G 静默 0（302/302）；01G 未测',
         status: res.status,
         durationMs: res.durationMs,
         bytes: responseBytes(res),
@@ -3255,4 +3256,5 @@ export const tools: ToolDefinition[] = [
   wheatEnrichment,
   geneAnnotation,
   geneSequence,
+  orthofinderLookup,
 ];

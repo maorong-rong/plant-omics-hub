@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/studies/99999/",
+  "status": 404,
+  "contentType": "application/json",
+  "sourceBytes": 23,
+  "sourceSha256": "CACF8A32E69EABEA7D57711F4CCBEED4D284E1BBD0789137936D388DA707B9DE",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:12Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:12Z",
+  "payloadRelation": "verbatim",
+  "note": "不存在的 study：DRF 通用 404"
+ },
+ "payload": {
+  "detail": "Not found."
+ },
+ "rawBody": "{\"detail\":\"Not found.\"}"
+}

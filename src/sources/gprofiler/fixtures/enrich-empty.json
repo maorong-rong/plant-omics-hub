@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "url": "https://biit.cs.ut.ee/gprofiler/api/gost/profile/",
+    "status": 200,
+    "bodyBytes": 1260,
+    "timeMs": 1407,
+    "contentType": "application/json",
+    "capturedAt": "2026-11-24T00:48:31Z",
+    "sourceSha256": "2df24631e1aafeb06d321a9a9d237f9b431b5ecaf5cdba32527bad48a5ca7370",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"result\": [], \"meta\": {\"query_metadata\": {\"queries\": {\"query_1\": [\"AT1G01010\", \"AT1G01020\", \"AT1G01030\", \"AT1G01040\", \"AT1G01050\", \"AT1G01060\", \"AT1G01070\", \"AT1G01080\", \"AT1G01090\", \"AT1G01100\"]}, \"organism\": \"athaliana\", \"all_results\": false, \"ordered\": false, \"no_iea\": false, \"sources\": [\"GO:BP\"], \"combined\": false, \"aresolve\": {}, \"numeric_ns\": \"ENTREZGENE_ACC\", \"domain_scope\": \"annotated\", \"measure_underrepresentation\": false, \"significance_threshold_method\": \"gSCS\", \"user_threshold\": 0.05, \"no_evidences\": true, \"highlight\": null}, \"result_metadata\": {\"GO:BP\": {\"domain_size\": 21844, \"number_of_terms\": 24546, \"threshold\": 0.000176}}, \"genes_metadata\": {\"failed\": [], \"ambiguous\": {}, \"duplicates\": [], \"query\": {\"query_1\": {\"mapping\": {\"AT1G01010\": [\"AT1G01010\"], \"AT1G01020\": [\"AT1G01020\"], \"AT1G01030\": [\"AT1G01030\"], \"AT1G01040\": [\"AT1G01040\"], \"AT1G01050\": [\"AT1G01050\"], \"AT1G01060\": [\"AT1G01060\"], \"AT1G01070\": [\"AT1G01070\"], \"AT1G01080\": [\"AT1G01080\"], \"AT1G01090\": [\"AT1G01090\"], \"AT1G01100\": [\"AT1G01100\"]}, \"ensgs\": [\"AT1G01010\", \"AT1G01020\", \"AT1G01030\", \"AT1G01040\", \"AT1G01050\", \"AT1G01060\", \"AT1G01070\", \"AT1G01080\", \"AT1G01090\", \"AT1G01100\"]}}}, \"timestamp\": \"2026-11-23T16:48:35.953961+00:00\", \"version\": \"e114_eg62_p19_9dc92ac8\"}}",
+  "payload": {
+    "result": [],
+    "meta": {
+      "query_metadata": {
+        "queries": {
+          "query_1": [
+            "AT1G01010",
+            "AT1G01020",
+            "AT1G01030",
+            "AT1G01040",
+            "AT1G01050",
+            "AT1G01060",
+            "AT1G01070",
+            "AT1G01080",
+            "AT1G01090",
+            "AT1G01100"
+          ]
+        },
+        "organism": "athaliana",
+        "all_results": false,
+        "ordered": false,
+        "no_iea": false,
+        "sources": [
+          "GO:BP"
+        ],
+        "combined": false,
+        "aresolve": {},
+        "numeric_ns": "ENTREZGENE_ACC",
+        "domain_scope": "annotated",
+        "measure_underrepresentation": false,
+        "significance_threshold_method": "gSCS",
+        "user_threshold": 0.05,
+        "no_evidences": true,
+        "highlight": null
+      },
+      "result_metadata": {
+        "GO:BP": {
+          "domain_size": 21844,
+          "number_of_terms": 24546,
+          "threshold": 0.000176
+        }
+      },
+      "genes_metadata": {
+        "failed": [],
+        "ambiguous": {},
+        "duplicates": [],
+        "query": {
+          "query_1": {
+            "mapping": {
+              "AT1G01010": [
+                "AT1G01010"
+              ],
+              "AT1G01020": [
+                "AT1G01020"
+              ],
+              "AT1G01030": [
+                "AT1G01030"
+              ],
+              "AT1G01040": [
+                "AT1G01040"
+              ],
+              "AT1G01050": [
+                "AT1G01050"
+              ],
+              "AT1G01060": [
+                "AT1G01060"
+              ],
+              "AT1G01070": [
+                "AT1G01070"
+              ],
+              "AT1G01080": [
+                "AT1G01080"
+              ],
+              "AT1G01090": [
+                "AT1G01090"
+              ],
+              "AT1G01100": [
+                "AT1G01100"
+              ]
+            },
+            "ensgs": [
+              "AT1G01010",
+              "AT1G01020",
+              "AT1G01030",
+              "AT1G01040",
+              "AT1G01050",
+              "AT1G01060",
+              "AT1G01070",
+              "AT1G01080",
+              "AT1G01090",
+              "AT1G01100"
+            ]
+          }
+        }
+      },
+      "timestamp": "2026-11-23T16:48:35.953961+00:00",
+      "version": "e114_eg62_p19_9dc92ac8"
+    }
+  }
+}

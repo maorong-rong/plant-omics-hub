@@ -1,0 +1,62 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/thalemine/service/query/results?query=%7B%22model%22%3A%7B%22name%22%3A%22genomic%22%7D%2C%22from%22%3A%22Gene%22%2C%22select%22%3A%5B%22Gene.primaryIdentifier%22%2C%22Gene.symbol%22%2C%22Gene.name%22%2C%22Gene.briefDescription%22%2C%22Gene.tairShortDescription%22%2C%22Gene.tairCuratorSummary%22%2C%22Gene.tairAliases%22%2C%22Gene.organism.name%22%2C%22Gene.chromosome.primaryIdentifier%22%2C%22Gene.length%22%5D%2C%22where%22%3A%5B%7B%22path%22%3A%22Gene.symbol%22%2C%22op%22%3A%22%3D%22%2C%22value%22%3A%22ABI3%22%2C%22code%22%3A%22A%22%7D%5D%7D&format=json&size=10",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 2135,
+  "sourceSha256": "2D4CCF16CE88DC35FDD5FD15FB3135F371A2EAD2AFE3F6150B4854F2EBC46AFF",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-24T01:18:07Z",
+  "rawBodyCollectedAt": "2026-11-24T01:18:07Z",
+  "payloadRelation": "verbatim",
+  "note": "ThaleMine 匿名 GET 原体全文（基因按 symbol 精确查询 ABI3）；无 token/cookie。"
+ },
+ "payload": {
+  "modelName": "genomic",
+  "columnHeaders": [
+   "Gene > DB identifier",
+   "Gene > Symbol",
+   "Gene > Name",
+   "Gene > Brief Description",
+   "Gene > TAIR Short Description",
+   "Gene > TAIR Curator Summary",
+   "Gene > TAIR Aliases",
+   "Gene > Organism > Name",
+   "Gene > Chromosome . Primary Identifier",
+   "Gene > Length"
+  ],
+  "rootClass": "Gene",
+  "start": 0,
+  "views": [
+   "Gene.primaryIdentifier",
+   "Gene.symbol",
+   "Gene.name",
+   "Gene.briefDescription",
+   "Gene.tairShortDescription",
+   "Gene.tairCuratorSummary",
+   "Gene.tairAliases",
+   "Gene.organism.name",
+   "Gene.chromosome.primaryIdentifier",
+   "Gene.length"
+  ],
+  "results": [
+   [
+    "AT3G24650",
+    "ABI3",
+    "ABA INSENSITIVE 3",
+    "AP2/B3-like transcriptional factor family protein",
+    "AP2/B3-like transcriptional factor family protein",
+    "Homologous to the maize transcription factor Viviparous-1. Full length ABI3 protein binds to the highly conserved RY motif [DNA motif CATGCA(TG)], present in many seed-specific promoters, and the B3 domains of this transcription factor is necessary for the specific interaction with the RY element. Transcriptional activity of ABI3 requires the B3 DNA-binding domain and an activation domain. In addition to the known N-terminal-located activation domain, a second transcription activation domain was found in the B1 region of ABI3. ABI3 is essential for seed maturation. Regulator of the transition between embryo maturation and early seedling development. Putative seed-specific transcriptional activator. ABI3 is a central regulator in ABA signaling and is unstable in vivo.  It interacts with and can by polyubiquitinated by AIP2 in vivo. Based on double mutant analyses, ABI3 interacts genetically with both FUS3 and LEC1 and is involved in controlling accumulation of chlorophyll and anthocyanins, sensitivity to abscisic acid, and expression of the members of the 12S storage protein gene family. In addition, both FUS3 and LEC1 regulate positively the abundance of the ABI3 protein in the seed.  Alternative splicing of ABI3 is developmentally regulated by SUA (AT3G54230).",
+    "ABI3, AtABI3, SIS10",
+    "Arabidopsis thaliana",
+    "Chr3",
+    3816
+   ]
+  ],
+  "executionTime": "2026.11.23 20:18::07",
+  "wasSuccessful": true,
+  "error": null,
+  "statusCode": 200
+ },
+ "rawBody": "{\"modelName\":\"genomic\",\"columnHeaders\":[\"Gene > DB identifier\",\"Gene > Symbol\",\"Gene > Name\",\"Gene > Brief Description\",\"Gene > TAIR Short Description\",\"Gene > TAIR Curator Summary\",\"Gene > TAIR Aliases\",\"Gene > Organism > Name\",\"Gene > Chromosome . Primary Identifier\",\"Gene > Length\"],\"rootClass\":\"Gene\",\"start\":0,\"views\":[\"Gene.primaryIdentifier\",\"Gene.symbol\",\"Gene.name\",\"Gene.briefDescription\",\"Gene.tairShortDescription\",\"Gene.tairCuratorSummary\",\"Gene.tairAliases\",\"Gene.organism.name\",\"Gene.chromosome.primaryIdentifier\",\"Gene.length\"],\"results\":[\n[\"AT3G24650\",\"ABI3\",\"ABA INSENSITIVE 3\",\"AP2/B3-like transcriptional factor family protein\",\"AP2/B3-like transcriptional factor family protein\",\"Homologous to the maize transcription factor Viviparous-1. Full length ABI3 protein binds to the highly conserved RY motif [DNA motif CATGCA(TG)], present in many seed-specific promoters, and the B3 domains of this transcription factor is necessary for the specific interaction with the RY element. Transcriptional activity of ABI3 requires the B3 DNA-binding domain and an activation domain. In addition to the known N-terminal-located activation domain, a second transcription activation domain was found in the B1 region of ABI3. ABI3 is essential for seed maturation. Regulator of the transition between embryo maturation and early seedling development. Putative seed-specific transcriptional activator. ABI3 is a central regulator in ABA signaling and is unstable in vivo.  It interacts with and can by polyubiquitinated by AIP2 in vivo. Based on double mutant analyses, ABI3 interacts genetically with both FUS3 and LEC1 and is involved in controlling accumulation of chlorophyll and anthocyanins, sensitivity to abscisic acid, and expression of the members of the 12S storage protein gene family. In addition, both FUS3 and LEC1 regulate positively the abundance of the ABI3 protein in the seed.  Alternative splicing of ABI3 is developmentally regulated by SUA (AT3G54230).\",\"ABI3, AtABI3, SIS10\",\"Arabidopsis thaliana\",\"Chr3\",3816]\n],\"executionTime\":\"2026.11.23 20:18::07\",\"wasSuccessful\":true,\"error\":null,\"statusCode\":200}"
+}

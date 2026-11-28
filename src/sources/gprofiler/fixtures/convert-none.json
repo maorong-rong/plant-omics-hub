@@ -1,0 +1,29 @@
+{
+  "capture": {
+    "url": "https://biit.cs.ut.ee/gprofiler/api/convert/convert/",
+    "status": 200,
+    "bodyBytes": 184,
+    "timeMs": 2220,
+    "contentType": "text/html; charset=utf-8",
+    "capturedAt": "2026-11-24T00:48:34Z",
+    "sourceSha256": "b59ef28c5ea591ba16a1575c83ef841d18af980f2b3ab749331c8bc9e7881495",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"result\": [{\"converted\": \"None\", \"description\": \"None\", \"incoming\": \"AT1G01010\", \"n_converted\": 1, \"n_incoming\": 1, \"name\": \"None\", \"namespaces\": \"\", \"query\": \"query_1\"}], \"meta\": {}}",
+  "payload": {
+    "result": [
+      {
+        "converted": "None",
+        "description": "None",
+        "incoming": "AT1G01010",
+        "n_converted": 1,
+        "n_incoming": 1,
+        "name": "None",
+        "namespaces": "",
+        "query": "query_1"
+      }
+    ],
+    "meta": {}
+  }
+}

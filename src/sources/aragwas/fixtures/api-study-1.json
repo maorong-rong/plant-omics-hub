@@ -1,0 +1,41 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/studies/1/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 847,
+  "sourceSha256": "457EB519F2920DF42A84DCF1760F607C19DC70E58AC344850F58F45381BD7E94",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:08Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:08Z",
+  "payloadRelation": "verbatim",
+  "note": "单 study 详情：阈值、样本数、DOI"
+ },
+ "payload": {
+  "name": "('FT_Diameter_Field_raw_Full imputed genotype_amm',)",
+  "genotype": "Full imputed genotype v1.0.0",
+  "phenotype": "FT Diameter Field",
+  "phenotypePk": 1,
+  "phenotypeDescription": "Longest diameter of the plant measured on the day the first flower was observed",
+  "method": "amm",
+  "transformation": "raw",
+  "publication": null,
+  "publicationPmid": null,
+  "associationCount": "",
+  "pk": 1,
+  "nHitsBonf": 0,
+  "nHitsPerm": 0,
+  "nHitsFdr": 0,
+  "nHitsThr": 1748430,
+  "bonferroniThreshold": 7.543766166834397,
+  "permutationThreshold": 7.071521915227535,
+  "bhThreshold": 7.97799826682204,
+  "numberSamples": 180,
+  "numberCountries": 27,
+  "doi": "10.21958/gwas:1",
+  "phenotypeToId": "TO:0000241",
+  "phenotypeToName": "leaf number",
+  "phenotypeToDescription": "\"A shoot system morphology trait (TO:0000077) which is the number of leaves (PO:0025034) in a shoot system (PO:0009006) of a plant.\" [GR:pj, TO:cooperl]"
+ },
+ "rawBody": "{\"name\":\"('FT_Diameter_Field_raw_Full imputed genotype_amm',)\",\"genotype\":\"Full imputed genotype v1.0.0\",\"phenotype\":\"FT Diameter Field\",\"phenotypePk\":1,\"phenotypeDescription\":\"Longest diameter of the plant measured on the day the first flower was observed\",\"method\":\"amm\",\"transformation\":\"raw\",\"publication\":null,\"publicationPmid\":null,\"associationCount\":\"\",\"pk\":1,\"nHitsBonf\":0,\"nHitsPerm\":0,\"nHitsFdr\":0,\"nHitsThr\":1748430,\"bonferroniThreshold\":7.543766166834397,\"permutationThreshold\":7.071521915227535,\"bhThreshold\":7.97799826682204,\"numberSamples\":180,\"numberCountries\":27,\"doi\":\"10.21958/gwas:1\",\"phenotypeToId\":\"TO:0000241\",\"phenotypeToName\":\"leaf number\",\"phenotypeToDescription\":\"\\\"A shoot system morphology trait (TO:0000077) which is the number of leaves (PO:0025034) in a shoot system (PO:0009006) of a plant.\\\" [GR:pj, TO:cooperl]\"}"
+}

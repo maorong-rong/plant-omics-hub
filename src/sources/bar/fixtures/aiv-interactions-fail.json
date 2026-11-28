@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/get_interactions_dapseq.php；body={\"loci\":\"NOTAGENE\",\"recursive\":false,\"published\":true,\"querydna\":false}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 49,
+  "sourceSha256": "46CAA49BA546494548BFFC92492D6CCD6D5D1227A6AD213FCDBF51175E84A92F",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:54:01.433825+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，49 B，耗时 1070 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"status\":\"fail\",\"error\":\"Gene ID is not valid.\"}",
+ "payload": {
+  "status": "fail",
+  "error": "Gene ID is not valid."
+ }
+}

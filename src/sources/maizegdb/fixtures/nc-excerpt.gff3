@@ -1,0 +1,5 @@
+chr##gff-version 3
+chr# generated for the fixture; upstream has this odd `chr#` prefix on comment lines
+chr1	NAM	gene	5000	5300	.	+	.	ID=Zm00001eb000030;biotype=non_coding;logic_name=cshl_noncoding_gene
+chr1	NAM	noncoding_transcript	5000	5300	.	+	.	ID=Zm00001eb000030_T001;Parent=Zm00001eb000030;biotype=non_coding
+chr1	NAM	exon	5000	5300	.	+	.	Parent=Zm00001eb000030_T001;rank=1

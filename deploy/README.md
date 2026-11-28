@@ -142,7 +142,7 @@ sudo bash /usr/local/sbin/plantomics-check.sh --quiet  # 只在有问题时输�
 **已知放宽项不写死在脚本里**：`deploy/waivers.conf` → `/etc/plantomics-hub/waivers.conf`，每行 `id|说明|负责人|起始日期|到期日期`。
 巡检时若某项失败且清单里有**未到期**条目 → 记 ⚠（日志带"已放宽 N 天，至 …，剩 … 天"），不计失败；
 条目**过期**或压根没登记 → 记 ✗ 并让 `check.sh` 非零退出；问题修好后自动变 ✓ 并提示可删除该条目。
-现在清单里只有一条 `ufw-inactive`（等本涛授权，至 2026-12-31）。
+现在清单里只有一条 `ufw-inactive`（等作者授权，至 2026-12-31）。
 
 **为什么检查静态资源字节数**：2026-10-31 发现 `site/{assets,data,scripts}` 权限是 `700 root`，
 `www-data` 读不到 → `try_files` 全部落到 `/index.html` 兜底 → 每个资源都返回 **200 + HTML**，
@@ -165,5 +165,5 @@ sudo bash /usr/local/sbin/plantomics-check.sh --quiet  # 只在有问题时输�
 2. **回滚到"另一个 commit"未实跑**：演练时前后 commit 相同，验证的是回滚机制本身，不是"旧版本能否正常构建"。
    真正的跨版本回滚要等第一次有意义的更新才能验。
 3. **未压测**：单 Node 进程，2 核 2 GB，并发与内存表现未知。
-4. **云安全组无法在机内验证**：ufw inactive、nft 规则集为空，入站是否真放行只有本涛侧能确认。
+4. **云安全组无法在机内验证**：ufw inactive、nft 规则集为空，入站是否真放行只有作者侧能确认。
 5. `bootstrap.sh` 仍是早期未验证物料（`/opt/plantomics-hub` 那套），当前服务器**不是**用它装的，别拿来重建。

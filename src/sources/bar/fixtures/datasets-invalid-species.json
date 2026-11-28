@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/microarray_gene_expression/sorghum/databases",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 53,
+  "sourceSha256": "68E49C1751ED88613E07FB0C349627DAA32745A8B8517BF548C4B860C8A2D037",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:43.646461+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，53 B，耗时 776 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": false, \"error\": \"Invalid species\"}\n",
+ "payload": {
+  "wasSuccessful": false,
+  "error": "Invalid species"
+ }
+}

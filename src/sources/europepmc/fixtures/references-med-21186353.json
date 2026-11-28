@@ -1,0 +1,76 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/MED/21186353/references?format=json&pageSize=3",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 2932,
+  "sourceSha256": "6619D5522809A54B734BA89000B3F4E93BC6CEF0CC6D8A3F5D28EB2719855FD5",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:43:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:43:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，2932 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":35,\"request\":{\"id\":\"21186353\",\"source\":\"MED\",\"offSet\":1,\"pageSize\":3},\"referenceList\":{\"reference\":[{\"source\":\"MED\",\"id\":\"17996110\",\"citationType\":\"JOURNAL ARTICLE\",\"title\":\"Mitochondrial matR sequences help to resolve deep phylogenetic relationships in rosids.\",\"authorString\":\"Zhu XY, Chase MW, Qiu YL, Kong HZ, Dilcher DL, Li JH, Chen ZD.\",\"journalAbbreviation\":\"BMC Evol Biol\",\"pubYear\":2007,\"volume\":\"7\",\"pageInfo\":\"217\",\"citedOrder\":1,\"match\":\"Y\",\"essn\":\"1471-2148\",\"issn\":\"1471-2148\"},{\"source\":\"MED\",\"id\":\"10922045\",\"citationType\":\"JOURNAL ARTICLE\",\"title\":\"Nitric oxide and salicylic acid signaling in plant defense.\",\"authorString\":\"Klessig DF, Durner J, Noad R, Navarre DA, Wendehenne D, Kumar D, Zhou JM, Shah J, Zhang S, Kachroo P, Trifa Y, Pontier D, Lam E, Silva H.\",\"journalAbbreviation\":\"Proc Natl Acad Sci U S A\",\"issue\":\"16\",\"pubYear\":2000,\"volume\":\"97\",\"pageInfo\":\"8849-8855\",\"citedOrder\":2,\"match\":\"Y\",\"essn\":\"1091-6490\",\"issn\":\"0027-8424\"},{\"source\":\"MED\",\"id\":\"19965430\",\"citationType\":\"JOURNAL ARTICLE\",\"title\":\"The B73 maize genome: complexity, diversity, and dynamics.\",\"authorString\":\"Schnable PS, Ware D, Fulton RS, Stein JC, Wei F, Pasternak S, Liang C, Zhang J, Fulton L, Graves TA, Minx P, Reily AD, Courtney L, Kruchowski SS, Tomlinson C, Strong C, Delehaunty K, Fronick C, Courtney B, Rock SM, Belter E, Du F, Kim K, Abbott RM, Cotton M, Levy A, Marchetto P, Ochoa K, Jackson SM, Gillam B, Chen W, Yan L, Higginbotham J, Cardenas M, Waligorski J, Applebaum E, Phelps L, Falcone J, Kanchi K, Thane T, Scimone A, Thane N, Henke J, Wang T, Ruppert J, Shah N, Rotter K, Hodges J, Ingenthron E, Cordes M, Kohlberg S, Sgro J, Delgado B, Mead K, Chinwalla A, Leonard S, Crouse K, Collura K, Kudrna D, Currie J, He R, Angelova A, Rajasekar S, Mueller T, Lomeli R, Scara G, Ko A, Delaney K, Wissotski M, Lopez G, Campos D, Braidotti M, Ashley E, Golser W, Kim H, Lee S, Lin J, Dujmic Z, Kim W, Talag J, Zuccolo A, Fan C, Sebastian A, Kramer M, Spiegel L, Nascimento L, Zutavern T, Miller B, Ambroise C, Muller S, Spooner W, Narechania A, Ren L, Wei S, Kumari S, Faga B, Levy MJ, McMahan L, Van Buren P, Vaughn MW, Ying K, Yeh CT, Emrich SJ, Jia Y, Kalyanaraman A, Hsia AP, Barbazuk WB, Baucom RS, Brutnell TP, Carpita NC, Chaparro C, Chia JM, Deragon JM, Estill JC, Fu Y, Jeddeloh JA, Han Y, Lee H, Li P, Lisch DR, Liu S, Liu Z, Nagel DH, McCann MC, SanMiguel P, Myers AM, Nettleton D, Nguyen J, Penning BW, Ponnala L, Schneider KL, Schwartz DC, Sharma A, Soderlund C, Springer NM, Sun Q, Wang H, Waterman M, Westerman R, Wolfgruber TK, Yang L, Yu Y, Zhang L, Zhou S, Zhu Q, Bennetzen JL, Dawe RK, Jiang J, Jiang N, Presting GG, Wessler SR, Aluru S, Martienssen RA, Clifton SW, McCombie WR, Wing RA, Wilson RK.\",\"journalAbbreviation\":\"Science\",\"issue\":\"5956\",\"pubYear\":2009,\"volume\":\"326\",\"pageInfo\":\"1112-1115\",\"citedOrder\":3,\"match\":\"Y\",\"essn\":\"1095-9203\",\"issn\":\"0036-8075\"}]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 35,
+  "request": {
+   "id": "21186353",
+   "source": "MED",
+   "offSet": 1,
+   "pageSize": 3
+  },
+  "referenceList": {
+   "reference": [
+    {
+     "source": "MED",
+     "id": "17996110",
+     "citationType": "JOURNAL ARTICLE",
+     "title": "Mitochondrial matR sequences help to resolve deep phylogenetic relationships in rosids.",
+     "authorString": "Zhu XY, Chase MW, Qiu YL, Kong HZ, Dilcher DL, Li JH, Chen ZD.",
+     "journalAbbreviation": "BMC Evol Biol",
+     "pubYear": 2007,
+     "volume": "7",
+     "pageInfo": "217",
+     "citedOrder": 1,
+     "match": "Y",
+     "essn": "1471-2148",
+     "issn": "1471-2148"
+    },
+    {
+     "source": "MED",
+     "id": "10922045",
+     "citationType": "JOURNAL ARTICLE",
+     "title": "Nitric oxide and salicylic acid signaling in plant defense.",
+     "authorString": "Klessig DF, Durner J, Noad R, Navarre DA, Wendehenne D, Kumar D, Zhou JM, Shah J, Zhang S, Kachroo P, Trifa Y, Pontier D, Lam E, Silva H.",
+     "journalAbbreviation": "Proc Natl Acad Sci U S A",
+     "issue": "16",
+     "pubYear": 2000,
+     "volume": "97",
+     "pageInfo": "8849-8855",
+     "citedOrder": 2,
+     "match": "Y",
+     "essn": "1091-6490",
+     "issn": "0027-8424"
+    },
+    {
+     "source": "MED",
+     "id": "19965430",
+     "citationType": "JOURNAL ARTICLE",
+     "title": "The B73 maize genome: complexity, diversity, and dynamics.",
+     "authorString": "Schnable PS, Ware D, Fulton RS, Stein JC, Wei F, Pasternak S, Liang C, Zhang J, Fulton L, Graves TA, Minx P, Reily AD, Courtney L, Kruchowski SS, Tomlinson C, Strong C, Delehaunty K, Fronick C, Courtney B, Rock SM, Belter E, Du F, Kim K, Abbott RM, Cotton M, Levy A, Marchetto P, Ochoa K, Jackson SM, Gillam B, Chen W, Yan L, Higginbotham J, Cardenas M, Waligorski J, Applebaum E, Phelps L, Falcone J, Kanchi K, Thane T, Scimone A, Thane N, Henke J, Wang T, Ruppert J, Shah N, Rotter K, Hodges J, Ingenthron E, Cordes M, Kohlberg S, Sgro J, Delgado B, Mead K, Chinwalla A, Leonard S, Crouse K, Collura K, Kudrna D, Currie J, He R, Angelova A, Rajasekar S, Mueller T, Lomeli R, Scara G, Ko A, Delaney K, Wissotski M, Lopez G, Campos D, Braidotti M, Ashley E, Golser W, Kim H, Lee S, Lin J, Dujmic Z, Kim W, Talag J, Zuccolo A, Fan C, Sebastian A, Kramer M, Spiegel L, Nascimento L, Zutavern T, Miller B, Ambroise C, Muller S, Spooner W, Narechania A, Ren L, Wei S, Kumari S, Faga B, Levy MJ, McMahan L, Van Buren P, Vaughn MW, Ying K, Yeh CT, Emrich SJ, Jia Y, Kalyanaraman A, Hsia AP, Barbazuk WB, Baucom RS, Brutnell TP, Carpita NC, Chaparro C, Chia JM, Deragon JM, Estill JC, Fu Y, Jeddeloh JA, Han Y, Lee H, Li P, Lisch DR, Liu S, Liu Z, Nagel DH, McCann MC, SanMiguel P, Myers AM, Nettleton D, Nguyen J, Penning BW, Ponnala L, Schneider KL, Schwartz DC, Sharma A, Soderlund C, Springer NM, Sun Q, Wang H, Waterman M, Westerman R, Wolfgruber TK, Yang L, Yu Y, Zhang L, Zhou S, Zhu Q, Bennetzen JL, Dawe RK, Jiang J, Jiang N, Presting GG, Wessler SR, Aluru S, Martienssen RA, Clifton SW, McCombie WR, Wing RA, Wilson RK.",
+     "journalAbbreviation": "Science",
+     "issue": "5956",
+     "pubYear": 2009,
+     "volume": "326",
+     "pageInfo": "1112-1115",
+     "citedOrder": 3,
+     "match": "Y",
+     "essn": "1095-9203",
+     "issn": "0036-8075"
+    }
+   ]
+  }
+ }
+}

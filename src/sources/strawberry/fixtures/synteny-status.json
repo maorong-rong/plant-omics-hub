@@ -1,0 +1,243 @@
+{
+ "capture": {
+  "url": "https://sci.hainanu.edu.cn/strawberry/api/v1/synteny/status",
+  "at": "2026-11-25T15:14:12Z",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 5707,
+  "sourceSha256": "FDB21ECC88F6934BA4DA0D5D39052B799091C8CBDD66B2B5F9C65451A6F1EC27",
+  "rawBodySource": "re-collected",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-25 本机 curl 匿名直连；HTTP 200，5707 B；24 个装配；payload=JSON.parse(rawBody)。用于 strawberry_synteny 的装配 ID 校验。"
+ },
+ "rawBody": "{\"available\":true,\"message\":\"Available\",\"analysisId\":\"fragaria-synteny-v2-seolhyang-20260914\",\"methodJson\":\"{\\\"evalue\\\": \\\"1e-5\\\", \\\"scopeNote\\\": \\\"24 assemblies in this synteny release; scope is independent of the complete SDH genome catalogue.\\\", \\\"correction\\\": \\\"Seolhyang author-protein correction, 14 September 2026. Recomputed 23 pairs; reused 253 unchanged pair outputs.\\\", \\\"similarity\\\": \\\"DIAMOND blastp\\\", \\\"collinearity\\\": \\\"MCScanX\\\", \\\"isoformPolicy\\\": \\\"longest protein per GFF locus\\\", \\\"versionPolicy\\\": \\\"one latest chromosome-scale release per material; distinct cultivars and phased haplotypes are retained\\\", \\\"comparisonMode\\\": \\\"pairwise reciprocal protein search\\\", \\\"maximumGeneGap\\\": 20, \\\"minimumAnchors\\\": 10, \\\"continuityPolicy\\\": \\\"at least 95% of annotated loci must occur on at most 7 × ploidy principal chromosome sequences, allowing fully phased homologs\\\", \\\"similarityVersion\\\": \\\"2.2.0\\\", \\\"maxTargetSequences\\\": 20, \\\"collinearityVersion\\\": \\\"1.0.0\\\", \\\"proteinCharacterPolicy\\\": \\\"remove whitespace and terminal stop symbols; replace internal non-IUPAC residues with X\\\", \\\"mcscanSpeciesCodePolicy\\\": \\\"unique two-character chromosome prefix per assembly\\\"}\",\"pairCount\":276,\"blockCount\":444135,\"anchorCount\":42031081,\"defaultSource\":\"fves_v6\",\"defaultTarget\":\"fxa_camarosa\",\"assemblies\":[{\"id\":\"fxa_benihoppe\",\"species\":\"Fragaria × ananassa\",\"label\":\"Benihoppe v1.0.a1\",\"version\":\"Benihoppe v1.0.a1(Horticulture Research. 2023)\",\"ploidy\":8,\"geneCount\":109320,\"exampleGene\":\"Fxa1Ag00001\"},{\"id\":\"fxa_camarosa\",\"species\":\"Fragaria × ananassa\",\"label\":\"Camarosa v1.0.a2\",\"version\":\"v1.0.a2(Horticulture Research. 2021)\",\"ploidy\":8,\"geneCount\":108439,\"exampleGene\":\"FxaC_4g00010\"},{\"id\":\"fxa_chulian\",\"species\":\"Fragaria × ananassa\",\"label\":\"Chulian v1.0\",\"version\":\"Chulian v1.0(Plant Biotechnology Journal. 2025)\",\"ploidy\":8,\"geneCount\":110001,\"exampleGene\":\"FxaCL_111g0000010.1\"},{\"id\":\"fxa_ea78\",\"species\":\"Fragaria × ananassa\",\"label\":\"EA78 KIB-CAS v1.0\",\"version\":\"EA78 KIB-CAS v1.0(Genome Biology. 2025)\",\"ploidy\":8,\"geneCount\":95610,\"exampleGene\":\"Fxa1Ag100001.1\"},{\"id\":\"fxa_fl1589\",\"species\":\"Fragaria × ananassa\",\"label\":\"FL15.89-25 v1.0\",\"version\":\"FL15.89-25 v1.0\",\"ploidy\":8,\"geneCount\":97575,\"exampleGene\":\"maker-Chr0_F-snap-gene-0.69-mRNA-1\"},{\"id\":\"fxa_fl17_hap1\",\"species\":\"Fragaria × ananassa\",\"label\":\"FL17.68-110 Hap1\",\"version\":\"FL17.68-110 Hap1 v1.0\",\"ploidy\":8,\"geneCount\":105795,\"exampleGene\":\"Fa.00g000010.m01\"},{\"id\":\"fxa_fl17_hap2\",\"species\":\"Fragaria × ananassa\",\"label\":\"FL17.68-110 Hap2\",\"version\":\"FL17.68-110 Hap2 v1.0\",\"ploidy\":8,\"geneCount\":87277,\"exampleGene\":\"Fa.00g000010.m01\"},{\"id\":\"fxa_florida_brilliance\",\"species\":\"Fragaria × ananassa\",\"label\":\"Florida Brilliance v1.0.a1\",\"version\":\"Florida Brilliance v1.0.a1(GigaScience. 2025)\",\"ploidy\":8,\"geneCount\":101723,\"exampleGene\":\"Fxa1Ag142380.m01\"},{\"id\":\"fxa_florida_medallion\",\"species\":\"Fragaria × ananassa\",\"label\":\"Florida Medallion v1.0.a1\",\"version\":\"Florida Medallion v1.0.a1(New Phytologist. 2026)\",\"ploidy\":8,\"geneCount\":69825,\"exampleGene\":\"Fxa1A_h1_g1.t1\"},{\"id\":\"fxa_seolhyang\",\"species\":\"Fragaria × ananassa\",\"label\":\"Seolhyang v1.0\",\"version\":\"Seolhyang v1.0(Scientific Data. 2025)\",\"ploidy\":8,\"geneCount\":89082,\"exampleGene\":\"Fxa1Ag000010.m01\"},{\"id\":\"fxa_yanli\",\"species\":\"Fragaria × ananassa\",\"label\":\"Yanli\",\"version\":\"Yanli(Horticulture Research. 2023)\",\"ploidy\":8,\"geneCount\":207310,\"exampleGene\":\"FxaYL_111g0845400\"},{\"id\":\"fxa_yuexin\",\"species\":\"Fragaria × ananassa\",\"label\":\"Yuexin\",\"version\":\"Yuexin(Scientific Data. 2025)\",\"ploidy\":8,\"geneCount\":109798,\"exampleGene\":\"FyxC91g00001\"},{\"id\":\"fchi_kib_v2\",\"species\":\"Fragaria chiloensis\",\"label\":\"KIB-CAS v2.0\",\"version\":\"KIB-CAS v2.0(Genome Biology. 2025)\",\"ploidy\":8,\"geneCount\":93422,\"exampleGene\":\"maker-1A-augustus-gene-0.6-mRNA-1\"},{\"id\":\"fchin_v1\",\"species\":\"Fragaria chinensis\",\"label\":\"v1.0\",\"version\":\"v1.0(Horticulture Research. 2024)\",\"ploidy\":2,\"geneCount\":30301,\"exampleGene\":\"Fchng.0010\"},{\"id\":\"fcor_v1\",\"species\":\"Fragaria corymbosa\",\"label\":\"v1.0\",\"version\":\"v1.0(Horticulture Research. 2024)\",\"ploidy\":4,\"geneCount\":81293,\"exampleGene\":\"Fcong.0171\"},{\"id\":\"fdal_yun_v1\",\"species\":\"Fragaria daltoniana\",\"label\":\"YUN v1.0\",\"version\":\"YUN v1.0(PNAS. 2021)\",\"ploidy\":2,\"geneCount\":28131,\"exampleGene\":\"FDA.Chr0.1\"},{\"id\":\"fii_kib_v2\",\"species\":\"Fragaria iinumae\",\"label\":\"KIB-CAS v2.0\",\"version\":\"KIB-CAS v2.0(BMC Genomics. 2025)\",\"ploidy\":2,\"geneCount\":27809,\"exampleGene\":\"EVM0019896.1\"},{\"id\":\"fmos_v1\",\"species\":\"Fragaria moschata\",\"label\":\"v1.0\",\"version\":\"v1.0\",\"ploidy\":6,\"geneCount\":30168,\"exampleGene\":\"ENSFDBP00000006637\"},{\"id\":\"fmou_v1\",\"species\":\"Fragaria moupinensis\",\"label\":\"v1.0\",\"version\":\"v1.0(Horticulture Research. 2024)\",\"ploidy\":4,\"geneCount\":89611,\"exampleGene\":\"Fmong.0001\"},{\"id\":\"fnil_yun_v1\",\"species\":\"Fragaria nilgerrensis\",\"label\":\"YUN v1.0\",\"version\":\"YUN v1.0(PNAS. 2021)\",\"ploidy\":2,\"geneCount\":24491,\"exampleGene\":\"evm.model.chr0.1\"},{\"id\":\"fves_v6\",\"species\":\"Fragaria vesca\",\"label\":\"Hawaii-4 v6.0\",\"version\":\"v6.0(Horticulture Research. 2023)\",\"ploidy\":2,\"geneCount\":36173,\"exampleGene\":\"FvesChr1G00279070.1\"},{\"id\":\"fves_ruegen\",\"species\":\"Fragaria vesca\",\"label\":\"Ruegen\",\"version\":\"Ruegen(Fruit Research. 2025)\",\"ploidy\":2,\"geneCount\":35464,\"exampleGene\":\"FvRG_1g0000010\"},{\"id\":\"fvirg_kib_v2\",\"species\":\"Fragaria virginiana\",\"label\":\"KIB-CAS v2.0\",\"version\":\"KIB-CAS v2.0\",\"ploidy\":8,\"geneCount\":89541,\"exampleGene\":\"maker-1A-augustus-gene-0.96-mRNA-1\"},{\"id\":\"fvir_scbg_v1\",\"species\":\"Fragaria viridis\",\"label\":\"SCBG v1.0\",\"version\":\"v1.0(Molecular biology and evolution. 2021)\",\"ploidy\":2,\"geneCount\":26199,\"exampleGene\":\"FVir_308.1\"}]}",
+ "payload": {
+  "available": true,
+  "message": "Available",
+  "analysisId": "fragaria-synteny-v2-seolhyang-20260914",
+  "methodJson": "{\"evalue\": \"1e-5\", \"scopeNote\": \"24 assemblies in this synteny release; scope is independent of the complete SDH genome catalogue.\", \"correction\": \"Seolhyang author-protein correction, 14 September 2026. Recomputed 23 pairs; reused 253 unchanged pair outputs.\", \"similarity\": \"DIAMOND blastp\", \"collinearity\": \"MCScanX\", \"isoformPolicy\": \"longest protein per GFF locus\", \"versionPolicy\": \"one latest chromosome-scale release per material; distinct cultivars and phased haplotypes are retained\", \"comparisonMode\": \"pairwise reciprocal protein search\", \"maximumGeneGap\": 20, \"minimumAnchors\": 10, \"continuityPolicy\": \"at least 95% of annotated loci must occur on at most 7 × ploidy principal chromosome sequences, allowing fully phased homologs\", \"similarityVersion\": \"2.2.0\", \"maxTargetSequences\": 20, \"collinearityVersion\": \"1.0.0\", \"proteinCharacterPolicy\": \"remove whitespace and terminal stop symbols; replace internal non-IUPAC residues with X\", \"mcscanSpeciesCodePolicy\": \"unique two-character chromosome prefix per assembly\"}",
+  "pairCount": 276,
+  "blockCount": 444135,
+  "anchorCount": 42031081,
+  "defaultSource": "fves_v6",
+  "defaultTarget": "fxa_camarosa",
+  "assemblies": [
+   {
+    "id": "fxa_benihoppe",
+    "species": "Fragaria × ananassa",
+    "label": "Benihoppe v1.0.a1",
+    "version": "Benihoppe v1.0.a1(Horticulture Research. 2023)",
+    "ploidy": 8,
+    "geneCount": 109320,
+    "exampleGene": "Fxa1Ag00001"
+   },
+   {
+    "id": "fxa_camarosa",
+    "species": "Fragaria × ananassa",
+    "label": "Camarosa v1.0.a2",
+    "version": "v1.0.a2(Horticulture Research. 2021)",
+    "ploidy": 8,
+    "geneCount": 108439,
+    "exampleGene": "FxaC_4g00010"
+   },
+   {
+    "id": "fxa_chulian",
+    "species": "Fragaria × ananassa",
+    "label": "Chulian v1.0",
+    "version": "Chulian v1.0(Plant Biotechnology Journal. 2025)",
+    "ploidy": 8,
+    "geneCount": 110001,
+    "exampleGene": "FxaCL_111g0000010.1"
+   },
+   {
+    "id": "fxa_ea78",
+    "species": "Fragaria × ananassa",
+    "label": "EA78 KIB-CAS v1.0",
+    "version": "EA78 KIB-CAS v1.0(Genome Biology. 2025)",
+    "ploidy": 8,
+    "geneCount": 95610,
+    "exampleGene": "Fxa1Ag100001.1"
+   },
+   {
+    "id": "fxa_fl1589",
+    "species": "Fragaria × ananassa",
+    "label": "FL15.89-25 v1.0",
+    "version": "FL15.89-25 v1.0",
+    "ploidy": 8,
+    "geneCount": 97575,
+    "exampleGene": "maker-Chr0_F-snap-gene-0.69-mRNA-1"
+   },
+   {
+    "id": "fxa_fl17_hap1",
+    "species": "Fragaria × ananassa",
+    "label": "FL17.68-110 Hap1",
+    "version": "FL17.68-110 Hap1 v1.0",
+    "ploidy": 8,
+    "geneCount": 105795,
+    "exampleGene": "Fa.00g000010.m01"
+   },
+   {
+    "id": "fxa_fl17_hap2",
+    "species": "Fragaria × ananassa",
+    "label": "FL17.68-110 Hap2",
+    "version": "FL17.68-110 Hap2 v1.0",
+    "ploidy": 8,
+    "geneCount": 87277,
+    "exampleGene": "Fa.00g000010.m01"
+   },
+   {
+    "id": "fxa_florida_brilliance",
+    "species": "Fragaria × ananassa",
+    "label": "Florida Brilliance v1.0.a1",
+    "version": "Florida Brilliance v1.0.a1(GigaScience. 2025)",
+    "ploidy": 8,
+    "geneCount": 101723,
+    "exampleGene": "Fxa1Ag142380.m01"
+   },
+   {
+    "id": "fxa_florida_medallion",
+    "species": "Fragaria × ananassa",
+    "label": "Florida Medallion v1.0.a1",
+    "version": "Florida Medallion v1.0.a1(New Phytologist. 2026)",
+    "ploidy": 8,
+    "geneCount": 69825,
+    "exampleGene": "Fxa1A_h1_g1.t1"
+   },
+   {
+    "id": "fxa_seolhyang",
+    "species": "Fragaria × ananassa",
+    "label": "Seolhyang v1.0",
+    "version": "Seolhyang v1.0(Scientific Data. 2025)",
+    "ploidy": 8,
+    "geneCount": 89082,
+    "exampleGene": "Fxa1Ag000010.m01"
+   },
+   {
+    "id": "fxa_yanli",
+    "species": "Fragaria × ananassa",
+    "label": "Yanli",
+    "version": "Yanli(Horticulture Research. 2023)",
+    "ploidy": 8,
+    "geneCount": 207310,
+    "exampleGene": "FxaYL_111g0845400"
+   },
+   {
+    "id": "fxa_yuexin",
+    "species": "Fragaria × ananassa",
+    "label": "Yuexin",
+    "version": "Yuexin(Scientific Data. 2025)",
+    "ploidy": 8,
+    "geneCount": 109798,
+    "exampleGene": "FyxC91g00001"
+   },
+   {
+    "id": "fchi_kib_v2",
+    "species": "Fragaria chiloensis",
+    "label": "KIB-CAS v2.0",
+    "version": "KIB-CAS v2.0(Genome Biology. 2025)",
+    "ploidy": 8,
+    "geneCount": 93422,
+    "exampleGene": "maker-1A-augustus-gene-0.6-mRNA-1"
+   },
+   {
+    "id": "fchin_v1",
+    "species": "Fragaria chinensis",
+    "label": "v1.0",
+    "version": "v1.0(Horticulture Research. 2024)",
+    "ploidy": 2,
+    "geneCount": 30301,
+    "exampleGene": "Fchng.0010"
+   },
+   {
+    "id": "fcor_v1",
+    "species": "Fragaria corymbosa",
+    "label": "v1.0",
+    "version": "v1.0(Horticulture Research. 2024)",
+    "ploidy": 4,
+    "geneCount": 81293,
+    "exampleGene": "Fcong.0171"
+   },
+   {
+    "id": "fdal_yun_v1",
+    "species": "Fragaria daltoniana",
+    "label": "YUN v1.0",
+    "version": "YUN v1.0(PNAS. 2021)",
+    "ploidy": 2,
+    "geneCount": 28131,
+    "exampleGene": "FDA.Chr0.1"
+   },
+   {
+    "id": "fii_kib_v2",
+    "species": "Fragaria iinumae",
+    "label": "KIB-CAS v2.0",
+    "version": "KIB-CAS v2.0(BMC Genomics. 2025)",
+    "ploidy": 2,
+    "geneCount": 27809,
+    "exampleGene": "EVM0019896.1"
+   },
+   {
+    "id": "fmos_v1",
+    "species": "Fragaria moschata",
+    "label": "v1.0",
+    "version": "v1.0",
+    "ploidy": 6,
+    "geneCount": 30168,
+    "exampleGene": "ENSFDBP00000006637"
+   },
+   {
+    "id": "fmou_v1",
+    "species": "Fragaria moupinensis",
+    "label": "v1.0",
+    "version": "v1.0(Horticulture Research. 2024)",
+    "ploidy": 4,
+    "geneCount": 89611,
+    "exampleGene": "Fmong.0001"
+   },
+   {
+    "id": "fnil_yun_v1",
+    "species": "Fragaria nilgerrensis",
+    "label": "YUN v1.0",
+    "version": "YUN v1.0(PNAS. 2021)",
+    "ploidy": 2,
+    "geneCount": 24491,
+    "exampleGene": "evm.model.chr0.1"
+   },
+   {
+    "id": "fves_v6",
+    "species": "Fragaria vesca",
+    "label": "Hawaii-4 v6.0",
+    "version": "v6.0(Horticulture Research. 2023)",
+    "ploidy": 2,
+    "geneCount": 36173,
+    "exampleGene": "FvesChr1G00279070.1"
+   },
+   {
+    "id": "fves_ruegen",
+    "species": "Fragaria vesca",
+    "label": "Ruegen",
+    "version": "Ruegen(Fruit Research. 2025)",
+    "ploidy": 2,
+    "geneCount": 35464,
+    "exampleGene": "FvRG_1g0000010"
+   },
+   {
+    "id": "fvirg_kib_v2",
+    "species": "Fragaria virginiana",
+    "label": "KIB-CAS v2.0",
+    "version": "KIB-CAS v2.0",
+    "ploidy": 8,
+    "geneCount": 89541,
+    "exampleGene": "maker-1A-augustus-gene-0.96-mRNA-1"
+   },
+   {
+    "id": "fvir_scbg_v1",
+    "species": "Fragaria viridis",
+    "label": "SCBG v1.0",
+    "version": "v1.0(Molecular biology and evolution. 2021)",
+    "ploidy": 2,
+    "geneCount": 26199,
+    "exampleGene": "FVir_308.1"
+   }
+  ]
+ }
+}

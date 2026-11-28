@@ -1,0 +1,79 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/pathways/low/entity/R-OSA-8933856",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1260,
+  "sourceSha256": "69FC31BF2B967BF9A34BB4C5A5B47071DA21DF65823833396F9C0C5246FD2500",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:22.195150+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:22.195150+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，1260 B，耗时 874 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "[{\"dbId\":9928995,\"displayName\":\"Drought escape (DE) via ABA-dependent pathway\",\"stId\":\"R-OSA-9928995\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Drought escape (DE) via ABA-dependent pathway\"],\"releaseDate\":\"2025-03-20\",\"releaseStatus\":\"NEW\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"Pathway\",\"className\":\"Pathway\"},{\"dbId\":8933811,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OSA-8933811\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Circadian rhythm\"],\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":8934036,\"displayName\":\"Long day regulated expression of florigens\",\"stId\":\"R-OSA-8934036\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Long day regulated expression of florigens\"],\"releaseDate\":\"2025-03-20\",\"releaseStatus\":\"NEW\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"Pathway\",\"className\":\"Pathway\"},{\"dbId\":9924494,\"displayName\":\"Gravity sensing and statolith sedimentation\",\"stId\":\"R-OSA-9924494\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Gravity sensing and statolith sedimentation\"],\"releaseDate\":\"2025-03-20\",\"releaseStatus\":\"NEW\",\"speciesName\":\"Oryza sativa\",\"hasDiagram\":true,\"schemaClass\":\"Pathway\",\"className\":\"Pathway\"}]",
+ "payload": [
+  {
+   "dbId": 9928995,
+   "displayName": "Drought escape (DE) via ABA-dependent pathway",
+   "stId": "R-OSA-9928995",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Drought escape (DE) via ABA-dependent pathway"
+   ],
+   "releaseDate": "2025-03-20",
+   "releaseStatus": "NEW",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "Pathway",
+   "className": "Pathway"
+  },
+  {
+   "dbId": 8933811,
+   "displayName": "Circadian rhythm",
+   "stId": "R-OSA-8933811",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Circadian rhythm"
+   ],
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "TopLevelPathway",
+   "className": "TopLevelPathway"
+  },
+  {
+   "dbId": 8934036,
+   "displayName": "Long day regulated expression of florigens",
+   "stId": "R-OSA-8934036",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Long day regulated expression of florigens"
+   ],
+   "releaseDate": "2025-03-20",
+   "releaseStatus": "NEW",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "Pathway",
+   "className": "Pathway"
+  },
+  {
+   "dbId": 9924494,
+   "displayName": "Gravity sensing and statolith sedimentation",
+   "stId": "R-OSA-9924494",
+   "isInDisease": false,
+   "isInferred": false,
+   "name": [
+    "Gravity sensing and statolith sedimentation"
+   ],
+   "releaseDate": "2025-03-20",
+   "releaseStatus": "NEW",
+   "speciesName": "Oryza sativa",
+   "hasDiagram": true,
+   "schemaClass": "Pathway",
+   "className": "Pathway"
+  }
+ ]
+}

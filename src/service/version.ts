@@ -11,14 +11,17 @@
  */
 
 /** 服务端实现修订号：工具集/源集每变一次 +1 */
-export const SERVICE_REVISION = 10;
+export const SERVICE_REVISION = 32;
 
 /** 声明值：当前服务端应有的规模（改工具集时必须同步） */
 export const SERVICE_IDENTITY = {
-  // svc.10：加第 11 源 InterPro/Pfam HMM + Ensembl Plants 参考蛋白整文件出口，源 10→11、工具 47→49；
-  // 上一代 svc.9 = 10 源 47 工具（G4–G7 四出口）。
-  sources: 11,
-  tools: 49,
+  // svc.32：七源合一（g:Profiler / PlantCyc-PMN / AraGWAS / NCBI BLAST / ThaleMine /
+  // MaizeGDB / 1001 Genomes，每源 3 个工具），25→32 源、96→117 工具。
+  // 沿革链保留：svc.25 = 25 源 96 工具（PDBe 接线）、svc.24 = 24 源 93 工具（PANTHER）、
+  // svc.23 = 23 源 90 工具（Phytozome）。此前的变更把 7 个单源 PR 合成一条集成分支一次推齐，
+  // 计数只在这里改一次，中间不按单源逐代改号。
+  sources: 32,
+  tools: 117,
 } as const;
 
 /**

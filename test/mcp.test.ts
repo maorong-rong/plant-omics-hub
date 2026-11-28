@@ -84,7 +84,7 @@ describe('MCP 协议层', () => {
     const { client, server } = await connect();
     try {
       const listed = await client.listTools();
-      expect(listed.tools).toHaveLength(49);
+      expect(listed.tools).toHaveLength(117);
       expect(listed.tools.map((tool) => tool.name)).toContain('strawberry_catalog');
       expect(listed.tools.map((tool) => tool.name)).toContain('wheatomics_search_known_genes');
       for (const tool of listed.tools) {
@@ -255,7 +255,8 @@ describe('Strawberry结构漂移的两出口完整证据（模拟反例）', () 
       expect(text).toContain(`request=GET ${used}`);
       expect(text).toContain(local);
       // 0.1.0 薄插件不再执行工具：DSH 侧回放已移除，结构漂移由 MCP 出口覆盖。
-      expect(calls).toBe(1);
+      // strawberry_synteny 现在先读 /synteny/status 校验装配 ID，再发搜索请求；其余工具仍是一次请求。
+      expect(calls).toBe(suffix === 'synteny' ? 2 : 1);
     } finally { await client.close(); await server.close(); }
   });
 });

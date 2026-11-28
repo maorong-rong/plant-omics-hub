@@ -1,0 +1,24 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/annotation/search?goId=GO:9999999&limit=5",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 85,
+  "sourceSha256": "8D5A72D81B884C020C00DED62BFF2314BC7F5DE331401F24FF9F44C44AD24123",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:24.688Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:24.688Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，85 B，耗时 260 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":0,\"results\":[],\"pageInfo\":{\"resultsPerPage\":5,\"current\":0,\"total\":0}}",
+ "payload": {
+  "numberOfHits": 0,
+  "results": [],
+  "pageInfo": {
+   "resultsPerPage": 5,
+   "current": 0,
+   "total": 0
+  }
+ }
+}

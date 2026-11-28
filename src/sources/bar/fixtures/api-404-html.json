@@ -1,0 +1,15 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/definitely-not-a-route",
+  "status": 404,
+  "contentType": "text/html; charset=utf-8",
+  "sourceBytes": 207,
+  "sourceSha256": "E9639E3C4681CE85F852FBAC48E2EEEE5BA51296DBFEC57C200D59B76237AB80",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:54:02.285895+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 404，207 B，耗时 851 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n",
+ "payload": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+}

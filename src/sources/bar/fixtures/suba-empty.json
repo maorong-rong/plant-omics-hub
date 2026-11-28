@@ -1,0 +1,21 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/suba4.php；body={\"AGI_IDs\":[\"AT5G99999\"],\"include_predicted\":true}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 80,
+  "sourceSha256": "6CB7AEF4147EADCFEF45D79F6E8EC9DEC39EBBFCA677FDF7B1F02E31B50730F2",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:57.352145+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，80 B，耗时 1512 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"At5g99999\":{\"includes_predicted\":\"no\",\"includes_experimental\":\"no\",\"data\":[]}}",
+ "payload": {
+  "At5g99999": {
+   "includes_predicted": "no",
+   "includes_experimental": "no",
+   "data": []
+  }
+ }
+}

@@ -1,0 +1,3058 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/query/R-OSA-8933811",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 58800,
+  "sourceSha256": "031E1A2F4C07625112ED2BE388A0F2EED67B096D33E4073E7E6A92773C8A9497",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:43:06.864888+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:43:06.864888+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，58800 B，耗时 3423 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"dbId\":8933811,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OSA-8933811\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Circadian rhythm\"],\"speciesName\":\"Oryza sativa\",\"compartment\":[{\"dbId\":7660,\"displayName\":\"nucleoplasm\",\"accession\":\"0005654\",\"databaseName\":\"GO\",\"definition\":\"That part of the nuclear content other than the chromosomes or the nucleolus.\",\"name\":\"nucleoplasm\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0005654\",\"schemaClass\":\"Compartment\",\"className\":\"Compartment\"},{\"dbId\":70101,\"displayName\":\"cytosol\",\"accession\":\"0005829\",\"databaseName\":\"GO\",\"definition\":\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\",\"name\":\"cytosol\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0005829\",\"schemaClass\":\"Compartment\",\"className\":\"Compartment\"}],\"goBiologicalProcess\":{\"dbId\":3000,\"displayName\":\"circadian rhythm\",\"accession\":\"0007623\",\"databaseName\":\"GO\",\"definition\":\"Any biological process in an organism that recurs with a regularity of approximately 24 hours.\",\"name\":\"circadian rhythm\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0007623\",\"schemaClass\":\"GO_BiologicalProcess\",\"className\":\"GO_BiologicalProcess\"},\"literatureReference\":[{\"dbId\":8933830,\"displayName\":\"Circadian clock and photoperiodic response in Arabidopsis: from seasonal flowering to redox homeostasis\",\"title\":\"Circadian clock and photoperiodic response in Arabidopsis: from seasonal flowering to redox homeostasis\",\"journal\":\"Biochemistry\",\"pages\":\"157-70\",\"pubMedIdentifier\":25346271,\"volume\":54,\"year\":2015,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/25346271\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933849,\"displayName\":\"Characterization of the rice circadian clock-associated pseudo-response regulators in Arabidopsis thaliana\",\"title\":\"Characterization of the rice circadian clock-associated pseudo-response regulators in Arabidopsis thaliana\",\"journal\":\"Biosci. Biotechnol. Biochem.\",\"pages\":\"1107-10\",\"pubMedIdentifier\":17420570,\"volume\":71,\"year\":2007,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/17420570\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933801,\"displayName\":\"Arabidopsis DOF transcription factors act redundantly to reduce CONSTANS expression and are essential for a photoperiodic flowering response\",\"title\":\"Arabidopsis DOF transcription factors act redundantly to reduce CONSTANS expression and are essential for a photoperiodic flowering response\",\"journal\":\"Dev. Cell\",\"pages\":\"75-86\",\"pubMedIdentifier\":19619493,\"volume\":17,\"year\":2009,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/19619493\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933818,\"displayName\":\"COP1 and ELF3 control circadian function and photoperiodic flowering by regulating GI stability\",\"title\":\"COP1 and ELF3 control circadian function and photoperiodic flowering by regulating GI stability\",\"journal\":\"Mol. Cell\",\"pages\":\"617-30\",\"pubMedIdentifier\":19061637,\"volume\":32,\"year\":2008,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/19061637\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933815,\"displayName\":\"ELF3 encodes a circadian clock-regulated nuclear protein that functions in an Arabidopsis PHYB signal transduction pathway\",\"title\":\"ELF3 encodes a circadian clock-regulated nuclear protein that functions in an Arabidopsis PHYB signal transduction pathway\",\"journal\":\"Plant Cell\",\"pages\":\"1293-304\",\"pubMedIdentifier\":11402161,\"volume\":13,\"year\":2001,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/11402161\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933776,\"displayName\":\"ELF3 modulates resetting of the circadian clock in Arabidopsis\",\"title\":\"ELF3 modulates resetting of the circadian clock in Arabidopsis\",\"journal\":\"Plant Cell\",\"pages\":\"1305-15\",\"pubMedIdentifier\":11402162,\"volume\":13,\"year\":2001,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/11402162\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":1600636,\"displayName\":\"FKF1 and GIGANTEA complex formation is required for day-length measurement in Arabidopsis\",\"title\":\"FKF1 and GIGANTEA complex formation is required for day-length measurement in Arabidopsis\",\"journal\":\"Science\",\"pages\":\"261-5\",\"pubMedIdentifier\":17872410,\"volume\":318,\"year\":2007,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/17872410\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933829,\"displayName\":\"Light quality-dependent nuclear import of the plant photoreceptors phytochrome A and B\",\"title\":\"Light quality-dependent nuclear import of the plant photoreceptors phytochrome A and B\",\"journal\":\"Plant Cell\",\"pages\":\"1445-56\",\"pubMedIdentifier\":10449579,\"volume\":11,\"year\":1999,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/10449579\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933746,\"displayName\":\"The functional interplay between protein kinase CK2 and CCA1 transcriptional activity is essential for clock temperature compensation in Arabidopsis\",\"title\":\"The functional interplay between protein kinase CK2 and CCA1 transcriptional activity is essential for clock temperature compensation in Arabidopsis\",\"journal\":\"PLoS Genet.\",\"pages\":\"e1001201\",\"pubMedIdentifier\":21079791,\"volume\":6,\"year\":2010,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/21079791\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933791,\"displayName\":\"The evolutionarily conserved OsPRR quintet: rice pseudo-response regulators implicated in circadian rhythm\",\"title\":\"The evolutionarily conserved OsPRR quintet: rice pseudo-response regulators implicated in circadian rhythm\",\"journal\":\"Plant Cell Physiol.\",\"pages\":\"1229-36\",\"pubMedIdentifier\":14634161,\"volume\":44,\"year\":2003,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/14634161\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"},{\"dbId\":8933826,\"displayName\":\"The effects of phytochrome-mediated light signals on the developmental acquisition of photoperiod sensitivity in rice\",\"title\":\"The effects of phytochrome-mediated light signals on the developmental acquisition of photoperiod sensitivity in rice\",\"journal\":\"Sci Rep\",\"pages\":\"7709\",\"pubMedIdentifier\":25573482,\"volume\":5,\"year\":2015,\"url\":\"http://www.ncbi.nlm.nih.gov/pubmed/25573482\",\"schemaClass\":\"LiteratureReference\",\"className\":\"LiteratureReference\"}],\"orthologousEvent\":[{\"dbId\":11507244,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TSP-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum spelta subsp. spelta\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10930198,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PPE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Prunus persica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10115321,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-COL-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Corchorus olitorius\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10814801,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OGU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza glumaepatula\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11548483,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SHI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Salvia hispanica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10532543,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ATH-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arabidopsis thaliana\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10074541,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CSC-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cannabis sativa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10982220,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SBI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Sorghum bicolor\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10422259,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OOF-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza officinalis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10307363,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MGU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Erythranthe guttata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10338151,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-JCU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Jatropha curcas\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11275613,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Corymbia citriodora\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11264341,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BJU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Brassica juncea\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11480305,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-LST-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Lathyrus sativus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10874282,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OSI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza sativa Indica Group\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10121644,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-HLH-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Humulus lupulus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11346644,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-QLO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Quercus lobata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10898658,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PVU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Phaseolus vulgaris\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11291689,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-DEX-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Digitaria exilis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10823651,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OLO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza longistaminata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10751220,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MTR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Medicago truncatula\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10574951,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BNA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Brassica napus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10406889,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OMI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza minuta\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11212438,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-NCO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Nymphaea colorata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10044016,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PAV-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Prunus avium\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11225001,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PSO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Papaver somniferum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10727988,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-LAN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Lupinus angustifolius\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10160486,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PED-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Phyllostachys edulis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10647587,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-DRO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Dioscorea rotundata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10035658,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PVE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Pistacia vera\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10951719,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SIT-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Setaria italica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10704870,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-HVU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Hordeum vulgare\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10066460,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-AOF-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Asparagus officinalis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11390708,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-AUM-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Aegilops umbellulata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10136377,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-HLP-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Humulus lupulus var. lupulus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10184063,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCD-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cynara cardunculus var. scolymus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10095987,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CRU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Capsella rubella\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11325114,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-LPR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Lolium perenne\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11335758,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PSA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Pisum sativum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11100235,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ZMA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Zea mays\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10853261,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OPU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza punctata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10468084,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SPC-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Synechocystis sp. PCC 6803\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11528868,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TTI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum timopheevii subsp. timopheevii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9964065,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PHH-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Panicum hallii var. hallii (\\\"HAL2\\\")\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11235429,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-RCH-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Rosa chinensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9953481,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ZMY-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Zea mays ver5\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10510305,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-AHA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arabidopsis halleri\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10680394,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-GRA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Gossypium raimondii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10920594,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PTI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Populus trichocarpa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10492124,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ATA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Aegilops tauschii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10059712,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SSP-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Saccharum spontaneum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10009665,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ITR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Ipomoea triloba\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10941242,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SMO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Selaginella moellendorffii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10617002,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCP-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Corchorus capsularis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11429129,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ASA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Avena sativa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10739959,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MES-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Manihot esculenta\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10540944,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BVU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Beta vulgaris\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10268512,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-AIP-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arachis ipaensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11453644,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-FEX-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Fraxinus excelsior (European ash)\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11379758,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-VUN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Vigna unguiculata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10366467,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OAU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza australiensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10971657,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-STU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Solanum tuberosum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11357181,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-QSU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Quercus suber\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10436965,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PDA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Phoenix dactylifera\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9976804,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CBA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Chara braunii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11314936,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ECG-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Echinochloa crus-galli\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10589298,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BOL-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Brassica oleracea\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11539844,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-VFA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Vicia faba var. faba\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10991629,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TCA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Theobroma cacao\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10426082,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OKA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza sativa aus subgroup\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10257289,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ADU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arachis duranensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10908048,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PPA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Physcomitrella patens\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11076315,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-VRA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Vigna radiata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10804578,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OGL-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza glaberrima\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11135867,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-LSA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Lactuca sativa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10218076,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CAN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Capsicum annuum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11066935,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-VAN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Vigna angularis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11368751,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SCR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Secale cereale\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11160462,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SIN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Sesamum indicum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10774466,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-NAT-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Nicotiana attenuata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10227194,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Coffea canephora\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11028261,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TAE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10351608,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MDO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Malus domestica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10877392,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OLU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Ostreococcus lucimarinus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10842924,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ONI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza nivara\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10605842,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CRE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Chlamydomonas reinhardtii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10449668,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PAB-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Picea abies\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10201229,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ETE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Eragrostis tef\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10887859,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PHA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Panicum hallii (\\\"FIL2\\\")\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10763641,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MAC-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Musa acuminata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11194795,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CQI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Chenopodium quinoa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10626214,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CSA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cucumis sativus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10207738,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-MPO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Marchantia polymorpha\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11408848,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-AHY-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arachis hypogaea\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10667178,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-GMA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Glycine max\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10390045,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OGR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza meyeriana var. granulata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10499949,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ATR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Amborella trichopoda\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10318476,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-EGR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Eucalyptus grandis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10024839,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OES-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Olea europaea var. sylvestris\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10328421,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-FVE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Fragaria vesca\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11124653,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-FCR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Ficus carica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10083552,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CSK-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cannabis sativa subsp. indica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11246232,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SVI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Setaria viridis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10465615,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-PTA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Pinus taeda\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10602096,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BRA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Brassica rapa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10520768,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ALY-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Arabidopsis lyrata\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11183087,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CST-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Camelina sativa\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11056529,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TUR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum urartu\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11115429,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OEU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Olea europaea\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9998400,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ECU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Eragrostis curvula\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10714609,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-LPE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Leersia perrieri\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11046399,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TDI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum dicoccoides\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10278681,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CAR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cicer arietinum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11085970,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-VVN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Vitis vinifera\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9971966,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ACO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Ananas comosus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10832658,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OME-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza meridionalis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10694164,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-HAN-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Helianthus annuus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10784605,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OBA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza barthii\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10147199,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-NNU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Nelumbo nucifera\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10296207,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CSI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Citrus sinensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11203899,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CML-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cucumis melo\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11002001,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TPR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Trifolium pratense\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10550979,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-BDI-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Brachypodium distachyon\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":9986355,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCL-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Citrus clementina\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11150638,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-JRE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Juglans regia\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10481497,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ACH-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Actinidia chinensis\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10961853,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-SLY-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Solanum lycopersicum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10863558,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ORU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza rufipogon\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11439926,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CCA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Cajanus cajan\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10105436,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-CLA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Citrullus lanatus\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10245486,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TTU-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum turgidum\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10639626,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-DCA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Daucus carota\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10794371,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-OBR-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Oryza brachyantha\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":10173650,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-ZJA-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Zoysia japonica\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"},{\"dbId\":11469894,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-GSO-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Glycine soja\",\"inferredFrom\":[8933811],\"hasDiagram\":true,\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"}],\"species\":[{\"dbId\":186860,\"displayName\":\"Oryza sativa\",\"name\":[\"Oryza sativa\",\"rice\"],\"taxId\":\"4530\",\"abbreviation\":\"OSA\",\"schemaClass\":\"Species\",\"className\":\"Species\"}],\"summation\":[{\"dbId\":8933840,\"displayName\":\"Plants use light and dark cycles to predict environmental ch...\",\"text\":\"Plants use light and dark cycles to predict environmental change and to regulate their developmental processes. They measure changes in day length using their circadian clocks and by sensing the surrounding light environment. The circadian clock is an endogenous molecular oscillator with period of approximately 24 hour. The clock itself regulates light resetting by limiting the timing of maximum responsiveness to light to specific day periods, a phenomenon commonly referred to as gating (Millar and Kay, 1996). Rice is a short day plant and uses two classes of photoreceptors, the red/far-red light sensing phytochromes (Phy) and the blue/UVA-light sensing cryptochromes (CRY), enable clock resetting to day-night cycles. Clock resetting by day length is mediated by members of the ZEITLUPE (ZTL); FLAVIN-BINDING, KELCH REPEAT, F-BOX 1 (FKF1); and LOV, KELCH PROTEIN 2 (LKP2) protein family ( Nelson et al., 2000, Schultz et al., 2001 and Somers et al., 2000). ZTL and FKF1 act as blue light receptors that interact with GIGANTEA (GI), a clock-associated protein whose accumulation is tightly controlled at both transcriptional and post-translational levels (David et al., 2006, Fowler et al., 1999, Kim et al., 2007 and Sawa et al., 2007). Indeed, blue light stabilizes the FKF-GI and ZTL-GI interactions, allowing these complexes to regulate flowering time and circadian rhythms by controlling protein stability of a floral repressor CYCLING DOF FACTOR 1 (CDF1) and a circadian oscillator component TIMING OF CAB EXPRESSION 1 (TOC1), respectively (Imaizumi et al., 2005, Kim et al., 2007, Más et al., 2003 and Sawa et al., 2007). EARLY FLOWERING 3 (ELF3) plays a pivotal role in the circadian gating pathway ( Hicks et al., 1996 and McWatters et al., 2000) thus, rhythmically inhibits the activity of the light input pathways around dusk. CONSTITUTIVE PHOTOMORPHOGENIC 1 (COP1) is also related to the control of light input to the clock, participating in the modulation of circadian rhythms and flowering. COP1 acts as a RING-type E3 ubiquitin-ligase that mediates ubiquitination and targeted degradation of positive regulators of light signal transduction in dark conditions (Yi and Deng, 2005). COP1 and ELF3 function toward GI destabilization plays an important role in the regulation of light input signaling to the clock and the control of the expression modes of flowering-time genes. There are a wide range of processes in plants that show circadian rhythms, including the movement of leaves, stomatal opening, stem elongation, metabolic processes, such as photorespiration and photosynthesis, and the expression of a large set of genes. Circadian clock plays an important role as a pacemaker for various physiological events that occur throughout the day. Several positive regulators and multiple intertwined negative-feedback loops exist in the architecture of the circadian clock.\",\"schemaClass\":\"Summation\",\"className\":\"Summation\"}],\"hasDiagram\":true,\"hasEvent\":[{\"dbId\":8933858,\"displayName\":\"Binding of COP1 to ELF3\",\"stId\":\"R-OSA-8933858\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Binding of COP1 to ELF3\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933839,\"displayName\":\"Expression of CCA1\",\"stId\":\"R-OSA-8933839\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of CCA1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933822,\"displayName\":\"Expression of CDF1\",\"stId\":\"R-OSA-8933822\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of CDF1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933778,\"displayName\":\"Expression of CHE\",\"stId\":\"R-OSA-8933778\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of CHE\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933786,\"displayName\":\"Expression of ELF3\",\"stId\":\"R-OSA-8933786\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of ELF3\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933771,\"displayName\":\"Expression of LHY\",\"stId\":\"R-OSA-8933771\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of LHY\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933823,\"displayName\":\"Expression of PRR1/TOC1\",\"stId\":\"R-OSA-8933823\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of PRR1/TOC1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933848,\"displayName\":\"Expression of PRR37/73\",\"stId\":\"R-OSA-8933848\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of PRR37/73\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933855,\"displayName\":\"Expression of PRR95\",\"stId\":\"R-OSA-8933855\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Expression of PRR95\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933773,\"displayName\":\"translocation of PHYA from cytosol to nucleoplasm\",\"stId\":\"R-OSA-8933773\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"translocation of PHYA from cytosol to nucleoplasm\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933749,\"displayName\":\"translocation of PHYB from cytosol to nucleoplasm\",\"stId\":\"R-OSA-8933749\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"translocation of PHYB from cytosol to nucleoplasm\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933844,\"displayName\":\"ubiquitin mediated degradation of CDF1\",\"stId\":\"R-OSA-8933844\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"ubiquitin mediated degradation of CDF1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933793,\"displayName\":\"ubiquitin mediated degradation of GI protein\",\"stId\":\"R-OSA-8933793\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"ubiquitin mediated degradation of GI protein\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933768,\"displayName\":\"ubiquitin mediated degradation of TOC1\",\"stId\":\"R-OSA-8933768\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"ubiquitin mediated degradation of TOC1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933729,\"displayName\":\"Phosphorylation of CCA1\",\"stId\":\"R-OSA-8933729\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Phosphorylation of CCA1\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933819,\"displayName\":\"conversion of active PHYA into inactive PHYA\",\"stId\":\"R-OSA-8933819\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"conversion of active PHYA into inactive PHYA\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933809,\"displayName\":\"conversion of active PHYB into inactive PHYB\",\"stId\":\"R-OSA-8933809\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"conversion of active PHYB into inactive PHYB\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933717,\"displayName\":\"conversion of inactive PHYA into active PHYA\",\"stId\":\"R-OSA-8933717\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"conversion of inactive PHYA into active PHYA\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933727,\"displayName\":\"conversion of inactive PHYB into active PHYB\",\"stId\":\"R-OSA-8933727\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"conversion of inactive PHYB into active PHYB\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933765,\"displayName\":\"Formation of FKF1:GI complex under blue light\",\"stId\":\"R-OSA-8933765\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Formation of FKF1:GI complex under blue light\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933795,\"displayName\":\"Formation of PIF3:PhyA complex unde red light\",\"stId\":\"R-OSA-8933795\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Formation of PIF3:PhyA complex unde red light\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933726,\"displayName\":\"Formation of PIF3:PhyB complex under red light\",\"stId\":\"R-OSA-8933726\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Formation of PIF3:PhyB complex under red light\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933825,\"displayName\":\"Activation of CRY\",\"stId\":\"R-OSA-8933825\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Activation of CRY\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933838,\"displayName\":\"Stabilization of ZTL\",\"stId\":\"R-OSA-8933838\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Stabilization of ZTL\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":8933736,\"displayName\":\"ubiquitin mediated degradation of HY5\",\"stId\":\"R-OSA-8933736\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"ubiquitin mediated degradation of HY5\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":8933846,\"displayName\":\"Formation of COP1:SPA1 complex\",\"stId\":\"R-OSA-8933846\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Formation of COP1:SPA1 complex\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":9605025,\"displayName\":\"Down-regulation of circadian rhythm\",\"stId\":\"R-OSA-9605025\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Down-regulation of circadian rhythm\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":9605024,\"displayName\":\"Up-regulation of circadian rhythm\",\"stId\":\"R-OSA-9605024\",\"isInDisease\":false,\"isInferred\":false,\"name\":[\"Up-regulation of circadian rhythm\"],\"speciesName\":\"Oryza sativa\",\"isChimeric\":false,\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"}],\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"}",
+ "payload": {
+  "dbId": 8933811,
+  "displayName": "Circadian rhythm",
+  "stId": "R-OSA-8933811",
+  "isInDisease": false,
+  "isInferred": false,
+  "name": [
+   "Circadian rhythm"
+  ],
+  "speciesName": "Oryza sativa",
+  "compartment": [
+   {
+    "dbId": 7660,
+    "displayName": "nucleoplasm",
+    "accession": "0005654",
+    "databaseName": "GO",
+    "definition": "That part of the nuclear content other than the chromosomes or the nucleolus.",
+    "name": "nucleoplasm",
+    "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005654",
+    "schemaClass": "Compartment",
+    "className": "Compartment"
+   },
+   {
+    "dbId": 70101,
+    "displayName": "cytosol",
+    "accession": "0005829",
+    "databaseName": "GO",
+    "definition": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+    "name": "cytosol",
+    "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829",
+    "schemaClass": "Compartment",
+    "className": "Compartment"
+   }
+  ],
+  "goBiologicalProcess": {
+   "dbId": 3000,
+   "displayName": "circadian rhythm",
+   "accession": "0007623",
+   "databaseName": "GO",
+   "definition": "Any biological process in an organism that recurs with a regularity of approximately 24 hours.",
+   "name": "circadian rhythm",
+   "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0007623",
+   "schemaClass": "GO_BiologicalProcess",
+   "className": "GO_BiologicalProcess"
+  },
+  "literatureReference": [
+   {
+    "dbId": 8933830,
+    "displayName": "Circadian clock and photoperiodic response in Arabidopsis: from seasonal flowering to redox homeostasis",
+    "title": "Circadian clock and photoperiodic response in Arabidopsis: from seasonal flowering to redox homeostasis",
+    "journal": "Biochemistry",
+    "pages": "157-70",
+    "pubMedIdentifier": 25346271,
+    "volume": 54,
+    "year": 2015,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/25346271",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933849,
+    "displayName": "Characterization of the rice circadian clock-associated pseudo-response regulators in Arabidopsis thaliana",
+    "title": "Characterization of the rice circadian clock-associated pseudo-response regulators in Arabidopsis thaliana",
+    "journal": "Biosci. Biotechnol. Biochem.",
+    "pages": "1107-10",
+    "pubMedIdentifier": 17420570,
+    "volume": 71,
+    "year": 2007,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/17420570",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933801,
+    "displayName": "Arabidopsis DOF transcription factors act redundantly to reduce CONSTANS expression and are essential for a photoperiodic flowering response",
+    "title": "Arabidopsis DOF transcription factors act redundantly to reduce CONSTANS expression and are essential for a photoperiodic flowering response",
+    "journal": "Dev. Cell",
+    "pages": "75-86",
+    "pubMedIdentifier": 19619493,
+    "volume": 17,
+    "year": 2009,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/19619493",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933818,
+    "displayName": "COP1 and ELF3 control circadian function and photoperiodic flowering by regulating GI stability",
+    "title": "COP1 and ELF3 control circadian function and photoperiodic flowering by regulating GI stability",
+    "journal": "Mol. Cell",
+    "pages": "617-30",
+    "pubMedIdentifier": 19061637,
+    "volume": 32,
+    "year": 2008,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/19061637",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933815,
+    "displayName": "ELF3 encodes a circadian clock-regulated nuclear protein that functions in an Arabidopsis PHYB signal transduction pathway",
+    "title": "ELF3 encodes a circadian clock-regulated nuclear protein that functions in an Arabidopsis PHYB signal transduction pathway",
+    "journal": "Plant Cell",
+    "pages": "1293-304",
+    "pubMedIdentifier": 11402161,
+    "volume": 13,
+    "year": 2001,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/11402161",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933776,
+    "displayName": "ELF3 modulates resetting of the circadian clock in Arabidopsis",
+    "title": "ELF3 modulates resetting of the circadian clock in Arabidopsis",
+    "journal": "Plant Cell",
+    "pages": "1305-15",
+    "pubMedIdentifier": 11402162,
+    "volume": 13,
+    "year": 2001,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/11402162",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 1600636,
+    "displayName": "FKF1 and GIGANTEA complex formation is required for day-length measurement in Arabidopsis",
+    "title": "FKF1 and GIGANTEA complex formation is required for day-length measurement in Arabidopsis",
+    "journal": "Science",
+    "pages": "261-5",
+    "pubMedIdentifier": 17872410,
+    "volume": 318,
+    "year": 2007,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/17872410",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933829,
+    "displayName": "Light quality-dependent nuclear import of the plant photoreceptors phytochrome A and B",
+    "title": "Light quality-dependent nuclear import of the plant photoreceptors phytochrome A and B",
+    "journal": "Plant Cell",
+    "pages": "1445-56",
+    "pubMedIdentifier": 10449579,
+    "volume": 11,
+    "year": 1999,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/10449579",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933746,
+    "displayName": "The functional interplay between protein kinase CK2 and CCA1 transcriptional activity is essential for clock temperature compensation in Arabidopsis",
+    "title": "The functional interplay between protein kinase CK2 and CCA1 transcriptional activity is essential for clock temperature compensation in Arabidopsis",
+    "journal": "PLoS Genet.",
+    "pages": "e1001201",
+    "pubMedIdentifier": 21079791,
+    "volume": 6,
+    "year": 2010,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/21079791",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933791,
+    "displayName": "The evolutionarily conserved OsPRR quintet: rice pseudo-response regulators implicated in circadian rhythm",
+    "title": "The evolutionarily conserved OsPRR quintet: rice pseudo-response regulators implicated in circadian rhythm",
+    "journal": "Plant Cell Physiol.",
+    "pages": "1229-36",
+    "pubMedIdentifier": 14634161,
+    "volume": 44,
+    "year": 2003,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/14634161",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   },
+   {
+    "dbId": 8933826,
+    "displayName": "The effects of phytochrome-mediated light signals on the developmental acquisition of photoperiod sensitivity in rice",
+    "title": "The effects of phytochrome-mediated light signals on the developmental acquisition of photoperiod sensitivity in rice",
+    "journal": "Sci Rep",
+    "pages": "7709",
+    "pubMedIdentifier": 25573482,
+    "volume": 5,
+    "year": 2015,
+    "url": "http://www.ncbi.nlm.nih.gov/pubmed/25573482",
+    "schemaClass": "LiteratureReference",
+    "className": "LiteratureReference"
+   }
+  ],
+  "orthologousEvent": [
+   {
+    "dbId": 11507244,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TSP-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum spelta subsp. spelta",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10930198,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PPE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Prunus persica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10115321,
+    "displayName": "Circadian rhythm",
+    "stId": "R-COL-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Corchorus olitorius",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10814801,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OGU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza glumaepatula",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11548483,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SHI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Salvia hispanica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10532543,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ATH-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arabidopsis thaliana",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10074541,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CSC-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cannabis sativa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10982220,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SBI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Sorghum bicolor",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10422259,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OOF-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza officinalis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10307363,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MGU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Erythranthe guttata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10338151,
+    "displayName": "Circadian rhythm",
+    "stId": "R-JCU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Jatropha curcas",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11275613,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Corymbia citriodora",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11264341,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BJU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Brassica juncea",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11480305,
+    "displayName": "Circadian rhythm",
+    "stId": "R-LST-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Lathyrus sativus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10874282,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OSI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza sativa Indica Group",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10121644,
+    "displayName": "Circadian rhythm",
+    "stId": "R-HLH-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Humulus lupulus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11346644,
+    "displayName": "Circadian rhythm",
+    "stId": "R-QLO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Quercus lobata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10898658,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PVU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Phaseolus vulgaris",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11291689,
+    "displayName": "Circadian rhythm",
+    "stId": "R-DEX-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Digitaria exilis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10823651,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OLO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza longistaminata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10751220,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MTR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Medicago truncatula",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10574951,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BNA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Brassica napus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10406889,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OMI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza minuta",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11212438,
+    "displayName": "Circadian rhythm",
+    "stId": "R-NCO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Nymphaea colorata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10044016,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PAV-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Prunus avium",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11225001,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PSO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Papaver somniferum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10727988,
+    "displayName": "Circadian rhythm",
+    "stId": "R-LAN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Lupinus angustifolius",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10160486,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PED-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Phyllostachys edulis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10647587,
+    "displayName": "Circadian rhythm",
+    "stId": "R-DRO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Dioscorea rotundata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10035658,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PVE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Pistacia vera",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10951719,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SIT-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Setaria italica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10704870,
+    "displayName": "Circadian rhythm",
+    "stId": "R-HVU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Hordeum vulgare",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10066460,
+    "displayName": "Circadian rhythm",
+    "stId": "R-AOF-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Asparagus officinalis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11390708,
+    "displayName": "Circadian rhythm",
+    "stId": "R-AUM-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Aegilops umbellulata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10136377,
+    "displayName": "Circadian rhythm",
+    "stId": "R-HLP-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Humulus lupulus var. lupulus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10184063,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCD-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cynara cardunculus var. scolymus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10095987,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CRU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Capsella rubella",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11325114,
+    "displayName": "Circadian rhythm",
+    "stId": "R-LPR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Lolium perenne",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11335758,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PSA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Pisum sativum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11100235,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ZMA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Zea mays",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10853261,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OPU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza punctata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10468084,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SPC-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Synechocystis sp. PCC 6803",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11528868,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TTI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum timopheevii subsp. timopheevii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9964065,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PHH-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Panicum hallii var. hallii (\"HAL2\")",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11235429,
+    "displayName": "Circadian rhythm",
+    "stId": "R-RCH-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Rosa chinensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9953481,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ZMY-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Zea mays ver5",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10510305,
+    "displayName": "Circadian rhythm",
+    "stId": "R-AHA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arabidopsis halleri",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10680394,
+    "displayName": "Circadian rhythm",
+    "stId": "R-GRA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Gossypium raimondii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10920594,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PTI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Populus trichocarpa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10492124,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ATA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Aegilops tauschii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10059712,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SSP-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Saccharum spontaneum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10009665,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ITR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Ipomoea triloba",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10941242,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SMO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Selaginella moellendorffii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10617002,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCP-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Corchorus capsularis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11429129,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ASA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Avena sativa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10739959,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MES-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Manihot esculenta",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10540944,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BVU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Beta vulgaris",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10268512,
+    "displayName": "Circadian rhythm",
+    "stId": "R-AIP-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arachis ipaensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11453644,
+    "displayName": "Circadian rhythm",
+    "stId": "R-FEX-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Fraxinus excelsior (European ash)",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11379758,
+    "displayName": "Circadian rhythm",
+    "stId": "R-VUN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Vigna unguiculata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10366467,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OAU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza australiensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10971657,
+    "displayName": "Circadian rhythm",
+    "stId": "R-STU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Solanum tuberosum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11357181,
+    "displayName": "Circadian rhythm",
+    "stId": "R-QSU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Quercus suber",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10436965,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PDA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Phoenix dactylifera",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9976804,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CBA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Chara braunii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11314936,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ECG-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Echinochloa crus-galli",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10589298,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BOL-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Brassica oleracea",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11539844,
+    "displayName": "Circadian rhythm",
+    "stId": "R-VFA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Vicia faba var. faba",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10991629,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TCA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Theobroma cacao",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10426082,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OKA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza sativa aus subgroup",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10257289,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ADU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arachis duranensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10908048,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PPA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Physcomitrella patens",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11076315,
+    "displayName": "Circadian rhythm",
+    "stId": "R-VRA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Vigna radiata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10804578,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OGL-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza glaberrima",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11135867,
+    "displayName": "Circadian rhythm",
+    "stId": "R-LSA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Lactuca sativa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10218076,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CAN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Capsicum annuum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11066935,
+    "displayName": "Circadian rhythm",
+    "stId": "R-VAN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Vigna angularis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11368751,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SCR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Secale cereale",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11160462,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SIN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Sesamum indicum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10774466,
+    "displayName": "Circadian rhythm",
+    "stId": "R-NAT-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Nicotiana attenuata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10227194,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Coffea canephora",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11028261,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TAE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10351608,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MDO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Malus domestica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10877392,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OLU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Ostreococcus lucimarinus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10842924,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ONI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza nivara",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10605842,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CRE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Chlamydomonas reinhardtii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10449668,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PAB-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Picea abies",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10201229,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ETE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Eragrostis tef",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10887859,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PHA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Panicum hallii (\"FIL2\")",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10763641,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MAC-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Musa acuminata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11194795,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CQI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Chenopodium quinoa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10626214,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CSA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cucumis sativus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10207738,
+    "displayName": "Circadian rhythm",
+    "stId": "R-MPO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Marchantia polymorpha",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11408848,
+    "displayName": "Circadian rhythm",
+    "stId": "R-AHY-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arachis hypogaea",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10667178,
+    "displayName": "Circadian rhythm",
+    "stId": "R-GMA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Glycine max",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10390045,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OGR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza meyeriana var. granulata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10499949,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ATR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Amborella trichopoda",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10318476,
+    "displayName": "Circadian rhythm",
+    "stId": "R-EGR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Eucalyptus grandis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10024839,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OES-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Olea europaea var. sylvestris",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10328421,
+    "displayName": "Circadian rhythm",
+    "stId": "R-FVE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Fragaria vesca",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11124653,
+    "displayName": "Circadian rhythm",
+    "stId": "R-FCR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Ficus carica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10083552,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CSK-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cannabis sativa subsp. indica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11246232,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SVI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Setaria viridis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10465615,
+    "displayName": "Circadian rhythm",
+    "stId": "R-PTA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Pinus taeda",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10602096,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BRA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Brassica rapa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10520768,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ALY-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Arabidopsis lyrata",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11183087,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CST-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Camelina sativa",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11056529,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TUR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum urartu",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11115429,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OEU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Olea europaea",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9998400,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ECU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Eragrostis curvula",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10714609,
+    "displayName": "Circadian rhythm",
+    "stId": "R-LPE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Leersia perrieri",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11046399,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TDI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum dicoccoides",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10278681,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CAR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cicer arietinum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11085970,
+    "displayName": "Circadian rhythm",
+    "stId": "R-VVN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Vitis vinifera",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9971966,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ACO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Ananas comosus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10832658,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OME-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza meridionalis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10694164,
+    "displayName": "Circadian rhythm",
+    "stId": "R-HAN-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Helianthus annuus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10784605,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OBA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza barthii",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10147199,
+    "displayName": "Circadian rhythm",
+    "stId": "R-NNU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Nelumbo nucifera",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10296207,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CSI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Citrus sinensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11203899,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CML-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cucumis melo",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11002001,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TPR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Trifolium pratense",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10550979,
+    "displayName": "Circadian rhythm",
+    "stId": "R-BDI-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Brachypodium distachyon",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 9986355,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCL-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Citrus clementina",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11150638,
+    "displayName": "Circadian rhythm",
+    "stId": "R-JRE-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Juglans regia",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10481497,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ACH-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Actinidia chinensis",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10961853,
+    "displayName": "Circadian rhythm",
+    "stId": "R-SLY-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Solanum lycopersicum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10863558,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ORU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza rufipogon",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11439926,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CCA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Cajanus cajan",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10105436,
+    "displayName": "Circadian rhythm",
+    "stId": "R-CLA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Citrullus lanatus",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10245486,
+    "displayName": "Circadian rhythm",
+    "stId": "R-TTU-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum turgidum",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10639626,
+    "displayName": "Circadian rhythm",
+    "stId": "R-DCA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Daucus carota",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10794371,
+    "displayName": "Circadian rhythm",
+    "stId": "R-OBR-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Oryza brachyantha",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 10173650,
+    "displayName": "Circadian rhythm",
+    "stId": "R-ZJA-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Zoysia japonica",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   },
+   {
+    "dbId": 11469894,
+    "displayName": "Circadian rhythm",
+    "stId": "R-GSO-8933811",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Circadian rhythm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Glycine soja",
+    "inferredFrom": [
+     8933811
+    ],
+    "hasDiagram": true,
+    "schemaClass": "TopLevelPathway",
+    "className": "TopLevelPathway"
+   }
+  ],
+  "species": [
+   {
+    "dbId": 186860,
+    "displayName": "Oryza sativa",
+    "name": [
+     "Oryza sativa",
+     "rice"
+    ],
+    "taxId": "4530",
+    "abbreviation": "OSA",
+    "schemaClass": "Species",
+    "className": "Species"
+   }
+  ],
+  "summation": [
+   {
+    "dbId": 8933840,
+    "displayName": "Plants use light and dark cycles to predict environmental ch...",
+    "text": "Plants use light and dark cycles to predict environmental change and to regulate their developmental processes. They measure changes in day length using their circadian clocks and by sensing the surrounding light environment. The circadian clock is an endogenous molecular oscillator with period of approximately 24 hour. The clock itself regulates light resetting by limiting the timing of maximum responsiveness to light to specific day periods, a phenomenon commonly referred to as gating (Millar and Kay, 1996). Rice is a short day plant and uses two classes of photoreceptors, the red/far-red light sensing phytochromes (Phy) and the blue/UVA-light sensing cryptochromes (CRY), enable clock resetting to day-night cycles. Clock resetting by day length is mediated by members of the ZEITLUPE (ZTL); FLAVIN-BINDING, KELCH REPEAT, F-BOX 1 (FKF1); and LOV, KELCH PROTEIN 2 (LKP2) protein family ( Nelson et al., 2000, Schultz et al., 2001 and Somers et al., 2000). ZTL and FKF1 act as blue light receptors that interact with GIGANTEA (GI), a clock-associated protein whose accumulation is tightly controlled at both transcriptional and post-translational levels (David et al., 2006, Fowler et al., 1999, Kim et al., 2007 and Sawa et al., 2007). Indeed, blue light stabilizes the FKF-GI and ZTL-GI interactions, allowing these complexes to regulate flowering time and circadian rhythms by controlling protein stability of a floral repressor CYCLING DOF FACTOR 1 (CDF1) and a circadian oscillator component TIMING OF CAB EXPRESSION 1 (TOC1), respectively (Imaizumi et al., 2005, Kim et al., 2007, Más et al., 2003 and Sawa et al., 2007). EARLY FLOWERING 3 (ELF3) plays a pivotal role in the circadian gating pathway ( Hicks et al., 1996 and McWatters et al., 2000) thus, rhythmically inhibits the activity of the light input pathways around dusk. CONSTITUTIVE PHOTOMORPHOGENIC 1 (COP1) is also related to the control of light input to the clock, participating in the modulation of circadian rhythms and flowering. COP1 acts as a RING-type E3 ubiquitin-ligase that mediates ubiquitination and targeted degradation of positive regulators of light signal transduction in dark conditions (Yi and Deng, 2005). COP1 and ELF3 function toward GI destabilization plays an important role in the regulation of light input signaling to the clock and the control of the expression modes of flowering-time genes. There are a wide range of processes in plants that show circadian rhythms, including the movement of leaves, stomatal opening, stem elongation, metabolic processes, such as photorespiration and photosynthesis, and the expression of a large set of genes. Circadian clock plays an important role as a pacemaker for various physiological events that occur throughout the day. Several positive regulators and multiple intertwined negative-feedback loops exist in the architecture of the circadian clock.",
+    "schemaClass": "Summation",
+    "className": "Summation"
+   }
+  ],
+  "hasDiagram": true,
+  "hasEvent": [
+   {
+    "dbId": 8933858,
+    "displayName": "Binding of COP1 to ELF3",
+    "stId": "R-OSA-8933858",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Binding of COP1 to ELF3"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933839,
+    "displayName": "Expression of CCA1",
+    "stId": "R-OSA-8933839",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of CCA1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933822,
+    "displayName": "Expression of CDF1",
+    "stId": "R-OSA-8933822",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of CDF1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933778,
+    "displayName": "Expression of CHE",
+    "stId": "R-OSA-8933778",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of CHE"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933786,
+    "displayName": "Expression of ELF3",
+    "stId": "R-OSA-8933786",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of ELF3"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933771,
+    "displayName": "Expression of LHY",
+    "stId": "R-OSA-8933771",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of LHY"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933823,
+    "displayName": "Expression of PRR1/TOC1",
+    "stId": "R-OSA-8933823",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of PRR1/TOC1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933848,
+    "displayName": "Expression of PRR37/73",
+    "stId": "R-OSA-8933848",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of PRR37/73"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933855,
+    "displayName": "Expression of PRR95",
+    "stId": "R-OSA-8933855",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Expression of PRR95"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933773,
+    "displayName": "translocation of PHYA from cytosol to nucleoplasm",
+    "stId": "R-OSA-8933773",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "translocation of PHYA from cytosol to nucleoplasm"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933749,
+    "displayName": "translocation of PHYB from cytosol to nucleoplasm",
+    "stId": "R-OSA-8933749",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "translocation of PHYB from cytosol to nucleoplasm"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933844,
+    "displayName": "ubiquitin mediated degradation of CDF1",
+    "stId": "R-OSA-8933844",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "ubiquitin mediated degradation of CDF1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933793,
+    "displayName": "ubiquitin mediated degradation of GI protein",
+    "stId": "R-OSA-8933793",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "ubiquitin mediated degradation of GI protein"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933768,
+    "displayName": "ubiquitin mediated degradation of TOC1",
+    "stId": "R-OSA-8933768",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "ubiquitin mediated degradation of TOC1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933729,
+    "displayName": "Phosphorylation of CCA1",
+    "stId": "R-OSA-8933729",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Phosphorylation of CCA1"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933819,
+    "displayName": "conversion of active PHYA into inactive PHYA",
+    "stId": "R-OSA-8933819",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "conversion of active PHYA into inactive PHYA"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933809,
+    "displayName": "conversion of active PHYB into inactive PHYB",
+    "stId": "R-OSA-8933809",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "conversion of active PHYB into inactive PHYB"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933717,
+    "displayName": "conversion of inactive PHYA into active PHYA",
+    "stId": "R-OSA-8933717",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "conversion of inactive PHYA into active PHYA"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933727,
+    "displayName": "conversion of inactive PHYB into active PHYB",
+    "stId": "R-OSA-8933727",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "conversion of inactive PHYB into active PHYB"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933765,
+    "displayName": "Formation of FKF1:GI complex under blue light",
+    "stId": "R-OSA-8933765",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Formation of FKF1:GI complex under blue light"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933795,
+    "displayName": "Formation of PIF3:PhyA complex unde red light",
+    "stId": "R-OSA-8933795",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Formation of PIF3:PhyA complex unde red light"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933726,
+    "displayName": "Formation of PIF3:PhyB complex under red light",
+    "stId": "R-OSA-8933726",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Formation of PIF3:PhyB complex under red light"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933825,
+    "displayName": "Activation of CRY",
+    "stId": "R-OSA-8933825",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Activation of CRY"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933838,
+    "displayName": "Stabilization of ZTL",
+    "stId": "R-OSA-8933838",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Stabilization of ZTL"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 8933736,
+    "displayName": "ubiquitin mediated degradation of HY5",
+    "stId": "R-OSA-8933736",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "ubiquitin mediated degradation of HY5"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 8933846,
+    "displayName": "Formation of COP1:SPA1 complex",
+    "stId": "R-OSA-8933846",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Formation of COP1:SPA1 complex"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 9605025,
+    "displayName": "Down-regulation of circadian rhythm",
+    "stId": "R-OSA-9605025",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Down-regulation of circadian rhythm"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 9605024,
+    "displayName": "Up-regulation of circadian rhythm",
+    "stId": "R-OSA-9605024",
+    "isInDisease": false,
+    "isInferred": false,
+    "name": [
+     "Up-regulation of circadian rhythm"
+    ],
+    "speciesName": "Oryza sativa",
+    "isChimeric": false,
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   }
+  ],
+  "schemaClass": "TopLevelPathway",
+  "className": "TopLevelPathway"
+ }
+}

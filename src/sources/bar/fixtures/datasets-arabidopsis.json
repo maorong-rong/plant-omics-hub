@@ -1,0 +1,48 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/microarray_gene_expression/arabidopsis/databases",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 901,
+  "sourceSha256": "BF5F701C44D633445459AC5535CED3909890BB0104C1940DF34A152BBA53A143",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:42.019904+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，901 B，耗时 789 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": {\"species\": \"arabidopsis\", \"databases\": {\"Abiotic_Stress\": \"atgenexp_stress\", \"Abiotic_Stress_II\": \"atgenexp_stress\", \"Biotic_Stress\": \"atgenexp_pathogen\", \"Biotic_Stress_II\": \"atgenexp_pathogen\", \"Chemical\": \"atgenexp_hormone\", \"DNA_Damage\": \"dna_damage\", \"Development_RMA\": \"atgenexp\", \"Developmental_Map\": \"atgenexp_plus\", \"Developmental_Mutants\": \"atgenexp_plus\", \"Embryo\": \"embryo\", \"Germination\": \"germination\", \"Guard_Cell\": \"guard_cell\", \"Gynoecium\": \"gynoecium\", \"Hormone\": \"atgenexp_hormone\", \"Klepikova_Atlas\": \"klepikova\", \"Lateral_Root_Initiation\": \"lateral_root_initiation\", \"Light_Series\": \"light_series\", \"Natural_Variation\": \"arabidopsis_ecotypes\", \"Regeneration\": \"meristem_db\", \"Root\": \"root\", \"Root_II\": \"root\", \"Seed\": \"seed_db\", \"Shoot_Apex\": \"shoot_apex\", \"Silique\": \"silique\", \"Single_Cell\": \"single_cell\", \"Tissue_Specific\": \"atgenexp_plus\"}}}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": {
+   "species": "arabidopsis",
+   "databases": {
+    "Abiotic_Stress": "atgenexp_stress",
+    "Abiotic_Stress_II": "atgenexp_stress",
+    "Biotic_Stress": "atgenexp_pathogen",
+    "Biotic_Stress_II": "atgenexp_pathogen",
+    "Chemical": "atgenexp_hormone",
+    "DNA_Damage": "dna_damage",
+    "Development_RMA": "atgenexp",
+    "Developmental_Map": "atgenexp_plus",
+    "Developmental_Mutants": "atgenexp_plus",
+    "Embryo": "embryo",
+    "Germination": "germination",
+    "Guard_Cell": "guard_cell",
+    "Gynoecium": "gynoecium",
+    "Hormone": "atgenexp_hormone",
+    "Klepikova_Atlas": "klepikova",
+    "Lateral_Root_Initiation": "lateral_root_initiation",
+    "Light_Series": "light_series",
+    "Natural_Variation": "arabidopsis_ecotypes",
+    "Regeneration": "meristem_db",
+    "Root": "root",
+    "Root_II": "root",
+    "Seed": "seed_db",
+    "Shoot_Apex": "shoot_apex",
+    "Silique": "silique",
+    "Single_Cell": "single_cell",
+    "Tissue_Specific": "atgenexp_plus"
+   }
+  }
+ }
+}

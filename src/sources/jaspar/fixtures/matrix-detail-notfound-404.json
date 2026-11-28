@@ -1,0 +1,19 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/matrix/MA9999.9/",
+  "status": 404,
+  "contentType": "application/json",
+  "sourceBytes": 23,
+  "simulated": false,
+  "note": "不存在的 matrix 编号：404 + DRF 通用 {\"detail\":\"Not found.\"}；与路径写错同形，按 AMBIGUOUS_NO_DATA 处理，不注册 not-found 哨兵。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "CACF8A32E69EABEA7D57711F4CCBEED4D284E1BBD0789137936D388DA707B9DE",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "detail": "Not found."
+ },
+ "rawBody": "{\"detail\":\"Not found.\"}"
+}

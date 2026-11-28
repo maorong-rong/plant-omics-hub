@@ -1,0 +1,16 @@
+{
+  "capture": {
+    "date": "2026-11-23",
+    "request": "GET https://alphafold.ebi.ac.uk/api/prediction/P0ZZZ9",
+    "status": 404,
+    "contentType": "application/json",
+    "sourceBytes": 2,
+    "sourceSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "capturedAt": "2026-11-23T07:36:37.000Z",
+    "rawBodySource": "re-collected",
+    "client": "curl 8.x anonymous, no token/cookie",
+    "simulated": false
+  },
+  "rawBody": "{}",
+  "payload": {}
+}

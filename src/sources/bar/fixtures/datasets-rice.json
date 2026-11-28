@@ -1,0 +1,33 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/microarray_gene_expression/rice/databases",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 446,
+  "sourceSha256": "95EC502DD772C6FB5479161BB7A6CF8C5E2C7709439C5E86E3DCCB5AF6EBDD94",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:42.868929+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，446 B，耗时 848 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": {\"species\": \"rice\", \"databases\": {\"rice_drought_heat_stress\": \"rice_drought_heat_stress\", \"rice_leaf_gradient\": \"rice_leaf_gradient\", \"rice_maize_comparison\": \"rice_maize_comparison\", \"rice_mas\": \"rice_mas\", \"rice_rma\": \"rice_rma\", \"riceanoxia_mas\": \"rice_mas\", \"riceanoxia_rma\": \"rice_rma\", \"ricestigma_mas\": \"rice_mas\", \"ricestigma_rma\": \"rice_rma\", \"ricestress_mas\": \"rice_mas\", \"ricestress_rma\": \"rice_rma\"}}}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": {
+   "species": "rice",
+   "databases": {
+    "rice_drought_heat_stress": "rice_drought_heat_stress",
+    "rice_leaf_gradient": "rice_leaf_gradient",
+    "rice_maize_comparison": "rice_maize_comparison",
+    "rice_mas": "rice_mas",
+    "rice_rma": "rice_rma",
+    "riceanoxia_mas": "rice_mas",
+    "riceanoxia_rma": "rice_rma",
+    "ricestigma_mas": "rice_mas",
+    "ricestigma_rma": "rice_rma",
+    "ricestress_mas": "rice_mas",
+    "ricestress_rma": "rice_rma"
+   }
+  }
+ }
+}

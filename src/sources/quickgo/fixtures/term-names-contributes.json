@@ -1,0 +1,199 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0001181,GO:0005085,GO:0051011",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 3829,
+  "sourceSha256": "5758807705ADA6EBC11480AA7CDF47002E65FB865E564750E0A3E227B5B70B38",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:45:43.911Z",
+  "rawBodyCollectedAt": "2026-11-23T07:45:43.911Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，3829 B，耗时 274 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":3,\"results\":[{\"id\":\"GO:0051011\",\"isObsolete\":false,\"name\":\"microtubule minus-end binding\",\"definition\":{\"text\":\"Binding to the minus end of a microtubule.\",\"xrefs\":[{\"dbCode\":\"PMID\",\"dbId\":\"14557818\"},{\"dbCode\":\"PMID\",\"dbId\":\"14614826\"}]},\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0005085\",\"isObsolete\":false,\"name\":\"guanyl-nucleotide exchange factor activity\",\"definition\":{\"text\":\"Stimulates the exchange of GDP to GTP on a signaling GTPase, changing its conformation to its active form. Guanine nucleotide exchange factors (GEFs) act by stimulating the release of guanosine diphosphate (GDP) to allow binding of guanosine triphosphate (GTP), which is more abundant in the cell under normal cellular physiological conditions.\",\"xrefs\":[{\"dbCode\":\"PMID\",\"dbId\":\"23303910\"},{\"dbCode\":\"PMID\",\"dbId\":\"27218782\"}]},\"synonyms\":[{\"name\":\"ARF guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"cAMP-dependent guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"GDP-dissociation stimulator activity\",\"type\":\"exact\"},{\"name\":\"GDS\",\"type\":\"exact\"},{\"name\":\"GEF\",\"type\":\"exact\"},{\"name\":\"GNRP\",\"type\":\"narrow\"},{\"name\":\"guanyl-nucleotide release factor activity\",\"type\":\"exact\"},{\"name\":\"guanyl-nucleotide releasing factor\",\"type\":\"exact\"},{\"name\":\"Rab guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Rac guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Ral guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Ran guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Rap guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Ras guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"RhoGEF\",\"type\":\"exact\"},{\"name\":\"Rho guanine nucleotide exchange factor\",\"type\":\"exact\"},{\"name\":\"Rho guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"},{\"name\":\"Sar guanyl-nucleotide exchange factor activity\",\"type\":\"narrow\"}],\"children\":[{\"id\":\"GO:0032045\",\"relation\":\"capable_of\"},{\"id\":\"GO:1905098\",\"relation\":\"negatively_regulates\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"},{\"id\":\"GO:0001181\",\"isObsolete\":false,\"name\":\"RNA polymerase I general transcription initiation factor activity\",\"definition\":{\"text\":\"A general transcription initiation factor activity that contributes to transcription start site selection and transcription initiation of genes transcribed by RNA polymerase I. Factors required for RNA polymerase I transcription initiation include upstream activation factor (UAF), core factor (CF), TATA binding protein (TBP) and RRN3. In all species characterized, RNA polymerase I transcribes a large polycistronic transcript that is processed into several mature rRNAs (3 or 4 depending on the species), including the large subunit rRNA (28S in humans), the small subunit rRNA (18S in humans), as well as one or two additional smaller rRNAs (the 5.8S rRNA in humans). In most species, this large rRNA transcript is the sole product of RNA polymerase I. However there are rare exceptions, such as Trypanosoma brucei, where RNA polymerase I also transcribes certain mRNAs.\",\"xrefs\":[{\"dbCode\":\"PMID\",\"dbId\":\"11500378\"},{\"dbCode\":\"PMID\",\"dbId\":\"17972917\"},{\"dbCode\":\"PMID\",\"dbId\":\"25346433\"},{\"dbCode\":\"PMID\",\"dbId\":\"28340337\"},{\"dbCode\":\"PMID\",\"dbId\":\"28842442\"},{\"dbCode\":\"PMID\",\"dbId\":\"31358304\"}]},\"synonyms\":[{\"name\":\"core RNA polymerase I binding transcription factor activity\",\"type\":\"broad\"},{\"name\":\"general RNA polymerase I transcription factor activity\",\"type\":\"exact\"},{\"name\":\"RNA polymerase I transcription general initiation factor activity\",\"type\":\"exact\"},{\"name\":\"transcription factor activity, core RNA polymerase I binding\",\"type\":\"broad\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 3,
+  "results": [
+   {
+    "id": "GO:0051011",
+    "isObsolete": false,
+    "name": "microtubule minus-end binding",
+    "definition": {
+     "text": "Binding to the minus end of a microtubule.",
+     "xrefs": [
+      {
+       "dbCode": "PMID",
+       "dbId": "14557818"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "14614826"
+      }
+     ]
+    },
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0005085",
+    "isObsolete": false,
+    "name": "guanyl-nucleotide exchange factor activity",
+    "definition": {
+     "text": "Stimulates the exchange of GDP to GTP on a signaling GTPase, changing its conformation to its active form. Guanine nucleotide exchange factors (GEFs) act by stimulating the release of guanosine diphosphate (GDP) to allow binding of guanosine triphosphate (GTP), which is more abundant in the cell under normal cellular physiological conditions.",
+     "xrefs": [
+      {
+       "dbCode": "PMID",
+       "dbId": "23303910"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "27218782"
+      }
+     ]
+    },
+    "synonyms": [
+     {
+      "name": "ARF guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "cAMP-dependent guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "GDP-dissociation stimulator activity",
+      "type": "exact"
+     },
+     {
+      "name": "GDS",
+      "type": "exact"
+     },
+     {
+      "name": "GEF",
+      "type": "exact"
+     },
+     {
+      "name": "GNRP",
+      "type": "narrow"
+     },
+     {
+      "name": "guanyl-nucleotide release factor activity",
+      "type": "exact"
+     },
+     {
+      "name": "guanyl-nucleotide releasing factor",
+      "type": "exact"
+     },
+     {
+      "name": "Rab guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Rac guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Ral guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Ran guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Rap guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Ras guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "RhoGEF",
+      "type": "exact"
+     },
+     {
+      "name": "Rho guanine nucleotide exchange factor",
+      "type": "exact"
+     },
+     {
+      "name": "Rho guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     },
+     {
+      "name": "Sar guanyl-nucleotide exchange factor activity",
+      "type": "narrow"
+     }
+    ],
+    "children": [
+     {
+      "id": "GO:0032045",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:1905098",
+      "relation": "negatively_regulates"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   },
+   {
+    "id": "GO:0001181",
+    "isObsolete": false,
+    "name": "RNA polymerase I general transcription initiation factor activity",
+    "definition": {
+     "text": "A general transcription initiation factor activity that contributes to transcription start site selection and transcription initiation of genes transcribed by RNA polymerase I. Factors required for RNA polymerase I transcription initiation include upstream activation factor (UAF), core factor (CF), TATA binding protein (TBP) and RRN3. In all species characterized, RNA polymerase I transcribes a large polycistronic transcript that is processed into several mature rRNAs (3 or 4 depending on the species), including the large subunit rRNA (28S in humans), the small subunit rRNA (18S in humans), as well as one or two additional smaller rRNAs (the 5.8S rRNA in humans). In most species, this large rRNA transcript is the sole product of RNA polymerase I. However there are rare exceptions, such as Trypanosoma brucei, where RNA polymerase I also transcribes certain mRNAs.",
+     "xrefs": [
+      {
+       "dbCode": "PMID",
+       "dbId": "11500378"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "17972917"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "25346433"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "28340337"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "28842442"
+      },
+      {
+       "dbCode": "PMID",
+       "dbId": "31358304"
+      }
+     ]
+    },
+    "synonyms": [
+     {
+      "name": "core RNA polymerase I binding transcription factor activity",
+      "type": "broad"
+     },
+     {
+      "name": "general RNA polymerase I transcription factor activity",
+      "type": "exact"
+     },
+     {
+      "name": "RNA polymerase I transcription general initiation factor activity",
+      "type": "exact"
+     },
+     {
+      "name": "transcription factor activity, core RNA polymerase I binding",
+      "type": "broad"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   }
+  ],
+  "pageInfo": null
+ }
+}

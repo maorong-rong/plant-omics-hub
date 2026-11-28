@@ -1,0 +1,31 @@
+{
+  "capture": {
+    "request": "POST https://wheat.cau.edu.cn/WheatPanRef/api/v1/gene-id/convert body={\"source\":\"IWGSC_v1\",\"target\":\"IWGSC_v2\",\"gene_ids\":[\"TraesCS1A02G001400\"]}",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceSha256": "E4C33EBD2692A3F486AC7B230828B3D9699DFFC2B8A89B568FBA61D7CF16E578",
+    "rawBodySource": "re-collected",
+    "capturedAt": "2026-11-18T05:43:27Z",
+    "rawBodyCollectedAt": "2026-11-18T05:43:27Z",
+    "payloadRelation": "verbatim"
+  },
+  "payload": {
+    "dataset": "WheatPanRef_all38_ID_correspondence.tsv.gz",
+    "results": [
+      {
+        "panref_ids": [
+          "TraesCSNP1A01G0000003"
+        ],
+        "query": "TraesCS1A02G001400",
+        "status": "mapped",
+        "target_ids": [
+          "TraesCS1A03G0002200"
+        ]
+      }
+    ],
+    "source": "IWGSC_v1",
+    "source_sha256": "79832757bb80b3072d9d1392871316fe23e5d38b8cf3680d99269e01e7fc059d",
+    "target": "IWGSC_v2"
+  },
+  "rawBody": "{\"dataset\":\"WheatPanRef_all38_ID_correspondence.tsv.gz\",\"results\":[{\"panref_ids\":[\"TraesCSNP1A01G0000003\"],\"query\":\"TraesCS1A02G001400\",\"status\":\"mapped\",\"target_ids\":[\"TraesCS1A03G0002200\"]}],\"source\":\"IWGSC_v1\",\"source_sha256\":\"79832757bb80b3072d9d1392871316fe23e5d38b8cf3680d99269e01e7fc059d\",\"target\":\"IWGSC_v2\"}\n"
+}

@@ -1,0 +1,3384 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/species?clade=33090",
+    "status": 200,
+    "bodyBytes": 61686,
+    "timeMs": 1430,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:10.898505Z",
+    "sourceSha256": "38babac318aba7b449da94b521de556e2b0ef6e41f708574ac56c0b2124e5299",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"data\": [{\"sciname\": \"Abrus precatorius\", \"taxon_id\": \"3816_0\", \"description\": {\"organism\": \"Abrus precatorius\"}, \"organism_id\": \"GCF_003935025.1\"}, {\"sciname\": \"Acacia pycnantha\", \"taxon_id\": \"880440_0\", \"description\": {\"organism\": \"Acacia pycnantha\"}, \"organism_id\": \"GCA_025563575.1\"}, {\"sciname\": \"Acer negundo\", \"taxon_id\": \"4023_0\", \"description\": {\"organism\": \"Acer negundo\"}, \"organism_id\": \"GCA_025594385.1\"}, {\"sciname\": \"Acer saccharum\", \"taxon_id\": \"4024_0\", \"description\": {\"organism\": \"Acer saccharum\"}, \"organism_id\": \"GCA_030490815.1\"}, {\"sciname\": \"Acer yangbiense\", \"taxon_id\": \"1000413_0\", \"description\": {\"organism\": \"Acer yangbiense\"}, \"organism_id\": \"GCA_008009225.1\"}, {\"sciname\": \"Actinidia chinensis var. chinensis\", \"taxon_id\": \"1590841_0\", \"description\": {\"organism\": \"Actinidia chinensis var. chinensis\"}, \"organism_id\": \"GCA_003024255.1\"}, {\"sciname\": \"Actinidia eriantha\", \"taxon_id\": \"165200_0\", \"description\": {\"organism\": \"Actinidia eriantha\"}, \"organism_id\": \"GCF_019202715.1\"}, {\"sciname\": \"Actinidia rufa\", \"taxon_id\": \"165716_0\", \"description\": {\"strain\": \"Fuchu\", \"organism\": \"Actinidia rufa\"}, \"organism_id\": \"GCA_014362265.1\"}, {\"sciname\": \"Adiantum capillus-veneris\", \"taxon_id\": \"13818_0\", \"description\": {\"organism\": \"Adiantum capillus-veneris\"}, \"organism_id\": \"GCA_014529385.2\"}, {\"sciname\": \"Adiantum nelumboides\", \"taxon_id\": \"2759587_0\", \"description\": {\"organism\": \"Adiantum nelumboides\"}, \"organism_id\": \"GCA_022343405.2\"}, {\"sciname\": \"Aegilops tauschii subsp. strangulata\", \"taxon_id\": \"200361_0\", \"description\": {\"organism\": \"Aegilops tauschii subsp. strangulata\"}, \"organism_id\": \"GCF_002575655.2\"}, {\"sciname\": \"Amaranthus tricolor\", \"taxon_id\": \"29722_0\", \"description\": {\"organism\": \"Amaranthus tricolor\"}, \"organism_id\": \"GCF_026212465.1\"}, {\"sciname\": \"Amborella trichopoda\", \"taxon_id\": \"13333_0\", \"description\": {\"organism\": \"Amborella trichopoda\"}, \"organism_id\": \"GCF_000471905.2\"}, {\"sciname\": \"Ambrosia artemisiifolia\", \"taxon_id\": \"4212_0\", \"description\": {\"organism\": \"Ambrosia artemisiifolia\"}, \"organism_id\": \"GCA_024762085.1\"}, {\"sciname\": \"Ananas comosus\", \"taxon_id\": \"4615_0\", \"description\": {\"organism\": \"Ananas comosus\"}, \"organism_id\": \"GCF_001540865.1\"}, {\"sciname\": \"Andrographis paniculata\", \"taxon_id\": \"175694_0\", \"description\": {\"organism\": \"Andrographis paniculata\"}, \"organism_id\": \"GCF_009805555.1\"}, {\"sciname\": \"Anisodus acutangulus\", \"taxon_id\": \"402998_0\", \"description\": {\"organism\": \"Anisodus acutangulus\"}, \"organism_id\": \"GCA_029783415.1\"}, {\"sciname\": \"Apostasia shenzhenica\", \"taxon_id\": \"1088818_0\", \"description\": {\"organism\": \"Apostasia shenzhenica\"}, \"organism_id\": \"GCA_002786265.1\"}, {\"sciname\": \"Aquilegia coerulea\", \"taxon_id\": \"218851_0\", \"description\": {\"organism\": \"Aquilegia coerulea\"}, \"organism_id\": \"GCA_002738505.1\"}, {\"sciname\": \"Arabidopsis arenosa\", \"taxon_id\": \"38785_0\", \"description\": {\"organism\": \"Arabidopsis arenosa\"}, \"organism_id\": \"GCA_905216605.1\"}, {\"sciname\": \"Arabidopsis lyrata\", \"taxon_id\": \"59689_0\", \"description\": {\"organism\": \"Arabidopsis lyrata\"}, \"organism_id\": \"GCA_944990045.1\"}, {\"sciname\": \"Arabidopsis lyrata subsp. lyrata\", \"taxon_id\": \"81972_0\", \"description\": {\"organism\": \"Arabidopsis lyrata subsp. lyrata\"}, \"organism_id\": \"GCF_000004255.2\"}, {\"sciname\": \"Arabidopsis suecica\", \"taxon_id\": \"45249_0\", \"description\": {\"organism\": \"Arabidopsis suecica\"}, \"organism_id\": \"GCA_019202805.1\"}, {\"sciname\": \"Arabidopsis thaliana\", \"taxon_id\": \"3702_0\", \"description\": {\"organism\": \"Arabidopsis thaliana\"}, \"organism_id\": \"GCA_902705455.1\"}, {\"sciname\": \"Arabidopsis thaliana x Arabidopsis arenosa\", \"taxon_id\": \"1240361_0\", \"description\": {\"organism\": \"Arabidopsis thaliana x Arabidopsis arenosa\"}, \"organism_id\": \"GCA_019202795.1\"}, {\"sciname\": \"Arabis alpina\", \"taxon_id\": \"50452_0\", \"description\": {\"organism\": \"Arabis alpina\"}, \"organism_id\": \"GCA_000733195.1\"}, {\"sciname\": \"Arabis nemorensis\", \"taxon_id\": \"586526_0\", \"description\": {\"organism\": \"Arabis nemorensis\"}, \"organism_id\": \"GCA_902206195.3\"}, {\"sciname\": \"Arachis duranensis\", \"taxon_id\": \"130453_0\", \"description\": {\"organism\": \"Arachis duranensis\"}, \"organism_id\": \"GCF_000817695.3\"}, {\"sciname\": \"Arachis hypogaea\", \"taxon_id\": \"3818_0\", \"description\": {\"organism\": \"Arachis hypogaea\"}, \"organism_id\": \"GCF_003086295.2\"}, {\"sciname\": \"Arachis ipaensis\", \"taxon_id\": \"130454_0\", \"description\": {\"organism\": \"Arachis ipaensis\"}, \"organism_id\": \"GCF_000816755.2\"}, {\"sciname\": \"Arachis stenosperma\", \"taxon_id\": \"217475_0\", \"description\": {\"organism\": \"Arachis stenosperma\"}, \"organism_id\": \"GCF_014773155.1\"}, {\"sciname\": \"Arctium lappa\", \"taxon_id\": \"4217_0\", \"description\": {\"organism\": \"Arctium lappa\"}, \"organism_id\": \"GCA_023525745.1\"}, {\"sciname\": \"Argentina anserina\", \"taxon_id\": \"57926_0\", \"description\": {\"organism\": \"Potentilla anserina\"}, \"organism_id\": \"GCF_933775445.1\"}, {\"sciname\": \"Aristolochia fimbriata\", \"taxon_id\": \"158543_0\", \"description\": {\"organism\": \"Aristolochia fimbriata\"}, \"organism_id\": \"GCA_019845555.1\"}, {\"sciname\": \"Artemisia annua\", \"taxon_id\": \"35608_0\", \"description\": {\"organism\": \"Artemisia annua\"}, \"organism_id\": \"GCA_003112345.1\"}, {\"sciname\": \"Asparagus officinalis\", \"taxon_id\": \"4686_0\", \"description\": {\"organism\": \"Asparagus officinalis\"}, \"organism_id\": \"GCF_001876935.1\"}, {\"sciname\": \"Astrephomene gubernaculifera\", \"taxon_id\": \"47775_0\", \"description\": {\"organism\": \"Astrephomene gubernaculifera\"}, \"organism_id\": \"GCA_021605115.1\"}, {\"sciname\": \"Auxenochlorella protothecoides\", \"taxon_id\": \"3075_0\", \"description\": {\"strain\": \"0710\", \"organism\": \"Auxenochlorella protothecoides\"}, \"organism_id\": \"GCF_000733215.1\"}, {\"sciname\": \"Bathycoccus prasinos\", \"taxon_id\": \"41875_0\", \"description\": {\"strain\": \"RCC 1105\", \"organism\": \"Bathycoccus prasinos\"}, \"organism_id\": \"GCF_002220235.1\"}, {\"sciname\": \"Bauhinia variegata\", \"taxon_id\": \"167791_0\", \"description\": {\"organism\": \"Bauhinia variegata\"}, \"organism_id\": \"GCA_022379115.2\"}, {\"sciname\": \"Benincasa hispida\", \"taxon_id\": \"102211_0\", \"description\": {\"organism\": \"Benincasa hispida\"}, \"organism_id\": \"GCF_009727055.1\"}, {\"sciname\": \"Beta vulgaris subsp. vulgaris\", \"taxon_id\": \"3555_0\", \"description\": {\"organism\": \"Beta vulgaris subsp. vulgaris\"}, \"organism_id\": \"GCA_000511025.2\"}, {\"sciname\": \"Brachypodium distachyon\", \"taxon_id\": \"15368_0\", \"description\": {\"strain\": \"Bd21\", \"organism\": \"Brachypodium distachyon\"}, \"organism_id\": \"GCA_000005505.4\"}, {\"sciname\": \"Brassica carinata\", \"taxon_id\": \"52824_0\", \"description\": {\"organism\": \"Brassica carinata\"}, \"organism_id\": \"GCA_016771965.1\"}, {\"sciname\": \"Brassica cretica\", \"taxon_id\": \"69181_0\", \"description\": {\"organism\": \"Brassica cretica\"}, \"organism_id\": \"GCA_003260655.2\"}, {\"sciname\": \"Brassica napus\", \"taxon_id\": \"3708_0\", \"description\": {\"organism\": \"Brassica napus\"}, \"organism_id\": \"GCF_020379485.1\"}, {\"sciname\": \"Brassica oleracea var. oleracea\", \"taxon_id\": \"109376_0\", \"description\": {\"organism\": \"Brassica oleracea var. oleracea\"}, \"organism_id\": \"GCF_000695525.1\"}, {\"sciname\": \"Brassica rapa\", \"taxon_id\": \"3711_0\", \"description\": {\"organism\": \"Brassica rapa\"}, \"organism_id\": \"GCF_000309985.2\"}, {\"sciname\": \"Brassica rapa subsp. trilocularis\", \"taxon_id\": \"1813537_0\", \"description\": {\"organism\": \"Brassica rapa subsp. trilocularis\"}, \"organism_id\": \"GCA_017639395.1\"}, {\"sciname\": \"Bryopsis sp. KO-2023\", \"taxon_id\": \"3041901_0\", \"description\": {\"strain\": \"KO-2023\", \"organism\": \"Bryopsis sp. KO-2023\"}, \"organism_id\": \"GCA_030272585.1\"}, {\"sciname\": \"Buddleja alternifolia\", \"taxon_id\": \"168488_0\", \"description\": {\"organism\": \"Buddleja alternifolia\"}, \"organism_id\": \"GCA_019426215.1\"}, {\"sciname\": \"Cajanus cajan\", \"taxon_id\": \"3821_0\", \"description\": {\"organism\": \"Cajanus cajan\"}, \"organism_id\": \"GCF_000340665.1\"}, {\"sciname\": \"Camelina sativa\", \"taxon_id\": \"90675_0\", \"description\": {\"organism\": \"Camelina sativa\"}, \"organism_id\": \"GCF_000633955.1\"}, {\"sciname\": \"Camellia lanceoleosa\", \"taxon_id\": \"1840588_0\", \"description\": {\"organism\": \"Camellia lanceoleosa\"}, \"organism_id\": \"GCA_025200525.1\"}, {\"sciname\": \"Camellia sinensis\", \"taxon_id\": \"4442_0\", \"description\": {\"organism\": \"Camellia sinensis\"}, \"organism_id\": \"GCF_004153795.1\"}, {\"sciname\": \"Cannabis sativa\", \"taxon_id\": \"3483_0\", \"description\": {\"organism\": \"Cannabis sativa\"}, \"organism_id\": \"GCF_900626175.2\"}, {\"sciname\": \"Capsella rubella\", \"taxon_id\": \"81985_0\", \"description\": {\"organism\": \"Capsella rubella\"}, \"organism_id\": \"GCF_000375325.1\"}, {\"sciname\": \"Capsicum annuum\", \"taxon_id\": \"4072_0\", \"description\": {\"organism\": \"Capsicum annuum\"}, \"organism_id\": \"GCF_002878395.1\"}, {\"sciname\": \"Capsicum baccatum\", \"taxon_id\": \"33114_0\", \"description\": {\"organism\": \"Capsicum baccatum\"}, \"organism_id\": \"GCA_002271885.2\"}, {\"sciname\": \"Capsicum chinense\", \"taxon_id\": \"80379_0\", \"description\": {\"organism\": \"Capsicum chinense\"}, \"organism_id\": \"GCA_002271895.2\"}, {\"sciname\": \"Carex littledalei\", \"taxon_id\": \"544730_0\", \"description\": {\"organism\": \"Carex littledalei\"}, \"organism_id\": \"GCA_011114355.1\"}, {\"sciname\": \"Carica papaya\", \"taxon_id\": \"3649_0\", \"description\": {\"organism\": \"Carica papaya\"}, \"organism_id\": \"GCF_000150535.2\"}, {\"sciname\": \"Carnegiea gigantea\", \"taxon_id\": \"171969_0\", \"description\": {\"organism\": \"Carnegiea gigantea\"}, \"organism_id\": \"GCA_029747015.1\"}, {\"sciname\": \"Carpinus fangiana\", \"taxon_id\": \"176857_0\", \"description\": {\"organism\": \"Carpinus fangiana\"}, \"organism_id\": \"GCA_006937295.1\"}, {\"sciname\": \"Carya illinoinensis\", \"taxon_id\": \"32201_0\", \"description\": {\"organism\": \"Carya illinoinensis\"}, \"organism_id\": \"GCA_016808215.1\"}, {\"sciname\": \"Castanea mollissima\", \"taxon_id\": \"60419_0\", \"description\": {\"organism\": \"Castanea mollissima\"}, \"organism_id\": \"GCA_000763605.2\"}, {\"sciname\": \"Catharanthus roseus\", \"taxon_id\": \"4058_0\", \"description\": {\"organism\": \"Catharanthus roseus\"}, \"organism_id\": \"GCA_024505715.1\"}, {\"sciname\": \"Centaurea solstitialis\", \"taxon_id\": \"347529_0\", \"description\": {\"organism\": \"Centaurea solstitialis\"}, \"organism_id\": \"GCA_030169165.1\"}, {\"sciname\": \"Cephalotus follicularis\", \"taxon_id\": \"3775_0\", \"description\": {\"organism\": \"Cephalotus follicularis\"}, \"organism_id\": \"GCA_001972305.1\"}, {\"sciname\": \"Ceratodon purpureus\", \"taxon_id\": \"3225_0\", \"description\": {\"strain\": \"GG1\", \"organism\": \"Ceratodon purpureus\"}, \"organism_id\": \"GCA_014871845.1\"}, {\"sciname\": \"Ceratopteris richardii\", \"taxon_id\": \"49495_0\", \"description\": {\"organism\": \"Ceratopteris richardii\"}, \"organism_id\": \"GCA_020310875.1\"}, {\"sciname\": \"Chara braunii\", \"taxon_id\": \"69332_0\", \"description\": {\"strain\": \"S276\", \"organism\": \"Chara braunii\"}, \"organism_id\": \"GCA_003427395.1\"}, {\"sciname\": \"Chenopodium quinoa\", \"taxon_id\": \"63459_0\", \"description\": {\"organism\": \"Chenopodium quinoa\"}, \"organism_id\": \"GCF_001683475.1\"}, {\"sciname\": \"Chlamydomonas eustigma\", \"taxon_id\": \"1157962_0\", \"description\": {\"strain\": \"NIES-2499\", \"organism\": \"Chlamydomonas eustigma\"}, \"organism_id\": \"GCA_002335675.1\"}, {\"sciname\": \"Chlamydomonas incerta\", \"taxon_id\": \"51695_0\", \"description\": {\"strain\": \"SAG 7.73\", \"organism\": \"Chlamydomonas incerta\"}, \"organism_id\": \"GCA_016834605.1\"}, {\"sciname\": \"Chlamydomonas reinhardtii\", \"taxon_id\": \"3055_0\", \"description\": {\"strain\": \"CC-503 cw92 mt+\", \"organism\": \"Chlamydomonas reinhardtii\"}, \"organism_id\": \"GCA_000002595.3\"}, {\"sciname\": \"Chlamydomonas schloesseri\", \"taxon_id\": \"2026947_0\", \"description\": {\"strain\": \"CCAP 11/173\", \"organism\": \"Chlamydomonas schloesseri\"}, \"organism_id\": \"GCA_016834595.1\"}, {\"sciname\": \"Chlamydomonas sp. UWO 241\", \"taxon_id\": \"1653778_0\", \"description\": {\"strain\": \"UWO 241\", \"organism\": \"Chlamydomonas sp. UWO 241\"}, \"organism_id\": \"GCA_016618255.1\"}, {\"sciname\": \"Chlorella ohadii\", \"taxon_id\": \"2649997_0\", \"description\": {\"strain\": \"1\", \"organism\": \"Chlorella ohadii\"}, \"organism_id\": \"GCA_025026875.1\"}, {\"sciname\": \"Chlorella sorokiniana\", \"taxon_id\": \"3076_0\", \"description\": {\"strain\": \"1602\", \"organism\": \"Chlorella sorokiniana\"}, \"organism_id\": \"GCA_002245835.2\"}, {\"sciname\": \"Chlorella variabilis\", \"taxon_id\": \"554065_0\", \"description\": {\"strain\": \"NC64A\", \"organism\": \"Chlorella variabilis\"}, \"organism_id\": \"GCA_000147415.1\"}, {\"sciname\": \"Chlorella vulgaris\", \"taxon_id\": \"3077_0\", \"description\": {\"organism\": \"Chlorella vulgaris\"}, \"organism_id\": \"GCA_023343905.1\"}, {\"sciname\": \"Chloropicon primus\", \"taxon_id\": \"1764295_0\", \"description\": {\"strain\": \"CCMP1205\", \"organism\": \"Chloropicon primus\"}, \"organism_id\": \"GCA_007859695.1\"}, {\"sciname\": \"Cicer arietinum\", \"taxon_id\": \"3827_0\", \"description\": {\"organism\": \"Cicer arietinum\"}, \"organism_id\": \"GCF_000331145.1\"}, {\"sciname\": \"Cichorium endivia\", \"taxon_id\": \"114280_0\", \"description\": {\"organism\": \"Cichorium endivia\"}, \"organism_id\": \"GCA_023376185.1\"}, {\"sciname\": \"Cichorium intybus\", \"taxon_id\": \"13427_0\", \"description\": {\"organism\": \"Cichorium intybus\"}, \"organism_id\": \"GCA_023525715.1\"}, {\"sciname\": \"Cinnamomum micranthum f. kanehirae\", \"taxon_id\": \"337451_0\", \"description\": {\"organism\": \"Cinnamomum micranthum f. kanehirae\"}, \"organism_id\": \"GCA_003546025.1\"}, {\"sciname\": \"Citrus sinensis\", \"taxon_id\": \"2711_0\", \"description\": {\"organism\": \"Citrus sinensis\"}, \"organism_id\": \"GCF_022201045.2\"}, {\"sciname\": \"Citrus unshiu\", \"taxon_id\": \"55188_0\", \"description\": {\"organism\": \"Citrus unshiu\"}, \"organism_id\": \"GCA_002897195.1\"}, {\"sciname\": \"Citrus x clementina\", \"taxon_id\": \"85681_0\", \"description\": {\"organism\": \"Citrus clementina\"}, \"organism_id\": \"GCF_000493195.1\"}, {\"sciname\": \"Closterium sp. Naga37s-1\", \"taxon_id\": \"2996811_0\", \"description\": {\"strain\": \"NIES-4550=Naga37s-1\", \"organism\": \"Closterium sp. Naga37s-1\"}, \"organism_id\": \"GCA_947471745.1\"}, {\"sciname\": \"Closterium sp. NIES-64\", \"taxon_id\": \"3014308_0\", \"description\": {\"strain\": \"NIES-64\", \"organism\": \"Closterium sp. NIES-64\"}, \"organism_id\": \"GCA_948144035.1\"}, {\"sciname\": \"Closterium sp. NIES-65\", \"taxon_id\": \"3014309_0\", \"description\": {\"strain\": \"NIES-65\", \"organism\": \"Closterium sp. NIES-65\"}, \"organism_id\": \"GCA_948144175.1\"}, {\"sciname\": \"Closterium sp. NIES-67\", \"taxon_id\": \"2790670_0\", \"description\": {\"strain\": \"NIES-67\", \"organism\": \"Closterium sp. NIES-67\"}, \"organism_id\": \"GCA_027943415.1\"}, {\"sciname\": \"Closterium sp. NIES-68\", \"taxon_id\": \"2019903_0\", \"description\": {\"strain\": \"NIES-68\", \"organism\": \"Closterium sp. NIES-68\"}, \"organism_id\": \"GCA_027943385.1\"}, {\"sciname\": \"Closterium sp. Yama58-4\", \"taxon_id\": \"2996821_0\", \"description\": {\"strain\": \"NIES-4552=Yama58-4\", \"organism\": \"Closterium sp. Yama58-4\"}, \"organism_id\": \"GCA_947470075.1\"}, {\"sciname\": \"Coccomyxa sp. Obi\", \"taxon_id\": \"2315456_0\", \"description\": {\"organism\": \"Coccomyxa sp. Obi\"}, \"organism_id\": \"GCA_020887355.1\"}, {\"sciname\": \"Coccomyxa subellipsoidea C-169\", \"taxon_id\": \"574566_0\", \"description\": {\"organism\": \"Coccomyxa subellipsoidea C-169\"}, \"organism_id\": \"GCA_000258705.1\"}, {\"sciname\": \"Cocos nucifera\", \"taxon_id\": \"13894_0\", \"description\": {\"organism\": \"Cocos nucifera\"}, \"organism_id\": \"GCA_008124465.1\"}, {\"sciname\": \"Coffea arabica\", \"taxon_id\": \"13443_0\", \"description\": {\"organism\": \"Coffea arabica\"}, \"organism_id\": \"GCF_003713225.1\"}, {\"sciname\": \"Coffea canephora\", \"taxon_id\": \"49390_0\", \"description\": {\"strain\": \"DH200=94\", \"organism\": \"Coffea canephora\"}, \"organism_id\": \"GCA_900059795.1\"}, {\"sciname\": \"Coffea eugenioides\", \"taxon_id\": \"49369_0\", \"description\": {\"organism\": \"Coffea eugenioides\"}, \"organism_id\": \"GCF_003713205.1\"}, {\"sciname\": \"Colocasia esculenta\", \"taxon_id\": \"4460_0\", \"description\": {\"organism\": \"Colocasia esculenta\"}, \"organism_id\": \"GCA_009445465.1\"}, {\"sciname\": \"Coptis chinensis\", \"taxon_id\": \"261450_0\", \"description\": {\"organism\": \"Coptis chinensis\"}, \"organism_id\": \"GCA_015680905.1\"}, {\"sciname\": \"Corchorus capsularis\", \"taxon_id\": \"210143_0\", \"description\": {\"organism\": \"Corchorus capsularis\"}, \"organism_id\": \"GCA_001974805.1\"}, {\"sciname\": \"Corchorus olitorius\", \"taxon_id\": \"93759_0\", \"description\": {\"organism\": \"Corchorus olitorius\"}, \"organism_id\": \"GCA_001974825.2\"}, {\"sciname\": \"Corylus avellana\", \"taxon_id\": \"13451_0\", \"description\": {\"organism\": \"Corylus avellana\"}, \"organism_id\": \"GCF_901000735.1\"}, {\"sciname\": \"Corymbia citriodora subsp. variegata\", \"taxon_id\": \"360336_0\", \"description\": {\"organism\": \"Corymbia citriodora subsp. variegata\"}, \"organism_id\": \"GCA_014858505.1\"}, {\"sciname\": \"Cryptomeria japonica\", \"taxon_id\": \"3369_0\", \"description\": {\"organism\": \"Cryptomeria japonica\"}, \"organism_id\": \"GCF_030272615.1\"}, {\"sciname\": \"Cucumis melo\", \"taxon_id\": \"3656_0\", \"description\": {\"organism\": \"Cucumis melo\"}, \"organism_id\": \"GCF_025177605.1\"}, {\"sciname\": \"Cucumis melo var. makuwa\", \"taxon_id\": \"1194695_0\", \"description\": {\"organism\": \"Cucumis melo var. makuwa\"}, \"organism_id\": \"GCA_005549215.1\"}, {\"sciname\": \"Cucumis sativus\", \"taxon_id\": \"3659_0\", \"description\": {\"organism\": \"Cucumis sativus\"}, \"organism_id\": \"GCF_000004075.3\"}, {\"sciname\": \"Cucurbita argyrosperma subsp. argyrosperma\", \"taxon_id\": \"1094858_0\", \"description\": {\"organism\": \"Cucurbita argyrosperma subsp. argyrosperma\"}, \"organism_id\": \"GCA_004115005.2\"}, {\"sciname\": \"Cucurbita argyrosperma subsp. sororia\", \"taxon_id\": \"37648_0\", \"description\": {\"organism\": \"Cucurbita argyrosperma subsp. sororia\"}, \"organism_id\": \"GCA_018691285.1\"}, {\"sciname\": \"Cucurbita maxima\", \"taxon_id\": \"3661_0\", \"description\": {\"organism\": \"Cucurbita maxima\"}, \"organism_id\": \"GCF_002738345.1\"}, {\"sciname\": \"Cucurbita moschata\", \"taxon_id\": \"3662_0\", \"description\": {\"organism\": \"Cucurbita moschata\"}, \"organism_id\": \"GCF_002738365.1\"}, {\"sciname\": \"Cucurbita pepo subsp. pepo\", \"taxon_id\": \"3664_0\", \"description\": {\"organism\": \"Cucurbita pepo subsp. pepo\"}, \"organism_id\": \"GCF_002806865.1\"}, {\"sciname\": \"Cuscuta australis\", \"taxon_id\": \"267555_0\", \"description\": {\"organism\": \"Cuscuta australis\"}, \"organism_id\": \"GCA_003260385.1\"}, {\"sciname\": \"Cuscuta campestris\", \"taxon_id\": \"132261_0\", \"description\": {\"organism\": \"Cuscuta campestris\"}, \"organism_id\": \"GCA_900332095.2\"}, {\"sciname\": \"Cuscuta epithymum\", \"taxon_id\": \"186058_0\", \"description\": {\"organism\": \"Cuscuta epithymum\"}, \"organism_id\": \"GCA_945859915.1\"}, {\"sciname\": \"Cuscuta europaea\", \"taxon_id\": \"41803_0\", \"description\": {\"organism\": \"Cuscuta europaea\"}, \"organism_id\": \"GCA_945859875.1\"}, {\"sciname\": \"Cynara cardunculus var. scolymus\", \"taxon_id\": \"59895_0\", \"description\": {\"organism\": \"Cynara cardunculus var. scolymus\"}, \"organism_id\": \"GCF_001531365.1\"}, {\"sciname\": \"Datura stramonium\", \"taxon_id\": \"4076_0\", \"description\": {\"organism\": \"Datura stramonium\"}, \"organism_id\": \"GCA_018107945.1\"}, {\"sciname\": \"Daucus carota subsp. sativus\", \"taxon_id\": \"79200_0\", \"description\": {\"organism\": \"Daucus carota subsp. sativus\"}, \"organism_id\": \"GCF_001625215.1\"}, {\"sciname\": \"Dendrobium catenatum\", \"taxon_id\": \"906689_0\", \"description\": {\"organism\": \"Dendrobium catenatum\"}, \"organism_id\": \"GCF_001605985.2\"}, {\"sciname\": \"Dendrobium chrysotoxum\", \"taxon_id\": \"161865_0\", \"description\": {\"organism\": \"Dendrobium chrysotoxum\"}, \"organism_id\": \"GCA_019925795.1\"}, {\"sciname\": \"Dendrobium nobile\", \"taxon_id\": \"94219_0\", \"description\": {\"organism\": \"Dendrobium nobile\"}, \"organism_id\": \"GCA_022539455.1\"}, {\"sciname\": \"Dichanthelium oligosanthes\", \"taxon_id\": \"888268_0\", \"description\": {\"organism\": \"Dichanthelium oligosanthes\"}, \"organism_id\": \"GCA_001633215.2\"}, {\"sciname\": \"Digitaria exilis\", \"taxon_id\": \"1010633_0\", \"description\": {\"organism\": \"Digitaria exilis\"}, \"organism_id\": \"GCA_015342445.1\"}, {\"sciname\": \"Dioscorea alata\", \"taxon_id\": \"55571_0\", \"description\": {\"organism\": \"Dioscorea alata\"}, \"organism_id\": \"GCA_020875875.1\"}, {\"sciname\": \"Dioscorea cayenensis subsp. rotundata\", \"taxon_id\": \"55577_0\", \"description\": {\"organism\": \"Dioscorea cayenensis subsp. rotundata\"}, \"organism_id\": \"GCF_009730915.1\"}, {\"sciname\": \"Dioscorea zingiberensis\", \"taxon_id\": \"325984_0\", \"description\": {\"organism\": \"Dioscorea zingiberensis\"}, \"organism_id\": \"GCA_026586065.1\"}, {\"sciname\": \"Diospyros lotus\", \"taxon_id\": \"55363_0\", \"description\": {\"organism\": \"Diospyros lotus\"}, \"organism_id\": \"GCF_014633365.1\"}, {\"sciname\": \"Diphasiastrum complanatum\", \"taxon_id\": \"34168_0\", \"description\": {\"organism\": \"Diphasiastrum complanatum\"}, \"organism_id\": \"GCA_029204225.1\"}, {\"sciname\": \"Dorcoceras hygrometricum\", \"taxon_id\": \"472368_0\", \"description\": {\"organism\": \"Dorcoceras hygrometricum\"}, \"organism_id\": \"GCA_001598015.1\"}, {\"sciname\": \"Dunaliella salina\", \"taxon_id\": \"3046_0\", \"description\": {\"strain\": \"CCAP 19/18\", \"organism\": \"Dunaliella salina\"}, \"organism_id\": \"GCA_002284615.2\"}, {\"sciname\": \"Durio zibethinus\", \"taxon_id\": \"66656_0\", \"description\": {\"organism\": \"Durio zibethinus\"}, \"organism_id\": \"GCF_002303985.1\"}, {\"sciname\": \"Edaphochlamys debaryana\", \"taxon_id\": \"47281_0\", \"description\": {\"strain\": \"CCAP 11/70\", \"organism\": \"Edaphochlamys debaryana\"}, \"organism_id\": \"GCA_016858145.1\"}, {\"sciname\": \"Elaeis guineensis\", \"taxon_id\": \"51953_0\", \"description\": {\"organism\": \"Elaeis guineensis\"}, \"organism_id\": \"GCF_000442705.1\"}, {\"sciname\": \"Eleusine coracana subsp. coracana\", \"taxon_id\": \"191504_0\", \"description\": {\"organism\": \"Eleusine coracana subsp. coracana\"}, \"organism_id\": \"GCA_021604985.1\"}, {\"sciname\": \"Ensete ventricosum\", \"taxon_id\": \"4639_0\", \"description\": {\"organism\": \"Ensete ventricosum\"}, \"organism_id\": \"GCA_029747655.1\"}, {\"sciname\": \"Eragrostis curvula\", \"taxon_id\": \"38414_0\", \"description\": {\"organism\": \"Eragrostis curvula\"}, \"organism_id\": \"GCA_007726485.1\"}, {\"sciname\": \"Erigeron canadensis\", \"taxon_id\": \"72917_0\", \"description\": {\"organism\": \"Erigeron canadensis\"}, \"organism_id\": \"GCF_010389155.1\"}, {\"sciname\": \"Eruca vesicaria subsp. sativa\", \"taxon_id\": \"29727_0\", \"description\": {\"organism\": \"Eruca vesicaria subsp. sativa\"}, \"organism_id\": \"GCA_932364175.1\"}, {\"sciname\": \"Erythranthe guttata\", \"taxon_id\": \"4155_0\", \"description\": {\"organism\": \"Erythranthe guttata\"}, \"organism_id\": \"GCF_000504015.1\"}, {\"sciname\": \"Erythroxylum novogranatense\", \"taxon_id\": \"1862640_0\", \"description\": {\"organism\": \"Erythroxylum novogranatense\"}, \"organism_id\": \"GCA_029891385.1\"}, {\"sciname\": \"Eucalyptus grandis\", \"taxon_id\": \"71139_0\", \"description\": {\"organism\": \"Eucalyptus grandis\"}, \"organism_id\": \"GCF_016545825.1\"}, {\"sciname\": \"Euphorbia peplus\", \"taxon_id\": \"38846_0\", \"description\": {\"organism\": \"Euphorbia peplus\"}, \"organism_id\": \"GCA_028411795.1\"}, {\"sciname\": \"Eutrema salsugineum\", \"taxon_id\": \"72664_0\", \"description\": {\"organism\": \"Eutrema salsugineum\"}, \"organism_id\": \"GCF_000478725.1\"}, {\"sciname\": \"Fragaria vesca subsp. vesca\", \"taxon_id\": \"101020_0\", \"description\": {\"organism\": \"Fragaria vesca subsp. vesca\"}, \"organism_id\": \"GCF_000184155.1\"}, {\"sciname\": \"Fraxinus pennsylvanica\", \"taxon_id\": \"56036_0\", \"description\": {\"organism\": \"Fraxinus pennsylvanica\"}, \"organism_id\": \"GCA_912172775.2\"}, {\"sciname\": \"Genlisea aurea\", \"taxon_id\": \"192259_0\", \"description\": {\"organism\": \"Genlisea aurea\"}, \"organism_id\": \"GCA_000441915.1\"}, {\"sciname\": \"Glycine max\", \"taxon_id\": \"3847_0\", \"description\": {\"organism\": \"Glycine max\"}, \"organism_id\": \"GCA_000004515.5\"}, {\"sciname\": \"Glycine soja\", \"taxon_id\": \"3848_0\", \"description\": {\"organism\": \"Glycine soja\"}, \"organism_id\": \"GCF_004193775.1\"}, {\"sciname\": \"Gonium pectorale\", \"taxon_id\": \"33097_0\", \"description\": {\"organism\": \"Gonium pectorale\"}, \"organism_id\": \"GCA_001584585.1\"}, {\"sciname\": \"Gossypium anomalum\", \"taxon_id\": \"47600_0\", \"description\": {\"organism\": \"Gossypium anomalum\"}, \"organism_id\": \"GCA_019455425.1\"}, {\"sciname\": \"Gossypium arboreum\", \"taxon_id\": \"29729_0\", \"description\": {\"organism\": \"Gossypium arboreum\"}, \"organism_id\": \"GCF_025698485.1\"}, {\"sciname\": \"Gossypium aridum\", \"taxon_id\": \"34290_0\", \"description\": {\"organism\": \"Gossypium aridum\"}, \"organism_id\": \"GCA_013487665.1\"}, {\"sciname\": \"Gossypium armourianum\", \"taxon_id\": \"34283_0\", \"description\": {\"organism\": \"Gossypium armourianum\"}, \"organism_id\": \"GCA_013677265.1\"}, {\"sciname\": \"Gossypium australe\", \"taxon_id\": \"47621_0\", \"description\": {\"organism\": \"Gossypium australe\"}, \"organism_id\": \"GCA_005393395.2\"}, {\"sciname\": \"Gossypium barbadense\", \"taxon_id\": \"3634_0\", \"description\": {\"organism\": \"Gossypium barbadense\"}, \"organism_id\": \"GCA_008761655.1\"}, {\"sciname\": \"Gossypium barbadense\", \"taxon_id\": \"3634_1\", \"description\": {\"organism\": \"Gossypium barbadense\"}, \"organism_id\": \"GCA_002928715.1\"}, {\"sciname\": \"Gossypium darwinii\", \"taxon_id\": \"34276_0\", \"description\": {\"organism\": \"Gossypium darwinii\"}, \"organism_id\": \"GCA_007990325.1\"}, {\"sciname\": \"Gossypium davidsonii\", \"taxon_id\": \"34287_0\", \"description\": {\"organism\": \"Gossypium davidsonii\"}, \"organism_id\": \"GCA_013677245.1\"}, {\"sciname\": \"Gossypium gossypioides\", \"taxon_id\": \"34282_0\", \"description\": {\"organism\": \"Gossypium gossypioides\"}, \"organism_id\": \"GCA_013467495.1\"}, {\"sciname\": \"Gossypium harknessii\", \"taxon_id\": \"34285_0\", \"description\": {\"organism\": \"Gossypium harknessii\"}, \"organism_id\": \"GCA_013677255.1\"}, {\"sciname\": \"Gossypium hirsutum\", \"taxon_id\": \"3635_0\", \"description\": {\"organism\": \"Gossypium hirsutum\"}, \"organism_id\": \"GCF_007990345.1\"}, {\"sciname\": \"Gossypium klotzschianum\", \"taxon_id\": \"34286_0\", \"description\": {\"organism\": \"Gossypium klotzschianum\"}, \"organism_id\": \"GCA_013677235.1\"}, {\"sciname\": \"Gossypium laxum\", \"taxon_id\": \"34288_0\", \"description\": {\"organism\": \"Gossypium laxum\"}, \"organism_id\": \"GCA_013511315.1\"}, {\"sciname\": \"Gossypium lobatum\", \"taxon_id\": \"34289_0\", \"description\": {\"organism\": \"Gossypium lobatum\"}, \"organism_id\": \"GCA_013467485.1\"}, {\"sciname\": \"Gossypium mustelinum\", \"taxon_id\": \"34275_0\", \"description\": {\"organism\": \"Gossypium mustelinum\"}, \"organism_id\": \"GCA_007990455.1\"}, {\"sciname\": \"Gossypium raimondii\", \"taxon_id\": \"29730_0\", \"description\": {\"organism\": \"Gossypium raimondii\"}, \"organism_id\": \"GCF_025698545.1\"}, {\"sciname\": \"Gossypium schwendimanii\", \"taxon_id\": \"34291_0\", \"description\": {\"organism\": \"Gossypium schwendimanii\"}, \"organism_id\": \"GCA_013677275.1\"}, {\"sciname\": \"Gossypium stocksii\", \"taxon_id\": \"47602_0\", \"description\": {\"organism\": \"Gossypium stocksii\"}, \"organism_id\": \"GCA_020496765.1\"}, {\"sciname\": \"Gossypium tomentosum\", \"taxon_id\": \"34277_0\", \"description\": {\"organism\": \"Gossypium tomentosum\"}, \"organism_id\": \"GCA_007990485.1\"}, {\"sciname\": \"Gossypium trilobum\", \"taxon_id\": \"34281_0\", \"description\": {\"organism\": \"Gossypium trilobum\"}, \"organism_id\": \"GCA_013467465.1\"}, {\"sciname\": \"Haematococcus lacustris\", \"taxon_id\": \"44745_0\", \"description\": {\"organism\": \"Haematococcus lacustris\"}, \"organism_id\": \"GCA_030144725.1\"}, {\"sciname\": \"Handroanthus impetiginosus\", \"taxon_id\": \"429701_0\", \"description\": {\"organism\": \"Handroanthus impetiginosus\"}, \"organism_id\": \"GCA_002762385.1\"}, {\"sciname\": \"Helianthus annuus\", \"taxon_id\": \"4232_0\", \"description\": {\"organism\": \"Helianthus annuus\"}, \"organism_id\": \"GCF_002127325.2\"}, {\"sciname\": \"Helicosporidium sp. ATCC 50920\", \"taxon_id\": \"1291522_0\", \"description\": {\"strain\": \"ATCC 50920\", \"organism\": \"Helicosporidium sp. ATCC 50920\"}, \"organism_id\": \"GCA_000690575.1\"}, {\"sciname\": \"Heliosperma pusillum\", \"taxon_id\": \"39905_0\", \"description\": {\"organism\": \"Heliosperma pusillum\"}, \"organism_id\": \"GCA_022085475.1\"}, {\"sciname\": \"Herrania umbratica\", \"taxon_id\": \"108875_0\", \"description\": {\"organism\": \"Herrania umbratica\"}, \"organism_id\": \"GCF_002168275.1\"}, {\"sciname\": \"Hevea brasiliensis\", \"taxon_id\": \"3981_0\", \"description\": {\"organism\": \"Hevea brasiliensis\"}, \"organism_id\": \"GCF_030052815.1\"}, {\"sciname\": \"Hibiscus syriacus\", \"taxon_id\": \"106335_0\", \"description\": {\"organism\": \"Hibiscus syriacus\"}, \"organism_id\": \"GCF_006381635.1\"}, {\"sciname\": \"Hibiscus trionum\", \"taxon_id\": \"183268_0\", \"description\": {\"strain\": \"Htri001sk\", \"organism\": \"Hibiscus trionum\"}, \"organism_id\": \"GCA_030270665.1\"}, {\"sciname\": \"Hirschfeldia incana\", \"taxon_id\": \"71354_0\", \"description\": {\"organism\": \"Hirschfeldia incana\"}, \"organism_id\": \"GCA_026261945.1\"}, {\"sciname\": \"Hordeum vulgare\", \"taxon_id\": \"4513_0\", \"description\": {\"organism\": \"Hordeum vulgare\"}, \"organism_id\": \"GCA_024137805.1\"}, {\"sciname\": \"Hordeum vulgare subsp. vulgare\", \"taxon_id\": \"112509_0\", \"description\": {\"organism\": \"Hordeum vulgare subsp. vulgare\"}, \"organism_id\": \"GCF_904849725.1\"}, {\"sciname\": \"Impatiens glandulifera\", \"taxon_id\": \"253017_0\", \"description\": {\"organism\": \"Impatiens glandulifera\"}, \"organism_id\": \"GCF_907164915.1\"}, {\"sciname\": \"Ipomoea nil\", \"taxon_id\": \"35883_0\", \"description\": {\"organism\": \"Ipomoea nil\"}, \"organism_id\": \"GCF_001879475.1\"}, {\"sciname\": \"Ipomoea triloba\", \"taxon_id\": \"35885_0\", \"description\": {\"organism\": \"Ipomoea triloba\"}, \"organism_id\": \"GCF_003576645.1\"}, {\"sciname\": \"Iris pallida\", \"taxon_id\": \"29817_0\", \"description\": {\"organism\": \"Iris pallida\"}, \"organism_id\": \"GCA_029216955.1\"}, {\"sciname\": \"Jatropha curcas\", \"taxon_id\": \"180498_0\", \"description\": {\"organism\": \"Jatropha curcas\"}, \"organism_id\": \"GCA_000696525.1\"}, {\"sciname\": \"Juglans microcarpa x Juglans regia\", \"taxon_id\": \"2249226_0\", \"description\": {\"organism\": \"Juglans microcarpa x Juglans regia\"}, \"organism_id\": \"GCF_004785595.1\"}, {\"sciname\": \"Juglans regia\", \"taxon_id\": \"51240_0\", \"description\": {\"organism\": \"Juglans regia\"}, \"organism_id\": \"GCF_001411555.2\"}, {\"sciname\": \"Juncus effusus\", \"taxon_id\": \"13579_0\", \"description\": {\"organism\": \"Juncus effusus\"}, \"organism_id\": \"GCA_027726005.1\"}, {\"sciname\": \"Kingdonia uniflora\", \"taxon_id\": \"39325_0\", \"description\": {\"organism\": \"Kingdonia uniflora\"}, \"organism_id\": \"GCA_014058105.1\"}, {\"sciname\": \"Klebsormidium nitens\", \"taxon_id\": \"105231_0\", \"description\": {\"strain\": \"NIES-2285\", \"organism\": \"Klebsormidium nitens\"}, \"organism_id\": \"GCA_000708835.1\"}, {\"sciname\": \"Lactuca saligna\", \"taxon_id\": \"75948_0\", \"description\": {\"organism\": \"Lactuca saligna\"}, \"organism_id\": \"GCA_949927565.1\"}, {\"sciname\": \"Lactuca sativa\", \"taxon_id\": \"4236_0\", \"description\": {\"organism\": \"Lactuca sativa\"}, \"organism_id\": \"GCF_002870075.4\"}, {\"sciname\": \"Lactuca virosa\", \"taxon_id\": \"75947_0\", \"description\": {\"organism\": \"Lactuca virosa\"}, \"organism_id\": \"GCA_928212115.1\"}, {\"sciname\": \"Lathyrus oleraceus\", \"taxon_id\": \"3888_0\", \"description\": {\"organism\": \"Pisum sativum\"}, \"organism_id\": \"GCF_024323335.1\"}, {\"sciname\": \"Linaria vulgaris\", \"taxon_id\": \"43171_0\", \"description\": {\"organism\": \"Linaria vulgaris\"}, \"organism_id\": \"GCA_948329865.1\"}, {\"sciname\": \"Linum tenue\", \"taxon_id\": \"586396_0\", \"description\": {\"organism\": \"Linum tenue\"}, \"organism_id\": \"GCA_946122785.1\"}, {\"sciname\": \"Lithospermum erythrorhizon\", \"taxon_id\": \"34254_0\", \"description\": {\"organism\": \"Lithospermum erythrorhizon\"}, \"organism_id\": \"GCA_019722365.1\"}, {\"sciname\": \"Lolium perenne\", \"taxon_id\": \"4522_0\", \"description\": {\"organism\": \"Lolium perenne\"}, \"organism_id\": \"GCF_019359855.1\"}, {\"sciname\": \"Lolium rigidum\", \"taxon_id\": \"89674_0\", \"description\": {\"organism\": \"Lolium rigidum\"}, \"organism_id\": \"GCF_022539505.1\"}, {\"sciname\": \"Lotus japonicus\", \"taxon_id\": \"34305_0\", \"description\": {\"organism\": \"Lotus japonicus\"}, \"organism_id\": \"GCF_012489685.1\"}, {\"sciname\": \"Lupinus albus\", \"taxon_id\": \"3870_0\", \"description\": {\"organism\": \"Lupinus albus\"}, \"organism_id\": \"GCA_009771035.1\"}, {\"sciname\": \"Lupinus angustifolius\", \"taxon_id\": \"3871_0\", \"description\": {\"organism\": \"Lupinus angustifolius\"}, \"organism_id\": \"GCF_001865875.1\"}, {\"sciname\": \"Lycium ferocissimum\", \"taxon_id\": \"112874_0\", \"description\": {\"organism\": \"Lycium ferocissimum\"}, \"organism_id\": \"GCF_029784015.1\"}, {\"sciname\": \"Macadamia integrifolia\", \"taxon_id\": \"60698_0\", \"description\": {\"organism\": \"Macadamia integrifolia\"}, \"organism_id\": \"GCF_013358625.1\"}, {\"sciname\": \"Macleaya cordata\", \"taxon_id\": \"56857_0\", \"description\": {\"organism\": \"Macleaya cordata\"}, \"organism_id\": \"GCA_002174775.1\"}, {\"sciname\": \"Magnolia sinica\", \"taxon_id\": \"86752_0\", \"description\": {\"organism\": \"Magnolia sinica\"}, \"organism_id\": \"GCF_029962835.1\"}, {\"sciname\": \"Malania oleifera\", \"taxon_id\": \"397392_0\", \"description\": {\"organism\": \"Malania oleifera\"}, \"organism_id\": \"GCF_029873635.1\"}, {\"sciname\": \"Malus baccata\", \"taxon_id\": \"106549_0\", \"description\": {\"organism\": \"Malus baccata\"}, \"organism_id\": \"GCA_006547085.1\"}, {\"sciname\": \"Malus domestica\", \"taxon_id\": \"3750_0\", \"description\": {\"organism\": \"Malus domestica\"}, \"organism_id\": \"GCF_002114115.1\"}, {\"sciname\": \"Malus sylvestris\", \"taxon_id\": \"3752_0\", \"description\": {\"organism\": \"Malus sylvestris\"}, \"organism_id\": \"GCF_916048215.2\"}, {\"sciname\": \"Mangifera indica\", \"taxon_id\": \"29780_0\", \"description\": {\"organism\": \"Mangifera indica\"}, \"organism_id\": \"GCF_011075055.1\"}, {\"sciname\": \"Manihot esculenta\", \"taxon_id\": \"3983_0\", \"description\": {\"organism\": \"Manihot esculenta\"}, \"organism_id\": \"GCF_001659605.2\"}, {\"sciname\": \"Marchantia paleacea\", \"taxon_id\": \"56867_0\", \"description\": {\"organism\": \"Marchantia paleacea\"}, \"organism_id\": \"GCA_014180765.2\"}, {\"sciname\": \"Marchantia polymorpha\", \"taxon_id\": \"3197_0\", \"description\": {\"strain\": \"Tak-1\", \"organism\": \"Marchantia polymorpha\"}, \"organism_id\": \"GCA_003032435.1\"}, {\"sciname\": \"Marchantia polymorpha subsp. ruderalis\", \"taxon_id\": \"1480154_0\", \"description\": {\"strain\": \"Tak-1\", \"organism\": \"Marchantia polymorpha subsp. ruderalis\"}, \"organism_id\": \"GCA_009936355.2\"}, {\"sciname\": \"Medicago truncatula\", \"taxon_id\": \"3880_0\", \"description\": {\"organism\": \"Medicago truncatula\"}, \"organism_id\": \"GCF_003473485.1\"}, {\"sciname\": \"Melastoma candidum\", \"taxon_id\": \"119954_0\", \"description\": {\"organism\": \"Melastoma candidum\"}, \"organism_id\": \"GCA_023653495.1\"}, {\"sciname\": \"Melia azedarach\", \"taxon_id\": \"155640_0\", \"description\": {\"organism\": \"Melia azedarach\"}, \"organism_id\": \"GCA_028052125.1\"}, {\"sciname\": \"Mercurialis annua\", \"taxon_id\": \"3986_0\", \"description\": {\"organism\": \"Mercurialis annua\"}, \"organism_id\": \"GCF_937616625.2\"}, {\"sciname\": \"Micractinium conductrix\", \"taxon_id\": \"554055_0\", \"description\": {\"strain\": \"SAG 241.80\", \"organism\": \"Micractinium conductrix\"}, \"organism_id\": \"GCA_002245815.2\"}, {\"sciname\": \"Micromonas commoda\", \"taxon_id\": \"296587_0\", \"description\": {\"strain\": \"RCC299\", \"organism\": \"Micromonas commoda\"}, \"organism_id\": \"GCF_000090985.2\"}, {\"sciname\": \"Micromonas pusilla CCMP1545\", \"taxon_id\": \"564608_0\", \"description\": {\"strain\": \"CCMP1545\", \"organism\": \"Micromonas pusilla CCMP1545\"}, \"organism_id\": \"GCA_000151265.1\"}, {\"sciname\": \"Microthlaspi erraticum\", \"taxon_id\": \"1685480_0\", \"description\": {\"organism\": \"Microthlaspi erraticum\"}, \"organism_id\": \"GCA_902728155.2\"}, {\"sciname\": \"Mikania micrantha\", \"taxon_id\": \"192012_0\", \"description\": {\"organism\": \"Mikania micrantha\"}, \"organism_id\": \"GCA_009363875.1\"}, {\"sciname\": \"Miscanthus lutarioriparius\", \"taxon_id\": \"422564_0\", \"description\": {\"organism\": \"Miscanthus lutarioriparius\"}, \"organism_id\": \"GCA_904845875.1\"}, {\"sciname\": \"Momordica charantia\", \"taxon_id\": \"3673_0\", \"description\": {\"strain\": \"OHB3-1\", \"organism\": \"Momordica charantia\"}, \"organism_id\": \"GCF_001995035.1\"}, {\"sciname\": \"Monoraphidium minutum\", \"taxon_id\": \"39955_0\", \"description\": {\"organism\": \"Monoraphidium minutum\"}, \"organism_id\": \"GCA_025201885.1\"}, {\"sciname\": \"Monoraphidium neglectum\", \"taxon_id\": \"145388_0\", \"description\": {\"strain\": \"SAG 48.87\", \"organism\": \"Monoraphidium neglectum\"}, \"organism_id\": \"GCF_000611645.1\"}, {\"sciname\": \"Morella rubra\", \"taxon_id\": \"262757_0\", \"description\": {\"organism\": \"Morella rubra\"}, \"organism_id\": \"GCA_003952965.2\"}, {\"sciname\": \"Morus notabilis\", \"taxon_id\": \"981085_0\", \"description\": {\"organism\": \"Morus notabilis\"}, \"organism_id\": \"GCF_000414095.1\"}, {\"sciname\": \"Mucuna pruriens\", \"taxon_id\": \"157652_0\", \"description\": {\"organism\": \"Mucuna pruriens\"}, \"organism_id\": \"GCA_003370565.1\"}, {\"sciname\": \"Musa acuminata subsp. malaccensis\", \"taxon_id\": \"214687_0\", \"description\": {\"organism\": \"Musa acuminata subsp. malaccensis\"}, \"organism_id\": \"GCF_000313855.2\"}, {\"sciname\": \"Musa balbisiana\", \"taxon_id\": \"52838_0\", \"description\": {\"organism\": \"Musa balbisiana\"}, \"organism_id\": \"GCA_004837865.1\"}, {\"sciname\": \"Musa troglodytarum\", \"taxon_id\": \"320322_0\", \"description\": {\"organism\": \"Musa troglodytarum\"}, \"organism_id\": \"GCA_023547065.1\"}, {\"sciname\": \"Nannochloris sp. 'desiccata'\", \"taxon_id\": \"1650286_0\", \"description\": {\"strain\": \"UTEX 2526\", \"organism\": \"Chlorella desiccata (nom. nud.)\"}, \"organism_id\": \"GCA_019044685.2\"}, {\"sciname\": \"Neltuma alba\", \"taxon_id\": \"207710_0\", \"description\": {\"organism\": \"Prosopis alba\"}, \"organism_id\": \"GCF_004799145.1\"}, {\"sciname\": \"Nelumbo nucifera\", \"taxon_id\": \"4432_0\", \"description\": {\"organism\": \"Nelumbo nucifera\"}, \"organism_id\": \"GCF_000365185.1\"}, {\"sciname\": \"Nicotiana attenuata\", \"taxon_id\": \"49451_0\", \"description\": {\"strain\": \"UT\", \"organism\": \"Nicotiana attenuata\"}, \"organism_id\": \"GCF_001879085.1\"}, {\"sciname\": \"Nicotiana sylvestris\", \"taxon_id\": \"4096_0\", \"description\": {\"organism\": \"Nicotiana sylvestris\"}, \"organism_id\": \"GCF_000393655.1\"}, {\"sciname\": \"Nicotiana tabacum\", \"taxon_id\": \"4097_0\", \"description\": {\"organism\": \"Nicotiana tabacum\"}, \"organism_id\": \"GCF_000715135.1\"}, {\"sciname\": \"Nicotiana tomentosiformis\", \"taxon_id\": \"4098_0\", \"description\": {\"organism\": \"Nicotiana tomentosiformis\"}, \"organism_id\": \"GCF_000390325.2\"}, {\"sciname\": \"Nymphaea colorata\", \"taxon_id\": \"210225_0\", \"description\": {\"organism\": \"Nymphaea colorata\"}, \"organism_id\": \"GCF_008831285.2\"}, {\"sciname\": \"Nymphaea thermarum\", \"taxon_id\": \"419125_0\", \"description\": {\"organism\": \"Nymphaea thermarum\"}, \"organism_id\": \"GCA_011799765.1\"}, {\"sciname\": \"Nyssa sinensis\", \"taxon_id\": \"561372_0\", \"description\": {\"organism\": \"Nyssa sinensis\"}, \"organism_id\": \"GCA_008638375.1\"}, {\"sciname\": \"Oldenlandia corymbosa var. corymbosa\", \"taxon_id\": \"529605_0\", \"description\": {\"organism\": \"Oldenlandia corymbosa var. corymbosa\"}, \"organism_id\": \"GCA_949775105.1\"}, {\"sciname\": \"Olea europaea subsp. europaea\", \"taxon_id\": \"158383_0\", \"description\": {\"organism\": \"Olea europaea subsp. europaea\"}, \"organism_id\": \"GCA_902713445.1\"}, {\"sciname\": \"Olea europaea var. sylvestris\", \"taxon_id\": \"158386_0\", \"description\": {\"organism\": \"Olea europaea var. sylvestris\"}, \"organism_id\": \"GCF_002742605.1\"}, {\"sciname\": \"Oryza brachyantha\", \"taxon_id\": \"4533_0\", \"description\": {\"organism\": \"Oryza brachyantha\"}, \"organism_id\": \"GCF_000231095.2\"}, {\"sciname\": \"Oryza glaberrima\", \"taxon_id\": \"4538_0\", \"description\": {\"organism\": \"Oryza glaberrima\"}, \"organism_id\": \"GCF_000147395.1\"}, {\"sciname\": \"Oryza meyeriana var. granulata\", \"taxon_id\": \"110450_0\", \"description\": {\"organism\": \"Oryza meyeriana var. granulata\"}, \"organism_id\": \"GCA_005223365.2\"}, {\"sciname\": \"Oryza sativa\", \"taxon_id\": \"4530_0\", \"description\": {\"organism\": \"Oryza sativa\"}, \"organism_id\": \"GCA_004007595.1\"}, {\"sciname\": \"Oryza sativa aromatic subgroup\", \"taxon_id\": \"1736658_0\", \"description\": {\"organism\": \"Oryza sativa aromatic subgroup\"}, \"organism_id\": \"GCA_009831255.1\"}, {\"sciname\": \"Oryza sativa aus subgroup\", \"taxon_id\": \"1736659_0\", \"description\": {\"organism\": \"Oryza sativa aus subgroup\"}, \"organism_id\": \"GCA_001952365.2\"}, {\"sciname\": \"Oryza sativa Indica Group\", \"taxon_id\": \"39946_0\", \"description\": {\"organism\": \"Oryza sativa Indica Group\"}, \"organism_id\": \"GCA_009831025.1\"}, {\"sciname\": \"Oryza sativa Japonica Group\", \"taxon_id\": \"39947_0\", \"description\": {\"organism\": \"Oryza sativa Japonica Group\"}, \"organism_id\": \"GCF_001433935.1\"}, {\"sciname\": \"Oryza sativa tropical japonica subgroup\", \"taxon_id\": \"1736656_0\", \"description\": {\"organism\": \"Oryza sativa tropical japonica subgroup\"}, \"organism_id\": \"GCA_009831275.1\"}, {\"sciname\": \"Ostreobium quekettii\", \"taxon_id\": \"121088_0\", \"description\": {\"organism\": \"Ostreobium quekettii\"}, \"organism_id\": \"GCA_905146915.1\"}, {\"sciname\": \"Ostreococcus lucimarinus CCE9901\", \"taxon_id\": \"436017_0\", \"description\": {\"strain\": \"CCE9901\", \"organism\": \"Ostreococcus lucimarinus CCE9901\"}, \"organism_id\": \"GCF_000092065.1\"}, {\"sciname\": \"Ostreococcus tauri\", \"taxon_id\": \"70448_0\", \"description\": {\"strain\": \"RCC4221\", \"organism\": \"Ostreococcus tauri\"}, \"organism_id\": \"GCA_000214015.2\"}, {\"sciname\": \"Panicum hallii\", \"taxon_id\": \"206008_0\", \"description\": {\"strain\": \"FIL2\", \"organism\": \"Panicum hallii\"}, \"organism_id\": \"GCA_002211085.2\"}, {\"sciname\": \"Panicum hallii var. hallii\", \"taxon_id\": \"1504633_0\", \"description\": {\"strain\": \"HAL2\", \"organism\": \"Panicum hallii var. hallii\"}, \"organism_id\": \"GCA_003061485.1\"}, {\"sciname\": \"Panicum miliaceum\", \"taxon_id\": \"4540_0\", \"description\": {\"organism\": \"Panicum miliaceum\"}, \"organism_id\": \"GCA_003046395.2\"}, {\"sciname\": \"Panicum virgatum\", \"taxon_id\": \"38727_0\", \"description\": {\"strain\": \"AP13\", \"organism\": \"Panicum virgatum\"}, \"organism_id\": \"GCF_016808335.1\"}, {\"sciname\": \"Papaver armeniacum\", \"taxon_id\": \"357465_0\", \"description\": {\"organism\": \"Papaver armeniacum\"}, \"organism_id\": \"GCA_023531295.1\"}, {\"sciname\": \"Papaver atlanticum\", \"taxon_id\": \"357466_0\", \"description\": {\"organism\": \"Papaver atlanticum\"}, \"organism_id\": \"GCA_023531105.1\"}, {\"sciname\": \"Papaver bracteatum\", \"taxon_id\": \"215227_0\", \"description\": {\"organism\": \"Papaver bracteatum\"}, \"organism_id\": \"GCA_023529315.1\"}, {\"sciname\": \"Papaver californicum\", \"taxon_id\": \"74822_0\", \"description\": {\"organism\": \"Papaver californicum\"}, \"organism_id\": \"GCA_023531435.1\"}, {\"sciname\": \"Papaver nudicaule\", \"taxon_id\": \"74823_0\", \"description\": {\"organism\": \"Papaver nudicaule\"}, \"organism_id\": \"GCA_023529015.1\"}, {\"sciname\": \"Papaver somniferum\", \"taxon_id\": \"3469_0\", \"description\": {\"organism\": \"Papaver somniferum\"}, \"organism_id\": \"GCF_003573695.1\"}, {\"sciname\": \"Parasponia andersonii\", \"taxon_id\": \"3476_0\", \"description\": {\"organism\": \"Parasponia andersonii\"}, \"organism_id\": \"GCA_002914805.1\"}, {\"sciname\": \"Paspalum vaginatum\", \"taxon_id\": \"158149_0\", \"description\": {\"organism\": \"Paspalum vaginatum\"}, \"organism_id\": \"GCA_026573395.1\"}, {\"sciname\": \"Paulownia fortunei\", \"taxon_id\": \"586722_0\", \"description\": {\"organism\": \"Paulownia fortunei\"}, \"organism_id\": \"GCA_019321725.1\"}, {\"sciname\": \"Pedinophyceae sp. YPF-701\", \"taxon_id\": \"765719_0\", \"description\": {\"strain\": \"YPF-701\", \"organism\": \"Pedinophyceae sp. YPF-701\"}, \"organism_id\": \"GCA_916048055.1\"}, {\"sciname\": \"Perilla frutescens var. frutescens\", \"taxon_id\": \"151328_0\", \"description\": {\"organism\": \"Perilla frutescens var. frutescens\"}, \"organism_id\": \"GCA_019511825.2\"}, {\"sciname\": \"Perilla frutescens var. hirtella\", \"taxon_id\": \"608512_0\", \"description\": {\"organism\": \"Perilla frutescens var. hirtella\"}, \"organism_id\": \"GCA_019512045.2\"}, {\"sciname\": \"Persea americana\", \"taxon_id\": \"3435_0\", \"description\": {\"organism\": \"Persea americana\"}, \"organism_id\": \"GCA_029852735.1\"}, {\"sciname\": \"Phalaenopsis equestris\", \"taxon_id\": \"78828_0\", \"description\": {\"organism\": \"Phalaenopsis equestris\"}, \"organism_id\": \"GCF_001263595.1\"}, {\"sciname\": \"Phaseolus vulgaris\", \"taxon_id\": \"3885_0\", \"description\": {\"organism\": \"Phaseolus vulgaris\"}, \"organism_id\": \"GCF_000499845.1\"}, {\"sciname\": \"Phoenix dactylifera\", \"taxon_id\": \"42345_0\", \"description\": {\"organism\": \"Phoenix dactylifera\"}, \"organism_id\": \"GCF_009389715.1\"}, {\"sciname\": \"Phtheirospermum japonicum\", \"taxon_id\": \"374723_0\", \"description\": {\"strain\": \"okayama\", \"organism\": \"Phtheirospermum japonicum\"}, \"organism_id\": \"GCA_014905375.1\"}, {\"sciname\": \"Physcomitrium patens\", \"taxon_id\": \"3218_0\", \"description\": {\"organism\": \"Physcomitrium patens\"}, \"organism_id\": \"GCF_000002425.4\"}, {\"sciname\": \"Picochlorum sp. BPE23\", \"taxon_id\": \"2696299_0\", \"description\": {\"strain\": \"BPE23\", \"organism\": \"Picochlorum sp. BPE23\"}, \"organism_id\": \"GCA_025209375.1\"}, {\"sciname\": \"Pistacia atlantica\", \"taxon_id\": \"434234_0\", \"description\": {\"organism\": \"Pistacia atlantica\"}, \"organism_id\": \"GCA_026229545.1\"}, {\"sciname\": \"Pistacia integerrima\", \"taxon_id\": \"434235_0\", \"description\": {\"organism\": \"Pistacia integerrima\"}, \"organism_id\": \"GCA_026225825.1\"}, {\"sciname\": \"Pistacia vera\", \"taxon_id\": \"55513_0\", \"description\": {\"organism\": \"Pistacia vera\"}, \"organism_id\": \"GCF_008641045.1\"}, {\"sciname\": \"Pleodorina starrii\", \"taxon_id\": \"330485_0\", \"description\": {\"strain\": \"NIES-1363\", \"organism\": \"Pleodorina starrii\"}, \"organism_id\": \"GCA_030267485.1\"}, {\"sciname\": \"Populus alba\", \"taxon_id\": \"43335_0\", \"description\": {\"organism\": \"Populus alba\"}, \"organism_id\": \"GCF_005239225.1\"}, {\"sciname\": \"Populus alba x Populus x berolinensis\", \"taxon_id\": \"444605_0\", \"description\": {\"organism\": \"Populus alba x Populus x berolinensis\"}, \"organism_id\": \"GCA_029228515.1\"}, {\"sciname\": \"Populus deltoides\", \"taxon_id\": \"3696_0\", \"description\": {\"organism\": \"Populus deltoides\"}, \"organism_id\": \"GCA_015852605.2\"}, {\"sciname\": \"Populus euphratica\", \"taxon_id\": \"75702_0\", \"description\": {\"organism\": \"Populus euphratica\"}, \"organism_id\": \"GCF_000495115.1\"}, {\"sciname\": \"Populus tomentosa\", \"taxon_id\": \"118781_0\", \"description\": {\"organism\": \"Populus tomentosa\"}, \"organism_id\": \"GCA_018804465.1\"}, {\"sciname\": \"Populus trichocarpa\", \"taxon_id\": \"3694_0\", \"description\": {\"organism\": \"Populus trichocarpa\"}, \"organism_id\": \"GCF_000002775.5\"}, {\"sciname\": \"Prosopis cineraria\", \"taxon_id\": \"364024_0\", \"description\": {\"organism\": \"Prosopis cineraria\"}, \"organism_id\": \"GCF_029017545.1\"}, {\"sciname\": \"Protea cynaroides\", \"taxon_id\": \"273540_0\", \"description\": {\"organism\": \"Protea cynaroides\"}, \"organism_id\": \"GCA_028583415.1\"}, {\"sciname\": \"Prunus armeniaca\", \"taxon_id\": \"36596_0\", \"description\": {\"organism\": \"Prunus armeniaca\"}, \"organism_id\": \"GCA_903114435.1\"}, {\"sciname\": \"Prunus avium\", \"taxon_id\": \"42229_0\", \"description\": {\"organism\": \"Prunus avium\"}, \"organism_id\": \"GCF_002207925.1\"}, {\"sciname\": \"Prunus dulcis\", \"taxon_id\": \"3755_0\", \"description\": {\"organism\": \"Prunus dulcis\"}, \"organism_id\": \"GCF_902201215.1\"}, {\"sciname\": \"Prunus mume\", \"taxon_id\": \"102107_0\", \"description\": {\"organism\": \"Prunus mume\"}, \"organism_id\": \"GCF_000346735.1\"}, {\"sciname\": \"Prunus persica\", \"taxon_id\": \"3760_0\", \"description\": {\"organism\": \"Prunus persica\"}, \"organism_id\": \"GCF_000346465.2\"}, {\"sciname\": \"Prunus yedoensis var. nudiflora\", \"taxon_id\": \"2094558_0\", \"description\": {\"organism\": \"Prunus yedoensis var. nudiflora\"}, \"organism_id\": \"GCA_002966975.2\"}, {\"sciname\": \"Psidium guajava\", \"taxon_id\": \"120290_0\", \"description\": {\"organism\": \"Psidium guajava\"}, \"organism_id\": \"GCA_023344035.1\"}, {\"sciname\": \"Punica granatum\", \"taxon_id\": \"22663_0\", \"description\": {\"organism\": \"Punica granatum\"}, \"organism_id\": \"GCF_007655135.1\"}, {\"sciname\": \"Pycnococcus provasolii\", \"taxon_id\": \"41880_0\", \"description\": {\"strain\": \"NIES 2893\", \"organism\": \"Pycnococcus provasolii\"}, \"organism_id\": \"GCA_015473125.1\"}, {\"sciname\": \"Pyrus ussuriensis x Pyrus communis\", \"taxon_id\": \"2448454_0\", \"description\": {\"organism\": \"Pyrus ussuriensis x Pyrus communis\"}, \"organism_id\": \"GCA_008932095.1\"}, {\"sciname\": \"Pyrus x bretschneideri\", \"taxon_id\": \"225117_0\", \"description\": {\"organism\": \"Pyrus x bretschneideri\"}, \"organism_id\": \"GCF_019419815.1\"}, {\"sciname\": \"Quercus lobata\", \"taxon_id\": \"97700_0\", \"description\": {\"organism\": \"Quercus lobata\"}, \"organism_id\": \"GCF_001633185.1\"}, {\"sciname\": \"Quercus robur\", \"taxon_id\": \"38942_0\", \"description\": {\"organism\": \"Quercus robur\"}, \"organism_id\": \"GCF_932294415.1\"}, {\"sciname\": \"Quercus suber\", \"taxon_id\": \"58331_1\", \"description\": {\"organism\": \"Quercus suber\"}, \"organism_id\": \"GCF_002906115.1\"}, {\"sciname\": \"Quillaja saponaria\", \"taxon_id\": \"32244_0\", \"description\": {\"organism\": \"Quillaja saponaria\"}, \"organism_id\": \"GCA_029379385.1\"}, {\"sciname\": \"Raphanus sativus\", \"taxon_id\": \"3726_0\", \"description\": {\"organism\": \"Raphanus sativus\"}, \"organism_id\": \"GCF_000801105.2\"}, {\"sciname\": \"Raphidocelis subcapitata\", \"taxon_id\": \"307507_0\", \"description\": {\"strain\": \"NIES-35\", \"organism\": \"Raphidocelis subcapitata\"}, \"organism_id\": \"GCA_003203535.1\"}, {\"sciname\": \"Rhamnella rubrinervis\", \"taxon_id\": \"2594499_0\", \"description\": {\"organism\": \"Rhamnella rubrinervis\"}, \"organism_id\": \"GCA_007844105.2\"}, {\"sciname\": \"Rhodamnia argentea\", \"taxon_id\": \"178133_0\", \"description\": {\"organism\": \"Rhodamnia argentea\"}, \"organism_id\": \"GCF_020921035.1\"}, {\"sciname\": \"Rhododendron griersonianum\", \"taxon_id\": \"479676_0\", \"description\": {\"organism\": \"Rhododendron griersonianum\"}, \"organism_id\": \"GCA_018127125.1\"}, {\"sciname\": \"Rhododendron molle\", \"taxon_id\": \"49168_0\", \"description\": {\"organism\": \"Rhododendron molle\"}, \"organism_id\": \"GCA_025413875.1\"}, {\"sciname\": \"Rhododendron simsii\", \"taxon_id\": \"118357_0\", \"description\": {\"organism\": \"Rhododendron simsii\"}, \"organism_id\": \"GCA_014282245.1\"}, {\"sciname\": \"Rhododendron vialii\", \"taxon_id\": \"182163_0\", \"description\": {\"organism\": \"Rhododendron vialii\"}, \"organism_id\": \"GCF_030253575.1\"}, {\"sciname\": \"Rhododendron williamsianum\", \"taxon_id\": \"262921_0\", \"description\": {\"organism\": \"Rhododendron williamsianum\"}, \"organism_id\": \"GCA_009746105.1\"}, {\"sciname\": \"Rhynchospora breviuscula\", \"taxon_id\": \"2022672_0\", \"description\": {\"organism\": \"Rhynchospora breviuscula\"}, \"organism_id\": \"GCA_027562975.1\"}, {\"sciname\": \"Rhynchospora pubera\", \"taxon_id\": \"906938_0\", \"description\": {\"organism\": \"Rhynchospora pubera\"}, \"organism_id\": \"GCA_028095005.1\"}, {\"sciname\": \"Rhynchospora tenuis\", \"taxon_id\": \"198213_0\", \"description\": {\"organism\": \"Rhynchospora tenuis\"}, \"organism_id\": \"GCA_027725995.1\"}, {\"sciname\": \"Ricinus communis\", \"taxon_id\": \"3988_0\", \"description\": {\"organism\": \"Ricinus communis\"}, \"organism_id\": \"GCF_019578655.1\"}, {\"sciname\": \"Rosa chinensis\", \"taxon_id\": \"74649_0\", \"description\": {\"organism\": \"Rosa chinensis\"}, \"organism_id\": \"GCF_002994745.2\"}, {\"sciname\": \"Rubroshorea leprosula\", \"taxon_id\": \"152421_0\", \"description\": {\"organism\": \"Shorea leprosula\"}, \"organism_id\": \"GCA_020521535.1\"}, {\"sciname\": \"Salix brachista\", \"taxon_id\": \"2182728_0\", \"description\": {\"organism\": \"Salix brachista\"}, \"organism_id\": \"GCA_009078335.1\"}, {\"sciname\": \"Salix dunnii\", \"taxon_id\": \"1413687_0\", \"description\": {\"organism\": \"Salix dunnii\"}, \"organism_id\": \"GCA_015731905.1\"}, {\"sciname\": \"Salix koriyanagi\", \"taxon_id\": \"2511006_0\", \"description\": {\"organism\": \"Salix koriyanagi\"}, \"organism_id\": \"GCA_029228605.1\"}, {\"sciname\": \"Salix purpurea\", \"taxon_id\": \"77065_0\", \"description\": {\"organism\": \"Salix purpurea\"}, \"organism_id\": \"GCA_029228495.1\"}, {\"sciname\": \"Salix suchowensis\", \"taxon_id\": \"1278906_0\", \"description\": {\"organism\": \"Salix suchowensis\"}, \"organism_id\": \"GCA_017552425.1\"}, {\"sciname\": \"Salix udensis\", \"taxon_id\": \"889485_0\", \"description\": {\"organism\": \"Salix udensis\"}, \"organism_id\": \"GCA_029204005.1\"}, {\"sciname\": \"Salix viminalis\", \"taxon_id\": \"40686_0\", \"description\": {\"organism\": \"Salix viminalis\"}, \"organism_id\": \"GCA_029228465.1\"}, {\"sciname\": \"Salvia hispanica\", \"taxon_id\": \"49212_0\", \"description\": {\"organism\": \"Salvia hispanica\"}, \"organism_id\": \"GCF_023119035.1\"}, {\"sciname\": \"Salvia miltiorrhiza\", \"taxon_id\": \"226208_0\", \"description\": {\"organism\": \"Salvia miltiorrhiza\"}, \"organism_id\": \"GCF_028751815.1\"}, {\"sciname\": \"Salvia splendens\", \"taxon_id\": \"180675_0\", \"description\": {\"organism\": \"Salvia splendens\"}, \"organism_id\": \"GCF_004379255.1\"}, {\"sciname\": \"Scenedesmus sp. NREL 46B-D3\", \"taxon_id\": \"2650976_0\", \"description\": {\"strain\": \"NREL 46B-D3\", \"organism\": \"Scenedesmus sp. NREL 46B-D3\"}, \"organism_id\": \"GCA_014080715.1\"}, {\"sciname\": \"Scenedesmus sp. PABB004\", \"taxon_id\": \"2742167_0\", \"description\": {\"strain\": \"PABB004\", \"organism\": \"Scenedesmus sp. PABB004\"}, \"organism_id\": \"GCA_014905635.1\"}, {\"sciname\": \"Selaginella moellendorffii\", \"taxon_id\": \"88036_0\", \"description\": {\"organism\": \"Selaginella moellendorffii\"}, \"organism_id\": \"GCF_000143415.4\"}, {\"sciname\": \"Senna tora\", \"taxon_id\": \"362788_0\", \"description\": {\"organism\": \"Senna tora\"}, \"organism_id\": \"GCA_014851425.1\"}, {\"sciname\": \"Sesamum indicum\", \"taxon_id\": \"4182_0\", \"description\": {\"organism\": \"Sesamum indicum\"}, \"organism_id\": \"GCF_000512975.1\"}, {\"sciname\": \"Sesbania bispinosa\", \"taxon_id\": \"485725_0\", \"description\": {\"organism\": \"Sesbania bispinosa\"}, \"organism_id\": \"GCA_026901365.1\"}, {\"sciname\": \"Setaria italica\", \"taxon_id\": \"4555_0\", \"description\": {\"strain\": \"Yugu1\", \"organism\": \"Setaria italica\"}, \"organism_id\": \"GCA_000263155.2\"}, {\"sciname\": \"Setaria viridis\", \"taxon_id\": \"4556_0\", \"description\": {\"organism\": \"Setaria viridis\"}, \"organism_id\": \"GCF_005286985.1\"}, {\"sciname\": \"Sinapis alba\", \"taxon_id\": \"3728_0\", \"description\": {\"strain\": \"S2 GC0560-79\", \"organism\": \"Sinapis alba\"}, \"organism_id\": \"GCA_012274485.2\"}, {\"sciname\": \"Smallanthus sonchifolius\", \"taxon_id\": \"185202_0\", \"description\": {\"organism\": \"Smallanthus sonchifolius\"}, \"organism_id\": \"GCA_023525975.1\"}, {\"sciname\": \"Solanum chilense\", \"taxon_id\": \"4083_0\", \"description\": {\"organism\": \"Solanum chilense\"}, \"organism_id\": \"GCA_006013705.1\"}, {\"sciname\": \"Solanum commersonii\", \"taxon_id\": \"4109_0\", \"description\": {\"organism\": \"Solanum commersonii\"}, \"organism_id\": \"GCA_018258275.1\"}, {\"sciname\": \"Solanum dulcamara\", \"taxon_id\": \"45834_0\", \"description\": {\"organism\": \"Solanum dulcamara\"}, \"organism_id\": \"GCF_947179165.1\"}, {\"sciname\": \"Solanum lycopersicum\", \"taxon_id\": \"4081_0\", \"description\": {\"organism\": \"Solanum lycopersicum\"}, \"organism_id\": \"GCF_000188115.4\"}, {\"sciname\": \"Solanum pennellii\", \"taxon_id\": \"28526_0\", \"description\": {\"organism\": \"Solanum pennellii\"}, \"organism_id\": \"GCF_001406875.1\"}, {\"sciname\": \"Solanum stenotomum\", \"taxon_id\": \"172797_0\", \"description\": {\"organism\": \"Solanum stenotomum\"}, \"organism_id\": \"GCF_019186545.1\"}, {\"sciname\": \"Solanum tuberosum\", \"taxon_id\": \"4113_0\", \"description\": {\"organism\": \"Solanum tuberosum\"}, \"organism_id\": \"GCF_000226075.1\"}, {\"sciname\": \"Solanum tuberosum\", \"taxon_id\": \"4113_1\", \"description\": {\"organism\": \"Solanum tuberosum\"}, \"organism_id\": \"GCA_020169585.1\"}, {\"sciname\": \"Solanum verrucosum\", \"taxon_id\": \"315347_0\", \"description\": {\"organism\": \"Solanum verrucosum\"}, \"organism_id\": \"GCF_900185275.1\"}, {\"sciname\": \"Sorghum bicolor\", \"taxon_id\": \"4558_0\", \"description\": {\"organism\": \"Sorghum bicolor\"}, \"organism_id\": \"GCF_000003195.3\"}, {\"sciname\": \"Spatholobus suberectus\", \"taxon_id\": \"455371_0\", \"description\": {\"organism\": \"Spatholobus suberectus\"}, \"organism_id\": \"GCA_004329165.1\"}, {\"sciname\": \"Sphagnum fallax\", \"taxon_id\": \"53036_0\", \"description\": {\"strain\": \"MN\", \"organism\": \"Sphagnum fallax\"}, \"organism_id\": \"GCA_021442195.1\"}, {\"sciname\": \"Sphagnum magellanicum\", \"taxon_id\": \"128215_0\", \"description\": {\"organism\": \"Sphagnum magellanicum\"}, \"organism_id\": \"GCA_021904315.1\"}, {\"sciname\": \"Spinacia oleracea\", \"taxon_id\": \"3562_0\", \"description\": {\"organism\": \"Spinacia oleracea\"}, \"organism_id\": \"GCF_020520425.1\"}, {\"sciname\": \"Spirodela intermedia\", \"taxon_id\": \"51605_0\", \"description\": {\"organism\": \"Spirodela intermedia\"}, \"organism_id\": \"GCA_902729315.2\"}, {\"sciname\": \"Striga asiatica\", \"taxon_id\": \"4170_0\", \"description\": {\"strain\": \"UVA1\", \"organism\": \"Striga asiatica\"}, \"organism_id\": \"GCA_008636005.1\"}, {\"sciname\": \"Striga hermonthica\", \"taxon_id\": \"68872_0\", \"description\": {\"organism\": \"Striga hermonthica\"}, \"organism_id\": \"GCA_902706635.1\"}, {\"sciname\": \"Syzygium grande\", \"taxon_id\": \"1042139_0\", \"description\": {\"organism\": \"Syzygium grande\"}, \"organism_id\": \"GCA_024733475.1\"}, {\"sciname\": \"Syzygium oleosum\", \"taxon_id\": \"219896_0\", \"description\": {\"organism\": \"Syzygium oleosum\"}, \"organism_id\": \"GCF_021117445.2\"}, {\"sciname\": \"Tarenaya hassleriana\", \"taxon_id\": \"28532_0\", \"description\": {\"organism\": \"Tarenaya hassleriana\"}, \"organism_id\": \"GCF_000463585.1\"}, {\"sciname\": \"Taxus chinensis\", \"taxon_id\": \"29808_0\", \"description\": {\"organism\": \"Taxus chinensis\"}, \"organism_id\": \"GCA_019776745.2\"}, {\"sciname\": \"Telopea speciosissima\", \"taxon_id\": \"54955_0\", \"description\": {\"organism\": \"Telopea speciosissima\"}, \"organism_id\": \"GCF_018873765.1\"}, {\"sciname\": \"Tetrabaena socialis\", \"taxon_id\": \"47790_0\", \"description\": {\"strain\": \"NIES-571\", \"organism\": \"Tetrabaena socialis\"}, \"organism_id\": \"GCA_002891735.1\"}, {\"sciname\": \"Tetracentron sinense\", \"taxon_id\": \"13715_0\", \"description\": {\"organism\": \"Tetracentron sinense\"}, \"organism_id\": \"GCA_015143295.1\"}, {\"sciname\": \"Tetradesmus obliquus\", \"taxon_id\": \"3088_0\", \"description\": {\"strain\": \"DOE0152z\", \"organism\": \"Tetradesmus obliquus\"}, \"organism_id\": \"GCA_030272155.1\"}, {\"sciname\": \"Thalictrum thalictroides\", \"taxon_id\": \"46969_0\", \"description\": {\"organism\": \"Thalictrum thalictroides\"}, \"organism_id\": \"GCA_013358455.1\"}, {\"sciname\": \"Theobroma cacao\", \"taxon_id\": \"3641_0\", \"description\": {\"organism\": \"Theobroma cacao\"}, \"organism_id\": \"GCF_000208745.1\"}, {\"sciname\": \"Thlaspi arvense\", \"taxon_id\": \"13288_0\", \"description\": {\"organism\": \"Thlaspi arvense\"}, \"organism_id\": \"GCA_911865555.2\"}, {\"sciname\": \"Trebouxia sp. A1-2\", \"taxon_id\": \"2608996_0\", \"description\": {\"organism\": \"Trebouxia sp. A1-2\"}, \"organism_id\": \"GCA_008636185.1\"}, {\"sciname\": \"Trema orientale\", \"taxon_id\": \"63057_0\", \"description\": {\"organism\": \"Trema orientale\"}, \"organism_id\": \"GCA_002914845.1\"}, {\"sciname\": \"Trifolium pratense\", \"taxon_id\": \"57577_0\", \"description\": {\"organism\": \"Trifolium pratense\"}, \"organism_id\": \"GCA_949352195.2\"}, {\"sciname\": \"Trifolium repens\", \"taxon_id\": \"3899_0\", \"description\": {\"organism\": \"Trifolium repens\"}, \"organism_id\": \"GCA_030408175.1\"}, {\"sciname\": \"Trifolium subterraneum\", \"taxon_id\": \"3900_0\", \"description\": {\"organism\": \"Trifolium subterraneum\"}, \"organism_id\": \"GCA_001742945.1\"}, {\"sciname\": \"Tripterygium wilfordii\", \"taxon_id\": \"458696_0\", \"description\": {\"organism\": \"Tripterygium wilfordii\"}, \"organism_id\": \"GCF_013401445.1\"}, {\"sciname\": \"Triticum aestivum\", \"taxon_id\": \"4565_0\", \"description\": {\"organism\": \"Triticum aestivum\"}, \"organism_id\": \"GCA_002220415.3\"}, {\"sciname\": \"Triticum dicoccoides\", \"taxon_id\": \"85692_0\", \"description\": {\"organism\": \"Triticum dicoccoides\"}, \"organism_id\": \"GCF_002162155.1\"}, {\"sciname\": \"Triticum turgidum subsp. durum\", \"taxon_id\": \"4567_0\", \"description\": {\"organism\": \"Triticum turgidum subsp. durum\"}, \"organism_id\": \"GCA_900231445.1\"}, {\"sciname\": \"Triticum urartu\", \"taxon_id\": \"4572_0\", \"description\": {\"organism\": \"Triticum urartu\"}, \"organism_id\": \"GCF_003073215.2\"}, {\"sciname\": \"Turnera subulata\", \"taxon_id\": \"218843_0\", \"description\": {\"organism\": \"Turnera subulata\"}, \"organism_id\": \"GCA_028386065.3\"}, {\"sciname\": \"Vaccinium darrowii\", \"taxon_id\": \"229202_0\", \"description\": {\"organism\": \"Vaccinium darrowii\"}, \"organism_id\": \"GCA_020921065.1\"}, {\"sciname\": \"Vanilla planifolia\", \"taxon_id\": \"51239_0\", \"description\": {\"organism\": \"Vanilla planifolia\"}, \"organism_id\": \"GCA_016413885.1\"}, {\"sciname\": \"Vicia faba\", \"taxon_id\": \"3906_0\", \"description\": {\"organism\": \"Vicia faba\"}, \"organism_id\": \"GCA_948472305.1\"}, {\"sciname\": \"Vicia villosa\", \"taxon_id\": \"3911_0\", \"description\": {\"organism\": \"Vicia villosa\"}, \"organism_id\": \"GCF_029867415.1\"}, {\"sciname\": \"Vigna angularis\", \"taxon_id\": \"3914_0\", \"description\": {\"organism\": \"Vigna angularis\"}, \"organism_id\": \"GCF_016808095.1\"}, {\"sciname\": \"Vigna angularis var. angularis\", \"taxon_id\": \"157739_0\", \"description\": {\"organism\": \"Vigna angularis var. angularis\"}, \"organism_id\": \"GCA_004320505.1\"}, {\"sciname\": \"Vigna radiata var. radiata\", \"taxon_id\": \"3916_0\", \"description\": {\"organism\": \"Vigna radiata var. radiata\"}, \"organism_id\": \"GCF_000741045.1\"}, {\"sciname\": \"Vigna umbellata\", \"taxon_id\": \"87088_0\", \"description\": {\"organism\": \"Vigna umbellata\"}, \"organism_id\": \"GCF_018835915.1\"}, {\"sciname\": \"Vigna unguiculata\", \"taxon_id\": \"3917_1\", \"description\": {\"organism\": \"Vigna unguiculata\"}, \"organism_id\": \"GCF_004118075.1\"}, {\"sciname\": \"Vitis riparia\", \"taxon_id\": \"96939_0\", \"description\": {\"organism\": \"Vitis riparia\"}, \"organism_id\": \"GCF_004353265.1\"}, {\"sciname\": \"Vitis rotundifolia\", \"taxon_id\": \"103349_0\", \"description\": {\"organism\": \"Vitis rotundifolia\"}, \"organism_id\": \"GCA_030254885.1\"}, {\"sciname\": \"Vitis vinifera\", \"taxon_id\": \"29760_1\", \"description\": {\"organism\": \"Vitis vinifera\"}, \"organism_id\": \"GCF_000003745.3\"}, {\"sciname\": \"Vitis vinifera\", \"taxon_id\": \"29760_0\", \"description\": {\"organism\": \"Vitis vinifera\"}, \"organism_id\": \"GCA_910591555.1\"}, {\"sciname\": \"Volvox africanus\", \"taxon_id\": \"51714_0\", \"description\": {\"strain\": \"NIES-4468\", \"organism\": \"Volvox africanus\"}, \"organism_id\": \"GCA_030268105.1\"}, {\"sciname\": \"Volvox carteri f. nagariensis\", \"taxon_id\": \"3068_0\", \"description\": {\"strain\": \"Eve\", \"organism\": \"Volvox carteri f. nagariensis\"}, \"organism_id\": \"GCA_000143455.1\"}, {\"sciname\": \"Volvox reticuliferus\", \"taxon_id\": \"1737510_0\", \"description\": {\"strain\": \"NIES-3785\", \"organism\": \"Volvox reticuliferus\"}, \"organism_id\": \"GCA_019650235.1\"}, {\"sciname\": \"Xanthoceras sorbifolium\", \"taxon_id\": \"99658_0\", \"description\": {\"organism\": \"Xanthoceras sorbifolium\"}, \"organism_id\": \"GCA_020796215.1\"}, {\"sciname\": \"Zea mays\", \"taxon_id\": \"4577_0\", \"description\": {\"organism\": \"Zea mays\"}, \"organism_id\": \"GCF_902167145.1\"}, {\"sciname\": \"Zingiber officinale\", \"taxon_id\": \"94328_0\", \"description\": {\"organism\": \"Zingiber officinale\"}, \"organism_id\": \"GCF_018446385.1\"}, {\"sciname\": \"Zizania palustris\", \"taxon_id\": \"103762_0\", \"description\": {\"organism\": \"Zizania palustris\"}, \"organism_id\": \"GCA_019279435.1\"}, {\"sciname\": \"Ziziphus jujuba var. spinosa\", \"taxon_id\": \"714518_0\", \"description\": {\"organism\": \"Ziziphus jujuba var. spinosa\"}, \"organism_id\": \"GCF_020796205.1\"}, {\"sciname\": \"Zostera marina\", \"taxon_id\": \"29655_0\", \"description\": {\"strain\": \"Finnish\", \"organism\": \"Zostera marina\"}, \"organism_id\": \"GCA_001185155.1\"}], \"status\": \"ok\", \"message\": null}",
+  "payload": {
+    "data": [
+      {
+        "sciname": "Abrus precatorius",
+        "taxon_id": "3816_0",
+        "description": {
+          "organism": "Abrus precatorius"
+        },
+        "organism_id": "GCF_003935025.1"
+      },
+      {
+        "sciname": "Acacia pycnantha",
+        "taxon_id": "880440_0",
+        "description": {
+          "organism": "Acacia pycnantha"
+        },
+        "organism_id": "GCA_025563575.1"
+      },
+      {
+        "sciname": "Acer negundo",
+        "taxon_id": "4023_0",
+        "description": {
+          "organism": "Acer negundo"
+        },
+        "organism_id": "GCA_025594385.1"
+      },
+      {
+        "sciname": "Acer saccharum",
+        "taxon_id": "4024_0",
+        "description": {
+          "organism": "Acer saccharum"
+        },
+        "organism_id": "GCA_030490815.1"
+      },
+      {
+        "sciname": "Acer yangbiense",
+        "taxon_id": "1000413_0",
+        "description": {
+          "organism": "Acer yangbiense"
+        },
+        "organism_id": "GCA_008009225.1"
+      },
+      {
+        "sciname": "Actinidia chinensis var. chinensis",
+        "taxon_id": "1590841_0",
+        "description": {
+          "organism": "Actinidia chinensis var. chinensis"
+        },
+        "organism_id": "GCA_003024255.1"
+      },
+      {
+        "sciname": "Actinidia eriantha",
+        "taxon_id": "165200_0",
+        "description": {
+          "organism": "Actinidia eriantha"
+        },
+        "organism_id": "GCF_019202715.1"
+      },
+      {
+        "sciname": "Actinidia rufa",
+        "taxon_id": "165716_0",
+        "description": {
+          "strain": "Fuchu",
+          "organism": "Actinidia rufa"
+        },
+        "organism_id": "GCA_014362265.1"
+      },
+      {
+        "sciname": "Adiantum capillus-veneris",
+        "taxon_id": "13818_0",
+        "description": {
+          "organism": "Adiantum capillus-veneris"
+        },
+        "organism_id": "GCA_014529385.2"
+      },
+      {
+        "sciname": "Adiantum nelumboides",
+        "taxon_id": "2759587_0",
+        "description": {
+          "organism": "Adiantum nelumboides"
+        },
+        "organism_id": "GCA_022343405.2"
+      },
+      {
+        "sciname": "Aegilops tauschii subsp. strangulata",
+        "taxon_id": "200361_0",
+        "description": {
+          "organism": "Aegilops tauschii subsp. strangulata"
+        },
+        "organism_id": "GCF_002575655.2"
+      },
+      {
+        "sciname": "Amaranthus tricolor",
+        "taxon_id": "29722_0",
+        "description": {
+          "organism": "Amaranthus tricolor"
+        },
+        "organism_id": "GCF_026212465.1"
+      },
+      {
+        "sciname": "Amborella trichopoda",
+        "taxon_id": "13333_0",
+        "description": {
+          "organism": "Amborella trichopoda"
+        },
+        "organism_id": "GCF_000471905.2"
+      },
+      {
+        "sciname": "Ambrosia artemisiifolia",
+        "taxon_id": "4212_0",
+        "description": {
+          "organism": "Ambrosia artemisiifolia"
+        },
+        "organism_id": "GCA_024762085.1"
+      },
+      {
+        "sciname": "Ananas comosus",
+        "taxon_id": "4615_0",
+        "description": {
+          "organism": "Ananas comosus"
+        },
+        "organism_id": "GCF_001540865.1"
+      },
+      {
+        "sciname": "Andrographis paniculata",
+        "taxon_id": "175694_0",
+        "description": {
+          "organism": "Andrographis paniculata"
+        },
+        "organism_id": "GCF_009805555.1"
+      },
+      {
+        "sciname": "Anisodus acutangulus",
+        "taxon_id": "402998_0",
+        "description": {
+          "organism": "Anisodus acutangulus"
+        },
+        "organism_id": "GCA_029783415.1"
+      },
+      {
+        "sciname": "Apostasia shenzhenica",
+        "taxon_id": "1088818_0",
+        "description": {
+          "organism": "Apostasia shenzhenica"
+        },
+        "organism_id": "GCA_002786265.1"
+      },
+      {
+        "sciname": "Aquilegia coerulea",
+        "taxon_id": "218851_0",
+        "description": {
+          "organism": "Aquilegia coerulea"
+        },
+        "organism_id": "GCA_002738505.1"
+      },
+      {
+        "sciname": "Arabidopsis arenosa",
+        "taxon_id": "38785_0",
+        "description": {
+          "organism": "Arabidopsis arenosa"
+        },
+        "organism_id": "GCA_905216605.1"
+      },
+      {
+        "sciname": "Arabidopsis lyrata",
+        "taxon_id": "59689_0",
+        "description": {
+          "organism": "Arabidopsis lyrata"
+        },
+        "organism_id": "GCA_944990045.1"
+      },
+      {
+        "sciname": "Arabidopsis lyrata subsp. lyrata",
+        "taxon_id": "81972_0",
+        "description": {
+          "organism": "Arabidopsis lyrata subsp. lyrata"
+        },
+        "organism_id": "GCF_000004255.2"
+      },
+      {
+        "sciname": "Arabidopsis suecica",
+        "taxon_id": "45249_0",
+        "description": {
+          "organism": "Arabidopsis suecica"
+        },
+        "organism_id": "GCA_019202805.1"
+      },
+      {
+        "sciname": "Arabidopsis thaliana",
+        "taxon_id": "3702_0",
+        "description": {
+          "organism": "Arabidopsis thaliana"
+        },
+        "organism_id": "GCA_902705455.1"
+      },
+      {
+        "sciname": "Arabidopsis thaliana x Arabidopsis arenosa",
+        "taxon_id": "1240361_0",
+        "description": {
+          "organism": "Arabidopsis thaliana x Arabidopsis arenosa"
+        },
+        "organism_id": "GCA_019202795.1"
+      },
+      {
+        "sciname": "Arabis alpina",
+        "taxon_id": "50452_0",
+        "description": {
+          "organism": "Arabis alpina"
+        },
+        "organism_id": "GCA_000733195.1"
+      },
+      {
+        "sciname": "Arabis nemorensis",
+        "taxon_id": "586526_0",
+        "description": {
+          "organism": "Arabis nemorensis"
+        },
+        "organism_id": "GCA_902206195.3"
+      },
+      {
+        "sciname": "Arachis duranensis",
+        "taxon_id": "130453_0",
+        "description": {
+          "organism": "Arachis duranensis"
+        },
+        "organism_id": "GCF_000817695.3"
+      },
+      {
+        "sciname": "Arachis hypogaea",
+        "taxon_id": "3818_0",
+        "description": {
+          "organism": "Arachis hypogaea"
+        },
+        "organism_id": "GCF_003086295.2"
+      },
+      {
+        "sciname": "Arachis ipaensis",
+        "taxon_id": "130454_0",
+        "description": {
+          "organism": "Arachis ipaensis"
+        },
+        "organism_id": "GCF_000816755.2"
+      },
+      {
+        "sciname": "Arachis stenosperma",
+        "taxon_id": "217475_0",
+        "description": {
+          "organism": "Arachis stenosperma"
+        },
+        "organism_id": "GCF_014773155.1"
+      },
+      {
+        "sciname": "Arctium lappa",
+        "taxon_id": "4217_0",
+        "description": {
+          "organism": "Arctium lappa"
+        },
+        "organism_id": "GCA_023525745.1"
+      },
+      {
+        "sciname": "Argentina anserina",
+        "taxon_id": "57926_0",
+        "description": {
+          "organism": "Potentilla anserina"
+        },
+        "organism_id": "GCF_933775445.1"
+      },
+      {
+        "sciname": "Aristolochia fimbriata",
+        "taxon_id": "158543_0",
+        "description": {
+          "organism": "Aristolochia fimbriata"
+        },
+        "organism_id": "GCA_019845555.1"
+      },
+      {
+        "sciname": "Artemisia annua",
+        "taxon_id": "35608_0",
+        "description": {
+          "organism": "Artemisia annua"
+        },
+        "organism_id": "GCA_003112345.1"
+      },
+      {
+        "sciname": "Asparagus officinalis",
+        "taxon_id": "4686_0",
+        "description": {
+          "organism": "Asparagus officinalis"
+        },
+        "organism_id": "GCF_001876935.1"
+      },
+      {
+        "sciname": "Astrephomene gubernaculifera",
+        "taxon_id": "47775_0",
+        "description": {
+          "organism": "Astrephomene gubernaculifera"
+        },
+        "organism_id": "GCA_021605115.1"
+      },
+      {
+        "sciname": "Auxenochlorella protothecoides",
+        "taxon_id": "3075_0",
+        "description": {
+          "strain": "0710",
+          "organism": "Auxenochlorella protothecoides"
+        },
+        "organism_id": "GCF_000733215.1"
+      },
+      {
+        "sciname": "Bathycoccus prasinos",
+        "taxon_id": "41875_0",
+        "description": {
+          "strain": "RCC 1105",
+          "organism": "Bathycoccus prasinos"
+        },
+        "organism_id": "GCF_002220235.1"
+      },
+      {
+        "sciname": "Bauhinia variegata",
+        "taxon_id": "167791_0",
+        "description": {
+          "organism": "Bauhinia variegata"
+        },
+        "organism_id": "GCA_022379115.2"
+      },
+      {
+        "sciname": "Benincasa hispida",
+        "taxon_id": "102211_0",
+        "description": {
+          "organism": "Benincasa hispida"
+        },
+        "organism_id": "GCF_009727055.1"
+      },
+      {
+        "sciname": "Beta vulgaris subsp. vulgaris",
+        "taxon_id": "3555_0",
+        "description": {
+          "organism": "Beta vulgaris subsp. vulgaris"
+        },
+        "organism_id": "GCA_000511025.2"
+      },
+      {
+        "sciname": "Brachypodium distachyon",
+        "taxon_id": "15368_0",
+        "description": {
+          "strain": "Bd21",
+          "organism": "Brachypodium distachyon"
+        },
+        "organism_id": "GCA_000005505.4"
+      },
+      {
+        "sciname": "Brassica carinata",
+        "taxon_id": "52824_0",
+        "description": {
+          "organism": "Brassica carinata"
+        },
+        "organism_id": "GCA_016771965.1"
+      },
+      {
+        "sciname": "Brassica cretica",
+        "taxon_id": "69181_0",
+        "description": {
+          "organism": "Brassica cretica"
+        },
+        "organism_id": "GCA_003260655.2"
+      },
+      {
+        "sciname": "Brassica napus",
+        "taxon_id": "3708_0",
+        "description": {
+          "organism": "Brassica napus"
+        },
+        "organism_id": "GCF_020379485.1"
+      },
+      {
+        "sciname": "Brassica oleracea var. oleracea",
+        "taxon_id": "109376_0",
+        "description": {
+          "organism": "Brassica oleracea var. oleracea"
+        },
+        "organism_id": "GCF_000695525.1"
+      },
+      {
+        "sciname": "Brassica rapa",
+        "taxon_id": "3711_0",
+        "description": {
+          "organism": "Brassica rapa"
+        },
+        "organism_id": "GCF_000309985.2"
+      },
+      {
+        "sciname": "Brassica rapa subsp. trilocularis",
+        "taxon_id": "1813537_0",
+        "description": {
+          "organism": "Brassica rapa subsp. trilocularis"
+        },
+        "organism_id": "GCA_017639395.1"
+      },
+      {
+        "sciname": "Bryopsis sp. KO-2023",
+        "taxon_id": "3041901_0",
+        "description": {
+          "strain": "KO-2023",
+          "organism": "Bryopsis sp. KO-2023"
+        },
+        "organism_id": "GCA_030272585.1"
+      },
+      {
+        "sciname": "Buddleja alternifolia",
+        "taxon_id": "168488_0",
+        "description": {
+          "organism": "Buddleja alternifolia"
+        },
+        "organism_id": "GCA_019426215.1"
+      },
+      {
+        "sciname": "Cajanus cajan",
+        "taxon_id": "3821_0",
+        "description": {
+          "organism": "Cajanus cajan"
+        },
+        "organism_id": "GCF_000340665.1"
+      },
+      {
+        "sciname": "Camelina sativa",
+        "taxon_id": "90675_0",
+        "description": {
+          "organism": "Camelina sativa"
+        },
+        "organism_id": "GCF_000633955.1"
+      },
+      {
+        "sciname": "Camellia lanceoleosa",
+        "taxon_id": "1840588_0",
+        "description": {
+          "organism": "Camellia lanceoleosa"
+        },
+        "organism_id": "GCA_025200525.1"
+      },
+      {
+        "sciname": "Camellia sinensis",
+        "taxon_id": "4442_0",
+        "description": {
+          "organism": "Camellia sinensis"
+        },
+        "organism_id": "GCF_004153795.1"
+      },
+      {
+        "sciname": "Cannabis sativa",
+        "taxon_id": "3483_0",
+        "description": {
+          "organism": "Cannabis sativa"
+        },
+        "organism_id": "GCF_900626175.2"
+      },
+      {
+        "sciname": "Capsella rubella",
+        "taxon_id": "81985_0",
+        "description": {
+          "organism": "Capsella rubella"
+        },
+        "organism_id": "GCF_000375325.1"
+      },
+      {
+        "sciname": "Capsicum annuum",
+        "taxon_id": "4072_0",
+        "description": {
+          "organism": "Capsicum annuum"
+        },
+        "organism_id": "GCF_002878395.1"
+      },
+      {
+        "sciname": "Capsicum baccatum",
+        "taxon_id": "33114_0",
+        "description": {
+          "organism": "Capsicum baccatum"
+        },
+        "organism_id": "GCA_002271885.2"
+      },
+      {
+        "sciname": "Capsicum chinense",
+        "taxon_id": "80379_0",
+        "description": {
+          "organism": "Capsicum chinense"
+        },
+        "organism_id": "GCA_002271895.2"
+      },
+      {
+        "sciname": "Carex littledalei",
+        "taxon_id": "544730_0",
+        "description": {
+          "organism": "Carex littledalei"
+        },
+        "organism_id": "GCA_011114355.1"
+      },
+      {
+        "sciname": "Carica papaya",
+        "taxon_id": "3649_0",
+        "description": {
+          "organism": "Carica papaya"
+        },
+        "organism_id": "GCF_000150535.2"
+      },
+      {
+        "sciname": "Carnegiea gigantea",
+        "taxon_id": "171969_0",
+        "description": {
+          "organism": "Carnegiea gigantea"
+        },
+        "organism_id": "GCA_029747015.1"
+      },
+      {
+        "sciname": "Carpinus fangiana",
+        "taxon_id": "176857_0",
+        "description": {
+          "organism": "Carpinus fangiana"
+        },
+        "organism_id": "GCA_006937295.1"
+      },
+      {
+        "sciname": "Carya illinoinensis",
+        "taxon_id": "32201_0",
+        "description": {
+          "organism": "Carya illinoinensis"
+        },
+        "organism_id": "GCA_016808215.1"
+      },
+      {
+        "sciname": "Castanea mollissima",
+        "taxon_id": "60419_0",
+        "description": {
+          "organism": "Castanea mollissima"
+        },
+        "organism_id": "GCA_000763605.2"
+      },
+      {
+        "sciname": "Catharanthus roseus",
+        "taxon_id": "4058_0",
+        "description": {
+          "organism": "Catharanthus roseus"
+        },
+        "organism_id": "GCA_024505715.1"
+      },
+      {
+        "sciname": "Centaurea solstitialis",
+        "taxon_id": "347529_0",
+        "description": {
+          "organism": "Centaurea solstitialis"
+        },
+        "organism_id": "GCA_030169165.1"
+      },
+      {
+        "sciname": "Cephalotus follicularis",
+        "taxon_id": "3775_0",
+        "description": {
+          "organism": "Cephalotus follicularis"
+        },
+        "organism_id": "GCA_001972305.1"
+      },
+      {
+        "sciname": "Ceratodon purpureus",
+        "taxon_id": "3225_0",
+        "description": {
+          "strain": "GG1",
+          "organism": "Ceratodon purpureus"
+        },
+        "organism_id": "GCA_014871845.1"
+      },
+      {
+        "sciname": "Ceratopteris richardii",
+        "taxon_id": "49495_0",
+        "description": {
+          "organism": "Ceratopteris richardii"
+        },
+        "organism_id": "GCA_020310875.1"
+      },
+      {
+        "sciname": "Chara braunii",
+        "taxon_id": "69332_0",
+        "description": {
+          "strain": "S276",
+          "organism": "Chara braunii"
+        },
+        "organism_id": "GCA_003427395.1"
+      },
+      {
+        "sciname": "Chenopodium quinoa",
+        "taxon_id": "63459_0",
+        "description": {
+          "organism": "Chenopodium quinoa"
+        },
+        "organism_id": "GCF_001683475.1"
+      },
+      {
+        "sciname": "Chlamydomonas eustigma",
+        "taxon_id": "1157962_0",
+        "description": {
+          "strain": "NIES-2499",
+          "organism": "Chlamydomonas eustigma"
+        },
+        "organism_id": "GCA_002335675.1"
+      },
+      {
+        "sciname": "Chlamydomonas incerta",
+        "taxon_id": "51695_0",
+        "description": {
+          "strain": "SAG 7.73",
+          "organism": "Chlamydomonas incerta"
+        },
+        "organism_id": "GCA_016834605.1"
+      },
+      {
+        "sciname": "Chlamydomonas reinhardtii",
+        "taxon_id": "3055_0",
+        "description": {
+          "strain": "CC-503 cw92 mt+",
+          "organism": "Chlamydomonas reinhardtii"
+        },
+        "organism_id": "GCA_000002595.3"
+      },
+      {
+        "sciname": "Chlamydomonas schloesseri",
+        "taxon_id": "2026947_0",
+        "description": {
+          "strain": "CCAP 11/173",
+          "organism": "Chlamydomonas schloesseri"
+        },
+        "organism_id": "GCA_016834595.1"
+      },
+      {
+        "sciname": "Chlamydomonas sp. UWO 241",
+        "taxon_id": "1653778_0",
+        "description": {
+          "strain": "UWO 241",
+          "organism": "Chlamydomonas sp. UWO 241"
+        },
+        "organism_id": "GCA_016618255.1"
+      },
+      {
+        "sciname": "Chlorella ohadii",
+        "taxon_id": "2649997_0",
+        "description": {
+          "strain": "1",
+          "organism": "Chlorella ohadii"
+        },
+        "organism_id": "GCA_025026875.1"
+      },
+      {
+        "sciname": "Chlorella sorokiniana",
+        "taxon_id": "3076_0",
+        "description": {
+          "strain": "1602",
+          "organism": "Chlorella sorokiniana"
+        },
+        "organism_id": "GCA_002245835.2"
+      },
+      {
+        "sciname": "Chlorella variabilis",
+        "taxon_id": "554065_0",
+        "description": {
+          "strain": "NC64A",
+          "organism": "Chlorella variabilis"
+        },
+        "organism_id": "GCA_000147415.1"
+      },
+      {
+        "sciname": "Chlorella vulgaris",
+        "taxon_id": "3077_0",
+        "description": {
+          "organism": "Chlorella vulgaris"
+        },
+        "organism_id": "GCA_023343905.1"
+      },
+      {
+        "sciname": "Chloropicon primus",
+        "taxon_id": "1764295_0",
+        "description": {
+          "strain": "CCMP1205",
+          "organism": "Chloropicon primus"
+        },
+        "organism_id": "GCA_007859695.1"
+      },
+      {
+        "sciname": "Cicer arietinum",
+        "taxon_id": "3827_0",
+        "description": {
+          "organism": "Cicer arietinum"
+        },
+        "organism_id": "GCF_000331145.1"
+      },
+      {
+        "sciname": "Cichorium endivia",
+        "taxon_id": "114280_0",
+        "description": {
+          "organism": "Cichorium endivia"
+        },
+        "organism_id": "GCA_023376185.1"
+      },
+      {
+        "sciname": "Cichorium intybus",
+        "taxon_id": "13427_0",
+        "description": {
+          "organism": "Cichorium intybus"
+        },
+        "organism_id": "GCA_023525715.1"
+      },
+      {
+        "sciname": "Cinnamomum micranthum f. kanehirae",
+        "taxon_id": "337451_0",
+        "description": {
+          "organism": "Cinnamomum micranthum f. kanehirae"
+        },
+        "organism_id": "GCA_003546025.1"
+      },
+      {
+        "sciname": "Citrus sinensis",
+        "taxon_id": "2711_0",
+        "description": {
+          "organism": "Citrus sinensis"
+        },
+        "organism_id": "GCF_022201045.2"
+      },
+      {
+        "sciname": "Citrus unshiu",
+        "taxon_id": "55188_0",
+        "description": {
+          "organism": "Citrus unshiu"
+        },
+        "organism_id": "GCA_002897195.1"
+      },
+      {
+        "sciname": "Citrus x clementina",
+        "taxon_id": "85681_0",
+        "description": {
+          "organism": "Citrus clementina"
+        },
+        "organism_id": "GCF_000493195.1"
+      },
+      {
+        "sciname": "Closterium sp. Naga37s-1",
+        "taxon_id": "2996811_0",
+        "description": {
+          "strain": "NIES-4550=Naga37s-1",
+          "organism": "Closterium sp. Naga37s-1"
+        },
+        "organism_id": "GCA_947471745.1"
+      },
+      {
+        "sciname": "Closterium sp. NIES-64",
+        "taxon_id": "3014308_0",
+        "description": {
+          "strain": "NIES-64",
+          "organism": "Closterium sp. NIES-64"
+        },
+        "organism_id": "GCA_948144035.1"
+      },
+      {
+        "sciname": "Closterium sp. NIES-65",
+        "taxon_id": "3014309_0",
+        "description": {
+          "strain": "NIES-65",
+          "organism": "Closterium sp. NIES-65"
+        },
+        "organism_id": "GCA_948144175.1"
+      },
+      {
+        "sciname": "Closterium sp. NIES-67",
+        "taxon_id": "2790670_0",
+        "description": {
+          "strain": "NIES-67",
+          "organism": "Closterium sp. NIES-67"
+        },
+        "organism_id": "GCA_027943415.1"
+      },
+      {
+        "sciname": "Closterium sp. NIES-68",
+        "taxon_id": "2019903_0",
+        "description": {
+          "strain": "NIES-68",
+          "organism": "Closterium sp. NIES-68"
+        },
+        "organism_id": "GCA_027943385.1"
+      },
+      {
+        "sciname": "Closterium sp. Yama58-4",
+        "taxon_id": "2996821_0",
+        "description": {
+          "strain": "NIES-4552=Yama58-4",
+          "organism": "Closterium sp. Yama58-4"
+        },
+        "organism_id": "GCA_947470075.1"
+      },
+      {
+        "sciname": "Coccomyxa sp. Obi",
+        "taxon_id": "2315456_0",
+        "description": {
+          "organism": "Coccomyxa sp. Obi"
+        },
+        "organism_id": "GCA_020887355.1"
+      },
+      {
+        "sciname": "Coccomyxa subellipsoidea C-169",
+        "taxon_id": "574566_0",
+        "description": {
+          "organism": "Coccomyxa subellipsoidea C-169"
+        },
+        "organism_id": "GCA_000258705.1"
+      },
+      {
+        "sciname": "Cocos nucifera",
+        "taxon_id": "13894_0",
+        "description": {
+          "organism": "Cocos nucifera"
+        },
+        "organism_id": "GCA_008124465.1"
+      },
+      {
+        "sciname": "Coffea arabica",
+        "taxon_id": "13443_0",
+        "description": {
+          "organism": "Coffea arabica"
+        },
+        "organism_id": "GCF_003713225.1"
+      },
+      {
+        "sciname": "Coffea canephora",
+        "taxon_id": "49390_0",
+        "description": {
+          "strain": "DH200=94",
+          "organism": "Coffea canephora"
+        },
+        "organism_id": "GCA_900059795.1"
+      },
+      {
+        "sciname": "Coffea eugenioides",
+        "taxon_id": "49369_0",
+        "description": {
+          "organism": "Coffea eugenioides"
+        },
+        "organism_id": "GCF_003713205.1"
+      },
+      {
+        "sciname": "Colocasia esculenta",
+        "taxon_id": "4460_0",
+        "description": {
+          "organism": "Colocasia esculenta"
+        },
+        "organism_id": "GCA_009445465.1"
+      },
+      {
+        "sciname": "Coptis chinensis",
+        "taxon_id": "261450_0",
+        "description": {
+          "organism": "Coptis chinensis"
+        },
+        "organism_id": "GCA_015680905.1"
+      },
+      {
+        "sciname": "Corchorus capsularis",
+        "taxon_id": "210143_0",
+        "description": {
+          "organism": "Corchorus capsularis"
+        },
+        "organism_id": "GCA_001974805.1"
+      },
+      {
+        "sciname": "Corchorus olitorius",
+        "taxon_id": "93759_0",
+        "description": {
+          "organism": "Corchorus olitorius"
+        },
+        "organism_id": "GCA_001974825.2"
+      },
+      {
+        "sciname": "Corylus avellana",
+        "taxon_id": "13451_0",
+        "description": {
+          "organism": "Corylus avellana"
+        },
+        "organism_id": "GCF_901000735.1"
+      },
+      {
+        "sciname": "Corymbia citriodora subsp. variegata",
+        "taxon_id": "360336_0",
+        "description": {
+          "organism": "Corymbia citriodora subsp. variegata"
+        },
+        "organism_id": "GCA_014858505.1"
+      },
+      {
+        "sciname": "Cryptomeria japonica",
+        "taxon_id": "3369_0",
+        "description": {
+          "organism": "Cryptomeria japonica"
+        },
+        "organism_id": "GCF_030272615.1"
+      },
+      {
+        "sciname": "Cucumis melo",
+        "taxon_id": "3656_0",
+        "description": {
+          "organism": "Cucumis melo"
+        },
+        "organism_id": "GCF_025177605.1"
+      },
+      {
+        "sciname": "Cucumis melo var. makuwa",
+        "taxon_id": "1194695_0",
+        "description": {
+          "organism": "Cucumis melo var. makuwa"
+        },
+        "organism_id": "GCA_005549215.1"
+      },
+      {
+        "sciname": "Cucumis sativus",
+        "taxon_id": "3659_0",
+        "description": {
+          "organism": "Cucumis sativus"
+        },
+        "organism_id": "GCF_000004075.3"
+      },
+      {
+        "sciname": "Cucurbita argyrosperma subsp. argyrosperma",
+        "taxon_id": "1094858_0",
+        "description": {
+          "organism": "Cucurbita argyrosperma subsp. argyrosperma"
+        },
+        "organism_id": "GCA_004115005.2"
+      },
+      {
+        "sciname": "Cucurbita argyrosperma subsp. sororia",
+        "taxon_id": "37648_0",
+        "description": {
+          "organism": "Cucurbita argyrosperma subsp. sororia"
+        },
+        "organism_id": "GCA_018691285.1"
+      },
+      {
+        "sciname": "Cucurbita maxima",
+        "taxon_id": "3661_0",
+        "description": {
+          "organism": "Cucurbita maxima"
+        },
+        "organism_id": "GCF_002738345.1"
+      },
+      {
+        "sciname": "Cucurbita moschata",
+        "taxon_id": "3662_0",
+        "description": {
+          "organism": "Cucurbita moschata"
+        },
+        "organism_id": "GCF_002738365.1"
+      },
+      {
+        "sciname": "Cucurbita pepo subsp. pepo",
+        "taxon_id": "3664_0",
+        "description": {
+          "organism": "Cucurbita pepo subsp. pepo"
+        },
+        "organism_id": "GCF_002806865.1"
+      },
+      {
+        "sciname": "Cuscuta australis",
+        "taxon_id": "267555_0",
+        "description": {
+          "organism": "Cuscuta australis"
+        },
+        "organism_id": "GCA_003260385.1"
+      },
+      {
+        "sciname": "Cuscuta campestris",
+        "taxon_id": "132261_0",
+        "description": {
+          "organism": "Cuscuta campestris"
+        },
+        "organism_id": "GCA_900332095.2"
+      },
+      {
+        "sciname": "Cuscuta epithymum",
+        "taxon_id": "186058_0",
+        "description": {
+          "organism": "Cuscuta epithymum"
+        },
+        "organism_id": "GCA_945859915.1"
+      },
+      {
+        "sciname": "Cuscuta europaea",
+        "taxon_id": "41803_0",
+        "description": {
+          "organism": "Cuscuta europaea"
+        },
+        "organism_id": "GCA_945859875.1"
+      },
+      {
+        "sciname": "Cynara cardunculus var. scolymus",
+        "taxon_id": "59895_0",
+        "description": {
+          "organism": "Cynara cardunculus var. scolymus"
+        },
+        "organism_id": "GCF_001531365.1"
+      },
+      {
+        "sciname": "Datura stramonium",
+        "taxon_id": "4076_0",
+        "description": {
+          "organism": "Datura stramonium"
+        },
+        "organism_id": "GCA_018107945.1"
+      },
+      {
+        "sciname": "Daucus carota subsp. sativus",
+        "taxon_id": "79200_0",
+        "description": {
+          "organism": "Daucus carota subsp. sativus"
+        },
+        "organism_id": "GCF_001625215.1"
+      },
+      {
+        "sciname": "Dendrobium catenatum",
+        "taxon_id": "906689_0",
+        "description": {
+          "organism": "Dendrobium catenatum"
+        },
+        "organism_id": "GCF_001605985.2"
+      },
+      {
+        "sciname": "Dendrobium chrysotoxum",
+        "taxon_id": "161865_0",
+        "description": {
+          "organism": "Dendrobium chrysotoxum"
+        },
+        "organism_id": "GCA_019925795.1"
+      },
+      {
+        "sciname": "Dendrobium nobile",
+        "taxon_id": "94219_0",
+        "description": {
+          "organism": "Dendrobium nobile"
+        },
+        "organism_id": "GCA_022539455.1"
+      },
+      {
+        "sciname": "Dichanthelium oligosanthes",
+        "taxon_id": "888268_0",
+        "description": {
+          "organism": "Dichanthelium oligosanthes"
+        },
+        "organism_id": "GCA_001633215.2"
+      },
+      {
+        "sciname": "Digitaria exilis",
+        "taxon_id": "1010633_0",
+        "description": {
+          "organism": "Digitaria exilis"
+        },
+        "organism_id": "GCA_015342445.1"
+      },
+      {
+        "sciname": "Dioscorea alata",
+        "taxon_id": "55571_0",
+        "description": {
+          "organism": "Dioscorea alata"
+        },
+        "organism_id": "GCA_020875875.1"
+      },
+      {
+        "sciname": "Dioscorea cayenensis subsp. rotundata",
+        "taxon_id": "55577_0",
+        "description": {
+          "organism": "Dioscorea cayenensis subsp. rotundata"
+        },
+        "organism_id": "GCF_009730915.1"
+      },
+      {
+        "sciname": "Dioscorea zingiberensis",
+        "taxon_id": "325984_0",
+        "description": {
+          "organism": "Dioscorea zingiberensis"
+        },
+        "organism_id": "GCA_026586065.1"
+      },
+      {
+        "sciname": "Diospyros lotus",
+        "taxon_id": "55363_0",
+        "description": {
+          "organism": "Diospyros lotus"
+        },
+        "organism_id": "GCF_014633365.1"
+      },
+      {
+        "sciname": "Diphasiastrum complanatum",
+        "taxon_id": "34168_0",
+        "description": {
+          "organism": "Diphasiastrum complanatum"
+        },
+        "organism_id": "GCA_029204225.1"
+      },
+      {
+        "sciname": "Dorcoceras hygrometricum",
+        "taxon_id": "472368_0",
+        "description": {
+          "organism": "Dorcoceras hygrometricum"
+        },
+        "organism_id": "GCA_001598015.1"
+      },
+      {
+        "sciname": "Dunaliella salina",
+        "taxon_id": "3046_0",
+        "description": {
+          "strain": "CCAP 19/18",
+          "organism": "Dunaliella salina"
+        },
+        "organism_id": "GCA_002284615.2"
+      },
+      {
+        "sciname": "Durio zibethinus",
+        "taxon_id": "66656_0",
+        "description": {
+          "organism": "Durio zibethinus"
+        },
+        "organism_id": "GCF_002303985.1"
+      },
+      {
+        "sciname": "Edaphochlamys debaryana",
+        "taxon_id": "47281_0",
+        "description": {
+          "strain": "CCAP 11/70",
+          "organism": "Edaphochlamys debaryana"
+        },
+        "organism_id": "GCA_016858145.1"
+      },
+      {
+        "sciname": "Elaeis guineensis",
+        "taxon_id": "51953_0",
+        "description": {
+          "organism": "Elaeis guineensis"
+        },
+        "organism_id": "GCF_000442705.1"
+      },
+      {
+        "sciname": "Eleusine coracana subsp. coracana",
+        "taxon_id": "191504_0",
+        "description": {
+          "organism": "Eleusine coracana subsp. coracana"
+        },
+        "organism_id": "GCA_021604985.1"
+      },
+      {
+        "sciname": "Ensete ventricosum",
+        "taxon_id": "4639_0",
+        "description": {
+          "organism": "Ensete ventricosum"
+        },
+        "organism_id": "GCA_029747655.1"
+      },
+      {
+        "sciname": "Eragrostis curvula",
+        "taxon_id": "38414_0",
+        "description": {
+          "organism": "Eragrostis curvula"
+        },
+        "organism_id": "GCA_007726485.1"
+      },
+      {
+        "sciname": "Erigeron canadensis",
+        "taxon_id": "72917_0",
+        "description": {
+          "organism": "Erigeron canadensis"
+        },
+        "organism_id": "GCF_010389155.1"
+      },
+      {
+        "sciname": "Eruca vesicaria subsp. sativa",
+        "taxon_id": "29727_0",
+        "description": {
+          "organism": "Eruca vesicaria subsp. sativa"
+        },
+        "organism_id": "GCA_932364175.1"
+      },
+      {
+        "sciname": "Erythranthe guttata",
+        "taxon_id": "4155_0",
+        "description": {
+          "organism": "Erythranthe guttata"
+        },
+        "organism_id": "GCF_000504015.1"
+      },
+      {
+        "sciname": "Erythroxylum novogranatense",
+        "taxon_id": "1862640_0",
+        "description": {
+          "organism": "Erythroxylum novogranatense"
+        },
+        "organism_id": "GCA_029891385.1"
+      },
+      {
+        "sciname": "Eucalyptus grandis",
+        "taxon_id": "71139_0",
+        "description": {
+          "organism": "Eucalyptus grandis"
+        },
+        "organism_id": "GCF_016545825.1"
+      },
+      {
+        "sciname": "Euphorbia peplus",
+        "taxon_id": "38846_0",
+        "description": {
+          "organism": "Euphorbia peplus"
+        },
+        "organism_id": "GCA_028411795.1"
+      },
+      {
+        "sciname": "Eutrema salsugineum",
+        "taxon_id": "72664_0",
+        "description": {
+          "organism": "Eutrema salsugineum"
+        },
+        "organism_id": "GCF_000478725.1"
+      },
+      {
+        "sciname": "Fragaria vesca subsp. vesca",
+        "taxon_id": "101020_0",
+        "description": {
+          "organism": "Fragaria vesca subsp. vesca"
+        },
+        "organism_id": "GCF_000184155.1"
+      },
+      {
+        "sciname": "Fraxinus pennsylvanica",
+        "taxon_id": "56036_0",
+        "description": {
+          "organism": "Fraxinus pennsylvanica"
+        },
+        "organism_id": "GCA_912172775.2"
+      },
+      {
+        "sciname": "Genlisea aurea",
+        "taxon_id": "192259_0",
+        "description": {
+          "organism": "Genlisea aurea"
+        },
+        "organism_id": "GCA_000441915.1"
+      },
+      {
+        "sciname": "Glycine max",
+        "taxon_id": "3847_0",
+        "description": {
+          "organism": "Glycine max"
+        },
+        "organism_id": "GCA_000004515.5"
+      },
+      {
+        "sciname": "Glycine soja",
+        "taxon_id": "3848_0",
+        "description": {
+          "organism": "Glycine soja"
+        },
+        "organism_id": "GCF_004193775.1"
+      },
+      {
+        "sciname": "Gonium pectorale",
+        "taxon_id": "33097_0",
+        "description": {
+          "organism": "Gonium pectorale"
+        },
+        "organism_id": "GCA_001584585.1"
+      },
+      {
+        "sciname": "Gossypium anomalum",
+        "taxon_id": "47600_0",
+        "description": {
+          "organism": "Gossypium anomalum"
+        },
+        "organism_id": "GCA_019455425.1"
+      },
+      {
+        "sciname": "Gossypium arboreum",
+        "taxon_id": "29729_0",
+        "description": {
+          "organism": "Gossypium arboreum"
+        },
+        "organism_id": "GCF_025698485.1"
+      },
+      {
+        "sciname": "Gossypium aridum",
+        "taxon_id": "34290_0",
+        "description": {
+          "organism": "Gossypium aridum"
+        },
+        "organism_id": "GCA_013487665.1"
+      },
+      {
+        "sciname": "Gossypium armourianum",
+        "taxon_id": "34283_0",
+        "description": {
+          "organism": "Gossypium armourianum"
+        },
+        "organism_id": "GCA_013677265.1"
+      },
+      {
+        "sciname": "Gossypium australe",
+        "taxon_id": "47621_0",
+        "description": {
+          "organism": "Gossypium australe"
+        },
+        "organism_id": "GCA_005393395.2"
+      },
+      {
+        "sciname": "Gossypium barbadense",
+        "taxon_id": "3634_0",
+        "description": {
+          "organism": "Gossypium barbadense"
+        },
+        "organism_id": "GCA_008761655.1"
+      },
+      {
+        "sciname": "Gossypium barbadense",
+        "taxon_id": "3634_1",
+        "description": {
+          "organism": "Gossypium barbadense"
+        },
+        "organism_id": "GCA_002928715.1"
+      },
+      {
+        "sciname": "Gossypium darwinii",
+        "taxon_id": "34276_0",
+        "description": {
+          "organism": "Gossypium darwinii"
+        },
+        "organism_id": "GCA_007990325.1"
+      },
+      {
+        "sciname": "Gossypium davidsonii",
+        "taxon_id": "34287_0",
+        "description": {
+          "organism": "Gossypium davidsonii"
+        },
+        "organism_id": "GCA_013677245.1"
+      },
+      {
+        "sciname": "Gossypium gossypioides",
+        "taxon_id": "34282_0",
+        "description": {
+          "organism": "Gossypium gossypioides"
+        },
+        "organism_id": "GCA_013467495.1"
+      },
+      {
+        "sciname": "Gossypium harknessii",
+        "taxon_id": "34285_0",
+        "description": {
+          "organism": "Gossypium harknessii"
+        },
+        "organism_id": "GCA_013677255.1"
+      },
+      {
+        "sciname": "Gossypium hirsutum",
+        "taxon_id": "3635_0",
+        "description": {
+          "organism": "Gossypium hirsutum"
+        },
+        "organism_id": "GCF_007990345.1"
+      },
+      {
+        "sciname": "Gossypium klotzschianum",
+        "taxon_id": "34286_0",
+        "description": {
+          "organism": "Gossypium klotzschianum"
+        },
+        "organism_id": "GCA_013677235.1"
+      },
+      {
+        "sciname": "Gossypium laxum",
+        "taxon_id": "34288_0",
+        "description": {
+          "organism": "Gossypium laxum"
+        },
+        "organism_id": "GCA_013511315.1"
+      },
+      {
+        "sciname": "Gossypium lobatum",
+        "taxon_id": "34289_0",
+        "description": {
+          "organism": "Gossypium lobatum"
+        },
+        "organism_id": "GCA_013467485.1"
+      },
+      {
+        "sciname": "Gossypium mustelinum",
+        "taxon_id": "34275_0",
+        "description": {
+          "organism": "Gossypium mustelinum"
+        },
+        "organism_id": "GCA_007990455.1"
+      },
+      {
+        "sciname": "Gossypium raimondii",
+        "taxon_id": "29730_0",
+        "description": {
+          "organism": "Gossypium raimondii"
+        },
+        "organism_id": "GCF_025698545.1"
+      },
+      {
+        "sciname": "Gossypium schwendimanii",
+        "taxon_id": "34291_0",
+        "description": {
+          "organism": "Gossypium schwendimanii"
+        },
+        "organism_id": "GCA_013677275.1"
+      },
+      {
+        "sciname": "Gossypium stocksii",
+        "taxon_id": "47602_0",
+        "description": {
+          "organism": "Gossypium stocksii"
+        },
+        "organism_id": "GCA_020496765.1"
+      },
+      {
+        "sciname": "Gossypium tomentosum",
+        "taxon_id": "34277_0",
+        "description": {
+          "organism": "Gossypium tomentosum"
+        },
+        "organism_id": "GCA_007990485.1"
+      },
+      {
+        "sciname": "Gossypium trilobum",
+        "taxon_id": "34281_0",
+        "description": {
+          "organism": "Gossypium trilobum"
+        },
+        "organism_id": "GCA_013467465.1"
+      },
+      {
+        "sciname": "Haematococcus lacustris",
+        "taxon_id": "44745_0",
+        "description": {
+          "organism": "Haematococcus lacustris"
+        },
+        "organism_id": "GCA_030144725.1"
+      },
+      {
+        "sciname": "Handroanthus impetiginosus",
+        "taxon_id": "429701_0",
+        "description": {
+          "organism": "Handroanthus impetiginosus"
+        },
+        "organism_id": "GCA_002762385.1"
+      },
+      {
+        "sciname": "Helianthus annuus",
+        "taxon_id": "4232_0",
+        "description": {
+          "organism": "Helianthus annuus"
+        },
+        "organism_id": "GCF_002127325.2"
+      },
+      {
+        "sciname": "Helicosporidium sp. ATCC 50920",
+        "taxon_id": "1291522_0",
+        "description": {
+          "strain": "ATCC 50920",
+          "organism": "Helicosporidium sp. ATCC 50920"
+        },
+        "organism_id": "GCA_000690575.1"
+      },
+      {
+        "sciname": "Heliosperma pusillum",
+        "taxon_id": "39905_0",
+        "description": {
+          "organism": "Heliosperma pusillum"
+        },
+        "organism_id": "GCA_022085475.1"
+      },
+      {
+        "sciname": "Herrania umbratica",
+        "taxon_id": "108875_0",
+        "description": {
+          "organism": "Herrania umbratica"
+        },
+        "organism_id": "GCF_002168275.1"
+      },
+      {
+        "sciname": "Hevea brasiliensis",
+        "taxon_id": "3981_0",
+        "description": {
+          "organism": "Hevea brasiliensis"
+        },
+        "organism_id": "GCF_030052815.1"
+      },
+      {
+        "sciname": "Hibiscus syriacus",
+        "taxon_id": "106335_0",
+        "description": {
+          "organism": "Hibiscus syriacus"
+        },
+        "organism_id": "GCF_006381635.1"
+      },
+      {
+        "sciname": "Hibiscus trionum",
+        "taxon_id": "183268_0",
+        "description": {
+          "strain": "Htri001sk",
+          "organism": "Hibiscus trionum"
+        },
+        "organism_id": "GCA_030270665.1"
+      },
+      {
+        "sciname": "Hirschfeldia incana",
+        "taxon_id": "71354_0",
+        "description": {
+          "organism": "Hirschfeldia incana"
+        },
+        "organism_id": "GCA_026261945.1"
+      },
+      {
+        "sciname": "Hordeum vulgare",
+        "taxon_id": "4513_0",
+        "description": {
+          "organism": "Hordeum vulgare"
+        },
+        "organism_id": "GCA_024137805.1"
+      },
+      {
+        "sciname": "Hordeum vulgare subsp. vulgare",
+        "taxon_id": "112509_0",
+        "description": {
+          "organism": "Hordeum vulgare subsp. vulgare"
+        },
+        "organism_id": "GCF_904849725.1"
+      },
+      {
+        "sciname": "Impatiens glandulifera",
+        "taxon_id": "253017_0",
+        "description": {
+          "organism": "Impatiens glandulifera"
+        },
+        "organism_id": "GCF_907164915.1"
+      },
+      {
+        "sciname": "Ipomoea nil",
+        "taxon_id": "35883_0",
+        "description": {
+          "organism": "Ipomoea nil"
+        },
+        "organism_id": "GCF_001879475.1"
+      },
+      {
+        "sciname": "Ipomoea triloba",
+        "taxon_id": "35885_0",
+        "description": {
+          "organism": "Ipomoea triloba"
+        },
+        "organism_id": "GCF_003576645.1"
+      },
+      {
+        "sciname": "Iris pallida",
+        "taxon_id": "29817_0",
+        "description": {
+          "organism": "Iris pallida"
+        },
+        "organism_id": "GCA_029216955.1"
+      },
+      {
+        "sciname": "Jatropha curcas",
+        "taxon_id": "180498_0",
+        "description": {
+          "organism": "Jatropha curcas"
+        },
+        "organism_id": "GCA_000696525.1"
+      },
+      {
+        "sciname": "Juglans microcarpa x Juglans regia",
+        "taxon_id": "2249226_0",
+        "description": {
+          "organism": "Juglans microcarpa x Juglans regia"
+        },
+        "organism_id": "GCF_004785595.1"
+      },
+      {
+        "sciname": "Juglans regia",
+        "taxon_id": "51240_0",
+        "description": {
+          "organism": "Juglans regia"
+        },
+        "organism_id": "GCF_001411555.2"
+      },
+      {
+        "sciname": "Juncus effusus",
+        "taxon_id": "13579_0",
+        "description": {
+          "organism": "Juncus effusus"
+        },
+        "organism_id": "GCA_027726005.1"
+      },
+      {
+        "sciname": "Kingdonia uniflora",
+        "taxon_id": "39325_0",
+        "description": {
+          "organism": "Kingdonia uniflora"
+        },
+        "organism_id": "GCA_014058105.1"
+      },
+      {
+        "sciname": "Klebsormidium nitens",
+        "taxon_id": "105231_0",
+        "description": {
+          "strain": "NIES-2285",
+          "organism": "Klebsormidium nitens"
+        },
+        "organism_id": "GCA_000708835.1"
+      },
+      {
+        "sciname": "Lactuca saligna",
+        "taxon_id": "75948_0",
+        "description": {
+          "organism": "Lactuca saligna"
+        },
+        "organism_id": "GCA_949927565.1"
+      },
+      {
+        "sciname": "Lactuca sativa",
+        "taxon_id": "4236_0",
+        "description": {
+          "organism": "Lactuca sativa"
+        },
+        "organism_id": "GCF_002870075.4"
+      },
+      {
+        "sciname": "Lactuca virosa",
+        "taxon_id": "75947_0",
+        "description": {
+          "organism": "Lactuca virosa"
+        },
+        "organism_id": "GCA_928212115.1"
+      },
+      {
+        "sciname": "Lathyrus oleraceus",
+        "taxon_id": "3888_0",
+        "description": {
+          "organism": "Pisum sativum"
+        },
+        "organism_id": "GCF_024323335.1"
+      },
+      {
+        "sciname": "Linaria vulgaris",
+        "taxon_id": "43171_0",
+        "description": {
+          "organism": "Linaria vulgaris"
+        },
+        "organism_id": "GCA_948329865.1"
+      },
+      {
+        "sciname": "Linum tenue",
+        "taxon_id": "586396_0",
+        "description": {
+          "organism": "Linum tenue"
+        },
+        "organism_id": "GCA_946122785.1"
+      },
+      {
+        "sciname": "Lithospermum erythrorhizon",
+        "taxon_id": "34254_0",
+        "description": {
+          "organism": "Lithospermum erythrorhizon"
+        },
+        "organism_id": "GCA_019722365.1"
+      },
+      {
+        "sciname": "Lolium perenne",
+        "taxon_id": "4522_0",
+        "description": {
+          "organism": "Lolium perenne"
+        },
+        "organism_id": "GCF_019359855.1"
+      },
+      {
+        "sciname": "Lolium rigidum",
+        "taxon_id": "89674_0",
+        "description": {
+          "organism": "Lolium rigidum"
+        },
+        "organism_id": "GCF_022539505.1"
+      },
+      {
+        "sciname": "Lotus japonicus",
+        "taxon_id": "34305_0",
+        "description": {
+          "organism": "Lotus japonicus"
+        },
+        "organism_id": "GCF_012489685.1"
+      },
+      {
+        "sciname": "Lupinus albus",
+        "taxon_id": "3870_0",
+        "description": {
+          "organism": "Lupinus albus"
+        },
+        "organism_id": "GCA_009771035.1"
+      },
+      {
+        "sciname": "Lupinus angustifolius",
+        "taxon_id": "3871_0",
+        "description": {
+          "organism": "Lupinus angustifolius"
+        },
+        "organism_id": "GCF_001865875.1"
+      },
+      {
+        "sciname": "Lycium ferocissimum",
+        "taxon_id": "112874_0",
+        "description": {
+          "organism": "Lycium ferocissimum"
+        },
+        "organism_id": "GCF_029784015.1"
+      },
+      {
+        "sciname": "Macadamia integrifolia",
+        "taxon_id": "60698_0",
+        "description": {
+          "organism": "Macadamia integrifolia"
+        },
+        "organism_id": "GCF_013358625.1"
+      },
+      {
+        "sciname": "Macleaya cordata",
+        "taxon_id": "56857_0",
+        "description": {
+          "organism": "Macleaya cordata"
+        },
+        "organism_id": "GCA_002174775.1"
+      },
+      {
+        "sciname": "Magnolia sinica",
+        "taxon_id": "86752_0",
+        "description": {
+          "organism": "Magnolia sinica"
+        },
+        "organism_id": "GCF_029962835.1"
+      },
+      {
+        "sciname": "Malania oleifera",
+        "taxon_id": "397392_0",
+        "description": {
+          "organism": "Malania oleifera"
+        },
+        "organism_id": "GCF_029873635.1"
+      },
+      {
+        "sciname": "Malus baccata",
+        "taxon_id": "106549_0",
+        "description": {
+          "organism": "Malus baccata"
+        },
+        "organism_id": "GCA_006547085.1"
+      },
+      {
+        "sciname": "Malus domestica",
+        "taxon_id": "3750_0",
+        "description": {
+          "organism": "Malus domestica"
+        },
+        "organism_id": "GCF_002114115.1"
+      },
+      {
+        "sciname": "Malus sylvestris",
+        "taxon_id": "3752_0",
+        "description": {
+          "organism": "Malus sylvestris"
+        },
+        "organism_id": "GCF_916048215.2"
+      },
+      {
+        "sciname": "Mangifera indica",
+        "taxon_id": "29780_0",
+        "description": {
+          "organism": "Mangifera indica"
+        },
+        "organism_id": "GCF_011075055.1"
+      },
+      {
+        "sciname": "Manihot esculenta",
+        "taxon_id": "3983_0",
+        "description": {
+          "organism": "Manihot esculenta"
+        },
+        "organism_id": "GCF_001659605.2"
+      },
+      {
+        "sciname": "Marchantia paleacea",
+        "taxon_id": "56867_0",
+        "description": {
+          "organism": "Marchantia paleacea"
+        },
+        "organism_id": "GCA_014180765.2"
+      },
+      {
+        "sciname": "Marchantia polymorpha",
+        "taxon_id": "3197_0",
+        "description": {
+          "strain": "Tak-1",
+          "organism": "Marchantia polymorpha"
+        },
+        "organism_id": "GCA_003032435.1"
+      },
+      {
+        "sciname": "Marchantia polymorpha subsp. ruderalis",
+        "taxon_id": "1480154_0",
+        "description": {
+          "strain": "Tak-1",
+          "organism": "Marchantia polymorpha subsp. ruderalis"
+        },
+        "organism_id": "GCA_009936355.2"
+      },
+      {
+        "sciname": "Medicago truncatula",
+        "taxon_id": "3880_0",
+        "description": {
+          "organism": "Medicago truncatula"
+        },
+        "organism_id": "GCF_003473485.1"
+      },
+      {
+        "sciname": "Melastoma candidum",
+        "taxon_id": "119954_0",
+        "description": {
+          "organism": "Melastoma candidum"
+        },
+        "organism_id": "GCA_023653495.1"
+      },
+      {
+        "sciname": "Melia azedarach",
+        "taxon_id": "155640_0",
+        "description": {
+          "organism": "Melia azedarach"
+        },
+        "organism_id": "GCA_028052125.1"
+      },
+      {
+        "sciname": "Mercurialis annua",
+        "taxon_id": "3986_0",
+        "description": {
+          "organism": "Mercurialis annua"
+        },
+        "organism_id": "GCF_937616625.2"
+      },
+      {
+        "sciname": "Micractinium conductrix",
+        "taxon_id": "554055_0",
+        "description": {
+          "strain": "SAG 241.80",
+          "organism": "Micractinium conductrix"
+        },
+        "organism_id": "GCA_002245815.2"
+      },
+      {
+        "sciname": "Micromonas commoda",
+        "taxon_id": "296587_0",
+        "description": {
+          "strain": "RCC299",
+          "organism": "Micromonas commoda"
+        },
+        "organism_id": "GCF_000090985.2"
+      },
+      {
+        "sciname": "Micromonas pusilla CCMP1545",
+        "taxon_id": "564608_0",
+        "description": {
+          "strain": "CCMP1545",
+          "organism": "Micromonas pusilla CCMP1545"
+        },
+        "organism_id": "GCA_000151265.1"
+      },
+      {
+        "sciname": "Microthlaspi erraticum",
+        "taxon_id": "1685480_0",
+        "description": {
+          "organism": "Microthlaspi erraticum"
+        },
+        "organism_id": "GCA_902728155.2"
+      },
+      {
+        "sciname": "Mikania micrantha",
+        "taxon_id": "192012_0",
+        "description": {
+          "organism": "Mikania micrantha"
+        },
+        "organism_id": "GCA_009363875.1"
+      },
+      {
+        "sciname": "Miscanthus lutarioriparius",
+        "taxon_id": "422564_0",
+        "description": {
+          "organism": "Miscanthus lutarioriparius"
+        },
+        "organism_id": "GCA_904845875.1"
+      },
+      {
+        "sciname": "Momordica charantia",
+        "taxon_id": "3673_0",
+        "description": {
+          "strain": "OHB3-1",
+          "organism": "Momordica charantia"
+        },
+        "organism_id": "GCF_001995035.1"
+      },
+      {
+        "sciname": "Monoraphidium minutum",
+        "taxon_id": "39955_0",
+        "description": {
+          "organism": "Monoraphidium minutum"
+        },
+        "organism_id": "GCA_025201885.1"
+      },
+      {
+        "sciname": "Monoraphidium neglectum",
+        "taxon_id": "145388_0",
+        "description": {
+          "strain": "SAG 48.87",
+          "organism": "Monoraphidium neglectum"
+        },
+        "organism_id": "GCF_000611645.1"
+      },
+      {
+        "sciname": "Morella rubra",
+        "taxon_id": "262757_0",
+        "description": {
+          "organism": "Morella rubra"
+        },
+        "organism_id": "GCA_003952965.2"
+      },
+      {
+        "sciname": "Morus notabilis",
+        "taxon_id": "981085_0",
+        "description": {
+          "organism": "Morus notabilis"
+        },
+        "organism_id": "GCF_000414095.1"
+      },
+      {
+        "sciname": "Mucuna pruriens",
+        "taxon_id": "157652_0",
+        "description": {
+          "organism": "Mucuna pruriens"
+        },
+        "organism_id": "GCA_003370565.1"
+      },
+      {
+        "sciname": "Musa acuminata subsp. malaccensis",
+        "taxon_id": "214687_0",
+        "description": {
+          "organism": "Musa acuminata subsp. malaccensis"
+        },
+        "organism_id": "GCF_000313855.2"
+      },
+      {
+        "sciname": "Musa balbisiana",
+        "taxon_id": "52838_0",
+        "description": {
+          "organism": "Musa balbisiana"
+        },
+        "organism_id": "GCA_004837865.1"
+      },
+      {
+        "sciname": "Musa troglodytarum",
+        "taxon_id": "320322_0",
+        "description": {
+          "organism": "Musa troglodytarum"
+        },
+        "organism_id": "GCA_023547065.1"
+      },
+      {
+        "sciname": "Nannochloris sp. 'desiccata'",
+        "taxon_id": "1650286_0",
+        "description": {
+          "strain": "UTEX 2526",
+          "organism": "Chlorella desiccata (nom. nud.)"
+        },
+        "organism_id": "GCA_019044685.2"
+      },
+      {
+        "sciname": "Neltuma alba",
+        "taxon_id": "207710_0",
+        "description": {
+          "organism": "Prosopis alba"
+        },
+        "organism_id": "GCF_004799145.1"
+      },
+      {
+        "sciname": "Nelumbo nucifera",
+        "taxon_id": "4432_0",
+        "description": {
+          "organism": "Nelumbo nucifera"
+        },
+        "organism_id": "GCF_000365185.1"
+      },
+      {
+        "sciname": "Nicotiana attenuata",
+        "taxon_id": "49451_0",
+        "description": {
+          "strain": "UT",
+          "organism": "Nicotiana attenuata"
+        },
+        "organism_id": "GCF_001879085.1"
+      },
+      {
+        "sciname": "Nicotiana sylvestris",
+        "taxon_id": "4096_0",
+        "description": {
+          "organism": "Nicotiana sylvestris"
+        },
+        "organism_id": "GCF_000393655.1"
+      },
+      {
+        "sciname": "Nicotiana tabacum",
+        "taxon_id": "4097_0",
+        "description": {
+          "organism": "Nicotiana tabacum"
+        },
+        "organism_id": "GCF_000715135.1"
+      },
+      {
+        "sciname": "Nicotiana tomentosiformis",
+        "taxon_id": "4098_0",
+        "description": {
+          "organism": "Nicotiana tomentosiformis"
+        },
+        "organism_id": "GCF_000390325.2"
+      },
+      {
+        "sciname": "Nymphaea colorata",
+        "taxon_id": "210225_0",
+        "description": {
+          "organism": "Nymphaea colorata"
+        },
+        "organism_id": "GCF_008831285.2"
+      },
+      {
+        "sciname": "Nymphaea thermarum",
+        "taxon_id": "419125_0",
+        "description": {
+          "organism": "Nymphaea thermarum"
+        },
+        "organism_id": "GCA_011799765.1"
+      },
+      {
+        "sciname": "Nyssa sinensis",
+        "taxon_id": "561372_0",
+        "description": {
+          "organism": "Nyssa sinensis"
+        },
+        "organism_id": "GCA_008638375.1"
+      },
+      {
+        "sciname": "Oldenlandia corymbosa var. corymbosa",
+        "taxon_id": "529605_0",
+        "description": {
+          "organism": "Oldenlandia corymbosa var. corymbosa"
+        },
+        "organism_id": "GCA_949775105.1"
+      },
+      {
+        "sciname": "Olea europaea subsp. europaea",
+        "taxon_id": "158383_0",
+        "description": {
+          "organism": "Olea europaea subsp. europaea"
+        },
+        "organism_id": "GCA_902713445.1"
+      },
+      {
+        "sciname": "Olea europaea var. sylvestris",
+        "taxon_id": "158386_0",
+        "description": {
+          "organism": "Olea europaea var. sylvestris"
+        },
+        "organism_id": "GCF_002742605.1"
+      },
+      {
+        "sciname": "Oryza brachyantha",
+        "taxon_id": "4533_0",
+        "description": {
+          "organism": "Oryza brachyantha"
+        },
+        "organism_id": "GCF_000231095.2"
+      },
+      {
+        "sciname": "Oryza glaberrima",
+        "taxon_id": "4538_0",
+        "description": {
+          "organism": "Oryza glaberrima"
+        },
+        "organism_id": "GCF_000147395.1"
+      },
+      {
+        "sciname": "Oryza meyeriana var. granulata",
+        "taxon_id": "110450_0",
+        "description": {
+          "organism": "Oryza meyeriana var. granulata"
+        },
+        "organism_id": "GCA_005223365.2"
+      },
+      {
+        "sciname": "Oryza sativa",
+        "taxon_id": "4530_0",
+        "description": {
+          "organism": "Oryza sativa"
+        },
+        "organism_id": "GCA_004007595.1"
+      },
+      {
+        "sciname": "Oryza sativa aromatic subgroup",
+        "taxon_id": "1736658_0",
+        "description": {
+          "organism": "Oryza sativa aromatic subgroup"
+        },
+        "organism_id": "GCA_009831255.1"
+      },
+      {
+        "sciname": "Oryza sativa aus subgroup",
+        "taxon_id": "1736659_0",
+        "description": {
+          "organism": "Oryza sativa aus subgroup"
+        },
+        "organism_id": "GCA_001952365.2"
+      },
+      {
+        "sciname": "Oryza sativa Indica Group",
+        "taxon_id": "39946_0",
+        "description": {
+          "organism": "Oryza sativa Indica Group"
+        },
+        "organism_id": "GCA_009831025.1"
+      },
+      {
+        "sciname": "Oryza sativa Japonica Group",
+        "taxon_id": "39947_0",
+        "description": {
+          "organism": "Oryza sativa Japonica Group"
+        },
+        "organism_id": "GCF_001433935.1"
+      },
+      {
+        "sciname": "Oryza sativa tropical japonica subgroup",
+        "taxon_id": "1736656_0",
+        "description": {
+          "organism": "Oryza sativa tropical japonica subgroup"
+        },
+        "organism_id": "GCA_009831275.1"
+      },
+      {
+        "sciname": "Ostreobium quekettii",
+        "taxon_id": "121088_0",
+        "description": {
+          "organism": "Ostreobium quekettii"
+        },
+        "organism_id": "GCA_905146915.1"
+      },
+      {
+        "sciname": "Ostreococcus lucimarinus CCE9901",
+        "taxon_id": "436017_0",
+        "description": {
+          "strain": "CCE9901",
+          "organism": "Ostreococcus lucimarinus CCE9901"
+        },
+        "organism_id": "GCF_000092065.1"
+      },
+      {
+        "sciname": "Ostreococcus tauri",
+        "taxon_id": "70448_0",
+        "description": {
+          "strain": "RCC4221",
+          "organism": "Ostreococcus tauri"
+        },
+        "organism_id": "GCA_000214015.2"
+      },
+      {
+        "sciname": "Panicum hallii",
+        "taxon_id": "206008_0",
+        "description": {
+          "strain": "FIL2",
+          "organism": "Panicum hallii"
+        },
+        "organism_id": "GCA_002211085.2"
+      },
+      {
+        "sciname": "Panicum hallii var. hallii",
+        "taxon_id": "1504633_0",
+        "description": {
+          "strain": "HAL2",
+          "organism": "Panicum hallii var. hallii"
+        },
+        "organism_id": "GCA_003061485.1"
+      },
+      {
+        "sciname": "Panicum miliaceum",
+        "taxon_id": "4540_0",
+        "description": {
+          "organism": "Panicum miliaceum"
+        },
+        "organism_id": "GCA_003046395.2"
+      },
+      {
+        "sciname": "Panicum virgatum",
+        "taxon_id": "38727_0",
+        "description": {
+          "strain": "AP13",
+          "organism": "Panicum virgatum"
+        },
+        "organism_id": "GCF_016808335.1"
+      },
+      {
+        "sciname": "Papaver armeniacum",
+        "taxon_id": "357465_0",
+        "description": {
+          "organism": "Papaver armeniacum"
+        },
+        "organism_id": "GCA_023531295.1"
+      },
+      {
+        "sciname": "Papaver atlanticum",
+        "taxon_id": "357466_0",
+        "description": {
+          "organism": "Papaver atlanticum"
+        },
+        "organism_id": "GCA_023531105.1"
+      },
+      {
+        "sciname": "Papaver bracteatum",
+        "taxon_id": "215227_0",
+        "description": {
+          "organism": "Papaver bracteatum"
+        },
+        "organism_id": "GCA_023529315.1"
+      },
+      {
+        "sciname": "Papaver californicum",
+        "taxon_id": "74822_0",
+        "description": {
+          "organism": "Papaver californicum"
+        },
+        "organism_id": "GCA_023531435.1"
+      },
+      {
+        "sciname": "Papaver nudicaule",
+        "taxon_id": "74823_0",
+        "description": {
+          "organism": "Papaver nudicaule"
+        },
+        "organism_id": "GCA_023529015.1"
+      },
+      {
+        "sciname": "Papaver somniferum",
+        "taxon_id": "3469_0",
+        "description": {
+          "organism": "Papaver somniferum"
+        },
+        "organism_id": "GCF_003573695.1"
+      },
+      {
+        "sciname": "Parasponia andersonii",
+        "taxon_id": "3476_0",
+        "description": {
+          "organism": "Parasponia andersonii"
+        },
+        "organism_id": "GCA_002914805.1"
+      },
+      {
+        "sciname": "Paspalum vaginatum",
+        "taxon_id": "158149_0",
+        "description": {
+          "organism": "Paspalum vaginatum"
+        },
+        "organism_id": "GCA_026573395.1"
+      },
+      {
+        "sciname": "Paulownia fortunei",
+        "taxon_id": "586722_0",
+        "description": {
+          "organism": "Paulownia fortunei"
+        },
+        "organism_id": "GCA_019321725.1"
+      },
+      {
+        "sciname": "Pedinophyceae sp. YPF-701",
+        "taxon_id": "765719_0",
+        "description": {
+          "strain": "YPF-701",
+          "organism": "Pedinophyceae sp. YPF-701"
+        },
+        "organism_id": "GCA_916048055.1"
+      },
+      {
+        "sciname": "Perilla frutescens var. frutescens",
+        "taxon_id": "151328_0",
+        "description": {
+          "organism": "Perilla frutescens var. frutescens"
+        },
+        "organism_id": "GCA_019511825.2"
+      },
+      {
+        "sciname": "Perilla frutescens var. hirtella",
+        "taxon_id": "608512_0",
+        "description": {
+          "organism": "Perilla frutescens var. hirtella"
+        },
+        "organism_id": "GCA_019512045.2"
+      },
+      {
+        "sciname": "Persea americana",
+        "taxon_id": "3435_0",
+        "description": {
+          "organism": "Persea americana"
+        },
+        "organism_id": "GCA_029852735.1"
+      },
+      {
+        "sciname": "Phalaenopsis equestris",
+        "taxon_id": "78828_0",
+        "description": {
+          "organism": "Phalaenopsis equestris"
+        },
+        "organism_id": "GCF_001263595.1"
+      },
+      {
+        "sciname": "Phaseolus vulgaris",
+        "taxon_id": "3885_0",
+        "description": {
+          "organism": "Phaseolus vulgaris"
+        },
+        "organism_id": "GCF_000499845.1"
+      },
+      {
+        "sciname": "Phoenix dactylifera",
+        "taxon_id": "42345_0",
+        "description": {
+          "organism": "Phoenix dactylifera"
+        },
+        "organism_id": "GCF_009389715.1"
+      },
+      {
+        "sciname": "Phtheirospermum japonicum",
+        "taxon_id": "374723_0",
+        "description": {
+          "strain": "okayama",
+          "organism": "Phtheirospermum japonicum"
+        },
+        "organism_id": "GCA_014905375.1"
+      },
+      {
+        "sciname": "Physcomitrium patens",
+        "taxon_id": "3218_0",
+        "description": {
+          "organism": "Physcomitrium patens"
+        },
+        "organism_id": "GCF_000002425.4"
+      },
+      {
+        "sciname": "Picochlorum sp. BPE23",
+        "taxon_id": "2696299_0",
+        "description": {
+          "strain": "BPE23",
+          "organism": "Picochlorum sp. BPE23"
+        },
+        "organism_id": "GCA_025209375.1"
+      },
+      {
+        "sciname": "Pistacia atlantica",
+        "taxon_id": "434234_0",
+        "description": {
+          "organism": "Pistacia atlantica"
+        },
+        "organism_id": "GCA_026229545.1"
+      },
+      {
+        "sciname": "Pistacia integerrima",
+        "taxon_id": "434235_0",
+        "description": {
+          "organism": "Pistacia integerrima"
+        },
+        "organism_id": "GCA_026225825.1"
+      },
+      {
+        "sciname": "Pistacia vera",
+        "taxon_id": "55513_0",
+        "description": {
+          "organism": "Pistacia vera"
+        },
+        "organism_id": "GCF_008641045.1"
+      },
+      {
+        "sciname": "Pleodorina starrii",
+        "taxon_id": "330485_0",
+        "description": {
+          "strain": "NIES-1363",
+          "organism": "Pleodorina starrii"
+        },
+        "organism_id": "GCA_030267485.1"
+      },
+      {
+        "sciname": "Populus alba",
+        "taxon_id": "43335_0",
+        "description": {
+          "organism": "Populus alba"
+        },
+        "organism_id": "GCF_005239225.1"
+      },
+      {
+        "sciname": "Populus alba x Populus x berolinensis",
+        "taxon_id": "444605_0",
+        "description": {
+          "organism": "Populus alba x Populus x berolinensis"
+        },
+        "organism_id": "GCA_029228515.1"
+      },
+      {
+        "sciname": "Populus deltoides",
+        "taxon_id": "3696_0",
+        "description": {
+          "organism": "Populus deltoides"
+        },
+        "organism_id": "GCA_015852605.2"
+      },
+      {
+        "sciname": "Populus euphratica",
+        "taxon_id": "75702_0",
+        "description": {
+          "organism": "Populus euphratica"
+        },
+        "organism_id": "GCF_000495115.1"
+      },
+      {
+        "sciname": "Populus tomentosa",
+        "taxon_id": "118781_0",
+        "description": {
+          "organism": "Populus tomentosa"
+        },
+        "organism_id": "GCA_018804465.1"
+      },
+      {
+        "sciname": "Populus trichocarpa",
+        "taxon_id": "3694_0",
+        "description": {
+          "organism": "Populus trichocarpa"
+        },
+        "organism_id": "GCF_000002775.5"
+      },
+      {
+        "sciname": "Prosopis cineraria",
+        "taxon_id": "364024_0",
+        "description": {
+          "organism": "Prosopis cineraria"
+        },
+        "organism_id": "GCF_029017545.1"
+      },
+      {
+        "sciname": "Protea cynaroides",
+        "taxon_id": "273540_0",
+        "description": {
+          "organism": "Protea cynaroides"
+        },
+        "organism_id": "GCA_028583415.1"
+      },
+      {
+        "sciname": "Prunus armeniaca",
+        "taxon_id": "36596_0",
+        "description": {
+          "organism": "Prunus armeniaca"
+        },
+        "organism_id": "GCA_903114435.1"
+      },
+      {
+        "sciname": "Prunus avium",
+        "taxon_id": "42229_0",
+        "description": {
+          "organism": "Prunus avium"
+        },
+        "organism_id": "GCF_002207925.1"
+      },
+      {
+        "sciname": "Prunus dulcis",
+        "taxon_id": "3755_0",
+        "description": {
+          "organism": "Prunus dulcis"
+        },
+        "organism_id": "GCF_902201215.1"
+      },
+      {
+        "sciname": "Prunus mume",
+        "taxon_id": "102107_0",
+        "description": {
+          "organism": "Prunus mume"
+        },
+        "organism_id": "GCF_000346735.1"
+      },
+      {
+        "sciname": "Prunus persica",
+        "taxon_id": "3760_0",
+        "description": {
+          "organism": "Prunus persica"
+        },
+        "organism_id": "GCF_000346465.2"
+      },
+      {
+        "sciname": "Prunus yedoensis var. nudiflora",
+        "taxon_id": "2094558_0",
+        "description": {
+          "organism": "Prunus yedoensis var. nudiflora"
+        },
+        "organism_id": "GCA_002966975.2"
+      },
+      {
+        "sciname": "Psidium guajava",
+        "taxon_id": "120290_0",
+        "description": {
+          "organism": "Psidium guajava"
+        },
+        "organism_id": "GCA_023344035.1"
+      },
+      {
+        "sciname": "Punica granatum",
+        "taxon_id": "22663_0",
+        "description": {
+          "organism": "Punica granatum"
+        },
+        "organism_id": "GCF_007655135.1"
+      },
+      {
+        "sciname": "Pycnococcus provasolii",
+        "taxon_id": "41880_0",
+        "description": {
+          "strain": "NIES 2893",
+          "organism": "Pycnococcus provasolii"
+        },
+        "organism_id": "GCA_015473125.1"
+      },
+      {
+        "sciname": "Pyrus ussuriensis x Pyrus communis",
+        "taxon_id": "2448454_0",
+        "description": {
+          "organism": "Pyrus ussuriensis x Pyrus communis"
+        },
+        "organism_id": "GCA_008932095.1"
+      },
+      {
+        "sciname": "Pyrus x bretschneideri",
+        "taxon_id": "225117_0",
+        "description": {
+          "organism": "Pyrus x bretschneideri"
+        },
+        "organism_id": "GCF_019419815.1"
+      },
+      {
+        "sciname": "Quercus lobata",
+        "taxon_id": "97700_0",
+        "description": {
+          "organism": "Quercus lobata"
+        },
+        "organism_id": "GCF_001633185.1"
+      },
+      {
+        "sciname": "Quercus robur",
+        "taxon_id": "38942_0",
+        "description": {
+          "organism": "Quercus robur"
+        },
+        "organism_id": "GCF_932294415.1"
+      },
+      {
+        "sciname": "Quercus suber",
+        "taxon_id": "58331_1",
+        "description": {
+          "organism": "Quercus suber"
+        },
+        "organism_id": "GCF_002906115.1"
+      },
+      {
+        "sciname": "Quillaja saponaria",
+        "taxon_id": "32244_0",
+        "description": {
+          "organism": "Quillaja saponaria"
+        },
+        "organism_id": "GCA_029379385.1"
+      },
+      {
+        "sciname": "Raphanus sativus",
+        "taxon_id": "3726_0",
+        "description": {
+          "organism": "Raphanus sativus"
+        },
+        "organism_id": "GCF_000801105.2"
+      },
+      {
+        "sciname": "Raphidocelis subcapitata",
+        "taxon_id": "307507_0",
+        "description": {
+          "strain": "NIES-35",
+          "organism": "Raphidocelis subcapitata"
+        },
+        "organism_id": "GCA_003203535.1"
+      },
+      {
+        "sciname": "Rhamnella rubrinervis",
+        "taxon_id": "2594499_0",
+        "description": {
+          "organism": "Rhamnella rubrinervis"
+        },
+        "organism_id": "GCA_007844105.2"
+      },
+      {
+        "sciname": "Rhodamnia argentea",
+        "taxon_id": "178133_0",
+        "description": {
+          "organism": "Rhodamnia argentea"
+        },
+        "organism_id": "GCF_020921035.1"
+      },
+      {
+        "sciname": "Rhododendron griersonianum",
+        "taxon_id": "479676_0",
+        "description": {
+          "organism": "Rhododendron griersonianum"
+        },
+        "organism_id": "GCA_018127125.1"
+      },
+      {
+        "sciname": "Rhododendron molle",
+        "taxon_id": "49168_0",
+        "description": {
+          "organism": "Rhododendron molle"
+        },
+        "organism_id": "GCA_025413875.1"
+      },
+      {
+        "sciname": "Rhododendron simsii",
+        "taxon_id": "118357_0",
+        "description": {
+          "organism": "Rhododendron simsii"
+        },
+        "organism_id": "GCA_014282245.1"
+      },
+      {
+        "sciname": "Rhododendron vialii",
+        "taxon_id": "182163_0",
+        "description": {
+          "organism": "Rhododendron vialii"
+        },
+        "organism_id": "GCF_030253575.1"
+      },
+      {
+        "sciname": "Rhododendron williamsianum",
+        "taxon_id": "262921_0",
+        "description": {
+          "organism": "Rhododendron williamsianum"
+        },
+        "organism_id": "GCA_009746105.1"
+      },
+      {
+        "sciname": "Rhynchospora breviuscula",
+        "taxon_id": "2022672_0",
+        "description": {
+          "organism": "Rhynchospora breviuscula"
+        },
+        "organism_id": "GCA_027562975.1"
+      },
+      {
+        "sciname": "Rhynchospora pubera",
+        "taxon_id": "906938_0",
+        "description": {
+          "organism": "Rhynchospora pubera"
+        },
+        "organism_id": "GCA_028095005.1"
+      },
+      {
+        "sciname": "Rhynchospora tenuis",
+        "taxon_id": "198213_0",
+        "description": {
+          "organism": "Rhynchospora tenuis"
+        },
+        "organism_id": "GCA_027725995.1"
+      },
+      {
+        "sciname": "Ricinus communis",
+        "taxon_id": "3988_0",
+        "description": {
+          "organism": "Ricinus communis"
+        },
+        "organism_id": "GCF_019578655.1"
+      },
+      {
+        "sciname": "Rosa chinensis",
+        "taxon_id": "74649_0",
+        "description": {
+          "organism": "Rosa chinensis"
+        },
+        "organism_id": "GCF_002994745.2"
+      },
+      {
+        "sciname": "Rubroshorea leprosula",
+        "taxon_id": "152421_0",
+        "description": {
+          "organism": "Shorea leprosula"
+        },
+        "organism_id": "GCA_020521535.1"
+      },
+      {
+        "sciname": "Salix brachista",
+        "taxon_id": "2182728_0",
+        "description": {
+          "organism": "Salix brachista"
+        },
+        "organism_id": "GCA_009078335.1"
+      },
+      {
+        "sciname": "Salix dunnii",
+        "taxon_id": "1413687_0",
+        "description": {
+          "organism": "Salix dunnii"
+        },
+        "organism_id": "GCA_015731905.1"
+      },
+      {
+        "sciname": "Salix koriyanagi",
+        "taxon_id": "2511006_0",
+        "description": {
+          "organism": "Salix koriyanagi"
+        },
+        "organism_id": "GCA_029228605.1"
+      },
+      {
+        "sciname": "Salix purpurea",
+        "taxon_id": "77065_0",
+        "description": {
+          "organism": "Salix purpurea"
+        },
+        "organism_id": "GCA_029228495.1"
+      },
+      {
+        "sciname": "Salix suchowensis",
+        "taxon_id": "1278906_0",
+        "description": {
+          "organism": "Salix suchowensis"
+        },
+        "organism_id": "GCA_017552425.1"
+      },
+      {
+        "sciname": "Salix udensis",
+        "taxon_id": "889485_0",
+        "description": {
+          "organism": "Salix udensis"
+        },
+        "organism_id": "GCA_029204005.1"
+      },
+      {
+        "sciname": "Salix viminalis",
+        "taxon_id": "40686_0",
+        "description": {
+          "organism": "Salix viminalis"
+        },
+        "organism_id": "GCA_029228465.1"
+      },
+      {
+        "sciname": "Salvia hispanica",
+        "taxon_id": "49212_0",
+        "description": {
+          "organism": "Salvia hispanica"
+        },
+        "organism_id": "GCF_023119035.1"
+      },
+      {
+        "sciname": "Salvia miltiorrhiza",
+        "taxon_id": "226208_0",
+        "description": {
+          "organism": "Salvia miltiorrhiza"
+        },
+        "organism_id": "GCF_028751815.1"
+      },
+      {
+        "sciname": "Salvia splendens",
+        "taxon_id": "180675_0",
+        "description": {
+          "organism": "Salvia splendens"
+        },
+        "organism_id": "GCF_004379255.1"
+      },
+      {
+        "sciname": "Scenedesmus sp. NREL 46B-D3",
+        "taxon_id": "2650976_0",
+        "description": {
+          "strain": "NREL 46B-D3",
+          "organism": "Scenedesmus sp. NREL 46B-D3"
+        },
+        "organism_id": "GCA_014080715.1"
+      },
+      {
+        "sciname": "Scenedesmus sp. PABB004",
+        "taxon_id": "2742167_0",
+        "description": {
+          "strain": "PABB004",
+          "organism": "Scenedesmus sp. PABB004"
+        },
+        "organism_id": "GCA_014905635.1"
+      },
+      {
+        "sciname": "Selaginella moellendorffii",
+        "taxon_id": "88036_0",
+        "description": {
+          "organism": "Selaginella moellendorffii"
+        },
+        "organism_id": "GCF_000143415.4"
+      },
+      {
+        "sciname": "Senna tora",
+        "taxon_id": "362788_0",
+        "description": {
+          "organism": "Senna tora"
+        },
+        "organism_id": "GCA_014851425.1"
+      },
+      {
+        "sciname": "Sesamum indicum",
+        "taxon_id": "4182_0",
+        "description": {
+          "organism": "Sesamum indicum"
+        },
+        "organism_id": "GCF_000512975.1"
+      },
+      {
+        "sciname": "Sesbania bispinosa",
+        "taxon_id": "485725_0",
+        "description": {
+          "organism": "Sesbania bispinosa"
+        },
+        "organism_id": "GCA_026901365.1"
+      },
+      {
+        "sciname": "Setaria italica",
+        "taxon_id": "4555_0",
+        "description": {
+          "strain": "Yugu1",
+          "organism": "Setaria italica"
+        },
+        "organism_id": "GCA_000263155.2"
+      },
+      {
+        "sciname": "Setaria viridis",
+        "taxon_id": "4556_0",
+        "description": {
+          "organism": "Setaria viridis"
+        },
+        "organism_id": "GCF_005286985.1"
+      },
+      {
+        "sciname": "Sinapis alba",
+        "taxon_id": "3728_0",
+        "description": {
+          "strain": "S2 GC0560-79",
+          "organism": "Sinapis alba"
+        },
+        "organism_id": "GCA_012274485.2"
+      },
+      {
+        "sciname": "Smallanthus sonchifolius",
+        "taxon_id": "185202_0",
+        "description": {
+          "organism": "Smallanthus sonchifolius"
+        },
+        "organism_id": "GCA_023525975.1"
+      },
+      {
+        "sciname": "Solanum chilense",
+        "taxon_id": "4083_0",
+        "description": {
+          "organism": "Solanum chilense"
+        },
+        "organism_id": "GCA_006013705.1"
+      },
+      {
+        "sciname": "Solanum commersonii",
+        "taxon_id": "4109_0",
+        "description": {
+          "organism": "Solanum commersonii"
+        },
+        "organism_id": "GCA_018258275.1"
+      },
+      {
+        "sciname": "Solanum dulcamara",
+        "taxon_id": "45834_0",
+        "description": {
+          "organism": "Solanum dulcamara"
+        },
+        "organism_id": "GCF_947179165.1"
+      },
+      {
+        "sciname": "Solanum lycopersicum",
+        "taxon_id": "4081_0",
+        "description": {
+          "organism": "Solanum lycopersicum"
+        },
+        "organism_id": "GCF_000188115.4"
+      },
+      {
+        "sciname": "Solanum pennellii",
+        "taxon_id": "28526_0",
+        "description": {
+          "organism": "Solanum pennellii"
+        },
+        "organism_id": "GCF_001406875.1"
+      },
+      {
+        "sciname": "Solanum stenotomum",
+        "taxon_id": "172797_0",
+        "description": {
+          "organism": "Solanum stenotomum"
+        },
+        "organism_id": "GCF_019186545.1"
+      },
+      {
+        "sciname": "Solanum tuberosum",
+        "taxon_id": "4113_0",
+        "description": {
+          "organism": "Solanum tuberosum"
+        },
+        "organism_id": "GCF_000226075.1"
+      },
+      {
+        "sciname": "Solanum tuberosum",
+        "taxon_id": "4113_1",
+        "description": {
+          "organism": "Solanum tuberosum"
+        },
+        "organism_id": "GCA_020169585.1"
+      },
+      {
+        "sciname": "Solanum verrucosum",
+        "taxon_id": "315347_0",
+        "description": {
+          "organism": "Solanum verrucosum"
+        },
+        "organism_id": "GCF_900185275.1"
+      },
+      {
+        "sciname": "Sorghum bicolor",
+        "taxon_id": "4558_0",
+        "description": {
+          "organism": "Sorghum bicolor"
+        },
+        "organism_id": "GCF_000003195.3"
+      },
+      {
+        "sciname": "Spatholobus suberectus",
+        "taxon_id": "455371_0",
+        "description": {
+          "organism": "Spatholobus suberectus"
+        },
+        "organism_id": "GCA_004329165.1"
+      },
+      {
+        "sciname": "Sphagnum fallax",
+        "taxon_id": "53036_0",
+        "description": {
+          "strain": "MN",
+          "organism": "Sphagnum fallax"
+        },
+        "organism_id": "GCA_021442195.1"
+      },
+      {
+        "sciname": "Sphagnum magellanicum",
+        "taxon_id": "128215_0",
+        "description": {
+          "organism": "Sphagnum magellanicum"
+        },
+        "organism_id": "GCA_021904315.1"
+      },
+      {
+        "sciname": "Spinacia oleracea",
+        "taxon_id": "3562_0",
+        "description": {
+          "organism": "Spinacia oleracea"
+        },
+        "organism_id": "GCF_020520425.1"
+      },
+      {
+        "sciname": "Spirodela intermedia",
+        "taxon_id": "51605_0",
+        "description": {
+          "organism": "Spirodela intermedia"
+        },
+        "organism_id": "GCA_902729315.2"
+      },
+      {
+        "sciname": "Striga asiatica",
+        "taxon_id": "4170_0",
+        "description": {
+          "strain": "UVA1",
+          "organism": "Striga asiatica"
+        },
+        "organism_id": "GCA_008636005.1"
+      },
+      {
+        "sciname": "Striga hermonthica",
+        "taxon_id": "68872_0",
+        "description": {
+          "organism": "Striga hermonthica"
+        },
+        "organism_id": "GCA_902706635.1"
+      },
+      {
+        "sciname": "Syzygium grande",
+        "taxon_id": "1042139_0",
+        "description": {
+          "organism": "Syzygium grande"
+        },
+        "organism_id": "GCA_024733475.1"
+      },
+      {
+        "sciname": "Syzygium oleosum",
+        "taxon_id": "219896_0",
+        "description": {
+          "organism": "Syzygium oleosum"
+        },
+        "organism_id": "GCF_021117445.2"
+      },
+      {
+        "sciname": "Tarenaya hassleriana",
+        "taxon_id": "28532_0",
+        "description": {
+          "organism": "Tarenaya hassleriana"
+        },
+        "organism_id": "GCF_000463585.1"
+      },
+      {
+        "sciname": "Taxus chinensis",
+        "taxon_id": "29808_0",
+        "description": {
+          "organism": "Taxus chinensis"
+        },
+        "organism_id": "GCA_019776745.2"
+      },
+      {
+        "sciname": "Telopea speciosissima",
+        "taxon_id": "54955_0",
+        "description": {
+          "organism": "Telopea speciosissima"
+        },
+        "organism_id": "GCF_018873765.1"
+      },
+      {
+        "sciname": "Tetrabaena socialis",
+        "taxon_id": "47790_0",
+        "description": {
+          "strain": "NIES-571",
+          "organism": "Tetrabaena socialis"
+        },
+        "organism_id": "GCA_002891735.1"
+      },
+      {
+        "sciname": "Tetracentron sinense",
+        "taxon_id": "13715_0",
+        "description": {
+          "organism": "Tetracentron sinense"
+        },
+        "organism_id": "GCA_015143295.1"
+      },
+      {
+        "sciname": "Tetradesmus obliquus",
+        "taxon_id": "3088_0",
+        "description": {
+          "strain": "DOE0152z",
+          "organism": "Tetradesmus obliquus"
+        },
+        "organism_id": "GCA_030272155.1"
+      },
+      {
+        "sciname": "Thalictrum thalictroides",
+        "taxon_id": "46969_0",
+        "description": {
+          "organism": "Thalictrum thalictroides"
+        },
+        "organism_id": "GCA_013358455.1"
+      },
+      {
+        "sciname": "Theobroma cacao",
+        "taxon_id": "3641_0",
+        "description": {
+          "organism": "Theobroma cacao"
+        },
+        "organism_id": "GCF_000208745.1"
+      },
+      {
+        "sciname": "Thlaspi arvense",
+        "taxon_id": "13288_0",
+        "description": {
+          "organism": "Thlaspi arvense"
+        },
+        "organism_id": "GCA_911865555.2"
+      },
+      {
+        "sciname": "Trebouxia sp. A1-2",
+        "taxon_id": "2608996_0",
+        "description": {
+          "organism": "Trebouxia sp. A1-2"
+        },
+        "organism_id": "GCA_008636185.1"
+      },
+      {
+        "sciname": "Trema orientale",
+        "taxon_id": "63057_0",
+        "description": {
+          "organism": "Trema orientale"
+        },
+        "organism_id": "GCA_002914845.1"
+      },
+      {
+        "sciname": "Trifolium pratense",
+        "taxon_id": "57577_0",
+        "description": {
+          "organism": "Trifolium pratense"
+        },
+        "organism_id": "GCA_949352195.2"
+      },
+      {
+        "sciname": "Trifolium repens",
+        "taxon_id": "3899_0",
+        "description": {
+          "organism": "Trifolium repens"
+        },
+        "organism_id": "GCA_030408175.1"
+      },
+      {
+        "sciname": "Trifolium subterraneum",
+        "taxon_id": "3900_0",
+        "description": {
+          "organism": "Trifolium subterraneum"
+        },
+        "organism_id": "GCA_001742945.1"
+      },
+      {
+        "sciname": "Tripterygium wilfordii",
+        "taxon_id": "458696_0",
+        "description": {
+          "organism": "Tripterygium wilfordii"
+        },
+        "organism_id": "GCF_013401445.1"
+      },
+      {
+        "sciname": "Triticum aestivum",
+        "taxon_id": "4565_0",
+        "description": {
+          "organism": "Triticum aestivum"
+        },
+        "organism_id": "GCA_002220415.3"
+      },
+      {
+        "sciname": "Triticum dicoccoides",
+        "taxon_id": "85692_0",
+        "description": {
+          "organism": "Triticum dicoccoides"
+        },
+        "organism_id": "GCF_002162155.1"
+      },
+      {
+        "sciname": "Triticum turgidum subsp. durum",
+        "taxon_id": "4567_0",
+        "description": {
+          "organism": "Triticum turgidum subsp. durum"
+        },
+        "organism_id": "GCA_900231445.1"
+      },
+      {
+        "sciname": "Triticum urartu",
+        "taxon_id": "4572_0",
+        "description": {
+          "organism": "Triticum urartu"
+        },
+        "organism_id": "GCF_003073215.2"
+      },
+      {
+        "sciname": "Turnera subulata",
+        "taxon_id": "218843_0",
+        "description": {
+          "organism": "Turnera subulata"
+        },
+        "organism_id": "GCA_028386065.3"
+      },
+      {
+        "sciname": "Vaccinium darrowii",
+        "taxon_id": "229202_0",
+        "description": {
+          "organism": "Vaccinium darrowii"
+        },
+        "organism_id": "GCA_020921065.1"
+      },
+      {
+        "sciname": "Vanilla planifolia",
+        "taxon_id": "51239_0",
+        "description": {
+          "organism": "Vanilla planifolia"
+        },
+        "organism_id": "GCA_016413885.1"
+      },
+      {
+        "sciname": "Vicia faba",
+        "taxon_id": "3906_0",
+        "description": {
+          "organism": "Vicia faba"
+        },
+        "organism_id": "GCA_948472305.1"
+      },
+      {
+        "sciname": "Vicia villosa",
+        "taxon_id": "3911_0",
+        "description": {
+          "organism": "Vicia villosa"
+        },
+        "organism_id": "GCF_029867415.1"
+      },
+      {
+        "sciname": "Vigna angularis",
+        "taxon_id": "3914_0",
+        "description": {
+          "organism": "Vigna angularis"
+        },
+        "organism_id": "GCF_016808095.1"
+      },
+      {
+        "sciname": "Vigna angularis var. angularis",
+        "taxon_id": "157739_0",
+        "description": {
+          "organism": "Vigna angularis var. angularis"
+        },
+        "organism_id": "GCA_004320505.1"
+      },
+      {
+        "sciname": "Vigna radiata var. radiata",
+        "taxon_id": "3916_0",
+        "description": {
+          "organism": "Vigna radiata var. radiata"
+        },
+        "organism_id": "GCF_000741045.1"
+      },
+      {
+        "sciname": "Vigna umbellata",
+        "taxon_id": "87088_0",
+        "description": {
+          "organism": "Vigna umbellata"
+        },
+        "organism_id": "GCF_018835915.1"
+      },
+      {
+        "sciname": "Vigna unguiculata",
+        "taxon_id": "3917_1",
+        "description": {
+          "organism": "Vigna unguiculata"
+        },
+        "organism_id": "GCF_004118075.1"
+      },
+      {
+        "sciname": "Vitis riparia",
+        "taxon_id": "96939_0",
+        "description": {
+          "organism": "Vitis riparia"
+        },
+        "organism_id": "GCF_004353265.1"
+      },
+      {
+        "sciname": "Vitis rotundifolia",
+        "taxon_id": "103349_0",
+        "description": {
+          "organism": "Vitis rotundifolia"
+        },
+        "organism_id": "GCA_030254885.1"
+      },
+      {
+        "sciname": "Vitis vinifera",
+        "taxon_id": "29760_1",
+        "description": {
+          "organism": "Vitis vinifera"
+        },
+        "organism_id": "GCF_000003745.3"
+      },
+      {
+        "sciname": "Vitis vinifera",
+        "taxon_id": "29760_0",
+        "description": {
+          "organism": "Vitis vinifera"
+        },
+        "organism_id": "GCA_910591555.1"
+      },
+      {
+        "sciname": "Volvox africanus",
+        "taxon_id": "51714_0",
+        "description": {
+          "strain": "NIES-4468",
+          "organism": "Volvox africanus"
+        },
+        "organism_id": "GCA_030268105.1"
+      },
+      {
+        "sciname": "Volvox carteri f. nagariensis",
+        "taxon_id": "3068_0",
+        "description": {
+          "strain": "Eve",
+          "organism": "Volvox carteri f. nagariensis"
+        },
+        "organism_id": "GCA_000143455.1"
+      },
+      {
+        "sciname": "Volvox reticuliferus",
+        "taxon_id": "1737510_0",
+        "description": {
+          "strain": "NIES-3785",
+          "organism": "Volvox reticuliferus"
+        },
+        "organism_id": "GCA_019650235.1"
+      },
+      {
+        "sciname": "Xanthoceras sorbifolium",
+        "taxon_id": "99658_0",
+        "description": {
+          "organism": "Xanthoceras sorbifolium"
+        },
+        "organism_id": "GCA_020796215.1"
+      },
+      {
+        "sciname": "Zea mays",
+        "taxon_id": "4577_0",
+        "description": {
+          "organism": "Zea mays"
+        },
+        "organism_id": "GCF_902167145.1"
+      },
+      {
+        "sciname": "Zingiber officinale",
+        "taxon_id": "94328_0",
+        "description": {
+          "organism": "Zingiber officinale"
+        },
+        "organism_id": "GCF_018446385.1"
+      },
+      {
+        "sciname": "Zizania palustris",
+        "taxon_id": "103762_0",
+        "description": {
+          "organism": "Zizania palustris"
+        },
+        "organism_id": "GCA_019279435.1"
+      },
+      {
+        "sciname": "Ziziphus jujuba var. spinosa",
+        "taxon_id": "714518_0",
+        "description": {
+          "organism": "Ziziphus jujuba var. spinosa"
+        },
+        "organism_id": "GCF_020796205.1"
+      },
+      {
+        "sciname": "Zostera marina",
+        "taxon_id": "29655_0",
+        "description": {
+          "strain": "Finnish",
+          "organism": "Zostera marina"
+        },
+        "organism_id": "GCA_001185155.1"
+      }
+    ],
+    "status": "ok",
+    "message": null
+  }
+}

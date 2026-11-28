@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/suba4.php；body={\"AGI_IDs\":[\"NOTAGENE\"],\"include_predicted\":true}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 95,
+  "sourceSha256": "96276C9D6B58341F2168A7325CDA575143555B39387A45820C81B2166C66FD1C",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:58.202864+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，95 B，耗时 849 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"status\":\"fail\",\"result\":\"Array of AGI IDs were not properly formatted in the JSON request! \"}",
+ "payload": {
+  "status": "fail",
+  "result": "Array of AGI IDs were not properly formatted in the JSON request! "
+ }
+}

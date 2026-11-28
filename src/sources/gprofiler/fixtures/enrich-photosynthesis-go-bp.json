@@ -1,0 +1,879 @@
+{
+  "capture": {
+    "url": "https://biit.cs.ut.ee/gprofiler/api/gost/profile/",
+    "status": 200,
+    "bodyBytes": 26039,
+    "timeMs": 1553,
+    "contentType": "application/json",
+    "capturedAt": "2026-11-24T00:48:30Z",
+    "sourceSha256": "ee87cb7ce77fdda135d7dc81893ad2e44b51035197f2bd8b6eaeb3c070cf3c17",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"result\": [{\"description\": \"\\\"Absorption and transfer of the energy absorbed from light photons between photosystem reaction centers.\\\" [GOC:sm]\", \"effective_domain_size\": 21844, \"goshv\": 13625, \"intersection_size\": 14, \"name\": \"photosynthesis, light harvesting\", \"native\": \"GO:0009765\", \"p_value\": 1.6626425051551347e-33, \"parents\": [\"GO:0006091\", \"GO:0019684\"], \"precision\": 0.7, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.3783783783783784, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 37, \"source_order\": 3502, \"group_id\": 1}, {\"description\": \"\\\"The synthesis by organisms of organic chemical compounds, especially carbohydrates, from carbon dioxide (CO2) using energy obtained from light rather than from the oxidation of chemical compounds.\\\" [ISBN:0198547684]\", \"effective_domain_size\": 21844, \"goshv\": 14940, \"intersection_size\": 19, \"name\": \"photosynthesis\", \"native\": \"GO:0015979\", \"p_value\": 5.819037087059627e-33, \"parents\": [\"GO:0008152\"], \"precision\": 0.95, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.06761565836298933, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 281, \"source_order\": 4817, \"group_id\": 1}, {\"description\": \"\\\"The light reactions of photosynthesis, which take place in photosystems II and I. Light energy is harvested and used to power the transfer of electrons among a series of electron donors and acceptors. The final electron acceptor is NADP+, which is reduced to NADPH. NADPH generated from light reactions is used in sugar synthesis in dark reactions. Light reactions also generate a proton motive force across the thylakoid membrane, and the proton gradient is used to synthesize ATP. There are two chemical reactions involved in the light reactions: water oxidation in photosystem II, and NADP reduction in photosystem I.\\\" [PMID:15746074]\", \"effective_domain_size\": 21844, \"goshv\": 15723, \"intersection_size\": 14, \"name\": \"photosynthesis, light reaction\", \"native\": \"GO:0019684\", \"p_value\": 3.190586730339797e-24, \"parents\": [\"GO:0006091\", \"GO:0015979\"], \"precision\": 0.7, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.0958904109589041, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 146, \"source_order\": 5600, \"group_id\": 1}, {\"description\": \"\\\"The chemical reactions and pathways resulting in the formation of precursor metabolites, substances from which energy is derived, and any process involved in the liberation of energy from these substances.\\\" [GOC:jl]\", \"effective_domain_size\": 21844, \"goshv\": 11976, \"intersection_size\": 15, \"name\": \"generation of precursor metabolites and energy\", \"native\": \"GO:0006091\", \"p_value\": 4.000574982598007e-19, \"parents\": [\"GO:0008152\"], \"precision\": 0.75, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.032397408207343416, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 463, \"source_order\": 1853, \"group_id\": 1}, {\"description\": \"\\\"After a photon of light is absorbed by one of the many chlorophyll molecules, in one of the light-harvesting complexes of an antenna on photosystem I, some of the absorbed energy is transferred to the pair of chlorophyll molecules in the reaction center.\\\" [GOC:jid, ISBN:0716731363, ISBN:0816017360]\", \"effective_domain_size\": 21844, \"goshv\": 13627, \"intersection_size\": 7, \"name\": \"photosynthesis, light harvesting in photosystem I\", \"native\": \"GO:0009768\", \"p_value\": 8.9746262069366e-18, \"parents\": [\"GO:0009765\"], \"precision\": 0.35, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.7, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 10, \"source_order\": 3504, \"group_id\": 1}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a low light intensity stimulus. Low light intensity is defined as a level of electromagnetic radiation at or below 0.1 micromols/m2.\\\" [GOC:go_curators, GOC:mtg_far_red]\", \"effective_domain_size\": 21844, \"goshv\": 13529, \"intersection_size\": 7, \"name\": \"response to low light intensity stimulus\", \"native\": \"GO:0009645\", \"p_value\": 3.750811301176966e-15, \"parents\": [\"GO:0009642\"], \"precision\": 0.35, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.3684210526315789, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 19, \"source_order\": 3406, \"group_id\": 2}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a high light intensity stimulus.\\\" [GOC:go_curators]\", \"effective_domain_size\": 21844, \"goshv\": 13528, \"intersection_size\": 8, \"name\": \"response to high light intensity\", \"native\": \"GO:0009644\", \"p_value\": 1.920424826148255e-13, \"parents\": [\"GO:0009642\"], \"precision\": 0.4, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.125, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 64, \"source_order\": 3405, \"group_id\": 2}, {\"description\": \"\\\"After a photon of light is absorbed by one of the many chlorophyll molecules, in one of the light-harvesting complexes of an antenna on photosystem II, some of the absorbed energy is transferred to the pair of chlorophyll molecules in the reaction center.\\\" [GOC:jid, ISBN:0716731363, ISBN:0816017360]\", \"effective_domain_size\": 21844, \"goshv\": 13628, \"intersection_size\": 4, \"name\": \"photosynthesis, light harvesting in photosystem II\", \"native\": \"GO:0009769\", \"p_value\": 2.3220574853196233e-10, \"parents\": [\"GO:0009765\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 1.0, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 4, \"source_order\": 3505, \"group_id\": 1}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a light intensity stimulus.\\\" [GOC:go_curators]\", \"effective_domain_size\": 21844, \"goshv\": 13526, \"intersection_size\": 8, \"name\": \"response to light intensity\", \"native\": \"GO:0009642\", \"p_value\": 2.707527200104824e-10, \"parents\": [\"GO:0009416\"], \"precision\": 0.4, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.05194805194805195, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 154, \"source_order\": 3403, \"group_id\": 2}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a cold stimulus, a temperature stimulus below the optimal temperature for that organism.\\\" [GOC:lr]\", \"effective_domain_size\": 21844, \"goshv\": 13441, \"intersection_size\": 8, \"name\": \"response to cold\", \"native\": \"GO:0009409\", \"p_value\": 6.764946266993215e-07, \"parents\": [\"GO:0006950\", \"GO:0009266\"], \"precision\": 0.4, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.01951219512195122, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 410, \"source_order\": 3318, \"group_id\": 2}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a temperature stimulus.\\\" [GOC:hb]\", \"effective_domain_size\": 21844, \"goshv\": 13398, \"intersection_size\": 9, \"name\": \"response to temperature stimulus\", \"native\": \"GO:0009266\", \"p_value\": 9.089592600479498e-07, \"parents\": [\"GO:0009628\"], \"precision\": 0.45, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.013975155279503106, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 644, \"source_order\": 3275, \"group_id\": 2}, {\"description\": \"\\\"The fixation of carbon dioxide (CO2) as glucose in the chloroplasts of C3 plants; uses ATP and NADPH formed in the light reactions of photosynthesis; carbon dioxide reacts with ribulose 1,5-bisphosphate (catalyzed by the function of ribulose-bisphosphate carboxylase) to yield two molecules of 3-phosphoglycerate; these are then phosphorylated by ATP to 1,3-bisphosphateglyceraldehyde which, in turn, is then reduced by NADPH to glyceraldehyde 3-phosphate. The glyceraldehyde 3-phosphate is converted to fructose 5-phosphate and ribulose 5-phosphate by aldolase and other enzymes; the ribulose 5-phosphate is phosphorylated by ATP to ribulose 1,5-bisphosphate.\\\" [ISBN:0198547684]\", \"effective_domain_size\": 21844, \"goshv\": 15422, \"intersection_size\": 4, \"name\": \"reductive pentose-phosphate cycle\", \"native\": \"GO:0019253\", \"p_value\": 1.375968026796e-06, \"parents\": [\"GO:0015977\", \"GO:0019685\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.19047619047619047, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 21, \"source_order\": 5299, \"group_id\": 1}, {\"description\": \"\\\"A complex cycle of enzyme-mediated reactions which catalyzes the reduction of carbon dioxide to sugar. As well as carbon dioxide the cycle requires reducing power in the form of reduced nicotinamide adenine dinucleotide phosphate (NADP) and chemical energy in the form of adenosine triphosphate (ATP). The reduced NADP (NADPH) and ATP are produced by the 'light' reactions.\\\" [ISBN:0582015952]\", \"effective_domain_size\": 21844, \"goshv\": 15724, \"intersection_size\": 4, \"name\": \"photosynthesis, dark reaction\", \"native\": \"GO:0019685\", \"p_value\": 1.375968026796e-06, \"parents\": [\"GO:0015979\", \"GO:0016051\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.19047619047619047, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 21, \"source_order\": 5601, \"group_id\": 1}, {\"description\": \"\\\"A metabolic process in which carbon (usually derived from carbon dioxide) is incorporated into organic compounds (usually carbohydrates).\\\" [GOC:jl, GOC:mah]\", \"effective_domain_size\": 21844, \"goshv\": 14939, \"intersection_size\": 4, \"name\": \"carbon fixation\", \"native\": \"GO:0015977\", \"p_value\": 4.02062217805435e-06, \"parents\": [\"GO:0008152\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.14814814814814814, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 27, \"source_order\": 4816, \"group_id\": 1}, {\"description\": \"\\\"Any process that activates or increases the frequency, rate or extent of reactive oxygen species biosynthetic process.\\\" [GO_REF:0000058, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]\", \"effective_domain_size\": 21844, \"goshv\": 31518, \"intersection_size\": 3, \"name\": \"positive regulation of reactive oxygen species biosynthetic process\", \"native\": \"GO:1903428\", \"p_value\": 1.0417181080193192e-05, \"parents\": [\"GO:0009891\", \"GO:1903409\", \"GO:1903426\", \"GO:2000379\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.42857142857142855, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 7, \"source_order\": 21395, \"group_id\": 3}, {\"description\": \"\\\"Any process that activates or increases the frequency, rate or extent of reactive oxygen species metabolic process.\\\" [GOC:mah]\", \"effective_domain_size\": 21844, \"goshv\": 33937, \"intersection_size\": 3, \"name\": \"positive regulation of reactive oxygen species metabolic process\", \"native\": \"GO:2000379\", \"p_value\": 3.565353737173607e-05, \"parents\": [\"GO:0009893\", \"GO:0072593\", \"GO:2000377\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.3, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 10, \"source_order\": 23814, \"group_id\": 3}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a light stimulus, electromagnetic radiation of wavelengths classified as infrared, visible or ultraviolet light.\\\" [GOC:go_curators, ISBN:0582227089]\", \"effective_domain_size\": 21844, \"goshv\": 13447, \"intersection_size\": 8, \"name\": \"response to light stimulus\", \"native\": \"GO:0009416\", \"p_value\": 8.510363077669723e-05, \"parents\": [\"GO:0009314\"], \"precision\": 0.4, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.010471204188481676, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 764, \"source_order\": 3324, \"group_id\": 2}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an electromagnetic radiation stimulus. Electromagnetic radiation is a propagating wave in space with electric and magnetic components. These components oscillate at right angles to each other and to the direction of propagation.\\\" [GOC:jl, Wikipedia:Electromagnetic_radiation]\", \"effective_domain_size\": 21844, \"goshv\": 13427, \"intersection_size\": 8, \"name\": \"response to radiation\", \"native\": \"GO:0009314\", \"p_value\": 0.00010070531481668706, \"parents\": [\"GO:0009628\"], \"precision\": 0.4, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.010243277848911651, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 781, \"source_order\": 3304, \"group_id\": 2}, {\"description\": \"\\\"Any process that modulates the frequency, rate or extent of reactive oxygen species biosynthetic process.\\\" [GO_REF:0000058, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]\", \"effective_domain_size\": 21844, \"goshv\": 31516, \"intersection_size\": 3, \"name\": \"regulation of reactive oxygen species biosynthetic process\", \"native\": \"GO:1903426\", \"p_value\": 0.00020121258266077343, \"parents\": [\"GO:0009889\", \"GO:1903409\", \"GO:2000377\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.17647058823529413, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 17, \"source_order\": 21393, \"group_id\": 3}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a desiccation stimulus, extreme dryness resulting from the prolonged deprivation of water.\\\" [GOC:jl]\", \"effective_domain_size\": 21844, \"goshv\": 13401, \"intersection_size\": 3, \"name\": \"response to desiccation\", \"native\": \"GO:0009269\", \"p_value\": 0.00020121258266077343, \"parents\": [\"GO:0009414\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.17647058823529413, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 17, \"source_order\": 3278, \"group_id\": 6}, {\"description\": \"\\\"The chemical reactions and pathways resulting in the formation of reactive oxygen species, any molecules or ions formed by the incomplete one-electron reduction of oxygen.\\\" [GO_REF:0000068, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]\", \"effective_domain_size\": 21844, \"goshv\": 31504, \"intersection_size\": 3, \"name\": \"reactive oxygen species biosynthetic process\", \"native\": \"GO:1903409\", \"p_value\": 0.0009631648976272884, \"parents\": [\"GO:0009058\", \"GO:0072593\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.10714285714285714, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 28, \"source_order\": 21381, \"group_id\": 3}, {\"description\": \"\\\"Any process that modulates the frequency, rate or extent of stomatal movement.\\\" [GOC:sm]\", \"effective_domain_size\": 21844, \"goshv\": 13887, \"intersection_size\": 4, \"name\": \"regulation of stomatal movement\", \"native\": \"GO:0010119\", \"p_value\": 0.0011707573571741008, \"parents\": [\"GO:0010118\", \"GO:0050794\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.037037037037037035, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 108, \"source_order\": 3764, \"group_id\": 4}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an abiotic (not derived from living organisms) stimulus.\\\" [GOC:hb]\", \"effective_domain_size\": 21844, \"goshv\": 13515, \"intersection_size\": 10, \"name\": \"response to abiotic stimulus\", \"native\": \"GO:0009628\", \"p_value\": 0.002560776871554312, \"parents\": [\"GO:0050896\"], \"precision\": 0.5, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.004692632566870014, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 2131, \"source_order\": 3392, \"group_id\": 2}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of deprivation of water.\\\" [GOC:go_curators]\", \"effective_domain_size\": 21844, \"goshv\": 19733, \"intersection_size\": 3, \"name\": \"cellular response to water deprivation\", \"native\": \"GO:0042631\", \"p_value\": 0.002669721993584442, \"parents\": [\"GO:0009414\", \"GO:0033554\", \"GO:0071462\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.07692307692307693, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 39, \"source_order\": 9610, \"group_id\": 5}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus reflecting the presence, absence, or concentration of water.\\\" [GOC:mah]\", \"effective_domain_size\": 21844, \"goshv\": 25680, \"intersection_size\": 3, \"name\": \"cellular response to water stimulus\", \"native\": \"GO:0071462\", \"p_value\": 0.002884501236743118, \"parents\": [\"GO:0009415\", \"GO:0071214\", \"GO:0071229\", \"GO:1901701\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.075, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 40, \"source_order\": 15557, \"group_id\": 5}, {\"description\": \"\\\"Any process that modulates the rate, frequency, or extent of stomatal closure. Stomatal closure is the process of closing of stomata, pores in the epidermis of leaves and stems bordered by two guard cells and serving in gas exchange.\\\" [GOC:tb]\", \"effective_domain_size\": 21844, \"goshv\": 27130, \"intersection_size\": 3, \"name\": \"regulation of stomatal closure\", \"native\": \"GO:0090333\", \"p_value\": 0.002884501236743118, \"parents\": [\"GO:0010119\", \"GO:0090332\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.075, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 40, \"source_order\": 17007, \"group_id\": 4}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of far red light stimulus. Far red light is electromagnetic radiation of wavelength 700-800nm. An example of this response is seen at the beginning of many plant species developmental stages. These include germination, and the point when cotyledon expansion is triggered. In certain species these processes take place in response to absorption of red light by the pigment molecule phytochrome, but the signal can be reversed by exposure to far red light. During the initial phase the phytochrome molecule is only present in the red light absorbing form, but on absorption of red light it changes to a far red light absorbing form, triggering progress through development. An immediate short period of exposure to far red light entirely returns the pigment to its initial state and prevents triggering of the developmental process. A thirty minute break between red and subsequent far red light exposure renders the red light effect irreversible, and development then occurs regardless of whether far red light exposure subsequently occurs.\\\" [GOC:mtg_far_red, GOC:tb]\", \"effective_domain_size\": 21844, \"goshv\": 13952, \"intersection_size\": 3, \"name\": \"response to far red light\", \"native\": \"GO:0010218\", \"p_value\": 0.003857612990772257, \"parents\": [\"GO:0009639\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.06818181818181818, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 44, \"source_order\": 3829, \"group_id\": 7}, {\"description\": \"\\\"The process of opening or closing of stomata, which is directly related to the stomatal conductance (measuring rate of passage of either water vapor or carbon dioxide (CO2) through stomata).\\\" [GOC:sm]\", \"effective_domain_size\": 21844, \"goshv\": 13886, \"intersection_size\": 4, \"name\": \"stomatal movement\", \"native\": \"GO:0010118\", \"p_value\": 0.005851260393301263, \"parents\": [\"GO:0009987\"], \"precision\": 0.2, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.024691358024691357, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 162, \"source_order\": 3763, \"group_id\": 4}, {\"description\": \"\\\"Any process that modulates the frequency, rate or extent of reactive oxygen species metabolic process.\\\" [GOC:mah]\", \"effective_domain_size\": 21844, \"goshv\": 33935, \"intersection_size\": 3, \"name\": \"regulation of reactive oxygen species metabolic process\", \"native\": \"GO:2000377\", \"p_value\": 0.007592613274819876, \"parents\": [\"GO:0019222\", \"GO:0072593\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.05454545454545454, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 55, \"source_order\": 23812, \"group_id\": 3}, {\"description\": \"\\\"The process of closing of stomata, pores in the epidermis of leaves and stems bordered by two guard cells and serving in gas exchange.\\\" [GOC:tb]\", \"effective_domain_size\": 21844, \"goshv\": 27129, \"intersection_size\": 3, \"name\": \"stomatal closure\", \"native\": \"GO:0090332\", \"p_value\": 0.008458189323426658, \"parents\": [\"GO:0010118\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.05263157894736842, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 57, \"source_order\": 17006, \"group_id\": 4}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus by the chemical structure of the anion portion of the dissociated acid (rather than the acid acting as a proton donor). The acid chemical may be in gaseous, liquid or solid form.\\\" [GOC:go_curators, GOC:mah, Wikipedia:Acid]\", \"effective_domain_size\": 21844, \"goshv\": 25480, \"intersection_size\": 3, \"name\": \"cellular response to acid chemical\", \"native\": \"GO:0071229\", \"p_value\": 0.00987466551906006, \"parents\": [\"GO:0001101\", \"GO:0070887\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.05, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 60, \"source_order\": 15357, \"group_id\": 5}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a red light stimulus. Red light is electromagnetic radiation of wavelength of 580-700nm. An example of this response is seen at the beginning of many plant species developmental stages. These include germination, and the point when cotyledon expansion is triggered. In certain species these processes take place in response to absorption of red light by the pigment molecule phytochrome, but the signal can be reversed by exposure to far red light. During the initial phase the phytochrome molecule is only present in the red light absorbing form, but on absorption of red light it changes to a far red light absorbing form, triggering progress through development. An immediate short period of exposure to far red light entirely returns the pigment to its initial state and prevents triggering of the developmental process. A thirty minute break between red and subsequent far red light exposure renders the red light effect irreversible, and development then occurs regardless of whether far red light exposure subsequently occurs.\\\" [GOC:mtg_far_red, GOC:sm]\", \"effective_domain_size\": 21844, \"goshv\": 13882, \"intersection_size\": 3, \"name\": \"response to red light\", \"native\": \"GO:0010114\", \"p_value\": 0.01439429206825671, \"parents\": [\"GO:0009639\"], \"precision\": 0.15, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.04411764705882353, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 68, \"source_order\": 3759, \"group_id\": 8}, {\"description\": \"\\\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a fructose stimulus.\\\" [GOC:jl]\", \"effective_domain_size\": 21844, \"goshv\": 13610, \"intersection_size\": 2, \"name\": \"response to fructose\", \"native\": \"GO:0009750\", \"p_value\": 0.04882881989509466, \"parents\": [\"GO:0009746\"], \"precision\": 0.1, \"query\": \"query_1\", \"query_size\": 20, \"recall\": 0.11764705882352941, \"significant\": true, \"source\": \"GO:BP\", \"term_size\": 17, \"source_order\": 3487, \"group_id\": 9}], \"meta\": {\"query_metadata\": {\"queries\": {\"query_1\": [\"AT1G67090\", \"AT5G38420\", \"AT5G38430\", \"AT1G29930\", \"AT1G29920\", \"AT1G29910\", \"AT2G34430\", \"AT2G34420\", \"AT1G76570\", \"AT1G76560\", \"AT1G76550\", \"AT3G27690\", \"AT3G27680\", \"AT5G54270\", \"AT3G54890\", \"AT1G61520\", \"AT3G61470\", \"AT1G45474\", \"AT2G05100\", \"AT2G05070\"]}, \"organism\": \"athaliana\", \"all_results\": false, \"ordered\": false, \"no_iea\": false, \"sources\": [\"GO:BP\"], \"combined\": false, \"aresolve\": {}, \"numeric_ns\": \"ENTREZGENE_ACC\", \"domain_scope\": \"annotated\", \"measure_underrepresentation\": false, \"significance_threshold_method\": \"gSCS\", \"user_threshold\": 0.05, \"no_evidences\": true, \"highlight\": null}, \"result_metadata\": {\"GO:BP\": {\"domain_size\": 21844, \"number_of_terms\": 24546, \"threshold\": 0.00011}}, \"genes_metadata\": {\"failed\": [], \"ambiguous\": {}, \"duplicates\": [], \"query\": {\"query_1\": {\"mapping\": {\"AT1G67090\": [\"AT1G67090\"], \"AT5G38420\": [\"AT5G38420\"], \"AT5G38430\": [\"AT5G38430\"], \"AT1G29930\": [\"AT1G29930\"], \"AT1G29920\": [\"AT1G29920\"], \"AT1G29910\": [\"AT1G29910\"], \"AT2G34430\": [\"AT2G34430\"], \"AT2G34420\": [\"AT2G34420\"], \"AT1G76570\": [\"AT1G76570\"], \"AT1G76560\": [\"AT1G76560\"], \"AT1G76550\": [\"AT1G76550\"], \"AT3G27690\": [\"AT3G27690\"], \"AT3G27680\": [\"AT3G27680\"], \"AT5G54270\": [\"AT5G54270\"], \"AT3G54890\": [\"AT3G54890\"], \"AT1G61520\": [\"AT1G61520\"], \"AT3G61470\": [\"AT3G61470\"], \"AT1G45474\": [\"AT1G45474\"], \"AT2G05100\": [\"AT2G05100\"], \"AT2G05070\": [\"AT2G05070\"]}, \"ensgs\": [\"AT1G67090\", \"AT5G38420\", \"AT5G38430\", \"AT1G29930\", \"AT1G29920\", \"AT1G29910\", \"AT2G34430\", \"AT2G34420\", \"AT1G76570\", \"AT1G76560\", \"AT1G76550\", \"AT3G27690\", \"AT3G27680\", \"AT5G54270\", \"AT3G54890\", \"AT1G61520\", \"AT3G61470\", \"AT1G45474\", \"AT2G05100\", \"AT2G05070\"]}}}, \"timestamp\": \"2026-11-23T16:48:34.252150+00:00\", \"version\": \"e114_eg62_p19_9dc92ac8\"}}",
+  "payload": {
+    "result": [
+      {
+        "description": "\"Absorption and transfer of the energy absorbed from light photons between photosystem reaction centers.\" [GOC:sm]",
+        "effective_domain_size": 21844,
+        "goshv": 13625,
+        "intersection_size": 14,
+        "name": "photosynthesis, light harvesting",
+        "native": "GO:0009765",
+        "p_value": 1.6626425051551347e-33,
+        "parents": [
+          "GO:0006091",
+          "GO:0019684"
+        ],
+        "precision": 0.7,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.3783783783783784,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 37,
+        "source_order": 3502,
+        "group_id": 1
+      },
+      {
+        "description": "\"The synthesis by organisms of organic chemical compounds, especially carbohydrates, from carbon dioxide (CO2) using energy obtained from light rather than from the oxidation of chemical compounds.\" [ISBN:0198547684]",
+        "effective_domain_size": 21844,
+        "goshv": 14940,
+        "intersection_size": 19,
+        "name": "photosynthesis",
+        "native": "GO:0015979",
+        "p_value": 5.819037087059627e-33,
+        "parents": [
+          "GO:0008152"
+        ],
+        "precision": 0.95,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.06761565836298933,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 281,
+        "source_order": 4817,
+        "group_id": 1
+      },
+      {
+        "description": "\"The light reactions of photosynthesis, which take place in photosystems II and I. Light energy is harvested and used to power the transfer of electrons among a series of electron donors and acceptors. The final electron acceptor is NADP+, which is reduced to NADPH. NADPH generated from light reactions is used in sugar synthesis in dark reactions. Light reactions also generate a proton motive force across the thylakoid membrane, and the proton gradient is used to synthesize ATP. There are two chemical reactions involved in the light reactions: water oxidation in photosystem II, and NADP reduction in photosystem I.\" [PMID:15746074]",
+        "effective_domain_size": 21844,
+        "goshv": 15723,
+        "intersection_size": 14,
+        "name": "photosynthesis, light reaction",
+        "native": "GO:0019684",
+        "p_value": 3.190586730339797e-24,
+        "parents": [
+          "GO:0006091",
+          "GO:0015979"
+        ],
+        "precision": 0.7,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.0958904109589041,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 146,
+        "source_order": 5600,
+        "group_id": 1
+      },
+      {
+        "description": "\"The chemical reactions and pathways resulting in the formation of precursor metabolites, substances from which energy is derived, and any process involved in the liberation of energy from these substances.\" [GOC:jl]",
+        "effective_domain_size": 21844,
+        "goshv": 11976,
+        "intersection_size": 15,
+        "name": "generation of precursor metabolites and energy",
+        "native": "GO:0006091",
+        "p_value": 4.000574982598007e-19,
+        "parents": [
+          "GO:0008152"
+        ],
+        "precision": 0.75,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.032397408207343416,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 463,
+        "source_order": 1853,
+        "group_id": 1
+      },
+      {
+        "description": "\"After a photon of light is absorbed by one of the many chlorophyll molecules, in one of the light-harvesting complexes of an antenna on photosystem I, some of the absorbed energy is transferred to the pair of chlorophyll molecules in the reaction center.\" [GOC:jid, ISBN:0716731363, ISBN:0816017360]",
+        "effective_domain_size": 21844,
+        "goshv": 13627,
+        "intersection_size": 7,
+        "name": "photosynthesis, light harvesting in photosystem I",
+        "native": "GO:0009768",
+        "p_value": 8.9746262069366e-18,
+        "parents": [
+          "GO:0009765"
+        ],
+        "precision": 0.35,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.7,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 10,
+        "source_order": 3504,
+        "group_id": 1
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a low light intensity stimulus. Low light intensity is defined as a level of electromagnetic radiation at or below 0.1 micromols/m2.\" [GOC:go_curators, GOC:mtg_far_red]",
+        "effective_domain_size": 21844,
+        "goshv": 13529,
+        "intersection_size": 7,
+        "name": "response to low light intensity stimulus",
+        "native": "GO:0009645",
+        "p_value": 3.750811301176966e-15,
+        "parents": [
+          "GO:0009642"
+        ],
+        "precision": 0.35,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.3684210526315789,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 19,
+        "source_order": 3406,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a high light intensity stimulus.\" [GOC:go_curators]",
+        "effective_domain_size": 21844,
+        "goshv": 13528,
+        "intersection_size": 8,
+        "name": "response to high light intensity",
+        "native": "GO:0009644",
+        "p_value": 1.920424826148255e-13,
+        "parents": [
+          "GO:0009642"
+        ],
+        "precision": 0.4,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.125,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 64,
+        "source_order": 3405,
+        "group_id": 2
+      },
+      {
+        "description": "\"After a photon of light is absorbed by one of the many chlorophyll molecules, in one of the light-harvesting complexes of an antenna on photosystem II, some of the absorbed energy is transferred to the pair of chlorophyll molecules in the reaction center.\" [GOC:jid, ISBN:0716731363, ISBN:0816017360]",
+        "effective_domain_size": 21844,
+        "goshv": 13628,
+        "intersection_size": 4,
+        "name": "photosynthesis, light harvesting in photosystem II",
+        "native": "GO:0009769",
+        "p_value": 2.3220574853196233e-10,
+        "parents": [
+          "GO:0009765"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 1,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 4,
+        "source_order": 3505,
+        "group_id": 1
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a light intensity stimulus.\" [GOC:go_curators]",
+        "effective_domain_size": 21844,
+        "goshv": 13526,
+        "intersection_size": 8,
+        "name": "response to light intensity",
+        "native": "GO:0009642",
+        "p_value": 2.707527200104824e-10,
+        "parents": [
+          "GO:0009416"
+        ],
+        "precision": 0.4,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.05194805194805195,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 154,
+        "source_order": 3403,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a cold stimulus, a temperature stimulus below the optimal temperature for that organism.\" [GOC:lr]",
+        "effective_domain_size": 21844,
+        "goshv": 13441,
+        "intersection_size": 8,
+        "name": "response to cold",
+        "native": "GO:0009409",
+        "p_value": 6.764946266993215e-7,
+        "parents": [
+          "GO:0006950",
+          "GO:0009266"
+        ],
+        "precision": 0.4,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.01951219512195122,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 410,
+        "source_order": 3318,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a temperature stimulus.\" [GOC:hb]",
+        "effective_domain_size": 21844,
+        "goshv": 13398,
+        "intersection_size": 9,
+        "name": "response to temperature stimulus",
+        "native": "GO:0009266",
+        "p_value": 9.089592600479498e-7,
+        "parents": [
+          "GO:0009628"
+        ],
+        "precision": 0.45,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.013975155279503106,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 644,
+        "source_order": 3275,
+        "group_id": 2
+      },
+      {
+        "description": "\"The fixation of carbon dioxide (CO2) as glucose in the chloroplasts of C3 plants; uses ATP and NADPH formed in the light reactions of photosynthesis; carbon dioxide reacts with ribulose 1,5-bisphosphate (catalyzed by the function of ribulose-bisphosphate carboxylase) to yield two molecules of 3-phosphoglycerate; these are then phosphorylated by ATP to 1,3-bisphosphateglyceraldehyde which, in turn, is then reduced by NADPH to glyceraldehyde 3-phosphate. The glyceraldehyde 3-phosphate is converted to fructose 5-phosphate and ribulose 5-phosphate by aldolase and other enzymes; the ribulose 5-phosphate is phosphorylated by ATP to ribulose 1,5-bisphosphate.\" [ISBN:0198547684]",
+        "effective_domain_size": 21844,
+        "goshv": 15422,
+        "intersection_size": 4,
+        "name": "reductive pentose-phosphate cycle",
+        "native": "GO:0019253",
+        "p_value": 0.000001375968026796,
+        "parents": [
+          "GO:0015977",
+          "GO:0019685"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.19047619047619047,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 21,
+        "source_order": 5299,
+        "group_id": 1
+      },
+      {
+        "description": "\"A complex cycle of enzyme-mediated reactions which catalyzes the reduction of carbon dioxide to sugar. As well as carbon dioxide the cycle requires reducing power in the form of reduced nicotinamide adenine dinucleotide phosphate (NADP) and chemical energy in the form of adenosine triphosphate (ATP). The reduced NADP (NADPH) and ATP are produced by the 'light' reactions.\" [ISBN:0582015952]",
+        "effective_domain_size": 21844,
+        "goshv": 15724,
+        "intersection_size": 4,
+        "name": "photosynthesis, dark reaction",
+        "native": "GO:0019685",
+        "p_value": 0.000001375968026796,
+        "parents": [
+          "GO:0015979",
+          "GO:0016051"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.19047619047619047,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 21,
+        "source_order": 5601,
+        "group_id": 1
+      },
+      {
+        "description": "\"A metabolic process in which carbon (usually derived from carbon dioxide) is incorporated into organic compounds (usually carbohydrates).\" [GOC:jl, GOC:mah]",
+        "effective_domain_size": 21844,
+        "goshv": 14939,
+        "intersection_size": 4,
+        "name": "carbon fixation",
+        "native": "GO:0015977",
+        "p_value": 0.00000402062217805435,
+        "parents": [
+          "GO:0008152"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.14814814814814814,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 27,
+        "source_order": 4816,
+        "group_id": 1
+      },
+      {
+        "description": "\"Any process that activates or increases the frequency, rate or extent of reactive oxygen species biosynthetic process.\" [GO_REF:0000058, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]",
+        "effective_domain_size": 21844,
+        "goshv": 31518,
+        "intersection_size": 3,
+        "name": "positive regulation of reactive oxygen species biosynthetic process",
+        "native": "GO:1903428",
+        "p_value": 0.000010417181080193192,
+        "parents": [
+          "GO:0009891",
+          "GO:1903409",
+          "GO:1903426",
+          "GO:2000379"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.42857142857142855,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 7,
+        "source_order": 21395,
+        "group_id": 3
+      },
+      {
+        "description": "\"Any process that activates or increases the frequency, rate or extent of reactive oxygen species metabolic process.\" [GOC:mah]",
+        "effective_domain_size": 21844,
+        "goshv": 33937,
+        "intersection_size": 3,
+        "name": "positive regulation of reactive oxygen species metabolic process",
+        "native": "GO:2000379",
+        "p_value": 0.00003565353737173607,
+        "parents": [
+          "GO:0009893",
+          "GO:0072593",
+          "GO:2000377"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.3,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 10,
+        "source_order": 23814,
+        "group_id": 3
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a light stimulus, electromagnetic radiation of wavelengths classified as infrared, visible or ultraviolet light.\" [GOC:go_curators, ISBN:0582227089]",
+        "effective_domain_size": 21844,
+        "goshv": 13447,
+        "intersection_size": 8,
+        "name": "response to light stimulus",
+        "native": "GO:0009416",
+        "p_value": 0.00008510363077669723,
+        "parents": [
+          "GO:0009314"
+        ],
+        "precision": 0.4,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.010471204188481676,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 764,
+        "source_order": 3324,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an electromagnetic radiation stimulus. Electromagnetic radiation is a propagating wave in space with electric and magnetic components. These components oscillate at right angles to each other and to the direction of propagation.\" [GOC:jl, Wikipedia:Electromagnetic_radiation]",
+        "effective_domain_size": 21844,
+        "goshv": 13427,
+        "intersection_size": 8,
+        "name": "response to radiation",
+        "native": "GO:0009314",
+        "p_value": 0.00010070531481668706,
+        "parents": [
+          "GO:0009628"
+        ],
+        "precision": 0.4,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.010243277848911651,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 781,
+        "source_order": 3304,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of reactive oxygen species biosynthetic process.\" [GO_REF:0000058, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]",
+        "effective_domain_size": 21844,
+        "goshv": 31516,
+        "intersection_size": 3,
+        "name": "regulation of reactive oxygen species biosynthetic process",
+        "native": "GO:1903426",
+        "p_value": 0.00020121258266077343,
+        "parents": [
+          "GO:0009889",
+          "GO:1903409",
+          "GO:2000377"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.17647058823529413,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 17,
+        "source_order": 21393,
+        "group_id": 3
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a desiccation stimulus, extreme dryness resulting from the prolonged deprivation of water.\" [GOC:jl]",
+        "effective_domain_size": 21844,
+        "goshv": 13401,
+        "intersection_size": 3,
+        "name": "response to desiccation",
+        "native": "GO:0009269",
+        "p_value": 0.00020121258266077343,
+        "parents": [
+          "GO:0009414"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.17647058823529413,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 17,
+        "source_order": 3278,
+        "group_id": 6
+      },
+      {
+        "description": "\"The chemical reactions and pathways resulting in the formation of reactive oxygen species, any molecules or ions formed by the incomplete one-electron reduction of oxygen.\" [GO_REF:0000068, GOC:bf, GOC:PARL, GOC:TermGenie, PMID:24252804]",
+        "effective_domain_size": 21844,
+        "goshv": 31504,
+        "intersection_size": 3,
+        "name": "reactive oxygen species biosynthetic process",
+        "native": "GO:1903409",
+        "p_value": 0.0009631648976272884,
+        "parents": [
+          "GO:0009058",
+          "GO:0072593"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.10714285714285714,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 28,
+        "source_order": 21381,
+        "group_id": 3
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of stomatal movement.\" [GOC:sm]",
+        "effective_domain_size": 21844,
+        "goshv": 13887,
+        "intersection_size": 4,
+        "name": "regulation of stomatal movement",
+        "native": "GO:0010119",
+        "p_value": 0.0011707573571741008,
+        "parents": [
+          "GO:0010118",
+          "GO:0050794"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.037037037037037035,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 108,
+        "source_order": 3764,
+        "group_id": 4
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an abiotic (not derived from living organisms) stimulus.\" [GOC:hb]",
+        "effective_domain_size": 21844,
+        "goshv": 13515,
+        "intersection_size": 10,
+        "name": "response to abiotic stimulus",
+        "native": "GO:0009628",
+        "p_value": 0.002560776871554312,
+        "parents": [
+          "GO:0050896"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.004692632566870014,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 2131,
+        "source_order": 3392,
+        "group_id": 2
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of deprivation of water.\" [GOC:go_curators]",
+        "effective_domain_size": 21844,
+        "goshv": 19733,
+        "intersection_size": 3,
+        "name": "cellular response to water deprivation",
+        "native": "GO:0042631",
+        "p_value": 0.002669721993584442,
+        "parents": [
+          "GO:0009414",
+          "GO:0033554",
+          "GO:0071462"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.07692307692307693,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 39,
+        "source_order": 9610,
+        "group_id": 5
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus reflecting the presence, absence, or concentration of water.\" [GOC:mah]",
+        "effective_domain_size": 21844,
+        "goshv": 25680,
+        "intersection_size": 3,
+        "name": "cellular response to water stimulus",
+        "native": "GO:0071462",
+        "p_value": 0.002884501236743118,
+        "parents": [
+          "GO:0009415",
+          "GO:0071214",
+          "GO:0071229",
+          "GO:1901701"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.075,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 40,
+        "source_order": 15557,
+        "group_id": 5
+      },
+      {
+        "description": "\"Any process that modulates the rate, frequency, or extent of stomatal closure. Stomatal closure is the process of closing of stomata, pores in the epidermis of leaves and stems bordered by two guard cells and serving in gas exchange.\" [GOC:tb]",
+        "effective_domain_size": 21844,
+        "goshv": 27130,
+        "intersection_size": 3,
+        "name": "regulation of stomatal closure",
+        "native": "GO:0090333",
+        "p_value": 0.002884501236743118,
+        "parents": [
+          "GO:0010119",
+          "GO:0090332"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.075,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 40,
+        "source_order": 17007,
+        "group_id": 4
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of far red light stimulus. Far red light is electromagnetic radiation of wavelength 700-800nm. An example of this response is seen at the beginning of many plant species developmental stages. These include germination, and the point when cotyledon expansion is triggered. In certain species these processes take place in response to absorption of red light by the pigment molecule phytochrome, but the signal can be reversed by exposure to far red light. During the initial phase the phytochrome molecule is only present in the red light absorbing form, but on absorption of red light it changes to a far red light absorbing form, triggering progress through development. An immediate short period of exposure to far red light entirely returns the pigment to its initial state and prevents triggering of the developmental process. A thirty minute break between red and subsequent far red light exposure renders the red light effect irreversible, and development then occurs regardless of whether far red light exposure subsequently occurs.\" [GOC:mtg_far_red, GOC:tb]",
+        "effective_domain_size": 21844,
+        "goshv": 13952,
+        "intersection_size": 3,
+        "name": "response to far red light",
+        "native": "GO:0010218",
+        "p_value": 0.003857612990772257,
+        "parents": [
+          "GO:0009639"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.06818181818181818,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 44,
+        "source_order": 3829,
+        "group_id": 7
+      },
+      {
+        "description": "\"The process of opening or closing of stomata, which is directly related to the stomatal conductance (measuring rate of passage of either water vapor or carbon dioxide (CO2) through stomata).\" [GOC:sm]",
+        "effective_domain_size": 21844,
+        "goshv": 13886,
+        "intersection_size": 4,
+        "name": "stomatal movement",
+        "native": "GO:0010118",
+        "p_value": 0.005851260393301263,
+        "parents": [
+          "GO:0009987"
+        ],
+        "precision": 0.2,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.024691358024691357,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 162,
+        "source_order": 3763,
+        "group_id": 4
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of reactive oxygen species metabolic process.\" [GOC:mah]",
+        "effective_domain_size": 21844,
+        "goshv": 33935,
+        "intersection_size": 3,
+        "name": "regulation of reactive oxygen species metabolic process",
+        "native": "GO:2000377",
+        "p_value": 0.007592613274819876,
+        "parents": [
+          "GO:0019222",
+          "GO:0072593"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.05454545454545454,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 55,
+        "source_order": 23812,
+        "group_id": 3
+      },
+      {
+        "description": "\"The process of closing of stomata, pores in the epidermis of leaves and stems bordered by two guard cells and serving in gas exchange.\" [GOC:tb]",
+        "effective_domain_size": 21844,
+        "goshv": 27129,
+        "intersection_size": 3,
+        "name": "stomatal closure",
+        "native": "GO:0090332",
+        "p_value": 0.008458189323426658,
+        "parents": [
+          "GO:0010118"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.05263157894736842,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 57,
+        "source_order": 17006,
+        "group_id": 4
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus by the chemical structure of the anion portion of the dissociated acid (rather than the acid acting as a proton donor). The acid chemical may be in gaseous, liquid or solid form.\" [GOC:go_curators, GOC:mah, Wikipedia:Acid]",
+        "effective_domain_size": 21844,
+        "goshv": 25480,
+        "intersection_size": 3,
+        "name": "cellular response to acid chemical",
+        "native": "GO:0071229",
+        "p_value": 0.00987466551906006,
+        "parents": [
+          "GO:0001101",
+          "GO:0070887"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.05,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 60,
+        "source_order": 15357,
+        "group_id": 5
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a red light stimulus. Red light is electromagnetic radiation of wavelength of 580-700nm. An example of this response is seen at the beginning of many plant species developmental stages. These include germination, and the point when cotyledon expansion is triggered. In certain species these processes take place in response to absorption of red light by the pigment molecule phytochrome, but the signal can be reversed by exposure to far red light. During the initial phase the phytochrome molecule is only present in the red light absorbing form, but on absorption of red light it changes to a far red light absorbing form, triggering progress through development. An immediate short period of exposure to far red light entirely returns the pigment to its initial state and prevents triggering of the developmental process. A thirty minute break between red and subsequent far red light exposure renders the red light effect irreversible, and development then occurs regardless of whether far red light exposure subsequently occurs.\" [GOC:mtg_far_red, GOC:sm]",
+        "effective_domain_size": 21844,
+        "goshv": 13882,
+        "intersection_size": 3,
+        "name": "response to red light",
+        "native": "GO:0010114",
+        "p_value": 0.01439429206825671,
+        "parents": [
+          "GO:0009639"
+        ],
+        "precision": 0.15,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.04411764705882353,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 68,
+        "source_order": 3759,
+        "group_id": 8
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a fructose stimulus.\" [GOC:jl]",
+        "effective_domain_size": 21844,
+        "goshv": 13610,
+        "intersection_size": 2,
+        "name": "response to fructose",
+        "native": "GO:0009750",
+        "p_value": 0.04882881989509466,
+        "parents": [
+          "GO:0009746"
+        ],
+        "precision": 0.1,
+        "query": "query_1",
+        "query_size": 20,
+        "recall": 0.11764705882352941,
+        "significant": true,
+        "source": "GO:BP",
+        "term_size": 17,
+        "source_order": 3487,
+        "group_id": 9
+      }
+    ],
+    "meta": {
+      "query_metadata": {
+        "queries": {
+          "query_1": [
+            "AT1G67090",
+            "AT5G38420",
+            "AT5G38430",
+            "AT1G29930",
+            "AT1G29920",
+            "AT1G29910",
+            "AT2G34430",
+            "AT2G34420",
+            "AT1G76570",
+            "AT1G76560",
+            "AT1G76550",
+            "AT3G27690",
+            "AT3G27680",
+            "AT5G54270",
+            "AT3G54890",
+            "AT1G61520",
+            "AT3G61470",
+            "AT1G45474",
+            "AT2G05100",
+            "AT2G05070"
+          ]
+        },
+        "organism": "athaliana",
+        "all_results": false,
+        "ordered": false,
+        "no_iea": false,
+        "sources": [
+          "GO:BP"
+        ],
+        "combined": false,
+        "aresolve": {},
+        "numeric_ns": "ENTREZGENE_ACC",
+        "domain_scope": "annotated",
+        "measure_underrepresentation": false,
+        "significance_threshold_method": "gSCS",
+        "user_threshold": 0.05,
+        "no_evidences": true,
+        "highlight": null
+      },
+      "result_metadata": {
+        "GO:BP": {
+          "domain_size": 21844,
+          "number_of_terms": 24546,
+          "threshold": 0.00011
+        }
+      },
+      "genes_metadata": {
+        "failed": [],
+        "ambiguous": {},
+        "duplicates": [],
+        "query": {
+          "query_1": {
+            "mapping": {
+              "AT1G67090": [
+                "AT1G67090"
+              ],
+              "AT5G38420": [
+                "AT5G38420"
+              ],
+              "AT5G38430": [
+                "AT5G38430"
+              ],
+              "AT1G29930": [
+                "AT1G29930"
+              ],
+              "AT1G29920": [
+                "AT1G29920"
+              ],
+              "AT1G29910": [
+                "AT1G29910"
+              ],
+              "AT2G34430": [
+                "AT2G34430"
+              ],
+              "AT2G34420": [
+                "AT2G34420"
+              ],
+              "AT1G76570": [
+                "AT1G76570"
+              ],
+              "AT1G76560": [
+                "AT1G76560"
+              ],
+              "AT1G76550": [
+                "AT1G76550"
+              ],
+              "AT3G27690": [
+                "AT3G27690"
+              ],
+              "AT3G27680": [
+                "AT3G27680"
+              ],
+              "AT5G54270": [
+                "AT5G54270"
+              ],
+              "AT3G54890": [
+                "AT3G54890"
+              ],
+              "AT1G61520": [
+                "AT1G61520"
+              ],
+              "AT3G61470": [
+                "AT3G61470"
+              ],
+              "AT1G45474": [
+                "AT1G45474"
+              ],
+              "AT2G05100": [
+                "AT2G05100"
+              ],
+              "AT2G05070": [
+                "AT2G05070"
+              ]
+            },
+            "ensgs": [
+              "AT1G67090",
+              "AT5G38420",
+              "AT5G38430",
+              "AT1G29930",
+              "AT1G29920",
+              "AT1G29910",
+              "AT2G34430",
+              "AT2G34420",
+              "AT1G76570",
+              "AT1G76560",
+              "AT1G76550",
+              "AT3G27690",
+              "AT3G27680",
+              "AT5G54270",
+              "AT3G54890",
+              "AT1G61520",
+              "AT3G61470",
+              "AT1G45474",
+              "AT2G05100",
+              "AT2G05070"
+            ]
+          }
+        }
+      },
+      "timestamp": "2026-11-23T16:48:34.252150+00:00",
+      "version": "e114_eg62_p19_9dc92ac8"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/efp_image/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 152,
+  "sourceSha256": "023BDA7D63D989B919BF1B3E8D00B29F8F15200F4B8EBD3003C4CBFD6CFBE41E",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:41.206982+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，152 B，耗时 834 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": [\"efp_arabidopsis\", \"efp_arachis\", \"efp_cannabis\", \"efp_grape\", \"efp_maize\", \"efp_rice\", \"efp_sorghum\", \"efp_soybean\"]}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": [
+   "efp_arabidopsis",
+   "efp_arachis",
+   "efp_cannabis",
+   "efp_grape",
+   "efp_maize",
+   "efp_rice",
+   "efp_sorghum",
+   "efp_soybean"
+  ]
+ }
+}

@@ -17,11 +17,17 @@ export const SPECIES_NAMES_ZH: Readonly<Record<string, string>> = {
   'Oryza sativa Japonica Group': '粳稻',
   'Arabidopsis thaliana': '拟南芥',
   'Zea mays': '玉米',
+  'Sorghum bicolor': '高粱',
+  'Avena sativa': '燕麦',
+  'Hordeum vulgare': '大麦',
   'Saccharum spontaneum': '甘蔗',
   'Fragaria vesca': '野草莓',
   'Fragaria × ananassa': '栽培草莓',
   'Botrytis cinerea': '灰葡萄孢',
   'Taraxacum kok-saghyz': '橡胶草',
+  'Glycine max': '大豆',
+  'Populus trichocarpa': '毛果杨',
+  'Solanum lycopersicum': '番茄',
 };
 
 /** 取中文名；没有映射就抛（调用方是启动门禁，宁可起不来也不许混排）。 */

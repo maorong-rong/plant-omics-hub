@@ -382,10 +382,10 @@
       state.budgetFields.tokens ? '响应 budget.estTokensPerTool' : '/catalog 响应里没有 estTokensPerTool，此处用仓规默认值 280，不是 /catalog 给的');
 
     var fill = $('#subbar-fill');
-    var bar = fill.parentElement;
+    var barEl = fill.parentElement;
     var ratio = pending ? 0 : Math.min(1, t.tools / CAP_AT);
     fill.style.width = (ratio * 100).toFixed(1) + '%';
-    bar.className = 'subbar-bar' + (pending ? '' : t.tools > CAP_AT ? ' over' : t.tools > WARN_AT ? ' warn' : '');
+    barEl.className = 'subbar-bar' + (pending ? '' : t.tools > CAP_AT ? ' over' : t.tools > WARN_AT ? ' warn' : '');
 
     var verdict = $('#verdict');
     var startBtn = $('#start');

@@ -3,7 +3,7 @@
  *
  * 为什么要有这一条：逐条 `ic4r_gene` loop 56,221 条基因约 9.76 h，而且 `ic4r_gene`
  * 自述不含序列；上游下载页却把全物种蛋白/GFF 做成 15.7 MB / 9.8 MB 的整文件，
- * 实测 2.0 s / 2.3 s 就能拿全。**能拿整文件，就不要做 REST 批量**（#65）。
+ * 实测 2.0 s / 2.3 s 就能拿全。**能拿整文件，就不要做 REST 批量**。
  *
  * 工具的语义刻意不是“取数工具”，而是“下载器 + 落盘 + 交账”：
  *   调用 → 上游文件落到本地缓存 → 返回 manifest（路径/条数/sha256/耗时）。
@@ -44,7 +44,7 @@ import { manifest } from './manifest.js';
 
 type Dataset = 'protein' | 'gff' | 'cds';
 
-/** v1 基线：2026-11-10 实测（#65 / 缺口报告 E12/E14/E23）。改基线必须写明日期与依据。 */
+/** v1 基线：2026-11-10 实测（缺口报告 E12/E14/E23）。改基线必须写明日期与依据。 */
 export interface BulkBaseline {
   /** 上游 gzip 字节数（Content-Length）。 */
   bytes: number;

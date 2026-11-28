@@ -1,0 +1,57 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/participants/R-OSA-8933749",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 667,
+  "sourceSha256": "FC586B8147962A5FA3D25F039A06375229C48ED882BEDD38D30F22A8CF63AA5E",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:19.235669+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:19.235669+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，667 B，耗时 944 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "[{\"peDbId\":8933856,\"displayName\":\"PfrB [nucleoplasm]\",\"schemaClass\":\"EntityWithAccessionedSequence\",\"refEntities\":[{\"identifier\":\"Q10MG9\",\"schemaClass\":\"ReferenceGeneProduct\",\"displayName\":\"UniProt:Q10MG9 PHYB\",\"geneName\":[\"PHYB\",\"PHYB1\",\"Os03g0309200\",\"LOC_Os03g19590\"],\"dbId\":8933798,\"url\":\"http://purl.uniprot.org/uniprot/Q10MG9\"}]},{\"peDbId\":8933757,\"displayName\":\"PfrB [cytosol]\",\"schemaClass\":\"EntityWithAccessionedSequence\",\"refEntities\":[{\"identifier\":\"Q10MG9\",\"schemaClass\":\"ReferenceGeneProduct\",\"displayName\":\"UniProt:Q10MG9 PHYB\",\"geneName\":[\"PHYB\",\"PHYB1\",\"Os03g0309200\",\"LOC_Os03g19590\"],\"dbId\":8933798,\"url\":\"http://purl.uniprot.org/uniprot/Q10MG9\"}]}]",
+ "payload": [
+  {
+   "peDbId": 8933856,
+   "displayName": "PfrB [nucleoplasm]",
+   "schemaClass": "EntityWithAccessionedSequence",
+   "refEntities": [
+    {
+     "identifier": "Q10MG9",
+     "schemaClass": "ReferenceGeneProduct",
+     "displayName": "UniProt:Q10MG9 PHYB",
+     "geneName": [
+      "PHYB",
+      "PHYB1",
+      "Os03g0309200",
+      "LOC_Os03g19590"
+     ],
+     "dbId": 8933798,
+     "url": "http://purl.uniprot.org/uniprot/Q10MG9"
+    }
+   ]
+  },
+  {
+   "peDbId": 8933757,
+   "displayName": "PfrB [cytosol]",
+   "schemaClass": "EntityWithAccessionedSequence",
+   "refEntities": [
+    {
+     "identifier": "Q10MG9",
+     "schemaClass": "ReferenceGeneProduct",
+     "displayName": "UniProt:Q10MG9 PHYB",
+     "geneName": [
+      "PHYB",
+      "PHYB1",
+      "Os03g0309200",
+      "LOC_Os03g19590"
+     ],
+     "dbId": 8933798,
+     "url": "http://purl.uniprot.org/uniprot/Q10MG9"
+    }
+   ]
+  }
+ ]
+}

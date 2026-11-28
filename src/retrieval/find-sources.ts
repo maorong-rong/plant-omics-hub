@@ -15,13 +15,18 @@ import {
   SOURCE_SEMANTICS,
   SPECIES_ALIASES,
   TOOL_CAPABILITIES,
+  detectIdentifierNamespaces,
   detectIntents,
+  inferSpeciesFromSources,
   detectSpecies,
   speciesSatisfies,
   type IntentId,
   type Semantics,
   type ToolCapability,
 } from './capability-catalog.js';
+import { detectOutside, type OutsideTag } from './outside-capabilities.js';
+import { buildCandidateSets, type CandidatePlan, type PlanCandidate } from './plan.js';
+import { rankSelection, type SelectionCard, type SelectionRanking } from './selection.js';
 
 /** 输入侧完整回显上限（与公共层请求证据口径一致） */
 const MAX_ECHO_BYTES = 1536;
@@ -76,8 +81,59 @@ export function normalize(text: string): string {
   return text
     .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
     .toLowerCase()
+    // `F. × ananassa` 的乘号是 Sm（数学符号），不在 \p{P} 里；杂交种名里它起分隔作用，
+    // 不归成空格就永远匹配不上 `f ananassa` 这类缩写别名（2026-11-25 草莓空召回）。
+    .replace(/[×✕]/g, ' ')
     .replace(/[\s\p{P}]+/gu, ' ')
     .trim();
+}
+
+/**
+ * 弱意图：`catalog` 是"目录/发现"的**问法**（有哪些 / 列表 / 数据集），不是具体数据能力。
+ *
+ * 它必须保留（用户确实会问"某物种有哪些数据集"），但不能和一个具体意图等权：
+ *   - 排序上：命中具体意图的工具优先于只命中 `catalog` 的工具；
+ *   - 覆盖判定上：只命中 `catalog` 不算"答了这个问题"——C20「水稻基因有哪些 SNP 变异」
+ *     曾被 `ic4r_gene_list`（目录型）当成候选，并写成"下一步：直接调它"。
+ */
+const WEAK_INTENTS: ReadonlySet<IntentId> = new Set<IntentId>(['catalog']);
+
+/**
+ * 「具体能力」意图：源必须真的提供这类数据，目录/详情型工具**不能**顶替。
+ *
+ * 用途与 `WEAK_INTENTS` 不同：`catalog` 只是"没识别出具体意图"的兜底，
+ * 而这里列的是"用户明确点名要这类数据"（表达/变异/富集/结构注释…）。用户点了名的源
+ * 只有目录工具时，不能拿目录当答案——`Plant Reactome 对水稻基因做 KEGG 富集`要的是富集，
+ * 不是通路目录。反过来 `gene-search`/`gene-detail`/`id-convert`/`assembly` 这类"发现/换算"
+ * 问法，目录型工具本来就能承接（`SCOD genome_id=1 对应哪个物种`由 genome_list 答）。
+ */
+const CAPABILITY_INTENTS: ReadonlySet<IntentId> = new Set<IntentId>([
+  'expression', 'variant', 'homolog', 'orthogroup', 'enrichment', 'synteny', 'interaction', 'sequence',
+]);
+
+/**
+ * 问题是否**以标识符为键**（按精确 ID 查，而不是按物种/关键词浏览）。
+ *
+ * `any-by-id` 源（GWH 按组装号、InterPro 按 Pfam 号）不按物种覆盖，
+ * 因此物种门对它们只有两种合法结论：
+ *   - 问题确实给了标识符（accession / GWH 编号 / Pfam 号 / "编号"这类名词）→ 放行；
+ *   - 否则不放行——它们答不了"某物种的某类数据"，放进来就是凑数。
+ *
+ * 这就是所有 `any-by-id` 源共用的通用规则，不针对某个题号。
+ */
+const IDENTIFIER_NOUN = /编号|登录号|accession|标识符|(^|[^a-z0-9])id([^a-z0-9]|$)/;
+/** 形如 PF00319 / GWHAAAA00000000 / AT1G01010 的编号：字母段 + 至少三位数字。 */
+const ACCESSION_LIKE = /(^|[^a-z0-9])[a-z]{2,}[_-]?\d{3,}([^a-z0-9]|$)/;
+/**
+ * 带序号的记录键：`study 1`、`实验 3`、`第 2 号项目`。
+ * 这类问法给的是一条记录的精确句柄（AraGWAS 按 study_id 进入），与编号等价；
+ * 不认它会让 any-by-id 源在"取 study 1 的元数据"上被判成没给 ID。
+ */
+const NUMBERED_RECORD = /(?:study|实验|项目|dataset|数据集)\s*[:：]?\s*\d+|第\s*\d+\s*(?:号|个)?\s*(?:study|实验|项目|数据集)|study\s*#\s*\d+/i;
+
+export function isIdentifierKeyed(normalized: string): boolean {
+  return IDENTIFIER_NOUN.test(normalized) || ACCESSION_LIKE.test(normalized)
+    || NUMBERED_RECORD.test(normalized);
 }
 
 /**
@@ -92,7 +148,6 @@ export function normalize(text: string): string {
 const COMPUTATION_RULES: ReadonlyArray<{ rule: string; test: RegExp }> = [
   { rule: '设计/生成引物', test: /(设计|生成|开发)[^，。；,;]{0,6}(pcr\s*)?引物|引物设计/ },
   { rule: '绘制热图', test: /热图|heat\s*map/ },
-  { rule: '富集分析', test: /富集分析|go\s*富集|kegg/ },
   { rule: '三维结构预测', test: /三维结构|3d\s*结构|结构预测|蛋白结构/ },
   { rule: '比较基因组/共线性作图', test: /共线性图|比较基因组|circos|作图|画图|绘图/ },
   { rule: '差异表达分析', test: /差异表达分析|差异分析/ },
@@ -112,7 +167,6 @@ const COMPUTATION_RULES: ReadonlyArray<{ rule: string; test: RegExp }> = [
 const COMPUTATION_ACTION_OBJECT: ReadonlyArray<{ rule: string; action: RegExp; object: RegExp }> = [
   { rule: '设计/生成引物', action: /(设计|生成|开发)/, object: /引物|primer/i },
   { rule: '绘制热图', action: /(画|绘制|做|出)/, object: /热图|heat\s*map/i },
-  { rule: '富集分析', action: /(做|跑|开展)/, object: /富集分析|go\s*富集|kegg/i },
   { rule: '三维结构预测', action: /(预测|建模|构建)/, object: /三维结构|3d\s*结构|蛋白结构/i },
   { rule: '差异表达分析', action: /(做|跑|开展)/, object: /差异表达分析|差异分析/i },
 ];
@@ -140,6 +194,17 @@ interface Recognized {
   readonly raw?: string;
   readonly species: string[];
   readonly intents: IntentId[];
+  /**
+   * **题面文字**认出的意图（不含编号命名空间的隐含意图，也不含 `intents` 里后补的）。
+   * 用途：区分"用户明确要什么能力"与"这个编号是什么类型的记录"。
+   */
+  readonly explicitIntents: IntentId[];
+  /**
+   * 问题是否按**编号**为键。除了 `isIdentifierKeyed` 的词面判据，编号命名空间命中
+   * （`GO:0003677`、`PO:0009012`、`1rwt`、`PWY-6554`）同样算——归一化会吃掉冒号/点，
+   * 词面判据认不出这些形态，会把"给了精确编号"的题误判成"没给编号"。
+   */
+  readonly identifierKeyed: boolean;
   /** 问题里**被点名**的源（"Gramene 里查…"）。点名了就只答这个源。 */
   readonly sources: string[];
   /**
@@ -150,10 +215,18 @@ interface Recognized {
   readonly normalized: string;
 }
 
-/** 一个分句里认到的物种与意图。 */
+/** 一个分句里认到的物种与意图，以及方案 ② 需要的步骤线索。 */
 interface Clause {
   readonly species: string[];
   readonly intents: IntentId[];
+  /** 该分句原文（保留用户写法，供候选集展示/审计）。 */
+  readonly text: string;
+  /** 显式连接词：先/再/最后。 */
+  readonly cue?: 'first' | 'then' | 'last';
+  /** 是否含指代/省略（“用它的”“这些 ID”“再查”）。 */
+  readonly anaphora: boolean;
+  /** 该分句点名的源；点名源作用域从整句降到分句。 */
+  readonly namedSources: string[];
 }
 
 /**
@@ -169,8 +242,16 @@ export function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/**
+ * 全大写书写才认的源名：这些词本身是普通英文单词，只有论文/库名的全大写形态才是点名。
+ * `STRING 里 3702.P46290 的互作伙伴` 指的是 STRING 数据库；`a string of` 不是。
+ */
+const CASE_SENSITIVE_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  string: ['STRING'],
+};
+
 /** 问题里被点名的源，按出现位置去重。 */
-export function detectSourceNames(normalized: string): string[] {
+export function detectSourceNames(normalized: string, raw: string = normalized): string[] {
   const hits: Array<{ id: string; index: number }> = [];
   for (const [id, aliases] of Object.entries(SOURCE_NAME_ALIASES)) {
     for (const alias of aliases) {
@@ -180,6 +261,12 @@ export function detectSourceNames(normalized: string): string[] {
         hits.push({ id, index: match.index });
         break;
       }
+    }
+  }
+  for (const [id, aliases] of Object.entries(CASE_SENSITIVE_ALIASES)) {
+    for (const alias of aliases) {
+      const at = raw.indexOf(alias);
+      if (at >= 0 && !hits.some((hit) => hit.id === id)) hits.push({ id, index: at });
     }
   }
   return [...new Set(hits.sort((a, b) => a.index - b.index).map((hit) => hit.id))];
@@ -228,12 +315,51 @@ function splitClauses(raw: string): Clause[] {
   let inherited: string[] = [];
   for (const part of parts) {
     const normalized = normalize(part);
-    const species = detectSpecies(stripSourceNames(normalized)).map((hit) => hit.species);
-    const intents = detectIntents(normalized);
+    // 编号命名空间也按分句认：`TraesCS…` 只出现在第一步时，第二步不该靠全局物种搭便车
+    // 也不该因为分句没有物种就被 G3b 判成"分句不匹配"（两处都会把整题打成 0 候选）。
+    const namespaced = detectIdentifierNamespaces(part);
+    const species = mergeUnique(
+      detectSpecies(stripSourceNames(normalized)).map((hit) => hit.species),
+      namespaced.species,
+    );
+    const namedSourcesHere = mergeUnique(detectSourceNames(normalized, part), namespaced.sources);
+    // 分句级别的同一兜底：`WheatPanRef 的 …` 摘掉源名后本分句没有物种，但点名单物种源
+    // 本身是物种证据；不补上会让 G3b 判成"命中意图的分句没有物种" → 整题 0 候选。
+    const sourced = species.length === 0 ? inferSpeciesFromSources(namedSourcesHere) : [];
+    const intents = mergeUnique(detectIntents(normalized), namespaced.intents);
     if (species.length > 0) inherited = species;
-    clauses.push({ species: species.length > 0 ? species : inherited, intents });
+    const cue = detectClauseCue(normalized);
+    clauses.push({
+      species: species.length > 0 ? species : (sourced.length > 0 ? sourced : inherited),
+      intents,
+      text: part,
+      ...(cue ? { cue } : {}),
+      anaphora: ANAPHORA_CLAUSE.test(normalized),
+      namedSources: namedSourcesHere,
+    });
   }
   return clauses;
+}
+
+/** 按出现顺序合并去重（保持确定性，便于逐字节对比）。 */
+function mergeUnique<T>(base: readonly T[], extra: readonly T[]): T[] {
+  const out = [...base];
+  for (const item of extra) if (!out.includes(item)) out.push(item);
+  return out;
+}
+
+/** 分句开头的显式连接词；单个“先”不算（“先天免疫”）。 */
+const CUE_FIRST = /^(先|首先)(?!天)/;
+const CUE_THEN = /^(再|然后|接着|随后|并用|再用|再取|再查)/;
+const CUE_LAST = /^最后/;
+/** 指代/省略：这些分句依赖前一步的输出。 */
+const ANAPHORA_CLAUSE = /用(命中|它|该|这|上一步)|取第一个|这些\s*(id|编号|记录)|基于上一步|再(查|取|用)/i;
+
+function detectClauseCue(normalized: string): 'first' | 'then' | 'last' | undefined {
+  if (CUE_FIRST.test(normalized)) return 'first';
+  if (CUE_LAST.test(normalized)) return 'last';
+  if (CUE_THEN.test(normalized)) return 'then';
+  return undefined;
 }
 
 function recognize(question: string, analysisTask = false): Recognized {
@@ -255,13 +381,32 @@ function recognize(question: string, analysisTask = false): Recognized {
    * 结果 intents=[]，拒答退化成"物种在目录但没能识别出可用意图"，
    * 把真正的原因（点名的 gramene 不覆盖小麦）盖掉了。
    * 只在**零命中**时兜底，不动已识别出更具体意图的问法（同源/内参/变异照旧）。
+   *
+   * 2026-11-25 扩展到「只命中弱意图」：`Gramene 里水稻冷驯化相关基因有哪些` 会先命中
+   * `catalog`（"有哪些"），于是旧的零命中兜底不触发，整题只剩弱意图、被判成"没答具体问题"。
+   * 弱意图（catalog）不构成"已经识别出更具体意图"的证据，所以它单独出现时同样兜底。
    */
-  if (!analysisTask && intents.length === 0 && normalized.includes('基因')) intents.push('gene-search');
+  if (!analysisTask && normalized.includes('基因')
+    && intents.every((id) => WEAK_INTENTS.has(id))) {
+    if (!intents.includes('gene-search')) intents.push('gene-search');
+  }
+  const namespaced = analysisTask
+    ? { species: [], sources: [], intents: [] }
+    : detectIdentifierNamespaces(question);
+  const namedSources = mergeUnique(detectSourceNames(normalized, question), namespaced.sources);
+  const explicitSpecies = mergeUnique(
+    detectSpecies(stripSourceNames(normalized)).map((hit) => hit.species),
+    namespaced.species,
+  );
   return {
     raw: question,
-    species: detectSpecies(stripSourceNames(normalized)).map((hit) => hit.species),
-    intents,
-    sources: detectSourceNames(normalized),
+    // 用户没写物种时，点名单物种源是有效的物种证据（见 SOURCE_ONLY_SPECIES）
+    species: explicitSpecies.length > 0 ? explicitSpecies : inferSpeciesFromSources(namedSources),
+    explicitIntents: [...intents],
+    identifierKeyed: isIdentifierKeyed(normalized)
+      || namespaced.sources.length > 0 || namespaced.intents.length > 0,
+    intents: mergeUnique(intents, namespaced.intents),
+    sources: namedSources,
     // 分句绑定本来就是"猜意图与物种的对应关系"，题级已判成非查询时不必猜
     clauses: analysisTask ? [] : splitClauses(question),
     normalized,
@@ -339,7 +484,6 @@ interface Gap {
   readonly sourceId: string;
   readonly reason: string;
 }
-
 interface Clue {
   readonly sourceId: string;
   /**
@@ -352,6 +496,40 @@ interface Clue {
    */
   readonly kind?: 'no-capability';
   readonly reason: string;
+}
+
+/** 该工具命中了问题里的哪些意图（按问题意图顺序，去重）。 */
+function matchedIntents(tool: ToolCapability, intents: readonly IntentId[]): IntentId[] {
+  return intents.filter((id) => tool.intents.includes(id));
+}
+
+/** `catalog`（目录/发现）的排序权重：弱于任何具体能力，但保留它作为发现入口。 */
+const CATALOG_MATCH_WEIGHT = 0.25;
+
+/**
+ * 工具与本次问题的**贴合度**（0–1）：命中意图的权重和 ÷ 该工具登记意图数。
+ *
+ * 解决的问题（检索评测 2026-11-13）：
+ *   - 旧 k1 只看"是否命中任意意图"，于是 `expression_projects`（表达+目录）
+ *     在"某基因的表达量"上按注册顺序压过 `expression_query`（C02）；
+ *   - `wheatomics_variant_datasets` / `strawberry_catalog` 这类宽登记工具
+ *     与只做一件事的查询工具同分，首推由注册顺序决定（C05/C14）。
+ *
+ * 规则是通用的：**登记越宽、问题越没用到它的宽口径，优先级越低**。
+ * 不按题号、不按具体工具名写分支。
+ */
+function matchSpecificity(tool: ToolCapability, intents: readonly IntentId[]): number {
+  if (tool.intents.length === 0) return 0;
+  let score = 0;
+  for (const id of matchedIntents(tool, intents)) {
+    score += WEAK_INTENTS.has(id) ? CATALOG_MATCH_WEIGHT : 1;
+  }
+  return score / tool.intents.length;
+}
+
+/** 命中的**具体**意图数（不含 `catalog`），用于同贴合度时区分"多口径命中"与"单口径命中"。 */
+function specificMatchCount(tool: ToolCapability, intents: readonly IntentId[]): number {
+  return matchedIntents(tool, intents).filter((id) => !WEAK_INTENTS.has(id)).length;
 }
 
 /**
@@ -369,6 +547,13 @@ export function selectCandidates(
   const namedSources = found.sources;
   // 方向也要在"摘掉源名"的文本上判：`WheatOmics` 里的 `wheat` 会凭空造出一个物种 span。
   const direction = resolveDirection(stripSourceNames(found.normalized));
+  /**
+   * 真正的**链式**多步：分句之间有显式连接词（先/再/最后）或指代（"用它的""这些 ID"）。
+   * 只按逗号切开的两句并列需求（"取蛋白序列，并给出变异位点"）不算链——
+   * 它们的第二句不是第一步的消费者，按链放宽门会把"这一步根本不支持"的候选放进来。
+   */
+  const chained = found.clauses.length > 1
+    && found.clauses.some((clause) => clause.cue !== undefined || clause.anaphora);
   const enabled = enabledTools ? new Set(enabledTools) : undefined;
   const wanted = new Set(intents);
   const scored: Scored[] = [];
@@ -398,6 +583,8 @@ export function selectCandidates(
    */
   const uncoveredSpecies = species.filter((sp) => !speciesKnownInCatalog(sp));
   const vetoed = uncoveredSpecies.length > 0 && uncoveredSpecies.length === species.length;
+  /** 按精确 ID 查（accession / 编号 / 命名空间号）——`any-by-id` 源唯一的合法放行条件。 */
+  const identifierKeyed = found.identifierKeyed;
 
   // 按注册顺序遍历，天然实现 k3 平局键
   for (const tool of TOOL_CAPABILITIES) {
@@ -418,21 +605,76 @@ export function selectCandidates(
      * 「Gramene 里查小麦的基因」要的是 gramene 的覆盖结论；回一个 wheatomics 的
      * 工具是答非所问，还会让用户以为 Gramene 里有小麦。未被点名的源也不列成缺口——
      * 它们不覆盖小麦这件事与用户的提问无关，列出来只是噪音。
+     *
+     * 单分句按上句判（不变）。**多分句按分句判**（2026-11-25）：跨源链题的每一步
+     * 各自点名一个源（「…再取一个伙伴的 UniProt 条目」），用整句点名集限制会把
+     * 前一步的源（wheatomics_convert_gene_ids）一起挡掉，链就断在第一步。
+     * 判据：只要**有一个命中该工具意图的分句**没点名源（或点的正是它），该工具就还
+     * 属于某个步骤；所有命中意图的分句都点名了别的源时，才排除。
      */
-    if (namedSources.length > 0 && !namedSources.includes(tool.sourceId)) continue;
+    if (namedSources.length > 0 && !namedSources.includes(tool.sourceId)) {
+      const intentClauses = found.clauses.filter((clause) =>
+        clause.intents.some((id) => tool.intents.includes(id)));
+      const belongsToStep = intentClauses.some((clause) =>
+        clause.namedSources.length === 0
+        || clause.namedSources.includes(tool.sourceId)
+        // 「把 A 在 X 与 Y 的映射列出来」——分句点名的源是两个**端点**，映射工具可以来自第三个源
+        // （ensemblplants_xrefs / gprofiler_convert / bar_search）。把 id-convert 分句当单源作用域
+        // 会把映射工具本身挡掉（2026-11-25 回归：D044 的 ensemblplants_xrefs 掉出候选）。
+        || clause.intents.includes('id-convert'));
+      if (!belongsToStep) continue;
+    }
 
     if (vetoed) {
-      // 同物种多源会被 dedup 合并，不会刷屏
-      if (semantics.policy === 'coverage') {
-        gaps.push({ sourceId: tool.sourceId, reason: `不覆盖物种：${uncoveredSpecies.join('、')}` });
+      /**
+       * `any-by-id` 源按精确 ID 作答，不声称覆盖任何物种：问题确实给了标识符时，
+       * "该物种不在本服务目录"不能成为挡它的理由（GWH 按组装编号、InterPro 按 Pfam 号）。
+       * 没给标识符时照旧否决——它们答不了"某物种的某类数据"。
+       */
+      if (semantics.policy === 'any-by-id' && identifierKeyed) {
+        // 放行到下面的意图/物种门（G3 对"不限物种（按精确 ID）"恒匹配）
+      } else if (namedSources.includes(tool.sourceId) && identifierKeyed) {
+        // 点名源 + 精确 ID：用户明确要这个源按编号作答（`PDBe 里 UniProt P78348…` 是人蛋白，
+        // 按物种覆盖口径会被"人类不在目录"整段否决，但该工具本来就是按 accession 查的）。
+        // 没给编号时照旧否决——点名不是"用不相干的源凑数"的许可证。
       } else {
-        clues.push({
-          sourceId: tool.sourceId,
-          reason: `按精确 ID 或已验示例才有结果，而问题问的是 ${uncoveredSpecies.join('、')}`,
-        });
+        // 同物种多源会被 dedup 合并，不会刷屏
+        if (semantics.policy === 'coverage') {
+          gaps.push({ sourceId: tool.sourceId, reason: `不覆盖物种：${uncoveredSpecies.join('、')}` });
+        } else {
+          clues.push({
+            sourceId: tool.sourceId,
+            reason: `按精确 ID 或已验示例才有结果，而问题问的是 ${uncoveredSpecies.join('、')}`,
+          });
+        }
+        continue;
       }
-      continue;
     }
+
+    /**
+     * 物种未知、但问题按标识符为键：只有 `any-by-id` 源判得了。
+     *
+     * 物种门的意义是"该源覆盖不覆盖这个物种"；物种未知时按物种覆盖的工具一律判不了，
+     * 列出来就是拿不相干的源凑数。Identifier-keyed 源不依赖物种，可以作答。
+     */
+    if (species.length === 0 && identifierKeyed && semantics.policy !== 'any-by-id'
+      // 点名源例外：`GXA 实验 E-MTAB-2137`、`JASPAR 的 MA0005.3` 里编号属于该源自己的命名空间，
+      // 不需要物种就能判"该源的这条记录能答"。未点名时照旧只放 any-by-id 源。
+      && !namedSources.includes(tool.sourceId)) continue;
+
+    /**
+     * 反过来：`any-by-id` 源只在问题给出标识符时才是候选——**但工具自己声明了
+     * 不要求编号时例外**（欧洲 PMC 关键词检索、BLAST 序列提交、AraGWAS 关键词搜 study）。
+     *
+     * 「水稻某个 locus 的功能注释」不是按 Pfam 号取 HMM，InterPro 混进来会变成
+     * 误选（评测 C17/C27）；它自己的盲区就写着"不返回任何物种的基因/蛋白/注释数据"。
+     * 源级策略不能覆盖工具级事实：关键词检索工具没有 ID 也能答（审计 §7 的 EPM-Q01）。
+     */
+    if (semantics.policy === 'any-by-id' && !identifierKeyed
+      && tool.identifierRequired !== false) continue;
+    // 关键词/序列型 any-by-id 工具：登记了输入形态就要求问题里真的有这种输入。
+    if (semantics.policy === 'any-by-id' && tool.inputHint !== undefined
+      && !tool.inputHint.test(found.normalized) && !tool.inputHint.test(found.raw ?? '')) continue;
 
     // G1 意图级明确不做——但只有"这个工具本来可能覆盖该问题"时才算缺口。
     // 否则 strawberry 的"模糊搜索"禁令会在"小麦基因"这种问题上冒出来，纯噪音。
@@ -444,12 +686,32 @@ export function selectCandidates(
     if (speciesRelevant && intentRelevant) {
       // 两道条件都要满足才挡：意图在 blocks 里，**且**问题确实在问 when 描述的模式。
       // 只看意图会把「按基因 ID 取序列」当成「按区间取序列」误杀。
-      const excluded = tool.hardExcludes?.find((entry) =>
-        entry.blocks.some((id) => wanted.has(id))
+      const excluded = tool.hardExcludes?.find((entry) => {
+        if (!entry.blocks.some((id) => wanted.has(id))) return false;
         // when 必须对**原始问题**测试，不能对归一化文本：
-      // normalize() 会把 ":" 和 "-" 换成空格，"Chr1A:100-200" 就变成 "chr1a 100 200"，
-      // 坐标形态的正则永远匹配不上（这里踩过）。
-      && (entry.when === undefined || entry.when.test(found.normalized) || entry.when.test(found.raw ?? '')));
+        // normalize() 会把 ":" 和 "-" 换成空格，"Chr1A:100-200" 就变成 "chr1a 100 200"，
+        // 坐标形态的正则永远匹配不上（这里踩过）。
+        if (entry.when !== undefined && !entry.when.test(found.normalized) && !entry.when.test(found.raw ?? '')) {
+          return false;
+        }
+        /**
+         * 多步题按**分句**判：别的步骤问的东西不能否掉这一步。
+         *
+         * 反例（2026-11-26 GPF-Q03）：「用 g:Orth 映射到水稻，再做 GO 富集（gSCS）」——
+         * gprofiler_enrich 自己的禁令只挡"注释/互作/同源"，而"同源"来自**另一步**；
+         * 全局意图集判会把富集工具整条否掉，链就断在第二步。
+         * 判据：只有当**命中该工具意图的分句**里也出现了被挡意图时，才算明确不做。
+         */
+        if (found.clauses.length > 1) {
+          const toolIntentClauses = found.clauses.filter((clause) =>
+            clause.intents.some((id) => tool.intents.includes(id)));
+          if (toolIntentClauses.length > 0) {
+            return toolIntentClauses.every((clause) =>
+              entry.blocks.some((id) => clause.intents.includes(id)));
+          }
+        }
+        return true;
+      });
       if (excluded) {
         gaps.push({ sourceId: tool.sourceId, reason: `明确不做：${excluded.rule}` });
         continue;
@@ -497,6 +759,22 @@ export function selectCandidates(
           capabilityGaps.set(tool.sourceId, entry);
         }
       }
+      /**
+       * 多步题的点名源**发现入口**：不能因为"这一步的意图对不上这个工具"就整段消失。
+       *
+       * 反例（2026-11-26 D058）：`SAMC012933 来自什么物种…再用这个物种名去 ICG 找内参基因研究`
+       * 的第二分句要 `reference-gene`，ICG 的 `icg_species_list` 只登记 `catalog`
+       * （它就是"ICG 里有哪些物种"的入口，是把物种名接进 ICG 的桥），于是链在第二步断掉。
+       * 判据：多分句 + 用户点名该源 + 该工具是 discover 角色（目录/入口）。只补候选，
+       * 不改它的意图，也不承诺它能答具体能力——排序仍按 catalog 弱意图处理。
+       */
+      if (namedSources.includes(tool.sourceId) && chained
+        && tool.step.role === 'discover'
+        // 只补**目录/入口**型发现工具（登记意图全是 catalog）；`jaspar_motifs` 这种
+        // 登记 tf 的工具不因为"用户点名了 JASPAR"就被塞进"扫描启动子"题。
+        && tool.intents.length > 0 && tool.intents.every((id) => WEAK_INTENTS.has(id))) {
+        scored.push({ sourceId: tool.sourceId, tool, intentHit: 0, speciesHit: 0, installed });
+      }
       continue;
     }
 
@@ -512,13 +790,31 @@ export function selectCandidates(
      */
     if (found.clauses.length > 0 && species.length > 0) {
       const intentClauses = found.clauses.filter((clause) => clause.intents.some((id) => tool.intents.includes(id)));
-      if (intentClauses.length > 0) {
+      const declaredScope = (tool.speciesScope.query ?? []).length + (tool.speciesScope.target ?? []).length;
+      /**
+       * 不声明物种范围的工具（Europe PMC 的文献检索、QuickGO 的本体术语、NCBI BLAST 的远端作业、
+       * InterPro 的 Pfam 号）本来就不按物种判覆盖；`allows()` 对它们恒为 false，会让多分句题
+       * 一律判成"分句不匹配"（EPM-Q01/Q03 就是这样被挡成 0 候选的）。物种无关的工具跳过这一门。
+       */
+      if (declaredScope > 0 && intentClauses.length > 0
+        // `any-by-id` 工具按编号作答，物种范围不是判据：它登记 query 只是"实测过哪些
+        // 物种"，不是"只答这些物种"。拿分句物种否掉它，会让「Planteome 里拟南芥
+        // AT4G32150 的注释」在物种门之前就被挡（X016 实测）。
+        && semantics.policy !== 'any-by-id') {
         const allows = (sp: string): boolean => {
           const query = tool.speciesScope.query ?? [];
           const target = tool.speciesScope.target ?? [];
           return query.some((sc) => speciesSatisfies(sp, sc)) || target.some((sc) => speciesSatisfies(sp, sc));
         };
-        const bound = intentClauses.some((clause) => clause.species.length > 0 && clause.species.every(allows));
+        /**
+         * 命中意图的分句没写物种时：整题只识别出**一个**物种才允许用它兜底。
+         * 多物种题（「小麦的表达，另外玉米的变异」）仍然必须由分句自己说清，
+         * 否则就是拿一个分句的物种给另一个分句搭便车。
+         */
+        const singleSpecies = species.length === 1 ? species[0]! : undefined;
+        const bound = intentClauses.some((clause) =>
+          (clause.species.length > 0 ? clause.species : (singleSpecies ? [singleSpecies] : []))
+            .every((sp) => allows(sp)));
         if (!bound) {
           const asked = [...new Set(intentClauses.flatMap((clause) => clause.species))];
           const declared = (tool.speciesScope.query ?? []).join('/') || '未声明';
@@ -534,7 +830,16 @@ export function selectCandidates(
 
     // G3 物种门（只对 query 判定；target 交给 G4）
     let speciesHit = 0;
-    if (species.length > 0) {
+    /**
+     * 不声明物种范围的工具是**物种无关**的：QuickGO 的本体术语（按 GO 号）、
+     * PANTHER 的 GO 注释、Europe PMC 的文献、InterPro 的 HMM、NCBI BLAST 的作业。
+     * 它们没有"覆不覆盖该物种"这回事；用 coverage 政策判它们，会因 `scope=[]`
+     * 落到"不覆盖物种"分支（X017 的 quickgo_term 就是这样被挡掉的）。
+     * 判据是目录事实（query 与 target 都为空），不是工具名白名单。
+     */
+    const declaredSpeciesScope = (tool.speciesScope.query ?? []).length
+      + (tool.speciesScope.target ?? []).length;
+    if (species.length > 0 && declaredSpeciesScope > 0) {
       const scope = tool.speciesScope.query ?? [];
       const hitSpecies = species.filter((sp) => scope.some((sc) => speciesSatisfies(sp, sc)));
       if (hitSpecies.length > 0) {
@@ -557,14 +862,26 @@ export function selectCandidates(
           continue;
         }
         speciesHit = exampleHit.length;
+      } else if (semantics.policy === 'any-by-id' && tool.identifierRequired === false) {
+        /**
+         * 关键词型 any-by-id 工具**声明了物种范围**时，仍要过物种门：
+         * `aragwas_search` 是关键词检索（不要求 ID），但它只覆盖拟南芥；
+         * 「玉米变异」「水稻 SNP」把它放进来是拿一个查不到该物种的库凑数
+         * （2026-11-26 回归：两条旧用例从拒答变成有候选）。按编号取记录的工具
+         * 不受这条限制——编号本身已经限定了记录归属。
+         */
+        gaps.push({
+          sourceId: tool.sourceId,
+          reason: namedSources.includes(tool.sourceId)
+            ? `点名来源未覆盖物种：${species.join('、')}（该源声明的物种范围是 ${scope.join('/')}）`
+            : `不覆盖物种：${species.join('、')}`,
+        });
+        continue;
       }
-      // any-by-id：恒过物种门；但意图未识别时不进候选——"按精确 ID、不限物种"
-      // 不构成"覆盖了这个物种"的证据，列进来就是凑数。
-      //
-      // 混有目录外物种时同样不放行（2026-10-31）：既然整题不再否决，这里必须自己挡——
-      // 否则「大豆和草莓的组装」会把 gwh 的按 ID 工具当成"答了其中一个物种"，而它
-      // 两个物种都不覆盖，只是不挑物种。
-      if (semantics.policy === 'any-by-id' && (intents.length === 0 || uncoveredSpecies.length > 0)) continue;
+      // any-by-id：意图必须识别；问题按精确 ID 为键时才放行（见 `isIdentifierKeyed`）。
+      // "按精确 ID、不限物种"不构成"覆盖了这个物种"的证据，没给 ID 时列进来就是凑数。
+      if (semantics.policy === 'any-by-id'
+        && (intents.length === 0 || (uncoveredSpecies.length > 0 && !identifierKeyed))) continue;
     }
 
     /**
@@ -644,6 +961,91 @@ export function selectCandidates(
     scored.push({ sourceId: tool.sourceId, tool, intentHit, speciesHit, installed });
   }
 
+  /**
+   * 只命中弱意图（`catalog`）不算答了具体问题。
+   *
+   * 反例（检索评测 C20）：「水稻某个基因上有哪些 SNP 变异位点」只命中 `catalog`
+   * （"有哪些"），于是把 `ic4r_gene_list` 当候选，正文还写"下一步：直接调它"——
+   * 用户照着调一次，拿到的是与变异无关的 locus 清单。
+   *
+   * 判据：问题里出现了具体意图，而所有候选都只命中弱意图 → 这些候选不构成覆盖，
+   * 清空并把"覆盖该物种但没有这类工具"记成能力线索，走拒答解释。
+   */
+  /**
+   * 命中只来自**编号命名空间的隐含意图**（`LOC_Os…`→gene-detail、`PTHR…`→annotation）、
+   * 而用户明确要的具体能力一个都没被覆盖时，这些候选不算答了问题。
+   *
+   * 反例：`Plant Reactome 里水稻 PHYB（LOC_Os03g19590）在干旱处理下的表达量是多少`
+   * 只靠 `LOC_Os` 推出的 gene-detail 命中 `plantreactome_gene_pathways`，用户问的却是表达量
+   * ——把"编号是什么类型"当成"源能答什么"。只要任一候选覆盖了显式能力就不触发。
+   *
+   * **多步题（≥2 个分句）不启用这条过滤**：链上的"查详情/取记录/换编号"步骤经常只由
+   * 编号命名空间隐含意图支撑（`AT2G37640 先查组装与位置，再取蛋白序列` 的第一步、
+   * `先找项目再查表达` 的前置步骤）。用整题的显式意图过滤会把链的前置工具整段丢掉，
+   * 链就断在第一步——这是"排序"问题，不该用"过滤"解决。单步题照旧过滤，
+   * 保证「AT1G65480 有哪些互作伙伴」不把取记录工具混进候选。
+   */
+  const explicitCapabilityWanted = found.explicitIntents.filter((id) => CAPABILITY_INTENTS.has(id));
+  if (explicitCapabilityWanted.length > 0 && !chained) {
+    /**
+     * 用户明确要了具体能力时，**只保留命中显式意图的候选**；编号命名空间的隐含意图
+     * 不足以独立撑起候选，也不该把同实体的无关工具（基因详情/注释）混进来。
+     *
+     * 反例：`拟南芥 AT1G65480 这个蛋白有哪些互作伙伴` —— `AT1G…` 推出的 gene-detail
+     * 会把 uniprot/ensemblplants 的取记录工具拉进互作题的候选里（interaction-intent 测试）；
+     * `Plant Reactome 里 PHYB 的表达量` 只靠 `LOC_Os` 推出的 gene-detail 命中通路工具，
+     * 而用户要的是表达量——一个都没覆盖显式能力时清空，交给拒答解释。
+     * `catalog` 这类弱意图不算"显式能力"，所以"只问有哪些"的题不受影响。
+     */
+    const strongExplicit = new Set(found.explicitIntents.filter((id) => !WEAK_INTENTS.has(id)));
+    const kept = scored.filter((hit) => hit.tool.intents.some((id) => strongExplicit.has(id)));
+    scored.length = 0;
+    scored.push(...kept);
+  }
+
+  const specificWanted = intents.filter((id) => !WEAK_INTENTS.has(id));
+  const hasSpecificPick = scored.some((hit) =>
+    matchedIntents(hit.tool, intents).some((id) => !WEAK_INTENTS.has(id)));
+  /**
+   * 点名源时不按"只命中弱意图"清空：`Plant Reactome 里水稻通路 R-OSA-…：参与者里有哪些基因`
+   * 里具体的 `基因搜索` 由另一个分句/另一源承接，用户点名的源只登记了 `目录` 能力
+   * （plantreactome_pathway 就是取一条通路记录）。清空等于"用户点名的源明明能答却不给"。
+   * 未点名时照旧清空——"水稻某个基因有哪些 SNP"必须拒答（C20 的规则不能松）。
+   */
+  const uncoveredCapability = specificWanted.some((id) => CAPABILITY_INTENTS.has(id)
+    && !scored.some((hit) => hit.tool.intents.includes(id)));
+  /** 只看**题面明确写出**的意图：编号命名空间的隐含意图不构成"答了用户要的能力"。 */
+  const hasExplicitSpecificPick = scored.some((hit) =>
+    matchedIntents(hit.tool, found.explicitIntents).some((id) => !WEAK_INTENTS.has(id)));
+  /**
+   * 只命中弱意图（catalog）时清空候选，分两种情形：
+   *
+   * - **没点名源**：照旧清空——"水稻某个基因有哪些 SNP"必须拒答（C20 的规则不能松）。
+   * - **点名了源**：`Plant Reactome 里水稻通路 R-OSA-…：参与者里有哪些基因` 里，点名的源
+   *   只有 `目录` 工具（plantreactome_pathway 就是取一条通路记录），具体能力由另一个分句在问
+   *   ——清空等于"用户点名的源明明能答却不给"。但若明确要的是它没有的具体能力
+   *   （富集/表达/变异/同源…），目录工具不能顶替，此时仍清空（`Plant Reactome 做 KEGG 富集` 必须拒）。
+   */
+  const clearOnWeakOnly = namedSources.length === 0
+    ? !hasSpecificPick
+    : (!hasExplicitSpecificPick && uncoveredCapability);
+  if (specificWanted.length > 0 && scored.length > 0 && clearOnWeakOnly) {
+    for (const hit of scored) {
+      const semantics = SOURCE_SEMANTICS[hit.sourceId]!;
+      // any-by-id 源不按物种覆盖，说"覆盖 X 但没有这类工具"是假话；只丢候选，不留线索
+      if (semantics.policy === 'any-by-id') continue;
+      const entry = capabilityGaps.get(hit.sourceId)
+        ?? { species: new Set<string>(), intents: new Set<IntentId>() };
+      const scope = hit.tool.speciesScope.query ?? [];
+      for (const sp of species) {
+        if (scope.some((sc) => sc !== '不限物种（按精确 ID）' && speciesSatisfies(sp, sc))) entry.species.add(sp);
+      }
+      for (const id of specificWanted) if (!hit.tool.intents.includes(id)) entry.intents.add(id);
+      if (entry.species.size > 0 && entry.intents.size > 0) capabilityGaps.set(hit.sourceId, entry);
+    }
+    scored.length = 0;
+  }
+
   for (const [sourceId, entry] of capabilityGaps) {
     const speciesList = [...entry.species].join('、');
     const labels = [...entry.intents].map((id) => INTENT_BY_ID.get(id)?.label ?? id).join('、');
@@ -668,13 +1070,35 @@ export function selectCandidates(
     });
   };
 
+  const namedSourceSet = new Set(namedSources);
   return {
     picked: scored.sort((a, b) =>
-      // k1 命中维度数降序
-      (b.intentHit > 0 ? 1 : 0) + (b.speciesHit > 0 ? 1 : 0) - ((a.intentHit > 0 ? 1 : 0) + (a.speciesHit > 0 ? 1 : 0))
-      // k2 语义等级升序
+      /**
+       * k-1 点名源优先：用户点名了某个库，就把**该库**的工具排在前面。
+       *
+       * 题面既然写了 `PDBe`/`PlantCyc`，用户要的就是那个库的答案；候选池里同意图的
+       * 其它源再多也不该把它挤到后面（2026-11-25 实测：PDB-Q01 的 pdbe_search_structures
+       * 在 15 个候选里排到 R9，虽然召回进池了但 top-5 看不到）。
+       * 只改排序、不改候选集：未点名的源仍在 `raw.candidates` 里（v2.2 口径不变）。
+       */
+      (namedSourceSet.has(b.sourceId) ? 1 : 0) - (namedSourceSet.has(a.sourceId) ? 1 : 0)
+      /**
+       * k0 显式意图优先：**题面写出来的**意图先于编号命名空间的隐含意图。
+       *
+       * 反例（2026-11-25）：`先找小麦干旱胁迫的表达谱项目，再查 TraesCS1A02G045300.1 在
+       * 这些项目里的表达量` 里，`TraesCS…` 推出的 gene-detail 让 `wheatomics_gene_detail`
+       * 与 `wheatomics_expression_query` 同分，靠注册顺序把"取表达量"挤出 top-5。
+       * 编号只说明"这是什么类型的记录"，用户问的能力才是排序主键。
+       */
+      || matchSpecificity(b.tool, found.explicitIntents) - matchSpecificity(a.tool, found.explicitIntents)
+      || specificMatchCount(b.tool, found.explicitIntents) - specificMatchCount(a.tool, found.explicitIntents)
+      // k1 贴合度降序：命中具体意图、且工具登记不宽者优先（替代旧的"是否命中任意意图"布尔键）
+      || matchSpecificity(b.tool, intents) - matchSpecificity(a.tool, intents)
+      // k2 命中的具体意图数降序（多口径命中优先，如"整文件下载"同时命中 sequence+assembly）
+      || specificMatchCount(b.tool, intents) - specificMatchCount(a.tool, intents)
+      // k3 语义等级升序
       || SEMANTICS_RANK[SOURCE_SEMANTICS[a.sourceId]!.semantics] - SEMANTICS_RANK[SOURCE_SEMANTICS[b.sourceId]!.semantics]
-      // k3 注册顺序（稳定排序，靠原数组次序）
+      // k4 注册顺序（稳定排序，靠原数组次序）
       || 0,
     ),
     gaps: dedup(gaps),
@@ -739,7 +1163,15 @@ function groupBySource(picked: Scored[]): Grouped[] {
     };
     map.set(hit.sourceId, merged);
   }
-  return order.map((id) => map.get(id)!).sort((a, b) => b.rank - a.rank);
+  /**
+   * 顺序 = `installedPicked` 的首次出现顺序，**不再按 rank 重排**。
+   *
+   * `rank`（意图+物种命中数）是排序的粗粒度版本；本地重排（selection.ts）已把
+   * 点名源/编号形状/链上位置算进顺序。这里再按 rank 排一次会把重排结果打回去，
+   * 实测 NBL-Q01 的 ncbiblast_submit 已被重排到第 1，却因 rank 只有 1 又被
+   * plantreactome（rank 2）挤到后面。rank 只保留在结构里供消费方核对，不再排序。
+   */
+  return order.map((id) => map.get(id)!);
 }
 
 
@@ -844,7 +1276,11 @@ export function accountSpecies(
  * 短标签被更长标签包含时只留长的（`草莓及相关病原` 盖住 `草莓`），避免同一件事列三遍。
  */
 function catalogSpeciesText(): string {
-  const all = TOOL_CAPABILITIES.flatMap((capability) => capability.speciesScope.query ?? []);
+  // 「不限物种（按精确 ID）」是**策略串**，不是物种。混进物种清单会读成
+  // "本服务覆盖了一个叫这个名字的物种"（检索评测 C24 的正文就出现过）。
+  const all = TOOL_CAPABILITIES
+    .flatMap((capability) => capability.speciesScope.query ?? [])
+    .filter((label) => label !== '不限物种（按精确 ID）');
   const unique = [...new Set(all)];
   return unique
     .filter((label) => !unique.some((other) => other !== label && other.includes(label)))
@@ -1011,7 +1447,134 @@ export interface FindSourcesOutput {
      * 验收读这个字段，不解析正文猜；`state != 'ok'` 时不会有展开动作。
      */
     readonly expansion?: ExpansionOutcome;
+    /**
+     * 规则层的**候选集**（方案 ②）：按分句/步骤分组的候选 + 为什么入选。
+     *
+     * 它不是最终选择：默认路径只把 `selection.tools`（≤5 个）交给模型；
+     * `selection.mode='fallback'` 时由宿主改用压缩全量声明。
+     */
+    readonly candidateSets?: CandidatePlan['steps'];
+    readonly selection?: {
+      /** candidates = 默认候选路径；fallback = 候选不足（空/意图未覆盖/缺前件/弱意图），交给全量；refused = 规则拒答 */
+      readonly mode: 'candidates' | 'fallback' | 'refused';
+      readonly fallback: boolean;
+      readonly fallbackReasons: readonly string[];
+      /** 候选集内部不确定（如首位同分）：仍走候选路径，由模型在少量候选里选。 */
+      readonly uncertainReasons: readonly string[];
+      /** 默认路径要暴露给模型的工具（≤5，本地重排后的全局前 5）；fallback/refused 时为空 */
+      readonly tools: readonly string[];
+      /**
+       * 本地重排后的完整工具序（不分组）。消费方按需取前 3/前 5；
+       * 与 `candidates` 的顺序一致（`candidates` 保留按源分组的 v2.2 契约）。
+       */
+      readonly ranked?: readonly string[];
+      /**
+       * top-3 选型卡：工具 + 一句为什么 + 何时该用别的 + P0 重叠对的成对消歧。
+       * 只要有候选就输出（fallback 时是"规则排序的最佳猜测"，不是承诺）。
+       */
+      readonly cards?: readonly SelectionCard[];
+      /** 跨源题（候选覆盖 ≥2 源且有链式线索）：top-3 已保证至少覆盖 2 个源。 */
+      readonly crossSource?: boolean;
+      readonly candidateCount: number;
+      readonly stepCount: number;
+      readonly missingSteps: number;
+    };
+    /** OCL 硬门命中的「本服务不提供的能力」；未命中时不出现。 */
+    readonly outside?: { readonly tag: OutsideTag; readonly label: string };
   };
+}
+
+/** 候选入选理由：意图/物种/点名源/步骤角色，逐条可核对，不写“相关”这类空话。 */
+function planCandidateOf(hit: Scored, found: Recognized): PlanCandidate {
+  const reasons: string[] = [];
+  const matched = matchedIntents(hit.tool, found.intents);
+  if (matched.length > 0) {
+    reasons.push(`意图命中：${matched.map((id) => INTENT_BY_ID.get(id)?.label ?? id).join('、')}`);
+  }
+  const scopes = hit.tool.speciesScope.query ?? [];
+  const covered = found.species.filter((sp) => scopes.some((scope) => speciesSatisfies(sp, scope)));
+  if (covered.length > 0) reasons.push(`物种覆盖：${covered.join('、')}`);
+  if (found.sources.includes(hit.sourceId)) reasons.push(`点名源：${hit.sourceId}`);
+  reasons.push(`步骤角色：${hit.tool.step.role}`);
+  return {
+    tool: hit.tool.tool,
+    sourceId: hit.sourceId,
+    role: hit.tool.step.role,
+    intents: hit.tool.intents,
+    reasons,
+  };
+}
+
+/**
+ * 兜底触发条件（**先于 dev 结果写死**，不按分数回头调）：
+ *   - 全量兜底（改看压缩全量 B）：① 没有候选；② 问题里有具体意图，但没有候选覆盖；
+ *     ③ 带指代/连接词的步骤应有所指却没有候选（缺前件）。
+ *   - 候选集内部不确定（仍把**少量候选**交给模型，不看全量）：首两位同分。
+ *     这正是方案 ② 的默认形态——规则排不出先后时由模型在候选里选，不是回退 53 个。
+ */
+function fallbackReasonsFor(
+  installedPicked: readonly Scored[],
+  found: Recognized,
+  plan: CandidatePlan,
+): { fallbackReasons: string[]; uncertainReasons: string[] } {
+  const fallbackReasons: string[] = [];
+  const uncertainReasons: string[] = [];
+  if (installedPicked.length === 0) fallbackReasons.push('无候选');
+  /**
+   * 只看**题面显式**的意图：编号命名空间的隐含意图（`TraesCS…`→gene-detail）不是
+   * 用户问的能力，它没被候选覆盖不该触发"意图未覆盖"的全量兜底——否则一条正常的
+   * 「先找项目再查表达」会被判成 fallback（2026-11-25 回归）。
+   */
+  const specificWanted = found.explicitIntents.filter((id) => !WEAK_INTENTS.has(id));
+  // 只靠 catalog 这类宽泛意图命中：候选有，但问题真正问的能力没被识别出来。
+  if (installedPicked.length > 0 && found.explicitIntents.length > 0 && specificWanted.length === 0) {
+    fallbackReasons.push('仅弱意图命中（catalog）');
+  }
+  if (specificWanted.length > 0) {
+    const covered = new Set(installedPicked.flatMap((hit) => hit.tool.intents));
+    const missing = specificWanted.filter((id) => !covered.has(id));
+    if (missing.length > 0) {
+      fallbackReasons.push(`意图未覆盖：${missing.map((id) => INTENT_BY_ID.get(id)?.label ?? id).join('、')}`);
+    }
+  }
+  if (plan.steps.some((step) => step.anaphora && step.status === 'missing')) {
+    fallbackReasons.push('缺前件：带指代/连接词的步骤没有候选');
+  }
+  if (installedPicked.length >= 2) {
+    const [first, second] = installedPicked as [Scored, Scored];
+    const sameScore = matchSpecificity(first.tool, found.intents) === matchSpecificity(second.tool, found.intents)
+      && specificMatchCount(first.tool, found.intents) === specificMatchCount(second.tool, found.intents)
+      && SOURCE_SEMANTICS[first.sourceId]!.semantics === SOURCE_SEMANTICS[second.sourceId]!.semantics;
+    if (sameScore) uncertainReasons.push('首位同分');
+  }
+  return { fallbackReasons, uncertainReasons };
+}
+
+/**
+ * 分句合并成步骤：只有显式连接词或指代才开新步。
+ *
+ * 不能按逗号一律拆步：`splitClauses` 为了物种绑定会按逗号切，但“先…，再…”之外的
+ * 逗号往往只是补充说明；一律拆会让「缺步骤」兜底大量误触发（dev 上实测 23/60）。
+ */
+function mergePlanClauses(clauses: readonly Clause[]): Clause[] {
+  const merged: Clause[] = [];
+  for (const clause of clauses) {
+    const startsStep = merged.length === 0 || clause.cue !== undefined || clause.anaphora;
+    if (startsStep) {
+      merged.push(clause);
+      continue;
+    }
+    const last = merged[merged.length - 1]!;
+    merged[merged.length - 1] = {
+      species: [...new Set([...last.species, ...clause.species])],
+      intents: [...new Set([...last.intents, ...clause.intents])],
+      text: `${last.text}，${clause.text}`,
+      ...(last.cue ? { cue: last.cue } : {}),
+      anaphora: last.anaphora || clause.anaphora,
+      namedSources: [...new Set([...last.namedSources, ...clause.namedSources])],
+    };
+  }
+  return merged.length > 1 ? merged : [];
 }
 
 /** 核心逻辑，独立于 ToolDefinition，便于直接单测。 */
@@ -1049,8 +1612,12 @@ export function findSources(input: FindSourcesInput, context: {
    * 题级硬门 ①：分析/计算类任务不是查询——**必须在意图识别之前判**。
    *
    * 为什么在题级挡，而不是登记成某个工具的 hardExclude：
-   * 「设计引物」「画热图」「做富集分析」不是"某个源恰好不做"，而是**本服务整体不做**。
+   * 「设计引物」「画热图」不是"某个源恰好不做"，而是**本服务整体不做**。
    * 登记到工具上就变成了"这个源不覆盖"，用户会以为换个源就能做。
+   *
+   * **GO/KEGG 富集不在此列**（2026-11-16 检索评测 C07）：`wheatomics_enrichment`
+   * 是已注册的工具，上游 POST 代算超几何 + BH；把它判成"本服务不做分析"
+   * 会与能力目录自相矛盾。它的问法由 `enrichment` 意图承接。
    *
    * 为什么必须**先于**意图识别：`设计引物` 里含 `引物`（内参基因意图的关键词），
    * 先识别意图就会得到 `reference-gene`，映射层据此导向内参基因源——
@@ -1107,10 +1674,26 @@ export function findSources(input: FindSourcesInput, context: {
   /**
    * 显式 hint 是用户给的权威信息，此时关掉分句绑定：
    * 分句推断本来就是"猜物种与意图的对应关系"，用户已经把答案给出来了，再猜只会添乱。
+   *
+   * OM-S2（2026-11-26）：但 hint **只做增益、不做减法**——关掉分句绑定后候选可能反而被
+   * 压成 0（X015 实测：同题面 6 候选，带正确 species/intent hint 后 0 候选，因为
+   * `chained=false` 触发"只保留显式能力"过滤）。所以先按现有路径选一次；若结果为空而
+   * 同题面保留分句时非空，就回退到保留分句的候选集。hint 对 species/intents 的补充保持不变，
+   * 只把"关分句绑定"降级为"可能压制候选"时才放弃。
    */
-  if (speciesHintText || intentHintText) found.clauses.length = 0;
+  const hintSupplied = speciesHintText !== '' || intentHintText !== '';
+  const clausesBeforeHint = [...found.clauses];
+  if (hintSupplied) found.clauses.length = 0;
 
-  const { picked, gaps, clues } = selectCandidates(found, context.enabledTools);
+  let selected = selectCandidates(found, context.enabledTools);
+  if (hintSupplied && selected.picked.length === 0 && clausesBeforeHint.length > 0) {
+    found.clauses.push(...clausesBeforeHint);
+    const withClauses = selectCandidates(found, context.enabledTools);
+    // 下游的 echo/plan 仍按"hint 关分句绑定"渲染，保持原有语义不变。
+    found.clauses.length = 0;
+    if (withClauses.picked.length > 0) selected = withClauses;
+  }
+  const { picked, gaps, clues } = selected;
   /**
    * 候选区（D7/R1，2026-11-03 A 方案）：**只放本会话加载的源**。
    *
@@ -1118,7 +1701,45 @@ export function findSources(input: FindSourcesInput, context: {
    * 「另外 N 个相关源未加载」并给加装路径——理由：未加载源的工具名若混进候选区，
    * 用户会以为现在就能调；而被整段丢弃又会隐藏能力。两个位置分工，同一个事实只说一次。
    */
-  const installedPicked = picked.filter((hit) => hit.installed);
+  const installedPickedRaw = picked.filter((hit) => hit.installed);
+  /**
+   * 本地重排 + top-3 选型卡（2026-11-26）。
+   *
+   * 在**已召回候选**里按「意图-工具签名」重排：点名源 / 显式意图 / 编号与参数形状 /
+   * 链上步骤位置 / 跨源桥接。不改候选集，不改工具描述，零 LLM。
+   * 排序结果同时决定 `raw.candidates` 的工具顺序与源顺序——否则"给模型看的顺序"
+   * 与"给模型看的选型卡"会各说一套。
+   */
+  const ranking = rankSelection(
+    installedPickedRaw.map((hit, order) => ({
+      tool: hit.tool.tool,
+      sourceId: hit.sourceId,
+      intents: hit.tool.intents,
+      role: hit.tool.step.role,
+      consumes: hit.tool.step.consumes ?? [],
+      produces: hit.tool.step.produces ?? [],
+      order,
+    })),
+    {
+      question,
+      normalized: found.normalized,
+      explicitIntents: found.explicitIntents,
+      intents: found.intents,
+      species: found.species,
+      namedSources: found.sources,
+      identifierKeyed: found.identifierKeyed,
+      clauses: found.clauses.map((clause) => ({
+        text: clause.text,
+        intents: clause.intents,
+        species: clause.species,
+        namedSources: clause.namedSources,
+      })),
+    },
+  );
+  const rankIndex = new Map(ranking.ranked.map((tool, index) => [tool, index]));
+  const installedPicked = [...installedPickedRaw].sort((a, b) =>
+    (rankIndex.get(a.tool.tool) ?? Number.MAX_SAFE_INTEGER)
+    - (rankIndex.get(b.tool.tool) ?? Number.MAX_SAFE_INTEGER));
   const unloadedGroups = groupBySource(picked.filter((hit) => !hit.installed));
   const grouped = groupBySource(installedPicked);
   /** T5 门：物种判不了（not-given）时不得推荐装源，否则又是"物种没认出来就凑几个源" */
@@ -1137,11 +1758,103 @@ export function findSources(input: FindSourcesInput, context: {
   const verdicts = accountSpecies(found, installedPicked, context.enabledTools);
 
   /**
+   * 方案 ②：规则层产出**候选集**（按分句/步骤分组 + 入选理由），不在这里做最终选择。
+   *
+   * 单分句时 `found.clauses` 为空，候选集退化成“一个步骤装全部候选”，
+   * 与旧行为一致；多分句时按用户写下的分句顺序分组，不把普通单步题拆碎。
+   */
+  const plan = buildCandidateSets(
+    question,
+    mergePlanClauses(found.clauses).map((clause, index) => ({
+      index,
+      text: clause.text,
+      ...(clause.cue ? { cue: clause.cue } : {}),
+      species: clause.species,
+      intents: clause.intents,
+      namedSources: clause.namedSources,
+      anaphora: clause.anaphora,
+    })),
+    installedPicked.map((hit) => planCandidateOf(hit, found)),
+  );
+
+  /**
+   * OCL 硬门：候选非空、但问题要的是「本服务整体不提供的能力」时拒答。
+   *
+   * 只在有候选时启用：候选本来就为空时，旧的“空候选=拒答”已经给出更精确的原因
+   * （未覆盖物种 / 缺能力 / 明确不做），OCL 再插一句只会盖掉那些原因，属重复且更差。
+   * `declared` 当前为空集：第一阶段没有任何工具声明 outside 能力；将来真支持时
+   * 加进声明即可放行，不靠改这里的分支。
+   */
+  const outsideHits = installedPicked.length > 0
+    ? detectOutside(question, found.normalized)
+    : [];
+  if (outsideHits.length > 0) {
+    const first = outsideHits[0]!;
+    const labels = outsideHits.map((hit) => `「${hit.label}」`).join('、');
+    const alternatives = [...new Set(outsideHits.flatMap((hit) => hit.alternatives ?? []))].slice(0, 2);
+    const sample = installedPicked.slice(0, 5).map((hit) => hit.tool.tool).join('、');
+    const lines = [
+      `不提供这类能力：${summarize(question)}`,
+      `- 判定：问题要的是 ${labels}，本服务没有能提供该能力的工具（OCL 硬门）`,
+      `- 现有候选（${sample}）只是命中了问题里的对象词，不代表具备该能力`,
+      ...(alternatives.length > 0 ? [`- 可以换成：${alternatives.join('；')}`] : []),
+      '- 说明：这是「本服务不支持该能力」，不是「该数据不存在」',
+    ];
+    return finish(lines.join('\n'), tail, {
+      recognized: found,
+      candidates: [],
+      gaps,
+      clues,
+      state: 'B',
+      speciesVerdicts: verdicts,
+      candidateSets: plan.steps,
+      selection: {
+        mode: 'refused',
+        fallback: false,
+        fallbackReasons: [],
+        uncertainReasons: [],
+        tools: [],
+        candidateCount: plan.flat.length,
+        stepCount: plan.steps.length,
+        missingSteps: plan.missingSteps,
+      },
+      outside: { tag: first.id, label: first.label },
+    });
+  }
+
+  const { fallbackReasons, uncertainReasons } = fallbackReasonsFor(installedPicked, found, plan);
+  const fallback = fallbackReasons.length > 0;
+  const selection = {
+    mode: fallback ? 'fallback' as const : 'candidates' as const,
+    fallback,
+    fallbackReasons,
+    uncertainReasons,
+    /**
+     * 默认路径交给模型的工具：本地重排后的**全局**前 5。
+     *
+     * 旧实现按步骤轮转（保证每步都有），但它把同一源的强相关工具压到后面；
+     * 重排已按步骤顺序做主键，链的每一步天然在前，不需要再轮转。
+     * fallback（规则判不了）时保持旧契约：不替模型选，交给全量目录。
+     */
+    tools: fallback ? [] : ranking.tools,
+    /**
+     * top-3 选型卡：**只要有候选就给**（fallback 也照给，作为"规则排序的最佳猜测"）。
+     * 这是本单的核心交付：选型从 agent 的负担变成检索输出。
+     */
+    cards: ranking.cards,
+    ranked: ranking.ranked,
+    crossSource: ranking.crossSource,
+    candidateCount: plan.flat.length,
+    stepCount: plan.steps.length,
+    missingSteps: plan.missingSteps,
+  };
+
+  /**
    * 按需展开结算：**只有真有候选时**才动会话注册表。
    *
    * 顺序刻意与渲染分开：先把「装了什么」定下来，渲染层只读结果，
    * 于是正文里的「已展开/未展开」与 `raw.expansion` 不可能各说一套。
-   * 候选顺序 = `grouped` 的顺序（命中维度 > 语义等级 > 注册顺序），
+   * 候选顺序 = `grouped` 的顺序（贴合度 > 命中具体意图数 > 语义等级 > 注册顺序），
    * 每次最多 `perCallMax` 个由会话实现截断，检索层不重复实现上限。
    */
   const expansion = context.expansion;
@@ -1239,8 +1952,23 @@ export function findSources(input: FindSourcesInput, context: {
    *
    * 判据：本服务靠"工具声明的物种范围"判断覆盖；物种未知就判不了覆盖，
    * 判不了就不给候选。**宁可少答，也不拿不相干的源凑数。**
+   *
+   * 例外：问题按精确标识符为键（如 Pfam 号 `PF00319`），且目录里确有 `any-by-id` 源
+   * 声明了对应能力——这类源不依赖物种，物种门对它们不是判据（检索评测 C11）。
+   * 此时只放行 `any-by-id` 源，候选筛选仍由 `selectCandidates` 收紧。
    */
-  if (found.species.length === 0 && found.intents.length > 0) {
+  const identifierKeyedNoSpecies = found.species.length === 0
+    && found.identifierKeyed
+    && TOOL_CAPABILITIES.some((capability) =>
+      SOURCE_SEMANTICS[capability.sourceId]?.policy === 'any-by-id'
+      && capability.intents.some((id) => found.intents.includes(id)));
+  /**
+   * 点名源 + 编号键：物种判不出来也可以作答。判据是"编号属于该源自己的命名空间"
+   * （`PF00319`→InterPro、`PWY-6554`→PlantCyc、`R-OSA-…`→Plant Reactome），不是"用户点名了
+   * 就凑一个源"——所以仍要求 `isIdentifierKeyed`，且只在 `selectCandidates` 里放行被点名的源。
+   */
+  const namedIdentifierQuery = found.sources.length > 0 && found.identifierKeyed;
+  if (found.species.length === 0 && found.intents.length > 0 && !identifierKeyedNoSpecies && !namedIdentifierQuery) {
     const lines = [
       `未识别出物种：${summarize(question)}`,
       `- 已识别意图：${intentText}；但没有识别出物种`,
@@ -1320,7 +2048,11 @@ export function findSources(input: FindSourcesInput, context: {
       const coveringIds = [...new Set(capabilityClues.map((clue) => clue.sourceId))];
       // 只把"承诺/实测"源写进「有源覆盖」；示例非承诺源单独成句（见 coverPhrase）。
       const covering = coverPhrase(coveringIds);
-      const labels = found.intents.map((id) => INTENT_BY_ID.get(id)?.label ?? id).join('、') || '该';
+      // 有具体意图时只说具体意图：把"目录/发现"也写成"没有覆盖"会诬告（C20 只缺变异能力，
+      // 目录能力其实有）。没有具体意图（只问"有哪些"）时才退回全量标签。
+      const gapIntentLabels = found.intents.filter((id) => !WEAK_INTENTS.has(id));
+      const labels = (gapIntentLabels.length > 0 ? gapIntentLabels : found.intents)
+        .map((id) => INTENT_BY_ID.get(id)?.label ?? id).join('、') || '该';
       /**
        * 多物种时不能说"没有覆盖 小麦、玉米 的同源类工具"——同源能力在 wheatomics 里是有的，
        * 只是它的 target 不含玉米（「小麦同源基因对应玉米」）。单物种那句话逐字保留，
@@ -1501,7 +2233,7 @@ export function findSources(input: FindSourcesInput, context: {
     });
   }
 
-  const header = `命中 ${grouped.length} 源 / ${picked.length} 工具（全部命中源；排序：命中维度 > 语义等级 > 注册顺序）`;
+  const header = `命中 ${grouped.length} 源 / ${picked.length} 工具（全部命中源；排序：贴合度 > 命中具体意图数 > 语义等级 > 注册顺序）`;
 
   /**
    * 有候选时**不列**"接近但不覆盖"节（那些条目只会稀释候选），
@@ -1564,14 +2296,54 @@ export function findSources(input: FindSourcesInput, context: {
    * 但正文有 1408 B 预算，装不下时必须**明说还有几个源没展示**，
    * 不许靠 `finish()` 的截断把源静默吞掉（那正是 A4 被藏掉 ensemblplants 的同类问题）。
    */
-  const renderBody = (keep: number): string[] => {
+  /**
+   * top-3 选型卡（正文）：把"选哪个"直接写出来，而不是让模型从候选清单里自己挑。
+   *
+   * 每条只写**可核对**的理由（点名源/命中意图/输入形状/链上第几步）与区分信息
+   * （何时改用后面的工具 / P0 重叠对的成对文案），不写"相关"这类空话。
+   * 放在候选块之前：`finish()` 超预算从尾部截断，卡是主交付，不能被明细挤掉。
+   */
+  /**
+   * 选型卡正文。`compact` 只保留"工具 + 一句为什么"，用于正文吃紧时**先压卡、不藏源**：
+   * 候选源列表是既有契约，卡是新交付；两者冲突时不能拿"另有 N 个命中源未展示"换卡。
+   */
+  const selectionLines = (compact: boolean): string[] => {
+    if (selection.cards.length === 0) return [];
+    const lines = [compact ? '选型：' : '选型 top-3（本地重排，未改工具描述）：'];
+    selection.cards.forEach((card, index) => {
+      // 一条卡一行：工具（源）—为什么｜何时换别的｜P0 重叠时成对消歧。
+      if (compact) {
+        lines.push(`${index + 1}. ${card.tool}—${card.why.replace('命中意图 ', '')}`);
+        return;
+      }
+      // 用 1./2./3. 而不是 ①：圈号是候选源区块的编号，卡复用会让"命中 N 源"的计数对不上。
+      const parts = [`${index + 1}. ${card.tool}（${card.sourceId}）—${card.why}`];
+      if (card.whenOther) parts.push(card.whenOther);
+      for (const entry of card.disambiguation ?? []) {
+        parts.push(`与 ${entry.withTool} 区分：${entry.useThis}／${entry.useOther}`);
+      }
+      lines.push(parts.join('｜'));
+    });
+    return lines;
+  };
+
+  const renderBody = (keep: number, compactCards = false): string[] => {
     const shown = grouped.slice(0, keep);
     const lines: string[] = [`识别：物种=${speciesText}；意图=${intentText}`, header];
     // 逐物种交代放在候选之前：它先回答"每个物种怎么样"，候选块才是明细。
     // 顺序还有个硬理由——`finish()` 超预算从**尾部**截断，放在前面保证这段不会被切掉。
     lines.push(...verdictLines());
-    // 展开结算紧随命中行：读者先看到"这次装了什么、还剩什么可装"，再看逐源明细
+    // 展开结算/软硬上限警告先于选型卡：warning 不能被卡的字节挤掉
     lines.push(...expansionLines());
+    lines.push(...selectionLines(compactCards));
+    /**
+     * 「另有 N 个命中源未展示」放在候选块**之前**：`finish()` 超预算从尾部截断，
+     * 放尾部会在候选较多时连同提示一起被切掉（2026-11-23 第 16 源接入后复现：
+     * 10 源那题的提示被截断）。命中数/候选集在 raw 里仍是完整的。
+     */
+    if (keep < grouped.length) {
+      lines.push(`另有 ${grouped.length - keep} 个命中源未展示（受输出预算所限，不是没命中；可加 species_hint/intent_hint 缩小范围后重问）`);
+    }
     shown.forEach((group, index) => {
       /**
        * 档位（2026-11-03 A 方案）只陈述**本会话装没装**，不暗示质量：
@@ -1598,9 +2370,6 @@ export function findSources(input: FindSourcesInput, context: {
       }
       lines.push(`   盲区：${group.blindSpots.slice(0, 3).join('；')}`);
     });
-    if (keep < grouped.length) {
-      lines.push(`另有 ${grouped.length - keep} 个命中源未展示（受输出预算所限，不是没命中；可加 species_hint/intent_hint 缩小范围后重问）`);
-    }
     // 未加载源单独成块（只出现一次）；候选区与命中数都不含它们（D6 等式不被污染）
     lines.push(...unloadedBlock());
     lines.push(...uncoveredIntentLines);
@@ -1619,6 +2388,22 @@ export function findSources(input: FindSourcesInput, context: {
   while (utf8Bytes(bodyLines.join('\n')) > budget && keep > 1) {
     keep -= 1;
     bodyLines = renderBody(keep);
+  }
+  /**
+   * 卡把正文撑爆时，**先压卡再减源**：卡片的全量文案（何时换别的/消歧）是增强信息，
+   * 候选源列表是既有契约。压卡后能多展示源，就用压卡版本。
+   */
+  if (keep < grouped.length) {
+    let compactKeep = grouped.length;
+    let compactLines = renderBody(compactKeep, true);
+    while (utf8Bytes(compactLines.join('\n')) > budget && compactKeep > 1) {
+      compactKeep -= 1;
+      compactLines = renderBody(compactKeep, true);
+    }
+    if (compactKeep > keep) {
+      keep = compactKeep;
+      bodyLines = compactLines;
+    }
   }
 
   /**
@@ -1641,6 +2426,8 @@ export function findSources(input: FindSourcesInput, context: {
     clues,
     state: 'ok',
     speciesVerdicts: verdicts,
+    candidateSets: plan.steps,
+    selection,
     ...(expansionOutcome ? { expansion: expansionOutcome } : {}),
   });
 }
@@ -1672,6 +2459,27 @@ function finish(
   tail: string,
   raw: FindSourcesOutput['raw'],
 ): FindSourcesOutput {
+  /**
+   * 早退路径（题级硬门/未识别物种/零候选）也要带 selection：
+   * 方案 ② 的宿主据此决定「候选路径 / 全量兜底 / 硬拒答」，而不是靠 `candidates=[]` 反推。
+   * - 计算/分析题与 OCL 命中：硬拒答；
+   * - 其余零候选：规则判不了覆盖 → 全量兜底（模型看压缩全量后自行选/拒）。
+   */
+  const withSelection: FindSourcesOutput['raw'] = raw.selection || raw.state === 'ok'
+    ? raw
+    : {
+      ...raw,
+      selection: {
+        mode: raw.computation ? 'refused' as const : 'fallback' as const,
+        fallback: !raw.computation,
+        fallbackReasons: raw.computation ? ['题级硬门：计算/分析任务'] : ['无候选'],
+        uncertainReasons: [],
+        tools: [],
+        candidateCount: 0,
+        stepCount: 0,
+        missingSteps: 0,
+      },
+    };
   const budget = bodyBudgetFor(tail);
   if (budget <= 0) {
     throw new Error('hub_find_sources 的免责行与尾注已超出 4 KB 预算，无法保证出处完整');
@@ -1686,7 +2494,7 @@ function finish(
   if (utf8Bytes(text) > DEFAULT_MAX_BYTES) {
     throw new Error('hub_find_sources 输出预算不变量被破坏');
   }
-  return { text, raw };
+  return { text, raw: withSelection };
 }
 
 export interface CatalogSnapshot {

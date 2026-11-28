@@ -1,0 +1,87 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/group?id=1000254at33090",
+    "status": 200,
+    "bodyBytes": 1202,
+    "timeMs": 906,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:07.674090Z",
+    "sourceSha256": "1af1a13952f0a4520d33e07f9d49fb5505eb13a9463310c688a3b62d8462d60e",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"data\": {\"id\": \"1000254at33090\", \"name\": \"EF-hand domain\", \"tax_id\": 33090, \"public_id\": \"1000254at33090\", \"level_name\": \"Viridiplantae\", \"interpro_domains\": [{\"id\": \"IPR002048\", \"name\": \"IPR002048\", \"type\": \"interpro\", \"count\": 3, \"description\": \"EF-hand domain\"}, {\"id\": \"IPR018247\", \"name\": \"IPR018247\", \"type\": \"interpro\", \"count\": 3, \"description\": \"EF-Hand 1, calcium-binding site\"}, {\"id\": \"IPR011992\", \"name\": \"IPR011992\", \"type\": \"interpro\", \"count\": 3, \"description\": \"EF-hand domain pair\"}], \"phyletic_profile\": {\"gene_count\": 3, \"multi_copy\": 0, \"present_in\": 3, \"single_copy\": 3, \"species_count\": 413}, \"evolutionary_rate\": 0.8563, \"gene_architecture\": {\"exon_stdev_counts\": 0, \"protein_stdev_length\": 0, \"protein_median_length\": 142}, \"molecular_function\": [{\"id\": \"GO:0005509\", \"name\": \"GO:0005509\", \"type\": \"GeneOntology\", \"count\": 3, \"description\": \"calcium ion binding\"}], \"functional_category\": [{\"id\": \"T\", \"type\": \"text\", \"description\": \"T: Signal transduction mechanisms\"}, {\"id\": \"G\", \"type\": \"text\", \"description\": \"G: Carbohydrate transport and metabolism\"}, {\"id\": \"C\", \"type\": \"text\", \"description\": \"C: Energy production and conversion\"}]}, \"status\": \"ok\", \"message\": null}",
+  "payload": {
+    "data": {
+      "id": "1000254at33090",
+      "name": "EF-hand domain",
+      "tax_id": 33090,
+      "public_id": "1000254at33090",
+      "level_name": "Viridiplantae",
+      "interpro_domains": [
+        {
+          "id": "IPR002048",
+          "name": "IPR002048",
+          "type": "interpro",
+          "count": 3,
+          "description": "EF-hand domain"
+        },
+        {
+          "id": "IPR018247",
+          "name": "IPR018247",
+          "type": "interpro",
+          "count": 3,
+          "description": "EF-Hand 1, calcium-binding site"
+        },
+        {
+          "id": "IPR011992",
+          "name": "IPR011992",
+          "type": "interpro",
+          "count": 3,
+          "description": "EF-hand domain pair"
+        }
+      ],
+      "phyletic_profile": {
+        "gene_count": 3,
+        "multi_copy": 0,
+        "present_in": 3,
+        "single_copy": 3,
+        "species_count": 413
+      },
+      "evolutionary_rate": 0.8563,
+      "gene_architecture": {
+        "exon_stdev_counts": 0,
+        "protein_stdev_length": 0,
+        "protein_median_length": 142
+      },
+      "molecular_function": [
+        {
+          "id": "GO:0005509",
+          "name": "GO:0005509",
+          "type": "GeneOntology",
+          "count": 3,
+          "description": "calcium ion binding"
+        }
+      ],
+      "functional_category": [
+        {
+          "id": "T",
+          "type": "text",
+          "description": "T: Signal transduction mechanisms"
+        },
+        {
+          "id": "G",
+          "type": "text",
+          "description": "G: Carbohydrate transport and metabolism"
+        },
+        {
+          "id": "C",
+          "type": "text",
+          "description": "C: Energy production and conversion"
+        }
+      ]
+    },
+    "status": "ok",
+    "message": null
+  }
+}

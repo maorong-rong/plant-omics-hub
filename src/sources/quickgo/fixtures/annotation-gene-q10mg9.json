@@ -1,0 +1,271 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/annotation/search?geneProductId=Q10MG9&limit=5",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 3066,
+  "sourceSha256": "6B4A7F9120FE7959F720400BB4FBF541CF7EB31ED44E2245A605DDBBEA2A24F9",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:22.925Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:22.925Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，3066 B，耗时 1107 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":15,\"results\":[{\"id\":\"UniProtKB:Q10MG9!327652560\",\"geneProductId\":\"UniProtKB:Q10MG9\",\"qualifier\":\"enables\",\"goId\":\"GO:0000155\",\"goName\":null,\"goEvidence\":\"IEA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000256\",\"reference\":\"GO_REF:0000002\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"InterPro\",\"id\":\"IPR003661\"}]},{\"connectedXrefs\":[{\"db\":\"InterPro\",\"id\":\"IPR036097\"}]}],\"taxonId\":39947,\"taxonName\":null,\"assignedBy\":\"InterPro\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"PHYB\",\"date\":\"20260727\",\"synonyms\":null,\"name\":null},{\"id\":\"UniProtKB:Q10MG9!327652561\",\"geneProductId\":\"UniProtKB:Q10MG9\",\"qualifier\":\"enables\",\"goId\":\"GO:0000155\",\"goName\":null,\"goEvidence\":\"IBA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000318\",\"reference\":\"GO_REF:0000033\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"PANTHER\",\"id\":\"PTN000703785\"}]},{\"connectedXrefs\":[{\"db\":\"PomBase\",\"id\":\"SPAC27E2.09\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"A1A698\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"A1A699\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"P0AEC3\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"P0AEC5\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"P30855\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"P39453\"}]},{\"connectedXrefs\":[{\"db\":\"UniProtKB\",\"id\":\"Q9P4U6\"}]},{\"connectedXrefs\":[{\"db\":\"dictyBase\",\"id\":\"DDB_G0280961\"}]}],\"taxonId\":39947,\"taxonName\":null,\"assignedBy\":\"GO_Central\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"PHYB\",\"date\":\"20250919\",\"synonyms\":null,\"name\":null},{\"id\":\"UniProtKB:Q10MG9!327652562\",\"geneProductId\":\"UniProtKB:Q10MG9\",\"qualifier\":\"enables\",\"goId\":\"GO:0009881\",\"goName\":null,\"goEvidence\":\"IEA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000256\",\"reference\":\"GO_REF:0000002\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"InterPro\",\"id\":\"IPR012129\"}]}],\"taxonId\":39947,\"taxonName\":null,\"assignedBy\":\"InterPro\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"PHYB\",\"date\":\"20260727\",\"synonyms\":null,\"name\":null},{\"id\":\"UniProtKB:Q10MG9!327652563\",\"geneProductId\":\"UniProtKB:Q10MG9\",\"qualifier\":\"enables\",\"goId\":\"GO:0031516\",\"goName\":null,\"goEvidence\":\"IBA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000318\",\"reference\":\"GO_REF:0000033\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"AGI_LocusCode\",\"id\":\"AT1G09570\"}]},{\"connectedXrefs\":[{\"db\":\"AGI_LocusCode\",\"id\":\"AT2G18790\"}]},{\"connectedXrefs\":[{\"db\":\"PANTHER\",\"id\":\"PTN005179043\"}]}],\"taxonId\":39947,\"taxonName\":null,\"assignedBy\":\"GO_Central\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"PHYB\",\"date\":\"20250919\",\"synonyms\":null,\"name\":null},{\"id\":\"UniProtKB:Q10MG9!327652564\",\"geneProductId\":\"UniProtKB:Q10MG9\",\"qualifier\":\"enables\",\"goId\":\"GO:0042803\",\"goName\":null,\"goEvidence\":\"IEA\",\"goAspect\":\"molecular_function\",\"evidenceCode\":\"ECO:0000256\",\"reference\":\"GO_REF:0000002\",\"withFrom\":[{\"connectedXrefs\":[{\"db\":\"InterPro\",\"id\":\"IPR012129\"}]}],\"taxonId\":39947,\"taxonName\":null,\"assignedBy\":\"InterPro\",\"extensions\":null,\"targetSets\":null,\"symbol\":\"PHYB\",\"date\":\"20260727\",\"synonyms\":null,\"name\":null}],\"pageInfo\":{\"resultsPerPage\":5,\"current\":1,\"total\":3}}",
+ "payload": {
+  "numberOfHits": 15,
+  "results": [
+   {
+    "id": "UniProtKB:Q10MG9!327652560",
+    "geneProductId": "UniProtKB:Q10MG9",
+    "qualifier": "enables",
+    "goId": "GO:0000155",
+    "goName": null,
+    "goEvidence": "IEA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000256",
+    "reference": "GO_REF:0000002",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "InterPro",
+        "id": "IPR003661"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "InterPro",
+        "id": "IPR036097"
+       }
+      ]
+     }
+    ],
+    "taxonId": 39947,
+    "taxonName": null,
+    "assignedBy": "InterPro",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "PHYB",
+    "date": "20260727",
+    "synonyms": null,
+    "name": null
+   },
+   {
+    "id": "UniProtKB:Q10MG9!327652561",
+    "geneProductId": "UniProtKB:Q10MG9",
+    "qualifier": "enables",
+    "goId": "GO:0000155",
+    "goName": null,
+    "goEvidence": "IBA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000318",
+    "reference": "GO_REF:0000033",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "PANTHER",
+        "id": "PTN000703785"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "PomBase",
+        "id": "SPAC27E2.09"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "A1A698"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "A1A699"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "P0AEC3"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "P0AEC5"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "P30855"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "P39453"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "UniProtKB",
+        "id": "Q9P4U6"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "dictyBase",
+        "id": "DDB_G0280961"
+       }
+      ]
+     }
+    ],
+    "taxonId": 39947,
+    "taxonName": null,
+    "assignedBy": "GO_Central",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "PHYB",
+    "date": "20250919",
+    "synonyms": null,
+    "name": null
+   },
+   {
+    "id": "UniProtKB:Q10MG9!327652562",
+    "geneProductId": "UniProtKB:Q10MG9",
+    "qualifier": "enables",
+    "goId": "GO:0009881",
+    "goName": null,
+    "goEvidence": "IEA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000256",
+    "reference": "GO_REF:0000002",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "InterPro",
+        "id": "IPR012129"
+       }
+      ]
+     }
+    ],
+    "taxonId": 39947,
+    "taxonName": null,
+    "assignedBy": "InterPro",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "PHYB",
+    "date": "20260727",
+    "synonyms": null,
+    "name": null
+   },
+   {
+    "id": "UniProtKB:Q10MG9!327652563",
+    "geneProductId": "UniProtKB:Q10MG9",
+    "qualifier": "enables",
+    "goId": "GO:0031516",
+    "goName": null,
+    "goEvidence": "IBA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000318",
+    "reference": "GO_REF:0000033",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "AGI_LocusCode",
+        "id": "AT1G09570"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "AGI_LocusCode",
+        "id": "AT2G18790"
+       }
+      ]
+     },
+     {
+      "connectedXrefs": [
+       {
+        "db": "PANTHER",
+        "id": "PTN005179043"
+       }
+      ]
+     }
+    ],
+    "taxonId": 39947,
+    "taxonName": null,
+    "assignedBy": "GO_Central",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "PHYB",
+    "date": "20250919",
+    "synonyms": null,
+    "name": null
+   },
+   {
+    "id": "UniProtKB:Q10MG9!327652564",
+    "geneProductId": "UniProtKB:Q10MG9",
+    "qualifier": "enables",
+    "goId": "GO:0042803",
+    "goName": null,
+    "goEvidence": "IEA",
+    "goAspect": "molecular_function",
+    "evidenceCode": "ECO:0000256",
+    "reference": "GO_REF:0000002",
+    "withFrom": [
+     {
+      "connectedXrefs": [
+       {
+        "db": "InterPro",
+        "id": "IPR012129"
+       }
+      ]
+     }
+    ],
+    "taxonId": 39947,
+    "taxonName": null,
+    "assignedBy": "InterPro",
+    "extensions": null,
+    "targetSets": null,
+    "symbol": "PHYB",
+    "date": "20260727",
+    "synonyms": null,
+    "name": null
+   }
+  ],
+  "pageInfo": {
+   "resultsPerPage": 5,
+   "current": 1,
+   "total": 3
+  }
+ }
+}

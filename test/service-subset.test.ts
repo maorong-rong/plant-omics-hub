@@ -185,7 +185,7 @@ describe('按请求选源：不指定时 → 按需展开默认 2 个元工具',
   it('回滚（PLANTOMICS_ON_DEMAND=0 等价配置）→ 不带请求头时与服务端注册表逐项相同', async () => {
     const names = await toolNames({}, STATIC_ON_DEMAND);
     expect(names).toEqual(defaultRegistry.listTools().map((tool) => tool.name).sort());
-    expect(names).toHaveLength(49);
+    expect(names).toHaveLength(117);
   });
 
   it('/healthz 仍报服务端全集，不受子集影响', async () => {
@@ -195,15 +195,15 @@ describe('按请求选源：不指定时 → 按需展开默认 2 个元工具',
     });
     expect(health.status).toBe(200);
     const payload = (await health.json()) as { sources: number; tools: number; metaTools: number };
-    expect(payload.sources).toBe(11);
-    expect(payload.tools).toBe(49);
+    expect(payload.sources).toBe(32);
+    expect(payload.tools).toBe(117);
     expect(payload.metaTools).toBe(2);
   });
 
   it('子集请求不会污染默认注册表', async () => {
     await toolNames({ [SOURCE_SUBSET_HEADER]: 'icg' });
-    expect(defaultRegistry.listSources()).toHaveLength(11);
-    expect(defaultRegistry.listTools()).toHaveLength(49);
+    expect(defaultRegistry.listSources()).toHaveLength(32);
+    expect(defaultRegistry.listTools()).toHaveLength(117);
   });
 });
 
@@ -215,7 +215,7 @@ describe('按请求选源：握手 instructions 随子集变化（有意设计�
     expect(subsetInstructions).toContain('本次请求启用 1 个源、4 个工具');
     expect(subsetInstructions).toContain('只启用了部分源');
 
-    // 不带头的**新会话**是产品默认：按需展开，默认只下发 2 个元工具（不是 49）
+    // 不带头的**新会话**是产品默认：按需展开，默认只下发 2 个元工具（不是 67）
     const fullClient = await connect(instance);
     const fullInstructions = fullClient.getInstructions() ?? '';
     expect(fullInstructions).toContain('本会话默认下发 2 个元工具');
@@ -228,7 +228,7 @@ describe('按请求选源：握手 instructions 随子集变化（有意设计�
     expect((await subsetClient.listTools()).tools).toHaveLength(4);
 
     const plainClient = await connect(instance);
-    expect((await plainClient.listTools()).tools).toHaveLength(49);
+    expect((await plainClient.listTools()).tools).toHaveLength(117);
   });
 });
 

@@ -1,0 +1,916 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3326587&resultType=core&format=json",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 14843,
+  "sourceSha256": "AA203920526FF5D340B695F6D1DC9BF84FB00F1971E9520101C2EAECB8D6F001",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:43:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:43:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，14843 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":1,\"request\":{\"queryString\":\"PMCID:PMC3326587\",\"internalQuery\":\"PMCID:PMC3326587\",\"resultType\":\"CORE\",\"cursorMark\":\"*\",\"pageSize\":25,\"sort\":\"\",\"synonym\":false},\"resultList\":{\"result\":[{\"id\":\"21186353\",\"source\":\"MED\",\"pmid\":\"21186353\",\"pmcid\":\"PMC3326587\",\"fullTextIdList\":{\"fullTextId\":[\"PMC3326587\"]},\"doi\":\"10.1038/ng.740\",\"title\":\"The genome of woodland strawberry (Fragaria vesca).\",\"authorString\":\"Shulaev V, Sargent DJ, Crowhurst RN, Mockler TC, Folkerts O, Delcher AL, Jaiswal P, Mockaitis K, Liston A, Mane SP, Burns P, Davis TM, Slovin JP, Bassil N, Hellens RP, Evans C, Harkins T, Kodira C, Desany B, Crasta OR, Jensen RV, Allan AC, Michael TP, Setubal JC, Celton JM, Rees DJ, Williams KP, Holt SH, Ruiz Rojas JJ, Chatterjee M, Liu B, Silva H, Meisel L, Adato A, Filichkin SA, Troggio M, Viola R, Ashman TL, Wang H, Dharmawardhana P, Elser J, Raja R, Priest HD, Bryant DW, Fox SE, Givan SA, Wilhelm LJ, Naithani S, Christoffels A, Salama DY, Carter J, Lopez Girona E, Zdepski A, Wang W, Kerstetter RA, Schwab W, Korban SS, Davik J, Monfort A, Denoyes-Rothan B, Arus P, Mittler R, Flinn B, Aharoni A, Bennetzen JL, Salzberg SL, Dickerman AW, Velasco R, Borodovsky M, Veilleux RE, Folta KM.\",\"authorList\":{\"author\":[{\"fullName\":\"Shulaev V\",\"lastName\":\"Shulaev\",\"firstName\":\"Vladimir\",\"initials\":\"V\",\"authorAffiliationDetailsList\":{\"authorAffiliation\":[{\"affiliation\":\"Department of Biological Sciences, University of North Texas, Denton, Texas, USA.\"}]}},{\"fullName\":\"Sargent DJ\",\"lastName\":\"Sargent\",\"firstName\":\"Daniel J\",\"initials\":\"DJ\"},{\"fullName\":\"Crowhurst RN\",\"lastName\":\"Crowhurst\",\"firstName\":\"Ross N\",\"initials\":\"RN\"},{\"fullName\":\"Mockler TC\",\"lastName\":\"Mockler\",\"firstName\":\"Todd C\",\"initials\":\"TC\"},{\"fullName\":\"Folkerts O\",\"lastName\":\"Folkerts\",\"firstName\":\"Otto\",\"initials\":\"O\"},{\"fullName\":\"Delcher AL\",\"lastName\":\"Delcher\",\"firstName\":\"Arthur L\",\"initials\":\"AL\"},{\"fullName\":\"Jaiswal P\",\"lastName\":\"Jaiswal\",\"firstName\":\"Pankaj\",\"initials\":\"P\"},{\"fullName\":\"Mockaitis K\",\"lastName\":\"Mockaitis\",\"firstName\":\"Keithanne\",\"initials\":\"K\"},{\"fullName\":\"Liston A\",\"lastName\":\"Liston\",\"firstName\":\"Aaron\",\"initials\":\"A\"},{\"fullName\":\"Mane SP\",\"lastName\":\"Mane\",\"firstName\":\"Shrinivasrao P\",\"initials\":\"SP\"},{\"fullName\":\"Burns P\",\"lastName\":\"Burns\",\"firstName\":\"Paul\",\"initials\":\"P\"},{\"fullName\":\"Davis TM\",\"lastName\":\"Davis\",\"firstName\":\"Thomas M\",\"initials\":\"TM\"},{\"fullName\":\"Slovin JP\",\"lastName\":\"Slovin\",\"firstName\":\"Janet P\",\"initials\":\"JP\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-6609-7034\"}},{\"fullName\":\"Bassil N\",\"lastName\":\"Bassil\",\"firstName\":\"Nahla\",\"initials\":\"N\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-8625-2740\"}},{\"fullName\":\"Hellens RP\",\"lastName\":\"Hellens\",\"firstName\":\"Roger P\",\"initials\":\"RP\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-2094-0887\"}},{\"fullName\":\"Evans C\",\"lastName\":\"Evans\",\"firstName\":\"Clive\",\"initials\":\"C\"},{\"fullName\":\"Harkins T\",\"lastName\":\"Harkins\",\"firstName\":\"Tim\",\"initials\":\"T\"},{\"fullName\":\"Kodira C\",\"lastName\":\"Kodira\",\"firstName\":\"Chinnappa\",\"initials\":\"C\"},{\"fullName\":\"Desany B\",\"lastName\":\"Desany\",\"firstName\":\"Brian\",\"initials\":\"B\"},{\"fullName\":\"Crasta OR\",\"lastName\":\"Crasta\",\"firstName\":\"Oswald R\",\"initials\":\"OR\"},{\"fullName\":\"Jensen RV\",\"lastName\":\"Jensen\",\"firstName\":\"Roderick V\",\"initials\":\"RV\"},{\"fullName\":\"Allan AC\",\"lastName\":\"Allan\",\"firstName\":\"Andrew C\",\"initials\":\"AC\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-1944-7067\"}},{\"fullName\":\"Michael TP\",\"lastName\":\"Michael\",\"firstName\":\"Todd P\",\"initials\":\"TP\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-6272-2875\"}},{\"fullName\":\"Setubal JC\",\"lastName\":\"Setubal\",\"firstName\":\"Joao Carlos\",\"initials\":\"JC\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-9174-2816\"}},{\"fullName\":\"Celton JM\",\"lastName\":\"Celton\",\"firstName\":\"Jean-Marc\",\"initials\":\"JM\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-1452-4812\"}},{\"fullName\":\"Rees DJ\",\"lastName\":\"Rees\",\"firstName\":\"D Jasper G\",\"initials\":\"DJ\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-3321-1325\"}},{\"fullName\":\"Williams KP\",\"lastName\":\"Williams\",\"firstName\":\"Kelly P\",\"initials\":\"KP\"},{\"fullName\":\"Holt SH\",\"lastName\":\"Holt\",\"firstName\":\"Sarah H\",\"initials\":\"SH\"},{\"fullName\":\"Ruiz Rojas JJ\",\"lastName\":\"Ruiz Rojas\",\"firstName\":\"Juan Jairo\",\"initials\":\"JJ\"},{\"fullName\":\"Chatterjee M\",\"lastName\":\"Chatterjee\",\"firstName\":\"Mithu\",\"initials\":\"M\"},{\"fullName\":\"Liu B\",\"lastName\":\"Liu\",\"firstName\":\"Bo\",\"initials\":\"B\"},{\"fullName\":\"Silva H\",\"lastName\":\"Silva\",\"firstName\":\"Herman\",\"initials\":\"H\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-1007-7442\"}},{\"fullName\":\"Meisel L\",\"lastName\":\"Meisel\",\"firstName\":\"Lee\",\"initials\":\"L\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-4806-6864\"}},{\"fullName\":\"Adato A\",\"lastName\":\"Adato\",\"firstName\":\"Avital\",\"initials\":\"A\"},{\"fullName\":\"Filichkin SA\",\"lastName\":\"Filichkin\",\"firstName\":\"Sergei A\",\"initials\":\"SA\"},{\"fullName\":\"Troggio M\",\"lastName\":\"Troggio\",\"firstName\":\"Michela\",\"initials\":\"M\"},{\"fullName\":\"Viola R\",\"lastName\":\"Viola\",\"firstName\":\"Roberto\",\"initials\":\"R\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-8202-8503\"}},{\"fullName\":\"Ashman TL\",\"lastName\":\"Ashman\",\"firstName\":\"Tia-Lynn\",\"initials\":\"TL\"},{\"fullName\":\"Wang H\",\"lastName\":\"Wang\",\"firstName\":\"Hao\",\"initials\":\"H\"},{\"fullName\":\"Dharmawardhana P\",\"lastName\":\"Dharmawardhana\",\"firstName\":\"Palitha\",\"initials\":\"P\"},{\"fullName\":\"Elser J\",\"lastName\":\"Elser\",\"firstName\":\"Justin\",\"initials\":\"J\"},{\"fullName\":\"Raja R\",\"lastName\":\"Raja\",\"firstName\":\"Rajani\",\"initials\":\"R\"},{\"fullName\":\"Priest HD\",\"lastName\":\"Priest\",\"firstName\":\"Henry D\",\"initials\":\"HD\"},{\"fullName\":\"Bryant DW Jr\",\"lastName\":\"Bryant\",\"firstName\":\"Douglas W\",\"initials\":\"DW\"},{\"fullName\":\"Fox SE\",\"lastName\":\"Fox\",\"firstName\":\"Samuel E\",\"initials\":\"SE\"},{\"fullName\":\"Givan SA\",\"lastName\":\"Givan\",\"firstName\":\"Scott A\",\"initials\":\"SA\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-0630-8589\"}},{\"fullName\":\"Wilhelm LJ\",\"lastName\":\"Wilhelm\",\"firstName\":\"Larry J\",\"initials\":\"LJ\"},{\"fullName\":\"Naithani S\",\"lastName\":\"Naithani\",\"firstName\":\"Sushma\",\"initials\":\"S\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-7819-4552\"}},{\"fullName\":\"Christoffels A\",\"lastName\":\"Christoffels\",\"firstName\":\"Alan\",\"initials\":\"A\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-0420-2916\"}},{\"fullName\":\"Salama DY\",\"lastName\":\"Salama\",\"firstName\":\"David Y\",\"initials\":\"DY\"},{\"fullName\":\"Carter J\",\"lastName\":\"Carter\",\"firstName\":\"Jade\",\"initials\":\"J\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-2792-1662\"}},{\"fullName\":\"Lopez Girona E\",\"lastName\":\"Lopez Girona\",\"firstName\":\"Elena\",\"initials\":\"E\"},{\"fullName\":\"Zdepski A\",\"lastName\":\"Zdepski\",\"firstName\":\"Anna\",\"initials\":\"A\"},{\"fullName\":\"Wang W\",\"lastName\":\"Wang\",\"firstName\":\"Wenqin\",\"initials\":\"W\"},{\"fullName\":\"Kerstetter RA\",\"lastName\":\"Kerstetter\",\"firstName\":\"Randall A\",\"initials\":\"RA\"},{\"fullName\":\"Schwab W\",\"lastName\":\"Schwab\",\"firstName\":\"Wilfried\",\"initials\":\"W\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-9753-3967\"}},{\"fullName\":\"Korban SS\",\"lastName\":\"Korban\",\"firstName\":\"Schuyler S\",\"initials\":\"SS\"},{\"fullName\":\"Davik J\",\"lastName\":\"Davik\",\"firstName\":\"Jahn\",\"initials\":\"J\"},{\"fullName\":\"Monfort A\",\"lastName\":\"Monfort\",\"firstName\":\"Amparo\",\"initials\":\"A\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0001-7106-7745\"}},{\"fullName\":\"Denoyes-Rothan B\",\"lastName\":\"Denoyes-Rothan\",\"firstName\":\"Beatrice\",\"initials\":\"B\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-0369-9609\"}},{\"fullName\":\"Arus P\",\"lastName\":\"Arus\",\"firstName\":\"Pere\",\"initials\":\"P\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0003-0939-8038\"}},{\"fullName\":\"Mittler R\",\"lastName\":\"Mittler\",\"firstName\":\"Ron\",\"initials\":\"R\"},{\"fullName\":\"Flinn B\",\"lastName\":\"Flinn\",\"firstName\":\"Barry\",\"initials\":\"B\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-3843-3990\"}},{\"fullName\":\"Aharoni A\",\"lastName\":\"Aharoni\",\"firstName\":\"Asaph\",\"initials\":\"A\"},{\"fullName\":\"Bennetzen JL\",\"lastName\":\"Bennetzen\",\"firstName\":\"Jeffrey L\",\"initials\":\"JL\"},{\"fullName\":\"Salzberg SL\",\"lastName\":\"Salzberg\",\"firstName\":\"Steven L\",\"initials\":\"SL\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-8859-7432\"}},{\"fullName\":\"Dickerman AW\",\"lastName\":\"Dickerman\",\"firstName\":\"Allan W\",\"initials\":\"AW\"},{\"fullName\":\"Velasco R\",\"lastName\":\"Velasco\",\"firstName\":\"Riccardo\",\"initials\":\"R\",\"authorId\":{\"type\":\"ORCID\",\"value\":\"0000-0002-8760-5031\"}},{\"fullName\":\"Borodovsky M\",\"lastName\":\"Borodovsky\",\"firstName\":\"Mark\",\"initials\":\"M\"},{\"fullName\":\"Veilleux RE\",\"lastName\":\"Veilleux\",\"firstName\":\"Richard E\",\"initials\":\"RE\"},{\"fullName\":\"Folta KM\",\"lastName\":\"Folta\",\"firstName\":\"Kevin M\",\"initials\":\"KM\"}]},\"authorIdList\":{\"authorId\":[{\"type\":\"ORCID\",\"value\":\"0000-0001-6272-2875\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-6427-6338\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-6609-7034\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-7106-7745\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-7819-4552\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-8625-2740\"},{\"type\":\"ORCID\",\"value\":\"0000-0001-9174-2816\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-0369-9609\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-0420-2916\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-0630-8589\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-1452-4812\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-3843-3990\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-4806-6864\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-8202-8503\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-8760-5031\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-8859-7432\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-9634-8778\"},{\"type\":\"ORCID\",\"value\":\"0000-0002-9753-3967\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-0939-8038\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-1007-7442\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-1944-7067\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-2094-0887\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-2792-1662\"},{\"type\":\"ORCID\",\"value\":\"0000-0003-3321-1325\"}]},\"dataLinksTagsList\":{\"dataLinkstag\":[\"altmetrics\",\"supporting_data\",\"related_data\",\"wikipedia\"]},\"journalInfo\":{\"issue\":\"2\",\"volume\":\"43\",\"journalIssueId\":1802840,\"dateOfPublication\":\"2011 Feb\",\"monthOfPublication\":2,\"yearOfPublication\":2011,\"journal\":{\"medlineAbbreviation\":\"Nat Genet\",\"title\":\"Nature genetics\",\"essn\":\"1546-1718\",\"issn\":\"1061-4036\",\"nlmid\":\"9216904\",\"isoabbreviation\":\"Nat Genet\"},\"printPublicationDate\":\"2011-02-01\"},\"pubYear\":\"2011\",\"pageInfo\":\"109-116\",\"abstractText\":\"The woodland strawberry, Fragaria vesca (2n = 2x = 14), is a versatile experimental plant system. This diminutive herbaceous perennial has a small genome (240 Mb), is amenable to genetic transformation and shares substantial sequence identity with the cultivated strawberry (Fragaria × ananassa) and other economically important rosaceous plants. Here we report the draft F. vesca genome, which was sequenced to ×39 coverage using second-generation technology, assembled de novo and then anchored to the genetic linkage map into seven pseudochromosomes. This diploid strawberry sequence lacks the large genome duplications seen in other rosids. Gene prediction modeling identified 34,809 genes, with most being supported by transcriptome mapping. Genes critical to valuable horticultural traits including flavor, nutritional value and flowering time were identified. Macrosyntenic relationships between Fragaria and Prunus predict a hypothetical ancestral Rosaceae genome that had nine chromosomes. New phylogenetic analysis of 154 protein-coding genes suggests that assignment of Populus to Malvidae, rather than Fabidae, is warranted.\",\"affiliation\":\"Department of Biological Sciences, University of North Texas, Denton, Texas, USA.\",\"publicationStatus\":\"ppublish\",\"language\":\"eng\",\"pubModel\":\"Print-Electronic\",\"pubTypeList\":{\"pubType\":[\"Research Support, Non-U.S. Gov't\",\"research-article\",\"Research Support, U.S. Gov't, Non-P.H.S.\",\"Journal Article\",\"Research Support, N.I.H., Extramural\"]},\"grantsList\":{\"grant\":[{\"agency\":\"NLM NIH HHS\",\"acronym\":\"LM\",\"grantId\":\"R01 LM006845\",\"orderIn\":0},{\"agency\":\"NHGRI NIH HHS\",\"acronym\":\"HG\",\"grantId\":\"HG00783\",\"orderIn\":0},{\"agency\":\"NIGMS NIH HHS\",\"acronym\":\"GM\",\"grantId\":\"R01 GM083873\",\"orderIn\":0},{\"agency\":\"NHGRI NIH HHS\",\"acronym\":\"HG\",\"grantId\":\"R01 HG000783\",\"orderIn\":0},{\"agency\":\"NHGRI NIH HHS\",\"acronym\":\"HG\",\"grantId\":\"R01 HG006677\",\"orderIn\":0},{\"agency\":\"Biotechnology and Biological Sciences Research Council\",\"acronym\":\"BB_\",\"orderIn\":0}]},\"meshHeadingList\":{\"meshHeading\":[{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Chloroplasts\",\"meshQualifierList\":{\"meshQualifier\":[{\"majorTopic_YN\":\"N\",\"abbreviation\":\"GE\",\"qualifierName\":\"genetics\"}]}},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Fragaria\",\"meshQualifierList\":{\"meshQualifier\":[{\"majorTopic_YN\":\"Y\",\"abbreviation\":\"GE\",\"qualifierName\":\"genetics\"}]}},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"In Situ Hybridization, Fluorescence\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Likelihood Functions\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Chromosome Mapping\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Gene Expression Profiling\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Phylogeny\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Transcription, Genetic\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Terminal Repeat Sequences\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Genes, Plant\"},{\"majorTopic_YN\":\"Y\",\"descriptorName\":\"Genome, Plant\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Algorithms\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Models, Genetic\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Genetic Linkage\"}]},\"subsetList\":{\"subset\":[{\"code\":\"IM\",\"name\":\"Index Medicus\"}]},\"fullTextUrlList\":{\"fullTextUrl\":[{\"availability\":\"Subscription required\",\"availabilityCode\":\"S\",\"documentStyle\":\"doi\",\"site\":\"DOI\",\"url\":\"https://doi.org/10.1038/ng.740\"},{\"availability\":\"Free\",\"availabilityCode\":\"F\",\"documentStyle\":\"html\",\"site\":\"Europe_PMC\",\"url\":\"https://europepmc.org/articles/PMC3326587\"},{\"availability\":\"Free\",\"availabilityCode\":\"F\",\"documentStyle\":\"pdf\",\"site\":\"Europe_PMC\",\"url\":\"https://europepmc.org/articles/PMC3326587?pdf=render\"},{\"availability\":\"Free\",\"availabilityCode\":\"F\",\"documentStyle\":\"doi\",\"site\":\"DOI\",\"url\":\"https://doi.org/10.1038/ng.740\"}]},\"commentCorrectionList\":{\"commentCorrection\":[{\"source\":\"MED\",\"id\":\"21270832\",\"reference\":\"Nat Genet. 2011 Feb;43(2):85. doi: 10.1038/ng0211-85.\",\"type\":\"Comment in\",\"orderIn\":1}]},\"isOpenAccess\":\"N\",\"inEPMC\":\"Y\",\"inPMC\":\"Y\",\"citedByCount\":780,\"hasReferences\":\"Y\",\"hasTextMinedTerms\":\"Y\",\"hasDbCrossReferences\":\"Y\",\"dbCrossReferenceList\":{\"dbName\":[\"EMBL\"]},\"hasPDF\":\"Y\",\"hasBook\":\"N\",\"hasSuppl\":\"Y\",\"hasLabsLinks\":\"Y\",\"hasData\":\"Y\",\"license\":\"cc by-nc-sa\",\"authMan\":\"Y\",\"epmcAuthMan\":\"N\",\"nihAuthMan\":\"Y\",\"manuscriptId\":\"NIHMS366758\",\"hasTMAccessionNumbers\":\"Y\",\"tmAccessionTypeList\":{\"accessionType\":[\"gen\"]},\"dateOfCompletion\":\"2011-03-31\",\"dateOfCreation\":\"2010-12-28\",\"dateOfRevision\":\"2026-11-08\",\"electronicPublicationDate\":\"2010-12-26\",\"firstPublicationDate\":\"2010-12-26\",\"firstIndexDate\":\"2011-01-12\",\"fullTextReceivedDate\":\"2025-02-05\",\"hasEvaluations\":\"N\"}]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+   "queryString": "PMCID:PMC3326587",
+   "internalQuery": "PMCID:PMC3326587",
+   "resultType": "CORE",
+   "cursorMark": "*",
+   "pageSize": 25,
+   "sort": "",
+   "synonym": false
+  },
+  "resultList": {
+   "result": [
+    {
+     "id": "21186353",
+     "source": "MED",
+     "pmid": "21186353",
+     "pmcid": "PMC3326587",
+     "fullTextIdList": {
+      "fullTextId": [
+       "PMC3326587"
+      ]
+     },
+     "doi": "10.1038/ng.740",
+     "title": "The genome of woodland strawberry (Fragaria vesca).",
+     "authorString": "Shulaev V, Sargent DJ, Crowhurst RN, Mockler TC, Folkerts O, Delcher AL, Jaiswal P, Mockaitis K, Liston A, Mane SP, Burns P, Davis TM, Slovin JP, Bassil N, Hellens RP, Evans C, Harkins T, Kodira C, Desany B, Crasta OR, Jensen RV, Allan AC, Michael TP, Setubal JC, Celton JM, Rees DJ, Williams KP, Holt SH, Ruiz Rojas JJ, Chatterjee M, Liu B, Silva H, Meisel L, Adato A, Filichkin SA, Troggio M, Viola R, Ashman TL, Wang H, Dharmawardhana P, Elser J, Raja R, Priest HD, Bryant DW, Fox SE, Givan SA, Wilhelm LJ, Naithani S, Christoffels A, Salama DY, Carter J, Lopez Girona E, Zdepski A, Wang W, Kerstetter RA, Schwab W, Korban SS, Davik J, Monfort A, Denoyes-Rothan B, Arus P, Mittler R, Flinn B, Aharoni A, Bennetzen JL, Salzberg SL, Dickerman AW, Velasco R, Borodovsky M, Veilleux RE, Folta KM.",
+     "authorList": {
+      "author": [
+       {
+        "fullName": "Shulaev V",
+        "lastName": "Shulaev",
+        "firstName": "Vladimir",
+        "initials": "V",
+        "authorAffiliationDetailsList": {
+         "authorAffiliation": [
+          {
+           "affiliation": "Department of Biological Sciences, University of North Texas, Denton, Texas, USA."
+          }
+         ]
+        }
+       },
+       {
+        "fullName": "Sargent DJ",
+        "lastName": "Sargent",
+        "firstName": "Daniel J",
+        "initials": "DJ"
+       },
+       {
+        "fullName": "Crowhurst RN",
+        "lastName": "Crowhurst",
+        "firstName": "Ross N",
+        "initials": "RN"
+       },
+       {
+        "fullName": "Mockler TC",
+        "lastName": "Mockler",
+        "firstName": "Todd C",
+        "initials": "TC"
+       },
+       {
+        "fullName": "Folkerts O",
+        "lastName": "Folkerts",
+        "firstName": "Otto",
+        "initials": "O"
+       },
+       {
+        "fullName": "Delcher AL",
+        "lastName": "Delcher",
+        "firstName": "Arthur L",
+        "initials": "AL"
+       },
+       {
+        "fullName": "Jaiswal P",
+        "lastName": "Jaiswal",
+        "firstName": "Pankaj",
+        "initials": "P"
+       },
+       {
+        "fullName": "Mockaitis K",
+        "lastName": "Mockaitis",
+        "firstName": "Keithanne",
+        "initials": "K"
+       },
+       {
+        "fullName": "Liston A",
+        "lastName": "Liston",
+        "firstName": "Aaron",
+        "initials": "A"
+       },
+       {
+        "fullName": "Mane SP",
+        "lastName": "Mane",
+        "firstName": "Shrinivasrao P",
+        "initials": "SP"
+       },
+       {
+        "fullName": "Burns P",
+        "lastName": "Burns",
+        "firstName": "Paul",
+        "initials": "P"
+       },
+       {
+        "fullName": "Davis TM",
+        "lastName": "Davis",
+        "firstName": "Thomas M",
+        "initials": "TM"
+       },
+       {
+        "fullName": "Slovin JP",
+        "lastName": "Slovin",
+        "firstName": "Janet P",
+        "initials": "JP",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-6609-7034"
+        }
+       },
+       {
+        "fullName": "Bassil N",
+        "lastName": "Bassil",
+        "firstName": "Nahla",
+        "initials": "N",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-8625-2740"
+        }
+       },
+       {
+        "fullName": "Hellens RP",
+        "lastName": "Hellens",
+        "firstName": "Roger P",
+        "initials": "RP",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-2094-0887"
+        }
+       },
+       {
+        "fullName": "Evans C",
+        "lastName": "Evans",
+        "firstName": "Clive",
+        "initials": "C"
+       },
+       {
+        "fullName": "Harkins T",
+        "lastName": "Harkins",
+        "firstName": "Tim",
+        "initials": "T"
+       },
+       {
+        "fullName": "Kodira C",
+        "lastName": "Kodira",
+        "firstName": "Chinnappa",
+        "initials": "C"
+       },
+       {
+        "fullName": "Desany B",
+        "lastName": "Desany",
+        "firstName": "Brian",
+        "initials": "B"
+       },
+       {
+        "fullName": "Crasta OR",
+        "lastName": "Crasta",
+        "firstName": "Oswald R",
+        "initials": "OR"
+       },
+       {
+        "fullName": "Jensen RV",
+        "lastName": "Jensen",
+        "firstName": "Roderick V",
+        "initials": "RV"
+       },
+       {
+        "fullName": "Allan AC",
+        "lastName": "Allan",
+        "firstName": "Andrew C",
+        "initials": "AC",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-1944-7067"
+        }
+       },
+       {
+        "fullName": "Michael TP",
+        "lastName": "Michael",
+        "firstName": "Todd P",
+        "initials": "TP",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-6272-2875"
+        }
+       },
+       {
+        "fullName": "Setubal JC",
+        "lastName": "Setubal",
+        "firstName": "Joao Carlos",
+        "initials": "JC",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-9174-2816"
+        }
+       },
+       {
+        "fullName": "Celton JM",
+        "lastName": "Celton",
+        "firstName": "Jean-Marc",
+        "initials": "JM",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-1452-4812"
+        }
+       },
+       {
+        "fullName": "Rees DJ",
+        "lastName": "Rees",
+        "firstName": "D Jasper G",
+        "initials": "DJ",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-3321-1325"
+        }
+       },
+       {
+        "fullName": "Williams KP",
+        "lastName": "Williams",
+        "firstName": "Kelly P",
+        "initials": "KP"
+       },
+       {
+        "fullName": "Holt SH",
+        "lastName": "Holt",
+        "firstName": "Sarah H",
+        "initials": "SH"
+       },
+       {
+        "fullName": "Ruiz Rojas JJ",
+        "lastName": "Ruiz Rojas",
+        "firstName": "Juan Jairo",
+        "initials": "JJ"
+       },
+       {
+        "fullName": "Chatterjee M",
+        "lastName": "Chatterjee",
+        "firstName": "Mithu",
+        "initials": "M"
+       },
+       {
+        "fullName": "Liu B",
+        "lastName": "Liu",
+        "firstName": "Bo",
+        "initials": "B"
+       },
+       {
+        "fullName": "Silva H",
+        "lastName": "Silva",
+        "firstName": "Herman",
+        "initials": "H",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-1007-7442"
+        }
+       },
+       {
+        "fullName": "Meisel L",
+        "lastName": "Meisel",
+        "firstName": "Lee",
+        "initials": "L",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-4806-6864"
+        }
+       },
+       {
+        "fullName": "Adato A",
+        "lastName": "Adato",
+        "firstName": "Avital",
+        "initials": "A"
+       },
+       {
+        "fullName": "Filichkin SA",
+        "lastName": "Filichkin",
+        "firstName": "Sergei A",
+        "initials": "SA"
+       },
+       {
+        "fullName": "Troggio M",
+        "lastName": "Troggio",
+        "firstName": "Michela",
+        "initials": "M"
+       },
+       {
+        "fullName": "Viola R",
+        "lastName": "Viola",
+        "firstName": "Roberto",
+        "initials": "R",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-8202-8503"
+        }
+       },
+       {
+        "fullName": "Ashman TL",
+        "lastName": "Ashman",
+        "firstName": "Tia-Lynn",
+        "initials": "TL"
+       },
+       {
+        "fullName": "Wang H",
+        "lastName": "Wang",
+        "firstName": "Hao",
+        "initials": "H"
+       },
+       {
+        "fullName": "Dharmawardhana P",
+        "lastName": "Dharmawardhana",
+        "firstName": "Palitha",
+        "initials": "P"
+       },
+       {
+        "fullName": "Elser J",
+        "lastName": "Elser",
+        "firstName": "Justin",
+        "initials": "J"
+       },
+       {
+        "fullName": "Raja R",
+        "lastName": "Raja",
+        "firstName": "Rajani",
+        "initials": "R"
+       },
+       {
+        "fullName": "Priest HD",
+        "lastName": "Priest",
+        "firstName": "Henry D",
+        "initials": "HD"
+       },
+       {
+        "fullName": "Bryant DW Jr",
+        "lastName": "Bryant",
+        "firstName": "Douglas W",
+        "initials": "DW"
+       },
+       {
+        "fullName": "Fox SE",
+        "lastName": "Fox",
+        "firstName": "Samuel E",
+        "initials": "SE"
+       },
+       {
+        "fullName": "Givan SA",
+        "lastName": "Givan",
+        "firstName": "Scott A",
+        "initials": "SA",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-0630-8589"
+        }
+       },
+       {
+        "fullName": "Wilhelm LJ",
+        "lastName": "Wilhelm",
+        "firstName": "Larry J",
+        "initials": "LJ"
+       },
+       {
+        "fullName": "Naithani S",
+        "lastName": "Naithani",
+        "firstName": "Sushma",
+        "initials": "S",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-7819-4552"
+        }
+       },
+       {
+        "fullName": "Christoffels A",
+        "lastName": "Christoffels",
+        "firstName": "Alan",
+        "initials": "A",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-0420-2916"
+        }
+       },
+       {
+        "fullName": "Salama DY",
+        "lastName": "Salama",
+        "firstName": "David Y",
+        "initials": "DY"
+       },
+       {
+        "fullName": "Carter J",
+        "lastName": "Carter",
+        "firstName": "Jade",
+        "initials": "J",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-2792-1662"
+        }
+       },
+       {
+        "fullName": "Lopez Girona E",
+        "lastName": "Lopez Girona",
+        "firstName": "Elena",
+        "initials": "E"
+       },
+       {
+        "fullName": "Zdepski A",
+        "lastName": "Zdepski",
+        "firstName": "Anna",
+        "initials": "A"
+       },
+       {
+        "fullName": "Wang W",
+        "lastName": "Wang",
+        "firstName": "Wenqin",
+        "initials": "W"
+       },
+       {
+        "fullName": "Kerstetter RA",
+        "lastName": "Kerstetter",
+        "firstName": "Randall A",
+        "initials": "RA"
+       },
+       {
+        "fullName": "Schwab W",
+        "lastName": "Schwab",
+        "firstName": "Wilfried",
+        "initials": "W",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-9753-3967"
+        }
+       },
+       {
+        "fullName": "Korban SS",
+        "lastName": "Korban",
+        "firstName": "Schuyler S",
+        "initials": "SS"
+       },
+       {
+        "fullName": "Davik J",
+        "lastName": "Davik",
+        "firstName": "Jahn",
+        "initials": "J"
+       },
+       {
+        "fullName": "Monfort A",
+        "lastName": "Monfort",
+        "firstName": "Amparo",
+        "initials": "A",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0001-7106-7745"
+        }
+       },
+       {
+        "fullName": "Denoyes-Rothan B",
+        "lastName": "Denoyes-Rothan",
+        "firstName": "Beatrice",
+        "initials": "B",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-0369-9609"
+        }
+       },
+       {
+        "fullName": "Arus P",
+        "lastName": "Arus",
+        "firstName": "Pere",
+        "initials": "P",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0003-0939-8038"
+        }
+       },
+       {
+        "fullName": "Mittler R",
+        "lastName": "Mittler",
+        "firstName": "Ron",
+        "initials": "R"
+       },
+       {
+        "fullName": "Flinn B",
+        "lastName": "Flinn",
+        "firstName": "Barry",
+        "initials": "B",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-3843-3990"
+        }
+       },
+       {
+        "fullName": "Aharoni A",
+        "lastName": "Aharoni",
+        "firstName": "Asaph",
+        "initials": "A"
+       },
+       {
+        "fullName": "Bennetzen JL",
+        "lastName": "Bennetzen",
+        "firstName": "Jeffrey L",
+        "initials": "JL"
+       },
+       {
+        "fullName": "Salzberg SL",
+        "lastName": "Salzberg",
+        "firstName": "Steven L",
+        "initials": "SL",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-8859-7432"
+        }
+       },
+       {
+        "fullName": "Dickerman AW",
+        "lastName": "Dickerman",
+        "firstName": "Allan W",
+        "initials": "AW"
+       },
+       {
+        "fullName": "Velasco R",
+        "lastName": "Velasco",
+        "firstName": "Riccardo",
+        "initials": "R",
+        "authorId": {
+         "type": "ORCID",
+         "value": "0000-0002-8760-5031"
+        }
+       },
+       {
+        "fullName": "Borodovsky M",
+        "lastName": "Borodovsky",
+        "firstName": "Mark",
+        "initials": "M"
+       },
+       {
+        "fullName": "Veilleux RE",
+        "lastName": "Veilleux",
+        "firstName": "Richard E",
+        "initials": "RE"
+       },
+       {
+        "fullName": "Folta KM",
+        "lastName": "Folta",
+        "firstName": "Kevin M",
+        "initials": "KM"
+       }
+      ]
+     },
+     "authorIdList": {
+      "authorId": [
+       {
+        "type": "ORCID",
+        "value": "0000-0001-6272-2875"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-6427-6338"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-6609-7034"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-7106-7745"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-7819-4552"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-8625-2740"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0001-9174-2816"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-0369-9609"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-0420-2916"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-0630-8589"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-1452-4812"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-3843-3990"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-4806-6864"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-8202-8503"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-8760-5031"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-8859-7432"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-9634-8778"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0002-9753-3967"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-0939-8038"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-1007-7442"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-1944-7067"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-2094-0887"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-2792-1662"
+       },
+       {
+        "type": "ORCID",
+        "value": "0000-0003-3321-1325"
+       }
+      ]
+     },
+     "dataLinksTagsList": {
+      "dataLinkstag": [
+       "altmetrics",
+       "supporting_data",
+       "related_data",
+       "wikipedia"
+      ]
+     },
+     "journalInfo": {
+      "issue": "2",
+      "volume": "43",
+      "journalIssueId": 1802840,
+      "dateOfPublication": "2011 Feb",
+      "monthOfPublication": 2,
+      "yearOfPublication": 2011,
+      "journal": {
+       "medlineAbbreviation": "Nat Genet",
+       "title": "Nature genetics",
+       "essn": "1546-1718",
+       "issn": "1061-4036",
+       "nlmid": "9216904",
+       "isoabbreviation": "Nat Genet"
+      },
+      "printPublicationDate": "2011-02-01"
+     },
+     "pubYear": "2011",
+     "pageInfo": "109-116",
+     "abstractText": "The woodland strawberry, Fragaria vesca (2n = 2x = 14), is a versatile experimental plant system. This diminutive herbaceous perennial has a small genome (240 Mb), is amenable to genetic transformation and shares substantial sequence identity with the cultivated strawberry (Fragaria × ananassa) and other economically important rosaceous plants. Here we report the draft F. vesca genome, which was sequenced to ×39 coverage using second-generation technology, assembled de novo and then anchored to the genetic linkage map into seven pseudochromosomes. This diploid strawberry sequence lacks the large genome duplications seen in other rosids. Gene prediction modeling identified 34,809 genes, with most being supported by transcriptome mapping. Genes critical to valuable horticultural traits including flavor, nutritional value and flowering time were identified. Macrosyntenic relationships between Fragaria and Prunus predict a hypothetical ancestral Rosaceae genome that had nine chromosomes. New phylogenetic analysis of 154 protein-coding genes suggests that assignment of Populus to Malvidae, rather than Fabidae, is warranted.",
+     "affiliation": "Department of Biological Sciences, University of North Texas, Denton, Texas, USA.",
+     "publicationStatus": "ppublish",
+     "language": "eng",
+     "pubModel": "Print-Electronic",
+     "pubTypeList": {
+      "pubType": [
+       "Research Support, Non-U.S. Gov't",
+       "research-article",
+       "Research Support, U.S. Gov't, Non-P.H.S.",
+       "Journal Article",
+       "Research Support, N.I.H., Extramural"
+      ]
+     },
+     "grantsList": {
+      "grant": [
+       {
+        "agency": "NLM NIH HHS",
+        "acronym": "LM",
+        "grantId": "R01 LM006845",
+        "orderIn": 0
+       },
+       {
+        "agency": "NHGRI NIH HHS",
+        "acronym": "HG",
+        "grantId": "HG00783",
+        "orderIn": 0
+       },
+       {
+        "agency": "NIGMS NIH HHS",
+        "acronym": "GM",
+        "grantId": "R01 GM083873",
+        "orderIn": 0
+       },
+       {
+        "agency": "NHGRI NIH HHS",
+        "acronym": "HG",
+        "grantId": "R01 HG000783",
+        "orderIn": 0
+       },
+       {
+        "agency": "NHGRI NIH HHS",
+        "acronym": "HG",
+        "grantId": "R01 HG006677",
+        "orderIn": 0
+       },
+       {
+        "agency": "Biotechnology and Biological Sciences Research Council",
+        "acronym": "BB_",
+        "orderIn": 0
+       }
+      ]
+     },
+     "meshHeadingList": {
+      "meshHeading": [
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Chloroplasts",
+        "meshQualifierList": {
+         "meshQualifier": [
+          {
+           "majorTopic_YN": "N",
+           "abbreviation": "GE",
+           "qualifierName": "genetics"
+          }
+         ]
+        }
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Fragaria",
+        "meshQualifierList": {
+         "meshQualifier": [
+          {
+           "majorTopic_YN": "Y",
+           "abbreviation": "GE",
+           "qualifierName": "genetics"
+          }
+         ]
+        }
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "In Situ Hybridization, Fluorescence"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Likelihood Functions"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Chromosome Mapping"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Gene Expression Profiling"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Phylogeny"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Transcription, Genetic"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Terminal Repeat Sequences"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Genes, Plant"
+       },
+       {
+        "majorTopic_YN": "Y",
+        "descriptorName": "Genome, Plant"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Algorithms"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Models, Genetic"
+       },
+       {
+        "majorTopic_YN": "N",
+        "descriptorName": "Genetic Linkage"
+       }
+      ]
+     },
+     "subsetList": {
+      "subset": [
+       {
+        "code": "IM",
+        "name": "Index Medicus"
+       }
+      ]
+     },
+     "fullTextUrlList": {
+      "fullTextUrl": [
+       {
+        "availability": "Subscription required",
+        "availabilityCode": "S",
+        "documentStyle": "doi",
+        "site": "DOI",
+        "url": "https://doi.org/10.1038/ng.740"
+       },
+       {
+        "availability": "Free",
+        "availabilityCode": "F",
+        "documentStyle": "html",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC3326587"
+       },
+       {
+        "availability": "Free",
+        "availabilityCode": "F",
+        "documentStyle": "pdf",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC3326587?pdf=render"
+       },
+       {
+        "availability": "Free",
+        "availabilityCode": "F",
+        "documentStyle": "doi",
+        "site": "DOI",
+        "url": "https://doi.org/10.1038/ng.740"
+       }
+      ]
+     },
+     "commentCorrectionList": {
+      "commentCorrection": [
+       {
+        "source": "MED",
+        "id": "21270832",
+        "reference": "Nat Genet. 2011 Feb;43(2):85. doi: 10.1038/ng0211-85.",
+        "type": "Comment in",
+        "orderIn": 1
+       }
+      ]
+     },
+     "isOpenAccess": "N",
+     "inEPMC": "Y",
+     "inPMC": "Y",
+     "citedByCount": 780,
+     "hasReferences": "Y",
+     "hasTextMinedTerms": "Y",
+     "hasDbCrossReferences": "Y",
+     "dbCrossReferenceList": {
+      "dbName": [
+       "EMBL"
+      ]
+     },
+     "hasPDF": "Y",
+     "hasBook": "N",
+     "hasSuppl": "Y",
+     "hasLabsLinks": "Y",
+     "hasData": "Y",
+     "license": "cc by-nc-sa",
+     "authMan": "Y",
+     "epmcAuthMan": "N",
+     "nihAuthMan": "Y",
+     "manuscriptId": "NIHMS366758",
+     "hasTMAccessionNumbers": "Y",
+     "tmAccessionTypeList": {
+      "accessionType": [
+       "gen"
+      ]
+     },
+     "dateOfCompletion": "2011-03-31",
+     "dateOfCreation": "2010-12-28",
+     "dateOfRevision": "2026-11-08",
+     "electronicPublicationDate": "2010-12-26",
+     "firstPublicationDate": "2010-12-26",
+     "firstIndexDate": "2011-01-12",
+     "fullTextReceivedDate": "2025-02-05",
+     "hasEvaluations": "N"
+    }
+   ]
+  }
+ }
+}

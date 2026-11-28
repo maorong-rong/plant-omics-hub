@@ -1,0 +1,23 @@
+{
+ "capture": {
+  "request": "GET https://aragwas.1001genomes.org/api/version/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 263,
+  "sourceSha256": "027A29DBB3A9D6A43CF36C4C7B83BC643907AFFA7A9398BB47E32B13B9798C5D",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T18:56:07Z",
+  "rawBodyCollectedAt": "2026-11-23T18:56:07Z",
+  "payloadRelation": "verbatim",
+  "note": "版本/构建/githash 探活响应"
+ },
+ "payload": {
+  "version": "master",
+  "githash": "fec7da4ffc753c94938226664399a675780a2098",
+  "build": "3",
+  "buildUrl": "https://jenkins.vbc.ac.at/job/it/job/1001genomes/job/AraGWAS/job/master/3/",
+  "githubUrl": "https://github.com/1001genomes/aragwas/commit",
+  "date": "2024-02-29T17:15:16Z"
+ },
+ "rawBody": "{\"version\":\"master\",\"githash\":\"fec7da4ffc753c94938226664399a675780a2098\",\"build\":\"3\",\"buildUrl\":\"https://jenkins.vbc.ac.at/job/it/job/1001genomes/job/AraGWAS/job/master/3/\",\"githubUrl\":\"https://github.com/1001genomes/aragwas/commit\",\"date\":\"2024-02-29T17:15:16Z\"}"
+}

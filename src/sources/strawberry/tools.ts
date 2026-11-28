@@ -252,12 +252,55 @@ const expression = checked({
   },
 });
 
+/**
+ * `/synteny/status` 里登记的装配 ID（2026-11-25 live：24 个）。
+ *
+ * 为什么必须有这一步：`/synteny/search` 对**不存在的装配 ID** 也可能回 200 +
+ * `totalBlockCount=0/blocks=[]`，与「合法空共线块」同形。品种名（Benihoppe）
+ * 或拼错的 ID 会被静默当成「本次未取到」，模型就答「没有共线」。所以在搜索前
+ * 用状态目录校验 ID 空间；目录本次不可达时**不阻断查询**，但正文必须声明未校验。
+ */
+async function syntenyAssemblyIds(ctx: ToolContext): Promise<Set<string> | { unreachable: string }> {
+  // 不缓存：/synteny/status 只有 ~5.7 KB，而装配目录会随发布更新；缓存只会让「新装配查不到」难排查。
+  const prepared = prepareRequest({ url: endpoint('/synteny/status', {}), sourceName: manifest.displayName });
+  try {
+    const res = await fetchPrepared(ctx, prepared, { timeoutMs: 15_000, retries: 1 });
+    const data = object(res.data, prepared.url, 'synteny/status 响应');
+    if (!field(data, 'available', 'boolean', prepared.url)) {
+      return { unreachable: 'synteny/status 返回 available=false' };
+    }
+    return new Set(rows(data, 'assemblies', prepared.url).map((item) => field(item, 'id', 'string', prepared.url)));
+  } catch (error) {
+    return { unreachable: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/** 搜索前校验装配 ID；返回 null 表示已校验通过，返回字符串表示目录不可达（正文警示）。 */
+async function validateAssemblyIds(ctx: ToolContext, requested: readonly string[]): Promise<string | null> {
+  const catalog = await syntenyAssemblyIds(ctx);
+  if (!(catalog instanceof Set)) {
+    return `装配目录 /synteny/status 本次不可达（${catalog.unreachable.slice(0, 120)}），本次未校验装配 ID；`
+      + '结果为空时不能据此断言「该装配对没有共线」';
+  }
+  const ids = catalog;
+  const missing = requested.filter((id) => !ids.has(id));
+  if (missing.length > 0) {
+    const known = [...ids].slice(0, 24).join('、');
+    throw new InvalidArgumentError(
+      `装配 ID 不在 /synteny/status 的 ${ids.size} 个装配里：${missing.join('、')}。`
+        + `可用的装配 ID（如）：${known}（已在 /synteny/status 校验后拒绝；species/version 或品种名不是装配 ID）`,
+    );
+  }
+  return null;
+}
+
 const synteny = checked({
   name: 'strawberry_synteny',
-  description: '查询已证实草莓装配间的基因共线区块；geneId/sourceAssembly/targetAssembly必填，各最多256码点，装配ID来自状态目录而不是物种名。maxBlocks为本地展示上限1–10默认5。保留分析ID、源/目标装配、总块数和上游截断标记；不宣称病原全覆盖，共线不等于一对一正交或功能等价。共线块为空时返回带zero_reason的结构化零值诊断，正文保留端点/HTTP状态/耗时，只记「本次未取到」。',
-  parameters: { type: 'object', properties: { geneId, sourceAssembly: string('源装配精确ID，最多256码点'), targetAssembly: string('目标装配精确ID，最多256码点'), maxBlocks: integer(1, 10, 5) }, required: ['geneId', 'sourceAssembly', 'targetAssembly'], additionalProperties: false },
+  description: '查询已证实草莓装配间的基因共线区块；geneId/sourceAssembly/targetAssembly必填，各最多256码点，装配ID必须是/synteny/status目录里的ID（不是物种名/品种名；给错会在联网搜索前报错）。maxBlocks为本地展示上限1–10默认5。保留分析ID、源/目标装配、总块数和上游截断标记；不宣称病原全覆盖，共线不等于一对一正交或功能等价。共线块为空时返回带zero_reason的结构化零值诊断，正文保留端点/HTTP状态/耗时，只记「本次未取到」。',
+  parameters: { type: 'object', properties: { geneId, sourceAssembly: string('源装配精确ID（/synteny/status 的 id），最多256码点'), targetAssembly: string('目标装配精确ID（/synteny/status 的 id），最多256码点'), maxBlocks: integer(1, 10, 5) }, required: ['geneId', 'sourceAssembly', 'targetAssembly'], additionalProperties: false },
   async run(args, ctx) {
     const maxBlocks = (args.maxBlocks as number | undefined) ?? 5;
+    const assemblyWarning = await validateAssemblyIds(ctx, [args.sourceAssembly as string, args.targetAssembly as string]);
     const { prepared, res, data } = await request(ctx, '/synteny/search', { geneId: args.geneId, sourceAssembly: args.sourceAssembly, targetAssembly: args.targetAssembly }, { maxBlocks });
     const analysis = field(data, 'analysisId', 'string', prepared.url);
     const source = object(data.sourceAssembly, prepared.url, 'sourceAssembly');
@@ -293,17 +336,19 @@ const synteny = checked({
         `响应装配${sourceId} → ${targetId}。`,
         `上游返回合法空共线块（totalBlockCount=${total}；blocks=${blocks.length}；truncated=${truncated}；anchored=${anchored}）。`,
         '本次未取到共线块；原因未知，不能据此判断该基因与目标装配之间是否真有共线关系。',
+        ...(assemblyWarning === null ? [] : [assemblyWarning]),
         renderZeroDiagnosis(zero),
         '共线不等于一对一正交或功能等价；覆盖不推广至病原全部装配。',
       ].join('\n');
       return finish(body, res, data, prepared,
-        `analysisId=${analysis}；sourceAssembly=${sourceId}；sourceVersion=${sourceVersion}；targetAssembly=${targetId}；targetVersion=${targetVersion}；zero_reason=${zero.zero_reason}`,
+        `analysisId=${analysis}；sourceAssembly=${sourceId}；sourceVersion=${sourceVersion}；targetAssembly=${targetId}；targetVersion=${targetVersion}；assembly_catalog_checked=${assemblyWarning === null}；zero_reason=${zero.zero_reason}`,
         {
           analysisId: analysis,
           sourceAssembly: sourceId,
           sourceVersion,
           targetAssembly: targetId,
           targetVersion,
+          assembly_catalog_checked: assemblyWarning === null,
           totalBlockCount: total,
           returnedBlocks: blocks.length,
           truncated,
@@ -318,9 +363,9 @@ const synteny = checked({
       count(block, 'anchorCount', prepared.url);
       field(object(block.matchedTargetGene, prepared.url, 'matchedTargetGene'), 'displayId', 'string', prepared.url);
     }
-    const body = tableBody((shown) => `共线分析${analysis}\n响应装配${sourceId} → ${targetId}。\n总块数${total}；上游返回${blocks.length}；实际展示${shown}；上游truncated=${truncated}。\n共线不等于一对一正交或功能等价；覆盖不推广至病原全部装配。`,
+    const body = tableBody((shown) => `共线分析${analysis}\n响应装配${sourceId} → ${targetId}。\n总块数${total}；上游返回${blocks.length}；实际展示${shown}；上游truncated=${truncated}。\n${assemblyWarning === null ? '' : `${assemblyWarning}\n`}共线不等于一对一正交或功能等价；覆盖不推广至病原全部装配。`,
       ['源染色体', '目标染色体', '匹配目标基因', '锚点'], blocks.slice(0, maxBlocks).map((b) => [b.sourceSeq, b.targetSeq, (b.matchedTargetGene as Obj).displayId, b.anchorCount]), prepared.url);
-    return finish(body, res, data, prepared, `analysisId=${analysis}；sourceAssembly=${sourceId}；sourceVersion=${sourceVersion}；targetAssembly=${targetId}；targetVersion=${targetVersion}`);
+    return finish(body, res, data, prepared, `analysisId=${analysis}；sourceAssembly=${sourceId}；sourceVersion=${sourceVersion}；targetAssembly=${targetId}；targetVersion=${targetVersion}；assembly_catalog_checked=${assemblyWarning === null}`);
   },
 });
 

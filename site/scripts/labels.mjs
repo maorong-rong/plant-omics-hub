@@ -129,6 +129,18 @@ export const SOURCE_LABELS = {
         'A reference dataset, not a species resource: fetch a Pfam HMM by accession for local HMMER family identification. No gene, expression or variant data.',
     },
   },
+  wheatpanref: {
+    zh: {
+      name: 'WheatPanRef 小麦泛参考基因组（中国农业大学）',
+      blurb:
+        '小麦泛参考 v1.3：39 个小麦基因组的基因 ID 同行映射，41 个组装与泛参考之间的单跳坐标转换，以及 GFF3/参考 FASTA 的下载入口（下载不阻塞查询）。',
+    },
+    en: {
+      name: 'WheatPanRef — wheat pan-reference (China Agricultural University)',
+      blurb:
+        'Wheat pan-reference v1.3: cross-genome gene-ID mapping across 39 wheat genomes, single-hop coordinate lift-over between 41 assemblies and the pan-reference, and download entry points for the GFF3 and reference FASTAs.',
+    },
+  },
 };
 
 /**

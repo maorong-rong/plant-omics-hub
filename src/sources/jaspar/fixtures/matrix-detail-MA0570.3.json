@@ -1,0 +1,106 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/matrix/MA0570.3/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 849,
+  "simulated": false,
+  "note": "bZIP 类 ABF1 的 ChIP-seq 矩阵（PFM 10 列，拟南芥 3702）。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "D93C2DB0FEC2F8BDF44B1DB01F47FB0460C56F660148E0C06E8B017E4E7AEB84",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "matrix_id": "MA0570.3",
+  "name": "ABF1",
+  "base_id": "MA0570",
+  "version": 3,
+  "collection": "CORE",
+  "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0570.3.svg",
+  "versions_url": "https://jaspar.elixir.no/api/v1/matrix/MA0570/versions",
+  "sites_url": null,
+  "pfm": {
+   "A": [
+    593.0,
+    83.0,
+    1123.0,
+    10.0,
+    16.0,
+    4.0,
+    9.0,
+    39.0,
+    81.0,
+    909.0
+   ],
+   "C": [
+    284.0,
+    793.0,
+    4.0,
+    1099.0,
+    9.0,
+    8.0,
+    3.0,
+    11.0,
+    999.0,
+    36.0
+   ],
+   "G": [
+    60.0,
+    124.0,
+    11.0,
+    15.0,
+    1107.0,
+    1.0,
+    1123.0,
+    707.0,
+    28.0,
+    117.0
+   ],
+   "T": [
+    204.0,
+    141.0,
+    3.0,
+    17.0,
+    9.0,
+    1128.0,
+    6.0,
+    384.0,
+    33.0,
+    79.0
+   ]
+  },
+  "class": [
+   "Basic leucine zipper factors (bZIP)"
+  ],
+  "family": [
+   "Group A"
+  ],
+  "tfe_id": [],
+  "medline": [
+   "10636868"
+  ],
+  "pazar_tf_id": [],
+  "remap_tf_name": "ABF1",
+  "source": "30445619",
+  "tax_group": "plants",
+  "type": "ChIP-seq",
+  "tfe_ids": [],
+  "pubmed_ids": [
+   "10636868"
+  ],
+  "pazar_tf_ids": [],
+  "uniprot_ids": [
+   "Q9M7Q5"
+  ],
+  "species": [
+   {
+    "tax_id": 3702,
+    "name": "Arabidopsis thaliana"
+   }
+  ],
+  "tffm": null
+ },
+ "rawBody": "{\"matrix_id\":\"MA0570.3\",\"name\":\"ABF1\",\"base_id\":\"MA0570\",\"version\":3,\"collection\":\"CORE\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA0570.3.svg\",\"versions_url\":\"https://jaspar.elixir.no/api/v1/matrix/MA0570/versions\",\"sites_url\":null,\"pfm\":{\"A\":[593.0,83.0,1123.0,10.0,16.0,4.0,9.0,39.0,81.0,909.0],\"C\":[284.0,793.0,4.0,1099.0,9.0,8.0,3.0,11.0,999.0,36.0],\"G\":[60.0,124.0,11.0,15.0,1107.0,1.0,1123.0,707.0,28.0,117.0],\"T\":[204.0,141.0,3.0,17.0,9.0,1128.0,6.0,384.0,33.0,79.0]},\"class\":[\"Basic leucine zipper factors (bZIP)\"],\"family\":[\"Group A\"],\"tfe_id\":[],\"medline\":[\"10636868\"],\"pazar_tf_id\":[],\"remap_tf_name\":\"ABF1\",\"source\":\"30445619\",\"tax_group\":\"plants\",\"type\":\"ChIP-seq\",\"tfe_ids\":[],\"pubmed_ids\":[\"10636868\"],\"pazar_tf_ids\":[],\"uniprot_ids\":[\"Q9M7Q5\"],\"species\":[{\"tax_id\":3702,\"name\":\"Arabidopsis thaliana\"}],\"tffm\":null}"
+}

@@ -1,0 +1,110 @@
+{
+  "capture": {
+    "url": "https://biit.cs.ut.ee/gprofiler/api/orth/orth/",
+    "status": 200,
+    "bodyBytes": 2221,
+    "timeMs": 1071,
+    "contentType": "text/html; charset=utf-8",
+    "capturedAt": "2026-11-24T00:48:36Z",
+    "sourceSha256": "f06c2f9685771310224829a6e6dc32fd01928b684df4993f18d42612d0fe45a2",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"result\": [{\"converted\": \"AT1G01020\", \"description\": null, \"incoming\": \"AT1G01020\", \"n_converted\": 1, \"n_incoming\": 1, \"name\": \"Os03g0784300\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os03g0784300\", \"n_result\": 1, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"RAV6\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os02g0683500\", \"n_result\": 1, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"Os03g0120900\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os03g0120900\", \"n_result\": 2, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"RAVL1\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os04g0581400\", \"n_result\": 3, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"BPH29\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os06g0107800\", \"n_result\": 4, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"Os08g0157700\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os08g0157700\", \"n_result\": 5, \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": null, \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"Os10g0537100\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"disambiguate\": true, \"ortholog_ensg\": \"Os10g0537100\", \"n_result\": 6, \"query\": \"query_1\"}], \"meta\": {}}",
+  "payload": {
+    "result": [
+      {
+        "converted": "AT1G01020",
+        "description": null,
+        "incoming": "AT1G01020",
+        "n_converted": 1,
+        "n_incoming": 1,
+        "name": "Os03g0784300",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os03g0784300",
+        "n_result": 1,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "RAV6",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os02g0683500",
+        "n_result": 1,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "Os03g0120900",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os03g0120900",
+        "n_result": 2,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "RAVL1",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os04g0581400",
+        "n_result": 3,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "BPH29",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os06g0107800",
+        "n_result": 4,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "Os08g0157700",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os08g0157700",
+        "n_result": 5,
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": null,
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "Os10g0537100",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "disambiguate": true,
+        "ortholog_ensg": "Os10g0537100",
+        "n_result": 6,
+        "query": "query_1"
+      }
+    ],
+    "meta": {}
+  }
+}

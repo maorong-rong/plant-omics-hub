@@ -96,7 +96,7 @@
 
 全部为 2026-11-10 真实响应；`capture.simulated=false`，`originalBytes` 是上游原体字节（文件本身另含 capture 包装与缩进）。这些件没有留 `rawBody`，因此登记在 `test/fixtures-provenance.test.ts` 的 `UNPROVEN` 清单里。
 
-## issue #77 封装层补齐的 5 份真采集件（2026-11-10）
+## 此前的变更封装层补齐的 5 份真采集件（2026-11-10）
 
 都存了 `rawBody` 原体 + `sourceSha256`（大写 SHA-256），`capture.rawBodySource=re-collected`，可离线复算：
 
@@ -117,15 +117,36 @@
 - `/api/go`（POST，超几何 + BH）与 `/api/go/genes`：前者只回 `N/n/results(k/K)`，后者才是「哪些送检基因命中该条目」。
 - `/api/genes/resolve`：按 ID 扫 Genefunc 表，返回 `gene_primary/gene_secondary/chinese_spring_02g`；对 01G 返回 count=0。
 
-## issue #84 零值诊断的 3 份真采集件（2026-11-11）
+## 此前的变更零值诊断的 3 份真采集件（2026-11-11）
 
 都存了 `rawBody` 原体 + `sourceSha256`（大写 SHA-256），`capture.rawBodySource=re-collected`，可离线复算：
 
 | 文件 | 真实请求 | HTTP | 字节 | 说明 |
 |---|---|---:|---:|---|
-| `go-03g-empty.json` | `POST /api/go`（4 个 03G 基因，`padj_threshold=0.05`） | 200 | 45 | `N=73626 / n=0 / gene_count=4 / results=[]`，1.24 s；复现 #75 的静默 0，用于 `unsupported_generation` |
+| `go-03g-empty.json` | `POST /api/go`（4 个 03G 基因，`padj_threshold=0.05`） | 200 | 45 | `N=73626 / n=0 / gene_count=4 / results=[]`，1.24 s；复现静默 0，用于 `unsupported_generation` |
 | `homologs-01g-empty.json` | `GET /homologs/wheat-rice-arabidopsis?gene_id=TraesCS1A01G018500LC&max_targets=3` | 200 | 143 | `count=0 / hits=[]`；01G 代次支持未声明/未测，用于 `unknown` |
 | `regulatory-03g-404.json` | `GET /regulatory/gene/TraesCS1A03G0032400` | 404 | 41 | `{"detail":"Gene or transcript not found"}`；404 是端点错误，不能折成 0 条空结果，用于 `endpoint_error` |
 
 `no_record` 情形复用已有的 `ppi-empty.json`（02G 在 `PPI_poppin` 的合法空结果，105 B，2026-11-10 真采集）。
-四类情形各配 1 个测试，见 `test/wheatomics.test.ts` 的 `issue #84 零值诊断` 一节。
+四类情形各配 1 个测试，见 `test/wheatomics.test.ts` 的 `此前的变更零值诊断` 一节。
+
+## 此前的变更 OrthoFinder 接入的 10 份真采集件（2026-11-16）
+
+全部存 `rawBody` 原体 + `sourceSha256`（大写 SHA-256），`capture.rawBodySource=re-collected`，可离线复算。
+树与比对是**非 JSON 文本**，`payload` 就是原文，`contentType` 为 `text/plain; charset=utf-8`。
+
+| 文件 | 真实请求 | HTTP | 字节 | 说明 |
+|---|---|---:|---:|---|
+| `orthofinder-catalog.json` | `GET /orthofinder/search?action=species_catalog` | 200 | 1,786 | 106 个装配名；归一化与 `catalog_total` 的依据 |
+| `orthofinder-search-gene.json` | `GET /orthofinder/search?action=search&q=TraesCS1A02G013100` | 200 | 104,294 | → `OG0022445` / 190 成员 / `sub_counts` / `query_cluster=1` / `tree_label_map` |
+| `orthofinder-members-a.json` | `GET /orthofinder/search?action=members&og=OG0022445&sub=A` | 200 | 3,207 | A 亚基因组 89 个成员 |
+| `orthofinder-members-b.json` | 同上 `sub=B` | 200 | 1,364 | B 亚基因组 29 个成员 |
+| `orthofinder-members-d.json` | 同上 `sub=D` | 200 | 960 | D 亚基因组 18 个成员 |
+| `orthofinder-members-other.json` | 同上 `sub=Other` | 200 | 2,243 | Other 54 个成员（**上游不带 sub 时只回这一份**） |
+| `orthofinder-tree-og0022445.json` | `GET /orthofinder/download?og=OG0022445&type=tree` | 200 | 5,106 | Newick，190 个叶节点 |
+| `orthofinder-alignment-og0022445.json` | `GET /orthofinder/download?og=OG0022445&type=alignment` | 200 | 65,752 | 蛋白 MSA FASTA，190 条序列 |
+| `orthofinder-error-gene.json` | `GET /orthofinder/search?action=search&q=不存在的基因` | 200 | 37 | `{"error":"Orthogroup was not found."}`：200 也可能是错误，不能当空数据 |
+| `orthofinder-error-og.json` | `GET /orthofinder/search?action=members&og=OG9999999&sub=A` | 200 | 32 | `{"error":"Orthogroup not found"}`：OG 分支错误 |
+
+对应测试见 `test/wheatomics-orthofinder.test.ts`；OG0000001（62,867 成员）的「大组拒绝」分支不落 31.8 MB fixture，
+测试用同一 OG0022445 的 190 成员加 `max_genes=100` 触发，联网验收再对真实 OG0000001 跑一次。

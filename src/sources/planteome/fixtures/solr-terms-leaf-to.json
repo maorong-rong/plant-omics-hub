@@ -1,0 +1,109 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/solr/select?q=leaf&defType=edismax&qf=annotation_class_label_searchable%5E3+description_searchable%5E1+synonym_searchable%5E2&fq=document_category%3Aontology_class&fq=idspace%3ATO&wt=json&rows=10&fl=id%2Cannotation_class_label%2Cdescription%2Cidspace%2Cis_obsolete%2Creplaced_by",
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "sourceBytes": 2583,
+  "sourceSha256": "09A4973C0A497BA0A2C96DBE45D26AA2CBFABDDA0F27572F18880B68F3931E54",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "responseHeader": {
+   "status": 0,
+   "QTime": 0,
+   "params": {
+    "q": "leaf",
+    "defType": "edismax",
+    "qf": "annotation_class_label_searchable^3 description_searchable^1 synonym_searchable^2",
+    "fl": "id,annotation_class_label,description,idspace,is_obsolete,replaced_by",
+    "fq": [
+     "document_category:ontology_class",
+     "idspace:TO"
+    ],
+    "rows": "10",
+    "wt": "json"
+   }
+  },
+  "response": {
+   "numFound": 171,
+   "start": 0,
+   "docs": [
+    {
+     "id": "TO:0000069",
+     "annotation_class_label": "variegated leaf",
+     "description": "A leaf color (TO:0000326) trait where the leaf (PO:0009025) has areas of green and non-green tissue.",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:1000014",
+     "annotation_class_label": "leaf lamina lobe length",
+     "description": "A leaf lamina lobe morphology trait (TO:1000013) which is the length of a leaf lamina lobe (PO:0025517).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:1000015",
+     "annotation_class_label": "leaf lamina lobe width",
+     "description": "A leaf lamina lobe morphology trait (TO:1000013) which is the width of a leaf lamina lobe (PO:0025517).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:1000001",
+     "annotation_class_label": "OBSOLETE cotyledon size",
+     "description": "OBSOLETE. A trait which is associated with the size of a cotyledon.",
+     "idspace": "TO",
+     "is_obsolete": true
+    },
+    {
+     "id": "TO:0002635",
+     "annotation_class_label": "leaf margin morphology trait",
+     "description": "A phyllome margin morphology trait (TO:0000834) which is a quality of a leaf margin (PO:0020128).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:0006014",
+     "annotation_class_label": "phyllotaxy",
+     "description": "A leaf morphology trait (TO:0000748) which is the arrangement of the leaves on the shoot of a plant.",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:0000720",
+     "annotation_class_label": "leaf midrib color",
+     "description": "A leaf midvein morphology trait (TO:0000822) which is the color of the leaf midvein (PO:0020139).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:0000823",
+     "annotation_class_label": "leaf midvein thickness",
+     "description": "A leaf midvein morphology trait (TO:0000822) which is the thickness of a leaf midvein (PO:0020139).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:0020053",
+     "annotation_class_label": "wheat spot blotch disease response",
+     "description": "An Ascomycete fungal disease response trait (TO:0001145) in leaves (PO:0009025) caused by Cochliobolus sativus (Bipolaris sorokiniana).",
+     "idspace": "TO",
+     "is_obsolete": false
+    },
+    {
+     "id": "TO:0001010",
+     "annotation_class_label": "senesced leaf number",
+     "description": "Number of leaves in a plant that have undergone leaf senescence stage or are considered dead.",
+     "idspace": "TO",
+     "is_obsolete": false
+    }
+   ]
+  }
+ },
+ "rawBody": "{\"responseHeader\":{\"status\":0,\"QTime\":0,\"params\":{\"q\":\"leaf\",\"defType\":\"edismax\",\"qf\":\"annotation_class_label_searchable^3 description_searchable^1 synonym_searchable^2\",\"fl\":\"id,annotation_class_label,description,idspace,is_obsolete,replaced_by\",\"fq\":[\"document_category:ontology_class\",\"idspace:TO\"],\"rows\":\"10\",\"wt\":\"json\"}},\"response\":{\"numFound\":171,\"start\":0,\"docs\":[{\"id\":\"TO:0000069\",\"annotation_class_label\":\"variegated leaf\",\"description\":\"A leaf color (TO:0000326) trait where the leaf (PO:0009025) has areas of green and non-green tissue.\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:1000014\",\"annotation_class_label\":\"leaf lamina lobe length\",\"description\":\"A leaf lamina lobe morphology trait (TO:1000013) which is the length of a leaf lamina lobe (PO:0025517).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:1000015\",\"annotation_class_label\":\"leaf lamina lobe width\",\"description\":\"A leaf lamina lobe morphology trait (TO:1000013) which is the width of a leaf lamina lobe (PO:0025517).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:1000001\",\"annotation_class_label\":\"OBSOLETE cotyledon size\",\"description\":\"OBSOLETE. A trait which is associated with the size of a cotyledon.\",\"idspace\":\"TO\",\"is_obsolete\":true},{\"id\":\"TO:0002635\",\"annotation_class_label\":\"leaf margin morphology trait\",\"description\":\"A phyllome margin morphology trait (TO:0000834) which is a quality of a leaf margin (PO:0020128).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:0006014\",\"annotation_class_label\":\"phyllotaxy\",\"description\":\"A leaf morphology trait (TO:0000748) which is the arrangement of the leaves on the shoot of a plant.\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:0000720\",\"annotation_class_label\":\"leaf midrib color\",\"description\":\"A leaf midvein morphology trait (TO:0000822) which is the color of the leaf midvein (PO:0020139).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:0000823\",\"annotation_class_label\":\"leaf midvein thickness\",\"description\":\"A leaf midvein morphology trait (TO:0000822) which is the thickness of a leaf midvein (PO:0020139).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:0020053\",\"annotation_class_label\":\"wheat spot blotch disease response\",\"description\":\"An Ascomycete fungal disease response trait (TO:0001145) in leaves (PO:0009025) caused by Cochliobolus sativus (Bipolaris sorokiniana).\",\"idspace\":\"TO\",\"is_obsolete\":false},{\"id\":\"TO:0001010\",\"annotation_class_label\":\"senesced leaf number\",\"description\":\"Number of leaves in a plant that have undergone leaf senescence stage or are considered dead.\",\"idspace\":\"TO\",\"is_obsolete\":false}]}}"
+}

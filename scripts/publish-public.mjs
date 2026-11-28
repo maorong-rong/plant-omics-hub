@@ -49,7 +49,7 @@ const DEFAULT_BASE = '38d9aa6';
 export const EXCLUDED_PATHS = [
   'docs/协作分工.md',
   'docs/任务看板.md',
-  // 2026-11-03：这几份是内部协作文档。发布扫描拦不住「本涛点头」「代码改动者」这类内部称谓
+  // 2026-11-03：这几份是内部协作文档。发布扫描拦不住「作者点头」「代码改动者」这类内部称谓
   // （它们不是 IP/token 那种敏感串），所以必须在白名单阶段整份排除，不能指望扫描兜底。
   'docs/发布清单.md',
   'docs/里程碑.md',
@@ -72,6 +72,29 @@ export const EXCLUDED_PATHS = [
   'docs/汇报-旧源价值与工程结构-2026-11-09.md',
   'docs/版本路径-架构判定与0.1.x回退方案-2026-11-08.md',
   'docs/现状-2026-11-07.md',
+  // 2026-11-28（重导口径）：论文/未发表结果与内部规划文档不进公仓。
+  // `docs/` 下稳定、面向使用者的文档（安装验证 / 机制说明 / 架构 / 新增一个源 / 源登记表 /
+  // catalog 契约）保留；其余按日期沉淀的规划与论文素材整份排除。
+  'docs/DIRECTION-2026-11-20.md',
+  'docs/figure_captions.tsv',
+  'docs/paper-table-evidence-2026-11-19.md',
+  'docs/PLAN-omics-2026-11-26.md',
+  'docs/PLAN-omics-2026-11-27.md',
+  'docs/PLAN-state.yaml',
+  'docs/PLAN-tribe-2026-11-27.md',
+  'docs/PLAN-tribe.yaml',
+  // 内部审查流程的自动化（审查机器人 / 收件箱仓库标识），不属于公开工程产物。
+  '.github/workflows/review-request.yml',
+  // 2026-11-28：市场索引与站点/演示的发布数据是**发版环节**的产物。
+  // 私仓 main 里这几份停在更早的已发布版本（0.1.2），直接导出会把公仓索引从 0.2.2 退回。
+  // 本单不发版，所以这几份按公仓基线保留（见 KEEP_FROM_BASE），等正式发版再更新。
+  'market/index.json',
+  'market/copy.json',
+  'site/data/catalog.js',
+  'site/data/catalog.json',
+  'site/data/copy.js',
+  'site/data/copy.json',
+  'web/data/catalog.js',
 ];
 
 /**
@@ -79,7 +102,17 @@ export const EXCLUDED_PATHS = [
  * 目前只有一条：npm 的 Trusted Publishing 流水线（公开仓直建，本地没有）。
  * 删了它等于把 tag 触发的自动发布卸掉，属于看不见的破坏。
  */
-const KEEP_FROM_BASE = ['.github/workflows/publish-npm.yml'];
+const KEEP_FROM_BASE = [
+  '.github/workflows/publish-npm.yml',
+  // 发版环节生成的发布数据：本单不发版，按基线保留，避免公仓索引/站点数据倒退。
+  'market/index.json',
+  'market/copy.json',
+  'site/data/catalog.js',
+  'site/data/catalog.json',
+  'site/data/copy.js',
+  'site/data/copy.json',
+  'web/data/catalog.js',
+];
 
 /**
  * 基线里存在、本地版本**不能发**、但也不该从公开仓撤掉的整类目录。
@@ -112,7 +145,7 @@ const FORBIDDEN_PREFIXES = [
   // 公开读者要的是「能装上、能调」，不是我们的运维手册（2026-11-02 发布审查阻断 13 条后整目录排除）。
   'deploy/',
   // 2026-11-14（0.2.2 上市）：研究/过程物料不进公开插件仓。
-  // 论文仍在盲审、分析结果是未发表数据；公开仓只发插件与使用文档。
+  // 论文与分析结果尚未公开；公开仓只发插件与使用文档。
   'analysis/',
   'explore/',
   'docs/paper/',
@@ -123,6 +156,74 @@ const FORBIDDEN_PREFIXES = [
   'docs/species/',
   'web/screenshots/',
   'site/screenshots/',
+  // 2026-11-28（重导口径）：脱敏主要针对论文/未发表结果与内部分析过程产物。
+  // 工程产物（src/test/scripts/site/web/market/公开使用文档）继续发布；下面这些
+  // 属于内部 QA、评测、探针、论文素材与过程规划，整类不进公开树。
+  // 顶层 QA / 审计产物。
+  'runs/',
+  'audit/',
+  // docs/ 下按日期沉淀的评测、探针、论文素材与规划（保留项见 EXCLUDED_PATHS 上方的说明）。
+  'docs/retrieval-tuning-2026-11-22/',
+  'docs/retrieval-tuning-2026-11-24/',
+  'docs/retrieval-stage2-2026-11-22/',
+  'docs/retrieval-eval-2026-11-22/',
+  'docs/retrieval-arch-redesign-2026-11-22/',
+  'docs/results/',
+  'docs/baseline/',
+  'docs/steps/',
+  'docs/audit/',
+  'docs/analysis-deps-2026-11-22/',
+  'docs/analysis-plugin-m4-2026-11-23/',
+  'docs/analysis-plugin-m5-2026-11-23/',
+  'docs/analysis-plugin-feasibility-2026-11-20/',
+  'docs/novel-family-pilot-2026-11-17/',
+  'docs/novel-family-evidence-2026-11-18/',
+  'docs/novel-family-discovery-probe-2026-11-17/',
+  'docs/writing-package/',
+  'docs/paper-figure1-logos-2026-11-19/',
+  'docs/paper-figure1-logos-2026-11-21/',
+  'docs/paper-table-evidence-2026-11-20/',
+  'docs/paper-table-evidence-2026-11-20-raza/',
+  'docs/gwas-interface-pilot-2026-11-17/',
+  'docs/gwas-source-inventory-2026-11-17/',
+  'docs/gwas-originality-analysis-2026-11-17/',
+  'docs/gwas-dataflow-probe-2026-11-17/',
+  'docs/data-supply-matrix-2026-11-18/',
+  'docs/data-authorization-2026-11-18/',
+  'docs/download-sparse-part-fix-2026-11-18/',
+  'docs/download-channel-2026-11-18/',
+  'docs/download-stress-2026-11-18/',
+  'docs/wheatpanref-probe-2026-11-17/',
+  'docs/wheatpanref-2026-11-18/',
+  'docs/unified-tool-probe-2026-11-17/',
+  'docs/unified-tool-design-review-2026-11-17/',
+  'docs/atted-spike-2026-11-23/',
+  'docs/annotation-probe-2026-11-16/',
+  'docs/variant-probe-2026-11-16/',
+  'docs/pathway-qtl-probe-2026-11-16/',
+  'docs/expression-regulation-probe-2026-11-16/',
+  'docs/orthofinder-probe-2026-11-16/',
+  'docs/quickgo-probe-2026-11-23/',
+  'docs/citation-audit-2026-11-20/',
+  'docs/literature-survey-2026-11-22/',
+  'docs/source-license-audit-2026-11-22/',
+  'docs/source-discovery-2026-11-22/',
+  'docs/source-discovery-2026-11-23/',
+  'docs/new-sources-plan-2026-11-22/',
+  'docs/trackf-freeze-2026-11-28/',
+  'docs/gs-baseline-2026-11-18/',
+  'docs/gs-baseline-verification-2026-11-20/',
+  'docs/capability-matrix-2026-11-16/',
+  'docs/infra-2026-11-25/',
+  'docs/infra-2026-11-26/',
+  'docs/host-maintenance-2026-11-20/',
+  'docs/automation/',
+  'docs/overview/',
+  'docs/tribe-evo/',
+  'docs/hort-fruit-evo/',
+  // 内部运维与研究脚本（可复现实验的流水线，不是使用者要的构建/校验脚本）。
+  'scripts/automation/',
+  'scripts/novel_family_pilot/',
 ];
 
 /**
@@ -454,6 +555,10 @@ export function renderPublishMd({ localSha, localSubject, date, fileCount, baseS
     '- 2026-11-14 起另不含：未发表研究与论文物料（`analysis/`、`explore/`、`docs/paper/`、`docs/figures/`、',
     '  `docs/competitive/`、`docs/architecture/`、`docs/capability/`、`docs/species/`）、内部截图（`web/screenshots/`、`site/screenshots/`）',
     '  与过程规划文档；公开仓是插件分发，不是研究记录镜像。',
+    '- 2026-11-28 起另不含：内部 QA 与评测产物（`runs/`、`audit/`）、按日期沉淀的评测/探针/论文素材',
+    '  （`docs/retrieval-*`、`docs/results/`、`docs/baseline/`、`docs/steps/`、`docs/novel-family-*`、',
+    '  `docs/paper-*` 等）与内部规划文档；工程产物（源码、测试、构建/校验脚本、公开使用文档、',
+    '  市场素材、站点与前端演示）继续发布。',
     '',
     '导出时会把 `package.json` 的 `repository` / `homepage` / `bugs` 重写为公开仓并在最终树上读回断言：',
     'npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有仓字段会被 422 拒绝。',
@@ -499,6 +604,7 @@ export function renderPublishMd({ localSha, localSubject, date, fileCount, baseS
     '## 注意',
     '',
     '- 本仓的提交历史与私有仓**没有共同祖先**；比对内容请以时间点对应的快照提交为准，不要指望 `git log` 互通。',
+    '- `market/index.json` 与 `site/`、`web/` 的发布数据按公仓基线保留：它们属于发版环节，本快照不更新。',
     '- 发布前会跑敏感审查（私钥、token、个人路径、内部主机、失效内部链接）；命中即不导出。',
     '',
   );
@@ -724,7 +830,7 @@ async function main() {
 
     // ② 真正写 PUBLISH.md（此时已知 removals），再用最终树做快照。
     const publishMd = renderPublishMd({
-      localSha, localSubject, date, fileCount: kept.length + 1, baseSha, strippedLinks, removals,
+      localSha, localSubject, date, fileCount: kept.length + carriedOver.length + (kept.includes('PUBLISH.md') ? 0 : 1), baseSha, strippedLinks, removals,
     });
     git(['update-index', '--add', '--cacheinfo', `100644,${hashBlob(publishMd)},PUBLISH.md`], { env });
     const tree = git(['write-tree'], { env }).trim();

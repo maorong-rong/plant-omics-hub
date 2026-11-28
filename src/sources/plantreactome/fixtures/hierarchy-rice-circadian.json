@@ -1,0 +1,190 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/eventsHierarchy/Oryza%20sativa",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 349766,
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "trimmed-subtree",
+  "note": "从 349,766 B 的整物种 hierarchy 里裁出 R-OSA-8933811 子树；未保留原体，仅供解析回归（UNPROVEN）。"
+ },
+ "payload": [
+  {
+   "stId": "R-OSA-8933811",
+   "name": "Circadian rhythm",
+   "species": "Oryza sativa",
+   "type": "TopLevelPathway",
+   "diagram": true,
+   "children": [
+    {
+     "stId": "R-OSA-8933825",
+     "name": "Activation of CRY",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933858",
+     "name": "Binding of COP1 to ELF3",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-9605025",
+     "name": "Down-regulation of circadian rhythm",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933839",
+     "name": "Expression of CCA1",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933822",
+     "name": "Expression of CDF1",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933778",
+     "name": "Expression of CHE",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933786",
+     "name": "Expression of ELF3",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933771",
+     "name": "Expression of LHY",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933823",
+     "name": "Expression of PRR1/TOC1",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933848",
+     "name": "Expression of PRR37/73",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933855",
+     "name": "Expression of PRR95",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933846",
+     "name": "Formation of COP1:SPA1 complex",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933765",
+     "name": "Formation of FKF1:GI complex under blue light",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933795",
+     "name": "Formation of PIF3:PhyA complex unde red light",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933726",
+     "name": "Formation of PIF3:PhyB complex under red light",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933729",
+     "name": "Phosphorylation of CCA1",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933838",
+     "name": "Stabilization of ZTL",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-9605024",
+     "name": "Up-regulation of circadian rhythm",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933819",
+     "name": "conversion of active PHYA into inactive PHYA",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933809",
+     "name": "conversion of active PHYB into inactive PHYB",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933717",
+     "name": "conversion of inactive PHYA into active PHYA",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933727",
+     "name": "conversion of inactive PHYB into active PHYB",
+     "species": "Oryza sativa",
+     "type": "Reaction"
+    },
+    {
+     "stId": "R-OSA-8933773",
+     "name": "translocation of PHYA from cytosol to nucleoplasm",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933749",
+     "name": "translocation of PHYB from cytosol to nucleoplasm",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933844",
+     "name": "ubiquitin mediated degradation of CDF1",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933793",
+     "name": "ubiquitin mediated degradation of GI protein",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933736",
+     "name": "ubiquitin mediated degradation of HY5",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    },
+    {
+     "stId": "R-OSA-8933768",
+     "name": "ubiquitin mediated degradation of TOC1",
+     "species": "Oryza sativa",
+     "type": "BlackBoxEvent"
+    }
+   ]
+  }
+ ]
+}

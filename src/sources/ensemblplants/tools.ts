@@ -822,7 +822,8 @@ export const homology: ToolDefinition = {
   description:
     '在 Ensembl Plants 查一个基因的同源基因（ortholog/paralog），按目标物种过滤并裁剪体积。'
     + '当用户问「水稻 Os01g0100100 在拟南芥里的同源基因是哪个」时用。'
-    + '**默认目标物种是拟南芥**（arabidopsis_thaliana），可传逗号分隔的多个已实测物种；每个物种正文最多展示 `max_per_species` 条（上限 10）。'
+    + '**目标物种只开放拟南芥**（arabidopsis_thaliana，默认值）；传其它物种会在联网前被拒绝。'
+    + '每个目标物种正文最多展示 `max_per_species` 条（上限 10）。'
     + '每条含 `type`（ortholog_one2one/one2many/many2many/other_paralog）、目标基因 ID、`perc_id`/`perc_pos` 与 `dn_ds`。'
     + '**不把上游 644 KB 整包放进正文**；完整记录在 structuredContent。'
     + '只支持已实测四物种（拟南芥/水稻/小麦/玉米），不按符号查，也不返回比对序列。',

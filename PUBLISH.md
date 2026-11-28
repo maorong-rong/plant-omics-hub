@@ -5,10 +5,10 @@
 
 | 项 | 值 |
 |---|---|
-| 对应本地提交 | `562072284f4c43c3d8d9a64aaeb5bf0f4563b5b4` — chore(release): 0.2.2 发布口径数据（站点 / 市场文案 / 索引说明） |
-| 导出时间 | 2026-11-16 10:20:41 UTC |
-| 文件数 | 383 |
-| 快照基线 | `62673fddc7f294fe3ac09fac24d9a763c3dc5ee9`（首个快照之后的提交都在此之上快进） |
+| 对应本地提交 | `a3030db40695fa5db3c597574479d9f9ce037010` — chore(publish): 公仓快照白名单与文案脱敏 |
+| 导出时间 | 2026-11-28 03:38:42 UTC |
+| 文件数 | 737 |
+| 快照基线 | `cb10158040bcebed4df658609e0ec589fe5a17fc`（首个快照之后的提交都在此之上快进） |
 
 ## 导出范围
 
@@ -21,6 +21,10 @@
 - 2026-11-14 起另不含：未发表研究与论文物料（`analysis/`、`explore/`、`docs/paper/`、`docs/figures/`、
   `docs/competitive/`、`docs/architecture/`、`docs/capability/`、`docs/species/`）、内部截图（`web/screenshots/`、`site/screenshots/`）
   与过程规划文档；公开仓是插件分发，不是研究记录镜像。
+- 2026-11-28 起另不含：内部 QA 与评测产物（`runs/`、`audit/`）、按日期沉淀的评测/探针/论文素材
+  （`docs/retrieval-*`、`docs/results/`、`docs/baseline/`、`docs/steps/`、`docs/novel-family-*`、
+  `docs/paper-*` 等）与内部规划文档；工程产物（源码、测试、构建/校验脚本、公开使用文档、
+  市场素材、站点与前端演示）继续发布。
 
 导出时会把 `package.json` 的 `repository` / `homepage` / `bugs` 重写为公开仓并在最终树上读回断言：
 npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有仓字段会被 422 拒绝。
@@ -32,7 +36,7 @@ npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有�
 
 | 文件 | 行 | 原链接 |
 |---|---|---|
-| `CHANGELOG.md` | 25 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
+| `CHANGELOG.md` | 394 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
 | `PUBLISH.md` | 29 | `[实测记录](../记录/20261030-调研-WheatOmics-VariantHub实测.md)` |
 | `PUBLISH.md` | 30 | `[实测记录](../记录/20261030-调研-EnsemblPlants拟南芥实测.md)` |
 | `PUBLISH.md` | 31 | `[str 自检记录](../记录/20261101-自检-STR-01三条契约阻塞.md)` |
@@ -45,35 +49,36 @@ npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有�
 | `PUBLISH.md` | 38 | `[分页上限](../../../../记录/20261029-调研-SCOD区间上限与匹配规则实测.md)` |
 | `PUBLISH.md` | 39 | `[区间语义终局](../../../../记录/20261029-调研-SCOD区间语义终局-完全包含.md)` |
 | `PUBLISH.md` | 40 | `[原始响应交接](../../../../记录/20261029-调研-SCOD原始响应交接清单.md)` |
-| `README.md` | 321 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
-| `docs/源登记表.md` | 90 | `[缺陷报告:70-84](../analysis/gene-family/缺陷报告-2026-11-10.md#L70-L84)` |
-| `docs/源登记表.md` | 91 | `[缺陷报告:78-80](../analysis/gene-family/缺陷报告-2026-11-10.md#L78-L80)` |
-| `docs/源登记表.md` | 91 | `[缺陷报告:180-181](../analysis/gene-family/缺陷报告-2026-11-10.md#L180-L181)` |
-| `docs/源登记表.md` | 94 | `[缺陷报告:101](../analysis/gene-family/缺陷报告-2026-11-10.md#L101)` |
-| `docs/源登记表.md` | 96 | `[PANELS-6-11:179-180](../analysis/wheat-mads/PANELS-6-11.md#L179-L180)` |
-| `docs/源登记表.md` | 97 | `[wheat-mads README:346-360](../analysis/wheat-mads/README.md#L346-L360)` |
-| `docs/源登记表.md` | 98 | `[synteny.generation_check.json](../analysis/wheat-mads/results/synteny.generation_check.json)` |
-| `docs/源登记表.md` | 101 | `[PANELS-6-11:168-180](../analysis/wheat-mads/PANELS-6-11.md#L168-L180)` |
-| `docs/源登记表.md` | 101 | `[ppi.summary.json](../analysis/wheat-mads/results/ppi.summary.json)` |
-| `docs/源登记表.md` | 102 | `[PANELS-6-11:193-206](../analysis/wheat-mads/PANELS-6-11.md#L193-L206)` |
-| `docs/源登记表.md` | 102 | `[PANELS-6-11:206](../analysis/wheat-mads/PANELS-6-11.md#L206)` |
-| `docs/源登记表.md` | 102 | `[wheat-mads README:436](../analysis/wheat-mads/README.md#L436)` |
-| `docs/源登记表.md` | 103 | `[PANELS-6-11:218-231](../analysis/wheat-mads/PANELS-6-11.md#L218-L231)` |
-| `docs/源登记表.md` | 103 | `[go.generation_check.json](../analysis/wheat-mads/results/go.generation_check.json)` |
-| `docs/源登记表.md` | 106 | `[PANELS-6-11:172-180](../analysis/wheat-mads/PANELS-6-11.md#L172-L180)` |
-| `docs/源登记表.md` | 120 | `[synteny.generation_check.json](../analysis/wheat-mads/results/synteny.generation_check.json)` |
-| `docs/源登记表.md` | 126 | `[PANELS-6-11:218-231](../analysis/wheat-mads/PANELS-6-11.md#L218-L231)` |
-| `docs/源登记表.md` | 130 | `[wheat-mads README:356-357](../analysis/wheat-mads/README.md#L356-L357)` |
-| `docs/源登记表.md` | 138 | `[wheat-mads README:318-320](../analysis/wheat-mads/README.md#L318-L320)` |
-| `docs/源登记表.md` | 138 | `[structure.coverage.tsv](../analysis/wheat-mads/results/structure.coverage.tsv)` |
-| `docs/源登记表.md` | 138 | `[family.members.tsv](../analysis/wheat-mads/results/family.members.tsv)` |
-| `docs/源登记表.md` | 139 | `[缺陷报告:70-84](../analysis/gene-family/缺陷报告-2026-11-10.md#L70-L84)` |
-| `docs/源登记表.md` | 140 | `[wheat-mads README:81](../analysis/wheat-mads/README.md#L81)` |
-| `docs/源登记表.md` | 140 | `[:198](../analysis/wheat-mads/README.md#L198)` |
-| `docs/源登记表.md` | 140 | `[:211](../analysis/wheat-mads/README.md#L211)` |
-| `docs/源登记表.md` | 141 | `[缺陷报告:45](../analysis/gene-family/缺陷报告-2026-11-10.md#L45)` |
+| `README.md` | 404 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
+| `docs/源登记表.md` | 323 | `[缺陷报告:70-84](../analysis/gene-family/缺陷报告-2026-11-10.md#L70-L84)` |
+| `docs/源登记表.md` | 324 | `[缺陷报告:78-80](../analysis/gene-family/缺陷报告-2026-11-10.md#L78-L80)` |
+| `docs/源登记表.md` | 324 | `[缺陷报告:180-181](../analysis/gene-family/缺陷报告-2026-11-10.md#L180-L181)` |
+| `docs/源登记表.md` | 327 | `[缺陷报告:101](../analysis/gene-family/缺陷报告-2026-11-10.md#L101)` |
+| `docs/源登记表.md` | 329 | `[PANELS-6-11:179-180](../analysis/wheat-mads/PANELS-6-11.md#L179-L180)` |
+| `docs/源登记表.md` | 330 | `[wheat-mads README:346-360](../analysis/wheat-mads/README.md#L346-L360)` |
+| `docs/源登记表.md` | 331 | `[synteny.generation_check.json](../analysis/wheat-mads/results/synteny.generation_check.json)` |
+| `docs/源登记表.md` | 334 | `[PANELS-6-11:168-180](../analysis/wheat-mads/PANELS-6-11.md#L168-L180)` |
+| `docs/源登记表.md` | 334 | `[ppi.summary.json](../analysis/wheat-mads/results/ppi.summary.json)` |
+| `docs/源登记表.md` | 335 | `[PANELS-6-11:193-206](../analysis/wheat-mads/PANELS-6-11.md#L193-L206)` |
+| `docs/源登记表.md` | 335 | `[PANELS-6-11:206](../analysis/wheat-mads/PANELS-6-11.md#L206)` |
+| `docs/源登记表.md` | 335 | `[wheat-mads README:436](../analysis/wheat-mads/README.md#L436)` |
+| `docs/源登记表.md` | 336 | `[PANELS-6-11:218-231](../analysis/wheat-mads/PANELS-6-11.md#L218-L231)` |
+| `docs/源登记表.md` | 336 | `[go.generation_check.json](../analysis/wheat-mads/results/go.generation_check.json)` |
+| `docs/源登记表.md` | 339 | `[PANELS-6-11:172-180](../analysis/wheat-mads/PANELS-6-11.md#L172-L180)` |
+| `docs/源登记表.md` | 353 | `[synteny.generation_check.json](../analysis/wheat-mads/results/synteny.generation_check.json)` |
+| `docs/源登记表.md` | 359 | `[PANELS-6-11:218-231](../analysis/wheat-mads/PANELS-6-11.md#L218-L231)` |
+| `docs/源登记表.md` | 363 | `[wheat-mads README:356-357](../analysis/wheat-mads/README.md#L356-L357)` |
+| `docs/源登记表.md` | 371 | `[wheat-mads README:318-320](../analysis/wheat-mads/README.md#L318-L320)` |
+| `docs/源登记表.md` | 371 | `[structure.coverage.tsv](../analysis/wheat-mads/results/structure.coverage.tsv)` |
+| `docs/源登记表.md` | 371 | `[family.members.tsv](../analysis/wheat-mads/results/family.members.tsv)` |
+| `docs/源登记表.md` | 372 | `[缺陷报告:70-84](../analysis/gene-family/缺陷报告-2026-11-10.md#L70-L84)` |
+| `docs/源登记表.md` | 373 | `[wheat-mads README:81](../analysis/wheat-mads/README.md#L81)` |
+| `docs/源登记表.md` | 373 | `[:198](../analysis/wheat-mads/README.md#L198)` |
+| `docs/源登记表.md` | 373 | `[:211](../analysis/wheat-mads/README.md#L211)` |
+| `docs/源登记表.md` | 374 | `[缺陷报告:45](../analysis/gene-family/缺陷报告-2026-11-10.md#L45)` |
 
 ## 注意
 
 - 本仓的提交历史与私有仓**没有共同祖先**；比对内容请以时间点对应的快照提交为准，不要指望 `git log` 互通。
+- `market/index.json` 与 `site/`、`web/` 的发布数据按公仓基线保留：它们属于发版环节，本快照不更新。
 - 发布前会跑敏感审查（私钥、token、个人路径、内部主机、失效内部链接）；命中即不导出。

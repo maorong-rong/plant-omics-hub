@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/loc/rice/LOC_Os03g19590",
+  "status": 400,
+  "contentType": "application/json",
+  "sourceBytes": 64,
+  "sourceSha256": "5D796692B611CB7292F3AFF2FAE0370B37E2317966BF40D349023AA82580D359",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:54.034726+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 400，64 B，耗时 1212 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": false, \"error\": \"Invalid species or gene ID\"}\n",
+ "payload": {
+  "wasSuccessful": false,
+  "error": "Invalid species or gene ID"
+ }
+}

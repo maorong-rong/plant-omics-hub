@@ -708,13 +708,70 @@ export const searchProteins: ToolDefinition = {
   },
 };
 
+/** 上游 `features` 的浅层投影：类型 + 起止 + 描述；缺 location 的 feature 原样保留类型。 */
+interface EntryFeature {
+  type: string;
+  start?: number;
+  end?: number;
+  description?: string;
+  featureId?: string;
+}
+
+function featurePosition(raw: unknown): number | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const probe = probeNumber((raw as Obj).value);
+  return probe.kind === 'value' ? probe.value : undefined;
+}
+
+/**
+ * UniProt `features`（CHAIN / SIGNAL / TRANSMEM / DOMAIN / MOD_RES …）。
+ *
+ * 2026-11-25（此前的变更）：X004 要核对 `Chain 1–120`，但原实现只输出 keywords/length，
+ * 把上游已有的 features 整段丢掉了。正文只放前几条摘要（1408 字节预算），完整列表进
+ * structuredContent —— 与本源其它“完整记录不进正文”的口径一致。
+ */
+function parseFeatures(raw: unknown, url: string): EntryFeature[] {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw)) throw new UpstreamShapeError('features 不是数组（结构漂移）', { url });
+  const features: EntryFeature[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as Obj;
+    const type = optStr(record.type, 40);
+    if (!type) continue;
+    const location = record.location && typeof record.location === 'object' && !Array.isArray(record.location)
+      ? record.location as Obj
+      : undefined;
+    const start = location === undefined ? undefined : featurePosition(location.start);
+    const end = location === undefined ? undefined : featurePosition(location.end);
+    const description = optStr(record.description, 120);
+    const featureId = optStr(record.featureId, 40);
+    features.push({
+      type,
+      ...(start === undefined ? {} : { start }),
+      ...(end === undefined ? {} : { end }),
+      ...(description === undefined ? {} : { description }),
+      ...(featureId === undefined ? {} : { featureId }),
+    });
+  }
+  return features;
+}
+
+function featureRange(feature: EntryFeature): string {
+  if (feature.start === undefined && feature.end === undefined) return '';
+  if (feature.start === undefined) return ` …–${feature.end}`;
+  if (feature.end === undefined) return ` ${feature.start}–…`;
+  return ` ${feature.start}–${feature.end}`;
+}
+
 // ── 工具 2：单条 ────────────────────────────────────────────────────────
 
 export const getEntry: ToolDefinition = {
   name: 'uniprot_get_entry',
   description:
     '按精确 UniProt accession 取单条蛋白条目的核心信息：条目类型、蛋白名、基因名、**氨基酸长度**、物种、'
-    + '以及关键词与是否存在序列。当用户已有一个 accession（如 Q9SXZ2）想知道“这条到底是什么”时用。'
+    + '关键词、是否存在序列，以及上游 features（CHAIN 链起止、SIGNAL、TRANSMEM、DOMAIN 等）；'
+    + '正文只放前几条特征摘要，完整 features 在 structuredContent。当用户已有一个 accession（如 Q9SXZ2）想知道“这条到底是什么”时用。'
     + '**不返回序列本体**（体积不可控，需序列请回 UniProt 或走专门的序列源）。'
     + 'accession 必须精确（6–10 位字母数字）；不认识的 accession 上游返回 404，**那是“没有此条目”而不是“源坏了”**。',
   parameters: {
@@ -771,6 +828,11 @@ export const getEntry: ToolDefinition = {
     const seqObj = item.sequence as Obj | undefined;
     const hasSequence = typeof seqObj === 'object' && seqObj !== null
       && typeof (seqObj as Obj).value === 'string' && ((seqObj as Obj).value as string).length > 0;
+    const features = parseFeatures(item.features, prepared.url);
+    const featureSummary = features.length === 0
+      ? '未提供'
+      : `${features.slice(0, 3).map((feature) => `${feature.type}${featureRange(feature)}`).join('；')}`
+        + (features.length > 3 ? `（共 ${features.length} 条）` : '');
 
     const body = [
       `${optStr(item.primaryAccession, 20) ?? acc}｜${entryTypeLabel(item.entryType)}`
@@ -785,10 +847,12 @@ export const getEntry: ToolDefinition = {
         ['物种', sp.name ?? '未提供'],
         ['taxonId', sp.taxonId === undefined ? '未提供' : String(sp.taxonId)],
         ['关键词', keywords.length ? keywords.slice(0, 3).join('、') + (keywords.length > 3 ? ` 等 ${keywords.length} 个` : '') : '未提供'],
+        ['结构特征', featureSummary],
         ['含序列', hasSequence ? '是（本工具不返回序列本体）' : '否'],
       ], { maxRows: 12, maxCell: 60 }),
       '',
-      '注：**长度单位是氨基酸数**，不是碱基数。序列本体不在此输出，需序列请回 UniProt 或走专门的序列源。',
+      '注：**长度单位是氨基酸数**，不是碱基数。结构特征来自上游 features，完整类型/区间/描述在 structuredContent；'
+        + '序列本体不在此输出，需序列请回 UniProt 或走专门的序列源。',
     ].join('\n');
 
     if (utf8Bytes(body) > MAX_BODY_BYTES) {
@@ -804,6 +868,12 @@ export const getEntry: ToolDefinition = {
         lengthAa: len.kind === 'value' ? len.value : undefined,
         species: sp.name, taxonId: sp.taxonId,
         keywords: keywords.slice(0, 10), hasSequence,
+        features: features.slice(0, 200), features_total: features.length,
+      },
+      structured: {
+        accession: optStr(item.primaryAccession, 20) ?? acc,
+        features,
+        features_total: features.length,
       },
     });
   },

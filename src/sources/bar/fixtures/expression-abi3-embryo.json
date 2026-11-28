@@ -1,0 +1,126 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gene_expression/expression/embryo/AT3G24650",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1056,
+  "sourceSha256": "11BDD599692A2BB38AE917C0872EECA486182E43C88F266277E1FC916AF3DB83",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:45.247094+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，1056 B，耗时 1600 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": {\"success\": true, \"gene_id\": \"AT3G24650\", \"probset_id\": \"AT3G24650\", \"database\": \"embryo\", \"record_count\": 25, \"data\": [{\"name\": \"bc_1\", \"value\": \"69.21\"}, {\"name\": \"bc_2\", \"value\": \"69.92\"}, {\"name\": \"bc_3\", \"value\": \"72.55\"}, {\"name\": \"eh_1\", \"value\": \"50.89\"}, {\"name\": \"eh_2\", \"value\": \"56.37\"}, {\"name\": \"eh_3\", \"value\": \"51.97\"}, {\"name\": \"et_1\", \"value\": \"41.8\"}, {\"name\": \"et_2\", \"value\": \"15.86\"}, {\"name\": \"et_3\", \"value\": \"36.24\"}, {\"name\": \"gl_1\", \"value\": \"27.59\"}, {\"name\": \"gl_2\", \"value\": \"29.62\"}, {\"name\": \"gl_3\", \"value\": \"20.44\"}, {\"name\": \"lh_1\", \"value\": \"54.31\"}, {\"name\": \"lh_2\", \"value\": \"53.51\"}, {\"name\": \"lh_3\", \"value\": \"49.77\"}, {\"name\": \"lt_1\", \"value\": \"22.38\"}, {\"name\": \"lt_2\", \"value\": \"39.57\"}, {\"name\": \"lt_3\", \"value\": \"37.57\"}, {\"name\": \"Med_CTRL\", \"value\": \"45.785\"}, {\"name\": \"mg_1\", \"value\": \"56.74\"}, {\"name\": \"mg_2\", \"value\": \"53.09\"}, {\"name\": \"mg_3\", \"value\": \"52.46\"}, {\"name\": \"pg_1\", \"value\": \"10.08\"}, {\"name\": \"pg_2\", \"value\": \"8.27\"}, {\"name\": \"pg_3\", \"value\": \"6.08\"}]}}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": {
+   "success": true,
+   "gene_id": "AT3G24650",
+   "probset_id": "AT3G24650",
+   "database": "embryo",
+   "record_count": 25,
+   "data": [
+    {
+     "name": "bc_1",
+     "value": "69.21"
+    },
+    {
+     "name": "bc_2",
+     "value": "69.92"
+    },
+    {
+     "name": "bc_3",
+     "value": "72.55"
+    },
+    {
+     "name": "eh_1",
+     "value": "50.89"
+    },
+    {
+     "name": "eh_2",
+     "value": "56.37"
+    },
+    {
+     "name": "eh_3",
+     "value": "51.97"
+    },
+    {
+     "name": "et_1",
+     "value": "41.8"
+    },
+    {
+     "name": "et_2",
+     "value": "15.86"
+    },
+    {
+     "name": "et_3",
+     "value": "36.24"
+    },
+    {
+     "name": "gl_1",
+     "value": "27.59"
+    },
+    {
+     "name": "gl_2",
+     "value": "29.62"
+    },
+    {
+     "name": "gl_3",
+     "value": "20.44"
+    },
+    {
+     "name": "lh_1",
+     "value": "54.31"
+    },
+    {
+     "name": "lh_2",
+     "value": "53.51"
+    },
+    {
+     "name": "lh_3",
+     "value": "49.77"
+    },
+    {
+     "name": "lt_1",
+     "value": "22.38"
+    },
+    {
+     "name": "lt_2",
+     "value": "39.57"
+    },
+    {
+     "name": "lt_3",
+     "value": "37.57"
+    },
+    {
+     "name": "Med_CTRL",
+     "value": "45.785"
+    },
+    {
+     "name": "mg_1",
+     "value": "56.74"
+    },
+    {
+     "name": "mg_2",
+     "value": "53.09"
+    },
+    {
+     "name": "mg_3",
+     "value": "52.46"
+    },
+    {
+     "name": "pg_1",
+     "value": "10.08"
+    },
+    {
+     "name": "pg_2",
+     "value": "8.27"
+    },
+    {
+     "name": "pg_3",
+     "value": "6.08"
+    }
+   ]
+  }
+ }
+}

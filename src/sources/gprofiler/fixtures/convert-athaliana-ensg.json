@@ -1,0 +1,49 @@
+{
+  "capture": {
+    "url": "https://biit.cs.ut.ee/gprofiler/api/convert/convert/",
+    "status": 200,
+    "bodyBytes": 992,
+    "timeMs": 1436,
+    "contentType": "text/html; charset=utf-8",
+    "capturedAt": "2026-11-24T00:48:32Z",
+    "sourceSha256": "aa317e79fe462f5bf0063104c3a3e14092482c39f4c89e083546f61a71288758",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"result\": [{\"converted\": \"AT1G01010\", \"description\": \"NAC domain containing protein 1 [Source:NCBI gene (formerly Entrezgene);Acc:839580]\", \"incoming\": \"AT1G01010\", \"n_converted\": 1, \"n_incoming\": 1, \"name\": \"NAC001\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"query\": \"query_1\"}, {\"converted\": \"AT1G01020\", \"description\": \"ARV1 family protein [Source:NCBI gene (formerly Entrezgene);Acc:839569]\", \"incoming\": \"AT1G01020\", \"n_converted\": 1, \"n_incoming\": 2, \"name\": \"ARV1\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"query\": \"query_1\"}, {\"converted\": \"AT1G01030\", \"description\": \"AP2/B3-like transcriptional factor family protein [Source:NCBI gene (formerly Entrezgene);Acc:839321]\", \"incoming\": \"AT1G01030\", \"n_converted\": 1, \"n_incoming\": 3, \"name\": \"NGA3\", \"namespaces\": \"ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION\", \"query\": \"query_1\"}], \"meta\": {}}",
+  "payload": {
+    "result": [
+      {
+        "converted": "AT1G01010",
+        "description": "NAC domain containing protein 1 [Source:NCBI gene (formerly Entrezgene);Acc:839580]",
+        "incoming": "AT1G01010",
+        "n_converted": 1,
+        "n_incoming": 1,
+        "name": "NAC001",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01020",
+        "description": "ARV1 family protein [Source:NCBI gene (formerly Entrezgene);Acc:839569]",
+        "incoming": "AT1G01020",
+        "n_converted": 1,
+        "n_incoming": 2,
+        "name": "ARV1",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "query": "query_1"
+      },
+      {
+        "converted": "AT1G01030",
+        "description": "AP2/B3-like transcriptional factor family protein [Source:NCBI gene (formerly Entrezgene);Acc:839321]",
+        "incoming": "AT1G01030",
+        "n_converted": 1,
+        "n_incoming": 3,
+        "name": "NGA3",
+        "namespaces": "ARRAYEXPRESS,ENSG,KNETMINER_ARA,NASC_GENE_ID_ACC,TAIR_LOCUS,TAIR_TRANSLATION",
+        "query": "query_1"
+      }
+    ],
+    "meta": {}
+  }
+}

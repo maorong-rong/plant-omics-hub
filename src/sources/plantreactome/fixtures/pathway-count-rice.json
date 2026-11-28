@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/schema/Pathway/count?species=Oryza%20sativa",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 3,
+  "sourceSha256": "04A8708C3A481CED13845A30DE522486895DE0592222C29326D9139EC2B9DF25",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:48:17.357601+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:48:17.357601+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，3 B，耗时 906 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "351",
+ "payload": 351
+}

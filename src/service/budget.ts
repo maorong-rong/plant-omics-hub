@@ -36,6 +36,48 @@ export const DEFAULT_SET_TOOLS_SOFT_MAX = 40;
  */
 export const DEFAULT_SET_SOURCES: readonly string[] = [
   'wheatomics', 'gramene', 'ensemblplants', 'ic4r', 'strawberry', 'gwh', 'icg', 'scod', 'string', 'uniprot', 'interpro',
+  // 第 12 源：WheatPanRef（39 基因组 ID 同行映射 / 组装↔泛参考坐标 / 大文件下载）。
+  'wheatpanref',
+  // 第 13 源：Expression Atlas（GXA，实验检索 / 矩阵落盘 / assay 分组）。
+  'gxa',
+  // 第 14 源：Kew Tree of Life（PAFTOL，树目录 / 整树落盘 / release+许可注释 / 基因树-物种树 tip 对照）。
+  'kewpaftol',
+  // 第 15 源：Plant Reactome（物种目录 / 通路分层 / 单通路层级+参与者落盘 / 基因反查通路）。
+  'plantreactome',
+  // 第 16 源：JASPAR（植物组 motif 检索 / 单矩阵详情落盘 / TF 家族成员）。
+  'jaspar',
+  // 第 17 源：AlphaFold DB（预测结构元数据 / pLDDT 分段 / PDB-mmCIF 落盘）。
+  'alphafold',
+  // 第 18 源：QuickGO（跨物种 GO 注释 / GO term 本体 / term→基因产物）。
+  'quickgo',
+  // 第 19 源：BAR（Gaia 检索 / eFP 数据集目录 / 单数据集表达值 / rice 互作 / 拟南芥 SUBA 定位）。
+  'bar',
+  // 第 20 源：OrthoDB（跨物种直系同源组 OG；查询级检索 / 单 OG 成员与物种分布 / 物种目录与版本）。
+  'orthodb',
+  // 第 21 源：Planteome（PO/TO 本体术语检索 / 单术语层级与 xref / 基因-QTL 本体注释汇总）。
+  'planteome',
+  // 第 22 源：Europe PMC（题录/摘要检索 / 单条记录 / 引用与被引；B 档逐条许可，只回元数据）。
+  'europepmc',
+  // 第 23 源：Phytozome（JGI 植物基因组文件目录；目录检索 / genome 摘要 / 文件清单与下载路径）。
+  'phytozome',
+  // 第 24 源：PANTHER（基因→家族/亚家族 / 家族→成员 / 家族→GO；GO 走本地 PAINT 缓存）。
+  'panther',
+  // 第 25 源：PDBe（实验结构检索 / 单条目摘要+实验 / UniProt→实验结构映射）。
+  'pdbe',
+  // 第 26 源：g:Profiler（g:GOSt 富集 / g:Convert 基因 ID 转换 / g:Orth 同源映射）。
+  'gprofiler',
+  // 第 27 源：PlantCyc/PMN（database 目录 / 通路检索 / 单通路；只查询级，不碰注册整库包）。
+  'plantcyc',
+  // 第 28 源：AraGWAS（拟南芥 GWAS 搜索 / study 关联 / 基因区关联；只做查询级）。
+  'aragwas',
+  // 第 29 源：NCBI BLAST（提交比对 / RID 状态 / 结果；默认只搜植物，异步 + 严格限流）。
+  'ncbiblast',
+  // 第 30 源：ThaleMine（拟南芥 TAIR 注释 / 策展互作 / GeneRIF；无表达量）。
+  'thalemine',
+  // 第 31 源：MaizeGDB（B73 v5 基因结构/位置 / Walley 2016 表达 / locus 关联；官方批量文件 + 本地索引）。
+  'maizegdb',
+  // 第 32 源：1001 Genomes（拟南芥自然变异；本地 imputed SNP 矩阵 + accession 元数据）。
+  'onekg',
 ];
 
 /**
@@ -103,7 +145,7 @@ export interface BudgetReport {
   readonly metaTools: number;
   /**
    * **默认会话实际下发**的工具数。
-   * 按需展开开启时 = `metaTools`（2）；回滚时 = 按 `DEFAULT_SET_SOURCES` 清单算的默认集（49）。
+   * 按需展开开启时 = `metaTools`（2）；回滚时 = 按 `DEFAULT_SET_SOURCES` 清单算的默认集（50）。
    * 它不再等于全库；全库规模看 `catalogTools`。
    */
   readonly defaultSetTools: number;
@@ -127,7 +169,7 @@ export interface BudgetReport {
  * 默认下发集超 40 记一条 warning，交给调用方展示（`/healthz`、日志），**不抛错**。
  *
  * @param onDemand 按需展开开关。不传 = 开启（产品默认）；回滚演练必须显式传 false，
- *                 否则"忘了传"会把 49 的读数伪装成默认读数。
+ *                 否则"忘了传"会把 50 的读数伪装成默认读数。
  */
 export function assertBudget(registry: ToolRegistry, serverName: string, onDemand = true): BudgetReport {
   const sources = registry.listSources().length;

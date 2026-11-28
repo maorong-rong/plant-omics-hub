@@ -42,7 +42,7 @@ async function find(session: OnDemandToolset, question = QUESTION): Promise<{ te
 }
 
 describe('按需展开会话：初始工具集', () => {
-  it('初始只有 2 个元工具（不是 49），且业务工具一个都取不到', () => {
+  it('初始只有 2 个元工具（不是 67），且业务工具一个都取不到', () => {
     const session = toolset();
     expect(session.listTools().map((tool) => tool.name)).toEqual(['hub_find_sources', 'hub_status']);
     expect(session.getTool('wheatomics_search_known_genes')).toBeUndefined();
@@ -167,7 +167,7 @@ describe('按需展开会话：隔离与静态回滚', () => {
     expect(second.getTool('wheatomics_search_known_genes')).toBeUndefined();
   });
 
-  it('PLANTOMICS_ON_DEMAND=0 的静态注册表仍是 49（会话工具集不参与回滚）', () => {
-    expect(registry.listTools()).toHaveLength(49);
+  it('PLANTOMICS_ON_DEMAND=0 的静态注册表仍是 117（会话工具集不参与回滚）', () => {
+    expect(registry.listTools()).toHaveLength(117);
   });
 });

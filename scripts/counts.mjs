@@ -35,7 +35,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 /**
- * 预算口径（v2.3「源市场」制，2026-10-31 本涛确认；沿革见 AGENTS.md §10.4）。
+ * 预算口径（v2.3「源市场」制，2026-10-31 作者确认；沿革见 AGENTS.md §10.4）。
  *
  * **硬阈值只有一个：单次订阅集 ≤ 80 工具。** 全库源数、全库工具数、每源工具数都不设硬上限。
  * 为什么：上下文成本由「用户这次装了哪些源」决定，不由库房总量决定——

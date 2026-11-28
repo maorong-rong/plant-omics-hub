@@ -1,0 +1,65 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/1rwt",
+    "url": "https://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/1rwt",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 735,
+    "sourceSha256": "9D8FBEAA422BB7F67851F227273C4B08A7D14138A3F10C0DD83E9009493F8E82",
+    "durationMs": 907,
+    "capturedAt": "2026-11-23T15:47:00.308Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "1rwt": [
+      {
+        "title": "Crystal Structure of Spinach Major Light-harvesting complex at 2.72 Angstrom Resolution",
+        "processing_site": "PDBJ",
+        "deposition_site": "RCSB",
+        "deposition_date": "20031217",
+        "release_date": "20040330",
+        "revision_date": "20260812",
+        "experimental_method_class": [
+          "x-ray"
+        ],
+        "experimental_method": [
+          "X-ray diffraction"
+        ],
+        "split_entry": [],
+        "related_structures": [],
+        "entry_authors": [
+          "Liu, Z.",
+          "Yan, H.",
+          "Wang, K.",
+          "Kuang, T.",
+          "Zhang, J.",
+          "Gui, L.",
+          "An, X.",
+          "Chang, W."
+        ],
+        "number_of_entities": {
+          "water": 1,
+          "polypeptide": 1,
+          "dna": 0,
+          "rna": 0,
+          "sugar": 0,
+          "ligand": 9,
+          "dna/rna": 0,
+          "other": 0,
+          "carbohydrate_polymer": 0,
+          "peptide_nucleic_acid": 0,
+          "cyclic_pseudo_peptide": 0
+        },
+        "assemblies": [
+          {
+            "assembly_id": "1",
+            "name": "60-mer",
+            "form": "homo",
+            "preferred": true
+          }
+        ]
+      }
+    ]
+  },
+  "rawBody": "{\"1rwt\":[{\"title\":\"Crystal Structure of Spinach Major Light-harvesting complex at 2.72 Angstrom Resolution\",\"processing_site\":\"PDBJ\",\"deposition_site\":\"RCSB\",\"deposition_date\":\"20031217\",\"release_date\":\"20040330\",\"revision_date\":\"20260812\",\"experimental_method_class\":[\"x-ray\"],\"experimental_method\":[\"X-ray diffraction\"],\"split_entry\":[],\"related_structures\":[],\"entry_authors\":[\"Liu, Z.\",\"Yan, H.\",\"Wang, K.\",\"Kuang, T.\",\"Zhang, J.\",\"Gui, L.\",\"An, X.\",\"Chang, W.\"],\"number_of_entities\":{\"water\":1,\"polypeptide\":1,\"dna\":0,\"rna\":0,\"sugar\":0,\"ligand\":9,\"dna/rna\":0,\"other\":0,\"carbohydrate_polymer\":0,\"peptide_nucleic_acid\":0,\"cyclic_pseudo_peptide\":0},\"assemblies\":[{\"assembly_id\":\"1\",\"name\":\"60-mer\",\"form\":\"homo\",\"preferred\":true}]}]}"
+}

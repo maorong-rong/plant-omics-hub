@@ -1,0 +1,199 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/solr/select?q=AT4G32150&defType=edismax&qf=bioentity_label_searchable%5E3+bioentity_name_searchable%5E2+synonym_searchable%5E1&fq=document_category%3Aannotation&wt=json&rows=10&fl=annotation_class%2Cannotation_class_label%2Cbioentity%2Cbioentity_label%2Ctype%2Ctaxon%2Ctaxon_label%2Cassigned_by%2Cevidence_type%2Creference&facet=true&facet.field=taxon_label&facet.limit=6&facet.mincount=1",
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "sourceBytes": 3878,
+  "sourceSha256": "EB4B9C1A71D65E35E6302E033750334698BDF3384797678C7B4A82A0FB15D6A6",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "responseHeader": {
+   "status": 0,
+   "QTime": 4,
+   "params": {
+    "q": "AT4G32150",
+    "facet.limit": "6",
+    "defType": "edismax",
+    "facet.field": "taxon_label",
+    "qf": "bioentity_label_searchable^3 bioentity_name_searchable^2 synonym_searchable^1",
+    "fl": "annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference",
+    "fq": "document_category:annotation",
+    "facet.mincount": "1",
+    "rows": "10",
+    "wt": "json",
+    "facet": "true"
+   }
+  },
+  "response": {
+   "numFound": 51,
+   "start": 0,
+   "docs": [
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0016192",
+     "annotation_class_label": "vesicle-mediated transport",
+     "type": "protein",
+     "assigned_by": "InterPro",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IEA",
+     "reference": [
+      "TAIR:AnalysisReference:501756966"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0000325",
+     "annotation_class_label": "plant-type vacuole",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "HDA",
+     "reference": [
+      "TAIR:Publication:501714874",
+      "PMID:15539469"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0005774",
+     "annotation_class_label": "vacuolar membrane",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IDA",
+     "reference": [
+      "TAIR:Publication:501715158",
+      "PMID:15876431"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0061025",
+     "annotation_class_label": "membrane fusion",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "TAS",
+     "reference": [
+      "TAIR:Publication:501715158",
+      "PMID:15876431"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0009651",
+     "annotation_class_label": "response to salt stress",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IMP",
+     "reference": [
+      "TAIR:Publication:501720369",
+      "PMID:17101982"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0005886",
+     "annotation_class_label": "plasma membrane",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "HDA",
+     "reference": [
+      "TAIR:Publication:501722708",
+      "PMID:17644812"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0009737",
+     "annotation_class_label": "response to abscisic acid",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IMP",
+     "reference": [
+      "TAIR:Publication:501736588",
+      "PMID:20423938"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0010118",
+     "annotation_class_label": "stomatal movement",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IMP",
+     "reference": [
+      "TAIR:Publication:501736588",
+      "PMID:20423938"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:AT4G32150",
+     "bioentity_label": "VAMP711",
+     "annotation_class": "GO:0005515",
+     "annotation_class_label": "protein binding",
+     "type": "protein",
+     "assigned_by": "TAIR",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IPI",
+     "reference": [
+      "TAIR:Publication:501781230",
+      "PMID:30217827"
+     ]
+    },
+    {
+     "bioentity": "AGI_LocusCode:At4g32150",
+     "bioentity_label": "AtVAMP711",
+     "annotation_class": "PO:0000003",
+     "annotation_class_label": "whole plant",
+     "type": "gene",
+     "assigned_by": "Planteome:Ethan_Johnson",
+     "taxon": "NCBITaxon:3702",
+     "taxon_label": "Arabidopsis thaliana",
+     "evidence_type": "IMP",
+     "reference": [
+      "PMID:25774204"
+     ]
+    }
+   ]
+  },
+  "facet_counts": {
+   "facet_queries": {},
+   "facet_fields": {
+    "taxon_label": [
+     "Arabidopsis thaliana",
+     51
+    ]
+   },
+   "facet_dates": {},
+   "facet_ranges": {}
+  }
+ },
+ "rawBody": "{\"responseHeader\":{\"status\":0,\"QTime\":4,\"params\":{\"q\":\"AT4G32150\",\"facet.limit\":\"6\",\"defType\":\"edismax\",\"facet.field\":\"taxon_label\",\"qf\":\"bioentity_label_searchable^3 bioentity_name_searchable^2 synonym_searchable^1\",\"fl\":\"annotation_class,annotation_class_label,bioentity,bioentity_label,type,taxon,taxon_label,assigned_by,evidence_type,reference\",\"fq\":\"document_category:annotation\",\"facet.mincount\":\"1\",\"rows\":\"10\",\"wt\":\"json\",\"facet\":\"true\"}},\"response\":{\"numFound\":51,\"start\":0,\"docs\":[{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0016192\",\"annotation_class_label\":\"vesicle-mediated transport\",\"type\":\"protein\",\"assigned_by\":\"InterPro\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IEA\",\"reference\":[\"TAIR:AnalysisReference:501756966\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0000325\",\"annotation_class_label\":\"plant-type vacuole\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"HDA\",\"reference\":[\"TAIR:Publication:501714874\",\"PMID:15539469\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0005774\",\"annotation_class_label\":\"vacuolar membrane\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IDA\",\"reference\":[\"TAIR:Publication:501715158\",\"PMID:15876431\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0061025\",\"annotation_class_label\":\"membrane fusion\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"TAS\",\"reference\":[\"TAIR:Publication:501715158\",\"PMID:15876431\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0009651\",\"annotation_class_label\":\"response to salt stress\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IMP\",\"reference\":[\"TAIR:Publication:501720369\",\"PMID:17101982\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0005886\",\"annotation_class_label\":\"plasma membrane\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"HDA\",\"reference\":[\"TAIR:Publication:501722708\",\"PMID:17644812\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0009737\",\"annotation_class_label\":\"response to abscisic acid\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IMP\",\"reference\":[\"TAIR:Publication:501736588\",\"PMID:20423938\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0010118\",\"annotation_class_label\":\"stomatal movement\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IMP\",\"reference\":[\"TAIR:Publication:501736588\",\"PMID:20423938\"]},{\"bioentity\":\"AGI_LocusCode:AT4G32150\",\"bioentity_label\":\"VAMP711\",\"annotation_class\":\"GO:0005515\",\"annotation_class_label\":\"protein binding\",\"type\":\"protein\",\"assigned_by\":\"TAIR\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IPI\",\"reference\":[\"TAIR:Publication:501781230\",\"PMID:30217827\"]},{\"bioentity\":\"AGI_LocusCode:At4g32150\",\"bioentity_label\":\"AtVAMP711\",\"annotation_class\":\"PO:0000003\",\"annotation_class_label\":\"whole plant\",\"type\":\"gene\",\"assigned_by\":\"Planteome:Ethan_Johnson\",\"taxon\":\"NCBITaxon:3702\",\"taxon_label\":\"Arabidopsis thaliana\",\"evidence_type\":\"IMP\",\"reference\":[\"PMID:25774204\"]}]},\"facet_counts\":{\"facet_queries\":{},\"facet_fields\":{\"taxon_label\":[\"Arabidopsis thaliana\",51]},\"facet_dates\":{},\"facet_ranges\":{}}}"
+}

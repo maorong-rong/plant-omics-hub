@@ -1,0 +1,68 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/matrix/?tax_group=plants&version=latest&tf_class=MADS&page_size=5",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1265,
+  "simulated": false,
+  "note": "tf_class=MADS 的 version=latest 第 1 页（5 条）；count=28。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "1ADA03E812BEBD676EA9F667479B96799FBFD0BD804280A3AB0210D3D4986DDA",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "count": 28,
+  "next": "https://jaspar.elixir.no/api/v1/matrix/?page=2&page_size=5&tax_group=plants&tf_class=MADS&version=latest",
+  "previous": null,
+  "results": [
+   {
+    "matrix_id": "MA0005.3",
+    "name": "AG",
+    "collection": "CORE",
+    "base_id": "MA0005",
+    "version": "3",
+    "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0005.3.svg",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA0005.3/"
+   },
+   {
+    "matrix_id": "MA0585.2",
+    "name": "AGL1",
+    "collection": "CORE",
+    "base_id": "MA0585",
+    "version": "2",
+    "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0585.2.svg",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA0585.2/"
+   },
+   {
+    "matrix_id": "MA1204.1",
+    "name": "AGL13",
+    "collection": "CORE",
+    "base_id": "MA1204",
+    "version": "1",
+    "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA1204.1.svg",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA1204.1/"
+   },
+   {
+    "matrix_id": "MA0548.3",
+    "name": "AGL15",
+    "collection": "CORE",
+    "base_id": "MA0548",
+    "version": "3",
+    "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA0548.3.svg",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA0548.3/"
+   },
+   {
+    "matrix_id": "MA1199.1",
+    "name": "AGL16",
+    "collection": "CORE",
+    "base_id": "MA1199",
+    "version": "1",
+    "sequence_logo": "https://jaspar.elixir.no/static/logos/svg/MA1199.1.svg",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA1199.1/"
+   }
+  ]
+ },
+ "rawBody": "{\"count\":28,\"next\":\"https://jaspar.elixir.no/api/v1/matrix/?page=2&page_size=5&tax_group=plants&tf_class=MADS&version=latest\",\"previous\":null,\"results\":[{\"matrix_id\":\"MA0005.3\",\"name\":\"AG\",\"collection\":\"CORE\",\"base_id\":\"MA0005\",\"version\":\"3\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA0005.3.svg\",\"url\":\"https://jaspar.elixir.no/api/v1/matrix/MA0005.3/\"},{\"matrix_id\":\"MA0585.2\",\"name\":\"AGL1\",\"collection\":\"CORE\",\"base_id\":\"MA0585\",\"version\":\"2\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA0585.2.svg\",\"url\":\"https://jaspar.elixir.no/api/v1/matrix/MA0585.2/\"},{\"matrix_id\":\"MA1204.1\",\"name\":\"AGL13\",\"collection\":\"CORE\",\"base_id\":\"MA1204\",\"version\":\"1\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA1204.1.svg\",\"url\":\"https://jaspar.elixir.no/api/v1/matrix/MA1204.1/\"},{\"matrix_id\":\"MA0548.3\",\"name\":\"AGL15\",\"collection\":\"CORE\",\"base_id\":\"MA0548\",\"version\":\"3\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA0548.3.svg\",\"url\":\"https://jaspar.elixir.no/api/v1/matrix/MA0548.3/\"},{\"matrix_id\":\"MA1199.1\",\"name\":\"AGL16\",\"collection\":\"CORE\",\"base_id\":\"MA1199\",\"version\":\"1\",\"sequence_logo\":\"https://jaspar.elixir.no/static/logos/svg/MA1199.1.svg\",\"url\":\"https://jaspar.elixir.no/api/v1/matrix/MA1199.1/\"}]}"
+}

@@ -1,0 +1,135 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0003677",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1407,
+  "sourceSha256": "B639F048309ED27797A7EA30F83659BCB04611F58E00EB916079522B6942EBE5",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:39:27.249Z",
+  "rawBodyCollectedAt": "2026-11-23T07:39:27.249Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（Node fetch）；HTTP 200，1407 B，耗时 221 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"numberOfHits\":1,\"results\":[{\"id\":\"GO:0003677\",\"isObsolete\":false,\"name\":\"DNA binding\",\"definition\":{\"text\":\"Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).\"},\"synonyms\":[{\"name\":\"microtubule/chromatin interaction\",\"type\":\"related\"},{\"name\":\"plasmid binding\",\"type\":\"narrow\"},{\"name\":\"structure specific DNA binding\",\"type\":\"related\"},{\"name\":\"structure-specific DNA binding\",\"type\":\"related\"}],\"children\":[{\"id\":\"GO:0043392\",\"relation\":\"negatively_regulates\"},{\"id\":\"GO:0070336\",\"relation\":\"is_a\"},{\"id\":\"GO:0043388\",\"relation\":\"positively_regulates\"},{\"id\":\"GO:0000217\",\"relation\":\"is_a\"},{\"id\":\"GO:0010844\",\"relation\":\"is_a\"},{\"id\":\"GO:1990243\",\"relation\":\"capable_of\"},{\"id\":\"GO:0031490\",\"relation\":\"is_a\"},{\"id\":\"GO:0000497\",\"relation\":\"is_a\"},{\"id\":\"GO:0003681\",\"relation\":\"is_a\"},{\"id\":\"GO:0036411\",\"relation\":\"capable_of\"},{\"id\":\"GO:0003684\",\"relation\":\"is_a\"},{\"id\":\"GO:0043565\",\"relation\":\"is_a\"},{\"id\":\"GO:0032116\",\"relation\":\"capable_of\"},{\"id\":\"GO:0045027\",\"relation\":\"is_a\"},{\"id\":\"GO:0099077\",\"relation\":\"is_a\"},{\"id\":\"GO:0003697\",\"relation\":\"is_a\"},{\"id\":\"GO:0045142\",\"relation\":\"is_a\"},{\"id\":\"GO:0008301\",\"relation\":\"is_a\"},{\"id\":\"GO:0051101\",\"relation\":\"regulates\"},{\"id\":\"GO:0051880\",\"relation\":\"is_a\"},{\"id\":\"GO:0003690\",\"relation\":\"is_a\"}],\"aspect\":\"molecular_function\",\"usage\":\"Unrestricted\"}],\"pageInfo\":null}",
+ "payload": {
+  "numberOfHits": 1,
+  "results": [
+   {
+    "id": "GO:0003677",
+    "isObsolete": false,
+    "name": "DNA binding",
+    "definition": {
+     "text": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid)."
+    },
+    "synonyms": [
+     {
+      "name": "microtubule/chromatin interaction",
+      "type": "related"
+     },
+     {
+      "name": "plasmid binding",
+      "type": "narrow"
+     },
+     {
+      "name": "structure specific DNA binding",
+      "type": "related"
+     },
+     {
+      "name": "structure-specific DNA binding",
+      "type": "related"
+     }
+    ],
+    "children": [
+     {
+      "id": "GO:0043392",
+      "relation": "negatively_regulates"
+     },
+     {
+      "id": "GO:0070336",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043388",
+      "relation": "positively_regulates"
+     },
+     {
+      "id": "GO:0000217",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0010844",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:1990243",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0031490",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0000497",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003681",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0036411",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0003684",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0043565",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0032116",
+      "relation": "capable_of"
+     },
+     {
+      "id": "GO:0045027",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0099077",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003697",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0045142",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0008301",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0051101",
+      "relation": "regulates"
+     },
+     {
+      "id": "GO:0051880",
+      "relation": "is_a"
+     },
+     {
+      "id": "GO:0003690",
+      "relation": "is_a"
+     }
+    ],
+    "aspect": "molecular_function",
+    "usage": "Unrestricted"
+   }
+  ],
+  "pageInfo": null
+ }
+}

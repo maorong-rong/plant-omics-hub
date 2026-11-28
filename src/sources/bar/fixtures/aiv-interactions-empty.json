@@ -1,0 +1,17 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/get_interactions_dapseq.php；body={\"loci\":\"AT1G01020\",\"recursive\":false,\"published\":true,\"querydna\":false}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 16,
+  "sourceSha256": "94EB9F03CFEDB1A1114907852C436F2C9288B51083173F5AF2939AD6959A7A0A",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:54:00.362708+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，16 B，耗时 1045 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"AT1G01020\":[]}",
+ "payload": {
+  "AT1G01020": []
+ }
+}

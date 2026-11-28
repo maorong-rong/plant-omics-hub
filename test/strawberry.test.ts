@@ -20,16 +20,18 @@ function def(name: string) {
 }
 function replay(name: string, mutate?: (data: Obj) => void) {
   const { capture, payload } = fixture(name);
+  const status = fixture('synteny-status');
   mutate?.(payload);
   const urls: string[] = [];
   const signals: Array<AbortSignal | undefined> = [];
   const http: Fetcher = async <T>(url: string, opts?: { signal?: AbortSignal }) => {
     urls.push(url);
     signals.push(opts?.signal);
-    const response = {
-      data: payload as T, url, status: capture.status, contentType: capture.contentType,
-      durationMs: 7, attempts: 1, originalBytes: capture.originalBytes,
-    };
+    // strawberry_synteny 搜索前先读 /synteny/status 校验装配 ID；其余工具仍是一次请求。
+    const isStatus = url.endsWith('/synteny/status');
+    const response = isStatus
+      ? { data: status.payload as T, url, status: 200, contentType: 'application/json', durationMs: 7, attempts: 1, originalBytes: status.capture.originalBytes }
+      : { data: payload as T, url, status: capture.status, contentType: capture.contentType, durationMs: 7, attempts: 1, originalBytes: capture.originalBytes };
     return response;
   };
   return { ctx: { http }, urls, signals, payload, capture };
@@ -64,9 +66,9 @@ describe('Strawberry five GET tools (offline replay only)', () => {
   it.each(Object.keys(argsFor))('%s returns bounded formatted text and complete provenance; raw stays separate', async (name) => {
     const r = replay(fixtureFor[name]!);
     const result = await invokeTool(def(name), argsFor[name]!, { http: r.ctx.http });
-    expect(r.urls).toHaveLength(1);
+    expect(r.urls).toHaveLength(name === 'synteny' ? 2 : 1);
     expect(utf8Bytes(result.text)).toBeLessThanOrEqual(4096);
-    expect(result.text).toContain(`GET ${r.urls[0]}`);
+    expect(result.text).toContain(`GET ${r.urls.at(-1)}`);
     expect(result.text).toContain('HTTP 200');
     expect(result.text).toContain('7 ms');
     expect(result.meta.sourceId).toBe('strawberry');
@@ -194,7 +196,7 @@ describe('Strawberry five GET tools (offline replay only)', () => {
     expect(result.text).toContain('v1.0.a2(Horticulture Research. 2021)');
     expect(result.text).toContain('不等于一对一正交或功能等价');
     expect(dataRows(result.text)).toBe(1);
-    expect(new URL(r.urls[0]!).searchParams.has('maxBlocks')).toBe(false);
+    expect(new URL(r.urls.at(-1)!).searchParams.has('maxBlocks')).toBe(false);
     expect(result.meta.request).toContain('"maxBlocks":1');
   });
 
@@ -221,6 +223,19 @@ describe('Strawberry five GET tools (offline replay only)', () => {
     expect(result.text).not.toContain('共线块为空或计数不一致');
     expect(result.text).toContain('totalBlockCount=0');
     expect(result.text).toContain('blocks=0');
+    // 空块不是唯一判据：装配 ID 已对 /synteny/status 的 24 个装配校验过。
+    expect(result.structured?.assembly_catalog_checked).toBe(true);
+    expect(r.urls[0]).toContain('/synteny/status');
+  });
+
+  it('synteny rejects an unknown assembly ID before searching (species/品种名不是装配 ID)', async () => {
+    const r = replay('synteny');
+    await expect(def('synteny').run({
+      geneId: 'Fxa1Ag00001', sourceAssembly: 'Benihoppe', targetAssembly: 'fxa_camarosa',
+    }, r.ctx)).rejects.toBeInstanceOf(InvalidArgumentError);
+    expect(r.urls).toHaveLength(1);
+    expect(r.urls[0]).toContain('/synteny/status');
+    expect(r.urls.some((url) => url.includes('/synteny/search'))).toBe(false);
   });
 
   it('zero diagnosis keeps the four-value enum and never claims the target relation is absent', () => {

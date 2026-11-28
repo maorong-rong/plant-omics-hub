@@ -92,6 +92,9 @@ export function truncateToBytes(text: string, maxBytes: number): { text: string;
  *
  * 必须带**完整查询**（含参数）：只有 pathname 时，`searchid=A` 与 `searchid=B`
  * 的出处一模一样，等于没有出处（审查 R06 / A7）。
+ *
+ * §4.3 的六态判定与「URL、状态、字节数、body sha256」存在同一行尾注里：
+ * 判定不是日志，必须跟返回体一起到调用方手上；回放证据也必须在同一处。
  */
 export function provenance(input: {
   sourceName: string;
@@ -103,9 +106,18 @@ export function provenance(input: {
   at?: string;
   /** 数据版本等补充说明；未知就不写，不许猜 */
   extra?: string;
+  /** §4.3 六态；缺省表示该返回不是一次上游响应判定（如 hub_status 本地目录）。 */
+  dataState?: string;
+  /** 响应正文字节数（UTF-8，解码后）；缺省表示未知，不写 0。 */
+  bodyBytes?: number;
+  /** 响应正文 sha256；缺省表示未知（fixture 回放等）。 */
+  bodySha256?: string;
 }): string {
   const when = input.at ? `｜${input.at}` : '';
   const extra = input.extra ? `\n版本/口径：${input.extra}` : '';
+  const state = input.dataState ? `｜data_state=${input.dataState}` : '';
+  const bytes = input.bodyBytes === undefined ? '' : `｜bytes=${input.bodyBytes}`;
+  const sha = input.bodySha256 ? `｜body_sha256=${input.bodySha256}` : '';
   // 请求证据不能省略：调用前由 request.ts 按UTF-8字节预检，超限拒绝。
-  return `\n——\n源：${input.sourceName}｜${input.request}｜HTTP ${input.status}｜${input.durationMs} ms${when}${extra}`;
+  return `\n——\n源：${input.sourceName}｜${input.request}｜HTTP ${input.status}｜${input.durationMs} ms${when}${state}${bytes}${sha}${extra}`;
 }

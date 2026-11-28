@@ -103,13 +103,13 @@ async function startService(overrides: Partial<Parameters<typeof parseServiceCon
 
 describe('启动期预算门禁（v2.3 源市场制）', () => {
   it('正常注册表通过，并报出工具名预算与两级阈值', () => {
-    // 产品默认 = 按需展开：目录 49、默认会话 2、可展开 47
+    // 产品默认 = 按需展开：目录 117、默认会话 2、可展开 115
     const report = assertBudget(defaultRegistry, 'plantomics-hub', true);
-    expect(report.tools).toBe(49);
-    expect(report.catalogTools).toBe(49);
+    expect(report.tools).toBe(117);
+    expect(report.catalogTools).toBe(117);
     expect(report.metaTools).toBe(2);
     expect(report.defaultSetTools).toBe(2);
-    expect(report.expandableTools).toBe(47);
+    expect(report.expandableTools).toBe(115);
     expect(report.onDemand).toBe(true);
     expect(report.nameBudget).toBe(43);
     expect('mcp__plantomics-hub__'.length).toBe(21);
@@ -120,10 +120,10 @@ describe('启动期预算门禁（v2.3 源市场制）', () => {
     expect(report.warnings).toHaveLength(0);
   });
 
-  it('回滚（onDemand=false）：默认下发回到目录全量 49，并触发软建议警示', () => {
+  it('回滚（onDemand=false）：默认下发回到目录全量 117，并触发软建议警示', () => {
     const report = assertBudget(defaultRegistry, 'plantomics-hub', false);
-    expect(report.defaultSetTools).toBe(49);
-    expect(report.catalogTools).toBe(49);
+    expect(report.defaultSetTools).toBe(117);
+    expect(report.catalogTools).toBe(117);
     expect(report.expandableTools).toBe(0);
     expect(report.onDemand).toBe(false);
     expect(report.warnings.join()).toContain('软建议 40');
@@ -173,9 +173,9 @@ describe('启动期预算门禁（v2.3 源市场制）', () => {
     expect(rollback.budget.expandableTools).toBe(0);
   });
 
-  it('回滚时默认下发 49 超软建议 40：只警示、不拒绝（D2=A）', () => {
+  it('回滚时默认下发 117 超软建议 40：只警示、不拒绝（D2=A）', () => {
     const report = assertBudget(defaultRegistry, 'plantomics-hub', false);
-    expect(report.defaultSetTools).toBe(49);
+    expect(report.defaultSetTools).toBe(117);
     expect(report.defaultSetTools).toBeGreaterThan(DEFAULT_SET_TOOLS_SOFT_MAX);
     expect(report.warnings).toHaveLength(1);
     expect(report.warnings[0]).toContain('不拒绝启动');
@@ -285,7 +285,7 @@ describe('HTTP 鉴权', () => {
       requestInit: { headers: { authorization: `Bearer ${TOKEN}` } },
     }));
     const { tools } = await client.listTools();
-    expect(tools.length).toBe(49);
+    expect(tools.length).toBe(117);
   });
 
   it('认证失败发生在传输层：零上游调用，也不伪装成"本次未返回"', async () => {
@@ -735,7 +735,7 @@ describe('健康检查（上云探针）', () => {
     expect(status.code).toBe(200);
     const payload = JSON.parse(status.body) as { status: string; version: string; tools: number };
     expect(payload.status).toBe('ok');
-    expect(payload.tools).toBe(49);
+    expect(payload.tools).toBe(117);
     expect(payload.version).toBeTruthy();
     // 不泄露工具清单
     expect(status.body).not.toContain('wheatomics_');
@@ -810,13 +810,13 @@ describe('服务端版本独立于包版本', () => {
     // 版本 = serviceVersion(实际包版本)，或在其后带构建 sha 后缀；别的值一律不许
     const versionOk = payload.version === base || payload.version.startsWith(`${base}.g`);
     expect(versionOk, `version=${payload.version} 不在 serviceVersion(${pkgVersion})=${base} 或其 .g<sha> 后缀内`).toBe(true);
-    expect(payload.sources).toBe(11);
-    expect(payload.tools).toBe(49);
+    expect(payload.sources).toBe(32);
+    expect(payload.tools).toBe(117);
   });
   it('版本可带构建 sha：+svc.N.g<sha>，拿不到 sha 时退化', () => {
-    expect(serviceVersion('0.1.0')).toBe('0.1.0+svc.10');
-    expect(serviceVersion('0.1.0', 'abc1234')).toBe('0.1.0+svc.10.gabc1234');
-    expect(serviceVersion('0.1.0', 'abc1234-dirty')).toBe('0.1.0+svc.10.gabc1234-dirty');
+    expect(serviceVersion('0.1.0')).toBe('0.1.0+svc.32');
+    expect(serviceVersion('0.1.0', 'abc1234')).toBe('0.1.0+svc.32.gabc1234');
+    expect(serviceVersion('0.1.0', 'abc1234-dirty')).toBe('0.1.0+svc.32.gabc1234-dirty');
     expect(readBuildRev(() => JSON.stringify({ sourceRev: 'deadbee' }), 'x')).toBe('deadbee');
     expect(readBuildRev(() => 'not json', 'x')).toBeUndefined();
     expect(readBuildRev(() => JSON.stringify({}), 'x')).toBeUndefined();

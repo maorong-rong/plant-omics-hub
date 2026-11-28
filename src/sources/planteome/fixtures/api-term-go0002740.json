@@ -1,0 +1,55 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/api/entity/terms?entity=GO%3A0002740",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "sourceBytes": 833,
+  "sourceSha256": "55E24EDDCBA01AE70A450A0D0C7AC43AD72BDCC4287A8D82F95B15D30A6B383A",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "service": "/api/entity/terms",
+  "status": "success",
+  "arguments": {
+   "entity": [
+    "GO:0002740"
+   ]
+  },
+  "comments": [
+   "Found information for all 1 terms."
+  ],
+  "data": [
+   {
+    "document_category": "ontology_class",
+    "id": "GO:0002740",
+    "annotation_class": "GO:0002740",
+    "idspace": "GO",
+    "is_obsolete": true,
+    "topology_graph_json": "{\"nodes\":[{\"id\":\"GO:0002740\"}],\"edges\":[],\"meta\":{}}",
+    "regulates_transitivity_graph_json": "{\"nodes\":[{\"id\":\"GO:0002740\"}],\"edges\":[],\"meta\":{}}",
+    "neighborhood_graph_json": "{\"nodes\":[{\"id\":\"GO:0002740\"}],\"edges\":[],\"meta\":{}}",
+    "neighborhood_limited_graph_json": "{\"nodes\":[{\"id\":\"GO:0002740\"}],\"edges\":[],\"meta\":{}}",
+    "regulates_closure": [
+     "GO:0002740"
+    ],
+    "isa_partof_closure": [
+     "GO:0002740"
+    ],
+    "isa_closure": [
+     "GO:0002740"
+    ],
+    "replaced_by": [
+     "GO:0002719"
+    ],
+    "score": 17.906374
+   }
+  ],
+  "time": 0,
+  "date": "2026-11-22T20:11:52"
+ },
+ "rawBody": "{\"service\":\"/api/entity/terms\",\"status\":\"success\",\"arguments\":{\"entity\":[\"GO:0002740\"]},\"comments\":[\"Found information for all 1 terms.\"],\"data\":[{\"document_category\":\"ontology_class\",\"id\":\"GO:0002740\",\"annotation_class\":\"GO:0002740\",\"idspace\":\"GO\",\"is_obsolete\":true,\"topology_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"GO:0002740\\\"}],\\\"edges\\\":[],\\\"meta\\\":{}}\",\"regulates_transitivity_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"GO:0002740\\\"}],\\\"edges\\\":[],\\\"meta\\\":{}}\",\"neighborhood_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"GO:0002740\\\"}],\\\"edges\\\":[],\\\"meta\\\":{}}\",\"neighborhood_limited_graph_json\":\"{\\\"nodes\\\":[{\\\"id\\\":\\\"GO:0002740\\\"}],\\\"edges\\\":[],\\\"meta\\\":{}}\",\"regulates_closure\":[\"GO:0002740\"],\"isa_partof_closure\":[\"GO:0002740\"],\"isa_closure\":[\"GO:0002740\"],\"replaced_by\":[\"GO:0002719\"],\"score\":17.906374}],\"time\":0,\"date\":\"2026-11-22T20:11:52\"}"
+}

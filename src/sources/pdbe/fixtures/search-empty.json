@@ -1,0 +1,38 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/search/pdb/select?q=organism_scientific_name%3A%22Nonexistent+plantzzz%22&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "url": "https://www.ebi.ac.uk/pdbe/search/pdb/select?q=organism_scientific_name%3A%22Nonexistent+plantzzz%22&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "status": 200,
+    "contentType": "text/plain;charset=utf-8",
+    "sourceBytes": 498,
+    "sourceSha256": "EB99FA00F4148E6A378F47F41F6D5369879AFBE6955B8BB33E51E7FF5706BDA3",
+    "durationMs": 201,
+    "capturedAt": "2026-11-23T15:46:59.400Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "responseHeader": {
+      "status": 0,
+      "QTime": 0,
+      "params": {
+        "q": "organism_scientific_name:\"Nonexistent plantzzz\"",
+        "group.limit": "1",
+        "fl": "pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage",
+        "start": "0",
+        "rows": "5",
+        "group.ngroups": "true",
+        "wt": "json",
+        "group.field": "pdb_id",
+        "group": "true"
+      }
+    },
+    "grouped": {
+      "pdb_id": {
+        "matches": 0,
+        "ngroups": 0,
+        "groups": []
+      }
+    }
+  },
+  "rawBody": "{\n  \"responseHeader\":{\n    \"status\":0,\n    \"QTime\":0,\n    \"params\":{\n      \"q\":\"organism_scientific_name:\\\"Nonexistent plantzzz\\\"\",\n      \"group.limit\":\"1\",\n      \"fl\":\"pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage\",\n      \"start\":\"0\",\n      \"rows\":\"5\",\n      \"group.ngroups\":\"true\",\n      \"wt\":\"json\",\n      \"group.field\":\"pdb_id\",\n      \"group\":\"true\"}},\n  \"grouped\":{\n    \"pdb_id\":{\n      \"matches\":0,\n      \"ngroups\":0,\n      \"groups\":[]}}}\n"
+}

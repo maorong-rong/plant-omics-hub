@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/query/R-OSA-999999999",
+  "status": 404,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 189,
+  "sourceSha256": "AD184ABEB7D7F545E7D642947B53B86D907384F54A96C9C30B15862111CA4E69",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:26.737471+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:26.737471+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 404，189 B，耗时 2245 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "\"{\\\"code\\\":404,\\\"reason\\\":\\\"NOT_FOUND\\\",\\\"url\\\":\\\"http://localhost:8080/ContentService/data/query/R-OSA-999999999\\\",\\\"messages\\\":[\\\"Id: R-OSA-999999999 has not been found in the System\\\"]}\"",
+ "payload": "{\"code\":404,\"reason\":\"NOT_FOUND\",\"url\":\"http://localhost:8080/ContentService/data/query/R-OSA-999999999\",\"messages\":[\"Id: R-OSA-999999999 has not been found in the System\"]}"
+}

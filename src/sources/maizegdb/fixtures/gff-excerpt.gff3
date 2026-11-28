@@ -1,0 +1,12 @@
+##gff-version 3
+chr1	test	chromosome	1	100000	.	.	.	ID=1
+chr1	NAM	gene	100	900	.	+	.	ID=Zm00001eb000010;biotype=protein_coding;logic_name=cshl_gene
+chr1	NAM	mRNA	100	900	.	+	.	ID=Zm00001eb000010_T001;Parent=Zm00001eb000010;biotype=protein_coding;canonical_transcript=1
+chr1	NAM	exon	100	200	.	+	.	Parent=Zm00001eb000010_T001;rank=1
+chr1	NAM	exon	300	400	.	+	.	Parent=Zm00001eb000010_T001;rank=2
+chr1	NAM	CDS	120	200	.	+	0	Parent=Zm00001eb000010_T001;protein_id=Zm00001eb000010_P001
+chr1	NAM	CDS	300	380	.	+	0	Parent=Zm00001eb000010_T001;protein_id=Zm00001eb000010_P001
+chr1	NAM	gene	2000	2500	.	-	.	ID=Zm00001eb000020;biotype=protein_coding;logic_name=cshl_gene
+chr1	NAM	mRNA	2000	2500	.	-	.	ID=Zm00001eb000020_T001;Parent=Zm00001eb000020;biotype=protein_coding
+chr1	NAM	exon	2000	2500	.	-	.	Parent=Zm00001eb000020_T001;rank=1
+chr1	NAM	CDS	2100	2400	.	-	0	Parent=Zm00001eb000020_T001;protein_id=Zm00001eb000020_P001

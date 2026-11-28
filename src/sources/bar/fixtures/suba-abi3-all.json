@@ -1,0 +1,40 @@
+{
+ "capture": {
+  "request": "POST https://bar.utoronto.ca/interactions2/cgi-bin/suba4.php；body={\"AGI_IDs\":[\"AT3G24650\"],\"include_predicted\":true}",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 190,
+  "sourceSha256": "FD1C37C5AF334F1B87AAA24C889A9E792E7D750A7422DE93E4C241E729418EA1",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:54.975215+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，190 B，耗时 939 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"At3g24650\":{\"includes_predicted\":\"yes\",\"includes_experimental\":\"yes\",\"data\":[{\"nucleus\":40},{\"mitochondrion\":2},{\"endoplasmic reticulum\":2},{\"extracellular\":2},{\"golgi\":2},{\"cytosol\":2}]}}",
+ "payload": {
+  "At3g24650": {
+   "includes_predicted": "yes",
+   "includes_experimental": "yes",
+   "data": [
+    {
+     "nucleus": 40
+    },
+    {
+     "mitochondrion": 2
+    },
+    {
+     "endoplasmic reticulum": 2
+    },
+    {
+     "extracellular": 2
+    },
+    {
+     "golgi": 2
+    },
+    {
+     "cytosol": 2
+    }
+   ]
+  }
+ }
+}

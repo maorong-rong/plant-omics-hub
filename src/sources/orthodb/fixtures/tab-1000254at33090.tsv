@@ -1,0 +1,4 @@
+pub_og_id	og_name	level_taxid	organism_taxid	organism_name	pub_gene_id	description
+1000254at33090	EF-hand domain	33090	34281_0	Gossypium trilobum	Gotri_022497	EF-hand domain-containing protein
+1000254at33090	EF-hand domain	33090	34289_0	Gossypium lobatum	Golob_021437	EF-hand domain-containing protein
+1000254at33090	EF-hand domain	33090	34290_0	Gossypium aridum	Goari_017982	EF-hand domain-containing protein

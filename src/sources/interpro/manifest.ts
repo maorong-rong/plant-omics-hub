@@ -7,7 +7,7 @@ import type { SourceManifest } from '../../core/types.js';
  * 在本地 HMMER 里鉴定基因家族成员，本身不描述任何一个物种的组学数据。所以
  * `species` 故意留空：它不按物种覆盖，也不能被 `hub_find_sources` 当成物种源召回。
  *
- * 为什么必须新增源（issue #73 §1.1）：A 套（#70）的 4 个输入里，Pfam HMM 只能绕过
+ * 为什么必须新增源（设计 §1.1）：A 套的 4 个输入里，Pfam HMM 只能绕过
  * 中间层直连 `https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/...`。把这条也接进
  * 同一层，「所有输入都走中间层」这句话才成立。
  *
@@ -58,7 +58,7 @@ export const manifest: SourceManifest = {
       + '正文 md5，正文本身放 `structuredContent.hmm`（几十 KB 进不了 1,408 B 正文预算）',
     '**版本请求只能命中当前版本**：`wwwapi` 不提供历史版本归档，请求 `PF00319.25` 时若上游当前已是'
       + '更高版本会明确报错，不会把新版本冒充成旧版本',
-    '**md5 基线只对 PF00319 有历史实测值**（A 套 #70：`19621ce1a6c9222d748f60b6e8ff5e37`）；'
+    '**md5 基线只对 PF00319 有历史实测值**（A 套：`19621ce1a6c9222d748f60b6e8ff5e37`）；'
       + '其他 accession 只做传输与 HMM 结构校验，不声称与某次历史运行逐字节相同',
   ],
 };

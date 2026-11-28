@@ -1,0 +1,16 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/pathways/top/Homo%20sapiens/",
+  "status": 404,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 200,
+  "sourceSha256": "AA9F948BBC13921B088230891CF084AF6520F6259BD95A0226ED9ABB4DA1CCFB",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:30.142633+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:30.142633+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 404，200 B，耗时 1321 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "\"{\\\"code\\\":404,\\\"reason\\\":\\\"NOT_FOUND\\\",\\\"url\\\":\\\"http://localhost:8080/ContentService/data/pathways/top/Homo%20sapiens/\\\",\\\"messages\\\":[\\\"No TopLevelPathways were found for species: Homo sapiens\\\"]}\"",
+ "payload": "{\"code\":404,\"reason\":\"NOT_FOUND\",\"url\":\"http://localhost:8080/ContentService/data/pathways/top/Homo%20sapiens/\",\"messages\":[\"No TopLevelPathways were found for species: Homo sapiens\"]}"
+}

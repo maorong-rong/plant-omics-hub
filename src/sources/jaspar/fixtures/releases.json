@@ -1,0 +1,103 @@
+{
+ "capture": {
+  "request": "GET https://jaspar.elixir.no/api/v1/releases/",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 1735,
+  "simulated": false,
+  "note": "release 目录第 1 页（10 条，降序）：release 11 / 2026 / release_date 2025-12-31 / pubmed 41325984 / doi 10.1093/nar/gkaf1209。原体全文进 rawBody（verbatim）。",
+  "sourceSha256": "FCA40D20BE78524306F813468C080178108D08AD7470F708E89F7BDEC6F21826",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:30:00Z",
+  "rawBodyCollectedAt": "2026-11-23T04:30:00Z",
+  "payloadRelation": "verbatim"
+ },
+ "payload": {
+  "count": 11,
+  "next": "https://jaspar.elixir.no/api/v1/releases/?page=2",
+  "previous": null,
+  "results": [
+   {
+    "year": "2026",
+    "release_number": 11,
+    "pubmed_id": "41325984",
+    "website": "https://jaspar.elixir.no",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/11/"
+   },
+   {
+    "year": "2024",
+    "release_number": 10,
+    "pubmed_id": "37962376",
+    "website": "https://jaspar.elixir.no",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/10/"
+   },
+   {
+    "year": "2022",
+    "release_number": 9,
+    "pubmed_id": "34850907",
+    "website": "http://jaspar.genereg.net",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/9/"
+   },
+   {
+    "year": "2020",
+    "release_number": 8,
+    "pubmed_id": "31701148",
+    "website": "http://jaspar.genereg.net",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/8/"
+   },
+   {
+    "year": "2018",
+    "release_number": 7,
+    "pubmed_id": "29140473",
+    "website": "http://jaspar.genereg.net",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/7/"
+   },
+   {
+    "year": "2016",
+    "release_number": 6,
+    "pubmed_id": "26531826",
+    "website": "http://jaspar2016.genereg.net",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/6/"
+   },
+   {
+    "year": "2014",
+    "release_number": 5,
+    "pubmed_id": "24194598",
+    "website": "http://jaspar2014.genereg.net",
+    "active": "Yes",
+    "url": "https://jaspar.elixir.no/api/v1/releases/5/"
+   },
+   {
+    "year": "2010",
+    "release_number": 4,
+    "pubmed_id": "19906716",
+    "website": "http://jaspar.genereg.net",
+    "active": "No",
+    "url": "https://jaspar.elixir.no/api/v1/releases/4/"
+   },
+   {
+    "year": "2008",
+    "release_number": 3,
+    "pubmed_id": "18006571",
+    "website": "http://jaspar.genereg.net",
+    "active": "No",
+    "url": "https://jaspar.elixir.no/api/v1/releases/3/"
+   },
+   {
+    "year": "2006",
+    "release_number": 2,
+    "pubmed_id": "16381983",
+    "website": "http://jaspar.genereg.net",
+    "active": "No",
+    "url": "https://jaspar.elixir.no/api/v1/releases/2/"
+   }
+  ]
+ },
+ "rawBody": "{\"count\":11,\"next\":\"https://jaspar.elixir.no/api/v1/releases/?page=2\",\"previous\":null,\"results\":[{\"year\":\"2026\",\"release_number\":11,\"pubmed_id\":\"41325984\",\"website\":\"https://jaspar.elixir.no\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/11/\"},{\"year\":\"2024\",\"release_number\":10,\"pubmed_id\":\"37962376\",\"website\":\"https://jaspar.elixir.no\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/10/\"},{\"year\":\"2022\",\"release_number\":9,\"pubmed_id\":\"34850907\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/9/\"},{\"year\":\"2020\",\"release_number\":8,\"pubmed_id\":\"31701148\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/8/\"},{\"year\":\"2018\",\"release_number\":7,\"pubmed_id\":\"29140473\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/7/\"},{\"year\":\"2016\",\"release_number\":6,\"pubmed_id\":\"26531826\",\"website\":\"http://jaspar2016.genereg.net\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/6/\"},{\"year\":\"2014\",\"release_number\":5,\"pubmed_id\":\"24194598\",\"website\":\"http://jaspar2014.genereg.net\",\"active\":\"Yes\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/5/\"},{\"year\":\"2010\",\"release_number\":4,\"pubmed_id\":\"19906716\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"No\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/4/\"},{\"year\":\"2008\",\"release_number\":3,\"pubmed_id\":\"18006571\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"No\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/3/\"},{\"year\":\"2006\",\"release_number\":2,\"pubmed_id\":\"16381983\",\"website\":\"http://jaspar.genereg.net\",\"active\":\"No\",\"url\":\"https://jaspar.elixir.no/api/v1/releases/2/\"}]}"
+}

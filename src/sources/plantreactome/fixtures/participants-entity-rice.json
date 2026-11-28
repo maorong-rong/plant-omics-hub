@@ -1,0 +1,62 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/participants/R-OSA-8933856/referenceEntities",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1484,
+  "sourceSha256": "05D21E8396E62D5591E811E0405A7F707E3D26D86EB5AC09100E2B8F92EE14FA",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:49:31.166029+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:49:31.166029+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，1484 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "[{\"dbId\":8933798,\"displayName\":\"UniProt:Q10MG9 PHYB\",\"databaseName\":\"UniProt\",\"identifier\":\"Q10MG9\",\"name\":[\"PHYB\"],\"url\":\"http://purl.uniprot.org/uniprot/Q10MG9\",\"checksum\":\"DEE981FC89D46FDC\",\"comment\":[\"FUNCTION Regulatory photoreceptor which exists in two forms that are reversibly interconvertible by light: the Pr form that absorbs maximally in the red region of the spectrum and the Pfr form that absorbs maximally in the far-red region. Photoconversion of Pr to Pfr induces an array of morphogenic responses, whereas reconversion of Pfr to Pr cancels the induction of those responses. Pfr controls the expression of a number of nuclear genes including those encoding the small subunit of ribulose-bisphosphate carboxylase, chlorophyll A/B binding protein, protochlorophyllide reductase, rRNA, etc. It also controls the expression of its own gene(s) in a negative feedback fashion.SUBUNIT Homodimer.PTM Contains one covalently linked phytochromobilin chromophore.SIMILARITY Belongs to the phytochrome family.\"],\"description\":[\"recommendedName: Phytochrome B\"],\"geneName\":[\"PHYB\",\"PHYB1\",\"Os03g0309200\",\"LOC_Os03g19590\"],\"isSequenceChanged\":false,\"keyword\":[\"Chromophore\",\"Photoreceptor protein\",\"Receptor\",\"Reference proteome\",\"Repeat\",\"Sensory transduction\",\"Transcription\",\"Transcription regulation\"],\"secondaryIdentifier\":[\"PHYB_ORYSJ\",\"P25764\",\"Q84LN8\"],\"sequenceLength\":1171,\"chain\":[\"chain:1-1171\"],\"schemaClass\":\"ReferenceGeneProduct\",\"className\":\"ReferenceGeneProduct\"}]",
+ "payload": [
+  {
+   "dbId": 8933798,
+   "displayName": "UniProt:Q10MG9 PHYB",
+   "databaseName": "UniProt",
+   "identifier": "Q10MG9",
+   "name": [
+    "PHYB"
+   ],
+   "url": "http://purl.uniprot.org/uniprot/Q10MG9",
+   "checksum": "DEE981FC89D46FDC",
+   "comment": [
+    "FUNCTION Regulatory photoreceptor which exists in two forms that are reversibly interconvertible by light: the Pr form that absorbs maximally in the red region of the spectrum and the Pfr form that absorbs maximally in the far-red region. Photoconversion of Pr to Pfr induces an array of morphogenic responses, whereas reconversion of Pfr to Pr cancels the induction of those responses. Pfr controls the expression of a number of nuclear genes including those encoding the small subunit of ribulose-bisphosphate carboxylase, chlorophyll A/B binding protein, protochlorophyllide reductase, rRNA, etc. It also controls the expression of its own gene(s) in a negative feedback fashion.SUBUNIT Homodimer.PTM Contains one covalently linked phytochromobilin chromophore.SIMILARITY Belongs to the phytochrome family."
+   ],
+   "description": [
+    "recommendedName: Phytochrome B"
+   ],
+   "geneName": [
+    "PHYB",
+    "PHYB1",
+    "Os03g0309200",
+    "LOC_Os03g19590"
+   ],
+   "isSequenceChanged": false,
+   "keyword": [
+    "Chromophore",
+    "Photoreceptor protein",
+    "Receptor",
+    "Reference proteome",
+    "Repeat",
+    "Sensory transduction",
+    "Transcription",
+    "Transcription regulation"
+   ],
+   "secondaryIdentifier": [
+    "PHYB_ORYSJ",
+    "P25764",
+    "Q84LN8"
+   ],
+   "sequenceLength": 1171,
+   "chain": [
+    "chain:1-1171"
+   ],
+   "schemaClass": "ReferenceGeneProduct",
+   "className": "ReferenceGeneProduct"
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/query/R-TAE-8933811",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 8680,
+  "sourceSha256": "8F6F143F21E6F560630DC0FA9E50F025E244C0CBB46E43A832C034F70B9E299B",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:43:10.287848+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:43:10.287848+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，8680 B，耗时 68948 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"dbId\":11028261,\"displayName\":\"Circadian rhythm\",\"stId\":\"R-TAE-8933811\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Circadian rhythm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"compartment\":[{\"dbId\":7660,\"displayName\":\"nucleoplasm\",\"accession\":\"0005654\",\"databaseName\":\"GO\",\"definition\":\"That part of the nuclear content other than the chromosomes or the nucleolus.\",\"name\":\"nucleoplasm\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0005654\",\"schemaClass\":\"Compartment\",\"className\":\"Compartment\"},{\"dbId\":70101,\"displayName\":\"cytosol\",\"accession\":\"0005829\",\"databaseName\":\"GO\",\"definition\":\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\",\"name\":\"cytosol\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0005829\",\"schemaClass\":\"Compartment\",\"className\":\"Compartment\"}],\"evidenceType\":{\"dbId\":9939645,\"displayName\":\"inferred by electronic annotation\",\"schemaClass\":\"EvidenceType\",\"className\":\"EvidenceType\"},\"goBiologicalProcess\":{\"dbId\":3000,\"displayName\":\"circadian rhythm\",\"accession\":\"0007623\",\"databaseName\":\"GO\",\"definition\":\"Any biological process in an organism that recurs with a regularity of approximately 24 hours.\",\"name\":\"circadian rhythm\",\"url\":\"https://www.ebi.ac.uk/QuickGO/term/GO:0007623\",\"schemaClass\":\"GO_BiologicalProcess\",\"className\":\"GO_BiologicalProcess\"},\"species\":[{\"dbId\":2408547,\"displayName\":\"Triticum aestivum\",\"name\":[\"Triticum aestivum\"],\"taxId\":\"4565\",\"abbreviation\":\"TAE\",\"schemaClass\":\"Species\",\"className\":\"Species\"}],\"summation\":[{\"dbId\":9939644,\"displayName\":\"This event has been computationally inferred from an event that has been demonstrated in another species.<p>The inference is based on the homology mappings from Ensembl Compara. Briefly, reactions for which all involved PhysicalEntities (in input, output and catalyst) have a mapped orthologue/paralogue (for complexes at least 1% of components must have a mapping) are inferred to the other species. High level events are also inferred for these events to allow for easier navigation.<p><a href='/electronic_inference_compara.html' target = 'NEW'>More details and caveats of the event inference in Reactome.</a>\",\"text\":\"This event has been computationally inferred from an event that has been demonstrated in another species.<p>The inference is based on the homology mappings from Ensembl Compara. Briefly, reactions for which all involved PhysicalEntities (in input, output and catalyst) have a mapped orthologue/paralogue (for complexes at least 1% of components must have a mapping) are inferred to the other species. High level events are also inferred for these events to allow for easier navigation.<p><a href='/electronic_inference_compara.html' target = 'NEW'>More details and caveats of the event inference in Reactome.</a>\",\"schemaClass\":\"Summation\",\"className\":\"Summation\"}],\"hasDiagram\":true,\"hasEvent\":[{\"dbId\":11020161,\"displayName\":\"Binding of COP1 to ELF3\",\"stId\":\"R-TAE-8933858\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Binding of COP1 to ELF3\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020147,\"displayName\":\"Expression of CCA1\",\"stId\":\"R-TAE-8933839\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Expression of CCA1\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020044,\"displayName\":\"Expression of CHE\",\"stId\":\"R-TAE-8933778\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Expression of CHE\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020056,\"displayName\":\"Expression of ELF3\",\"stId\":\"R-TAE-8933786\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Expression of ELF3\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020067,\"displayName\":\"Expression of PRR1/TOC1\",\"stId\":\"R-TAE-8933823\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Expression of PRR1/TOC1\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020158,\"displayName\":\"Expression of PRR95\",\"stId\":\"R-TAE-8933855\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Expression of PRR95\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020028,\"displayName\":\"translocation of PHYA from cytosol to nucleoplasm\",\"stId\":\"R-TAE-8933773\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"translocation of PHYA from cytosol to nucleoplasm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11019942,\"displayName\":\"translocation of PHYB from cytosol to nucleoplasm\",\"stId\":\"R-TAE-8933749\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"translocation of PHYB from cytosol to nucleoplasm\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020060,\"displayName\":\"ubiquitin mediated degradation of GI protein\",\"stId\":\"R-TAE-8933793\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"ubiquitin mediated degradation of GI protein\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020017,\"displayName\":\"ubiquitin mediated degradation of TOC1\",\"stId\":\"R-TAE-8933768\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"ubiquitin mediated degradation of TOC1\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11019895,\"displayName\":\"Phosphorylation of CCA1\",\"stId\":\"R-TAE-8933729\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Phosphorylation of CCA1\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11020065,\"displayName\":\"conversion of active PHYA into inactive PHYA\",\"stId\":\"R-TAE-8933819\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"conversion of active PHYA into inactive PHYA\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11020063,\"displayName\":\"conversion of active PHYB into inactive PHYB\",\"stId\":\"R-TAE-8933809\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"conversion of active PHYB into inactive PHYB\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11019807,\"displayName\":\"conversion of inactive PHYA into active PHYA\",\"stId\":\"R-TAE-8933717\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"conversion of inactive PHYA into active PHYA\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11019837,\"displayName\":\"conversion of inactive PHYB into active PHYB\",\"stId\":\"R-TAE-8933727\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"conversion of inactive PHYB into active PHYB\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11019971,\"displayName\":\"Formation of FKF1:GI complex under blue light\",\"stId\":\"R-TAE-8933765\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Formation of FKF1:GI complex under blue light\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11020100,\"displayName\":\"Activation of CRY\",\"stId\":\"R-TAE-8933825\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Activation of CRY\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020103,\"displayName\":\"Stabilization of ZTL\",\"stId\":\"R-TAE-8933838\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Stabilization of ZTL\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"},{\"dbId\":11019931,\"displayName\":\"ubiquitin mediated degradation of HY5\",\"stId\":\"R-TAE-8933736\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"ubiquitin mediated degradation of HY5\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"BlackBoxEvent\"},{\"dbId\":11020155,\"displayName\":\"Formation of COP1:SPA1 complex\",\"stId\":\"R-TAE-8933846\",\"isInDisease\":false,\"isInferred\":true,\"name\":[\"Formation of COP1:SPA1 complex\"],\"releaseDate\":\"2025-02-15\",\"speciesName\":\"Triticum aestivum\",\"className\":\"Reaction\",\"schemaClass\":\"Reaction\"}],\"schemaClass\":\"TopLevelPathway\",\"className\":\"TopLevelPathway\"}",
+ "payload": {
+  "dbId": 11028261,
+  "displayName": "Circadian rhythm",
+  "stId": "R-TAE-8933811",
+  "isInDisease": false,
+  "isInferred": true,
+  "name": [
+   "Circadian rhythm"
+  ],
+  "releaseDate": "2025-02-15",
+  "speciesName": "Triticum aestivum",
+  "compartment": [
+   {
+    "dbId": 7660,
+    "displayName": "nucleoplasm",
+    "accession": "0005654",
+    "databaseName": "GO",
+    "definition": "That part of the nuclear content other than the chromosomes or the nucleolus.",
+    "name": "nucleoplasm",
+    "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005654",
+    "schemaClass": "Compartment",
+    "className": "Compartment"
+   },
+   {
+    "dbId": 70101,
+    "displayName": "cytosol",
+    "accession": "0005829",
+    "databaseName": "GO",
+    "definition": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+    "name": "cytosol",
+    "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829",
+    "schemaClass": "Compartment",
+    "className": "Compartment"
+   }
+  ],
+  "evidenceType": {
+   "dbId": 9939645,
+   "displayName": "inferred by electronic annotation",
+   "schemaClass": "EvidenceType",
+   "className": "EvidenceType"
+  },
+  "goBiologicalProcess": {
+   "dbId": 3000,
+   "displayName": "circadian rhythm",
+   "accession": "0007623",
+   "databaseName": "GO",
+   "definition": "Any biological process in an organism that recurs with a regularity of approximately 24 hours.",
+   "name": "circadian rhythm",
+   "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0007623",
+   "schemaClass": "GO_BiologicalProcess",
+   "className": "GO_BiologicalProcess"
+  },
+  "species": [
+   {
+    "dbId": 2408547,
+    "displayName": "Triticum aestivum",
+    "name": [
+     "Triticum aestivum"
+    ],
+    "taxId": "4565",
+    "abbreviation": "TAE",
+    "schemaClass": "Species",
+    "className": "Species"
+   }
+  ],
+  "summation": [
+   {
+    "dbId": 9939644,
+    "displayName": "This event has been computationally inferred from an event that has been demonstrated in another species.<p>The inference is based on the homology mappings from Ensembl Compara. Briefly, reactions for which all involved PhysicalEntities (in input, output and catalyst) have a mapped orthologue/paralogue (for complexes at least 1% of components must have a mapping) are inferred to the other species. High level events are also inferred for these events to allow for easier navigation.<p><a href='/electronic_inference_compara.html' target = 'NEW'>More details and caveats of the event inference in Reactome.</a>",
+    "text": "This event has been computationally inferred from an event that has been demonstrated in another species.<p>The inference is based on the homology mappings from Ensembl Compara. Briefly, reactions for which all involved PhysicalEntities (in input, output and catalyst) have a mapped orthologue/paralogue (for complexes at least 1% of components must have a mapping) are inferred to the other species. High level events are also inferred for these events to allow for easier navigation.<p><a href='/electronic_inference_compara.html' target = 'NEW'>More details and caveats of the event inference in Reactome.</a>",
+    "schemaClass": "Summation",
+    "className": "Summation"
+   }
+  ],
+  "hasDiagram": true,
+  "hasEvent": [
+   {
+    "dbId": 11020161,
+    "displayName": "Binding of COP1 to ELF3",
+    "stId": "R-TAE-8933858",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Binding of COP1 to ELF3"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020147,
+    "displayName": "Expression of CCA1",
+    "stId": "R-TAE-8933839",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Expression of CCA1"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020044,
+    "displayName": "Expression of CHE",
+    "stId": "R-TAE-8933778",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Expression of CHE"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020056,
+    "displayName": "Expression of ELF3",
+    "stId": "R-TAE-8933786",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Expression of ELF3"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020067,
+    "displayName": "Expression of PRR1/TOC1",
+    "stId": "R-TAE-8933823",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Expression of PRR1/TOC1"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020158,
+    "displayName": "Expression of PRR95",
+    "stId": "R-TAE-8933855",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Expression of PRR95"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020028,
+    "displayName": "translocation of PHYA from cytosol to nucleoplasm",
+    "stId": "R-TAE-8933773",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "translocation of PHYA from cytosol to nucleoplasm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11019942,
+    "displayName": "translocation of PHYB from cytosol to nucleoplasm",
+    "stId": "R-TAE-8933749",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "translocation of PHYB from cytosol to nucleoplasm"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020060,
+    "displayName": "ubiquitin mediated degradation of GI protein",
+    "stId": "R-TAE-8933793",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "ubiquitin mediated degradation of GI protein"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020017,
+    "displayName": "ubiquitin mediated degradation of TOC1",
+    "stId": "R-TAE-8933768",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "ubiquitin mediated degradation of TOC1"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11019895,
+    "displayName": "Phosphorylation of CCA1",
+    "stId": "R-TAE-8933729",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Phosphorylation of CCA1"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11020065,
+    "displayName": "conversion of active PHYA into inactive PHYA",
+    "stId": "R-TAE-8933819",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "conversion of active PHYA into inactive PHYA"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11020063,
+    "displayName": "conversion of active PHYB into inactive PHYB",
+    "stId": "R-TAE-8933809",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "conversion of active PHYB into inactive PHYB"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11019807,
+    "displayName": "conversion of inactive PHYA into active PHYA",
+    "stId": "R-TAE-8933717",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "conversion of inactive PHYA into active PHYA"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11019837,
+    "displayName": "conversion of inactive PHYB into active PHYB",
+    "stId": "R-TAE-8933727",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "conversion of inactive PHYB into active PHYB"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11019971,
+    "displayName": "Formation of FKF1:GI complex under blue light",
+    "stId": "R-TAE-8933765",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Formation of FKF1:GI complex under blue light"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11020100,
+    "displayName": "Activation of CRY",
+    "stId": "R-TAE-8933825",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Activation of CRY"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020103,
+    "displayName": "Stabilization of ZTL",
+    "stId": "R-TAE-8933838",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Stabilization of ZTL"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   },
+   {
+    "dbId": 11019931,
+    "displayName": "ubiquitin mediated degradation of HY5",
+    "stId": "R-TAE-8933736",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "ubiquitin mediated degradation of HY5"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "BlackBoxEvent"
+   },
+   {
+    "dbId": 11020155,
+    "displayName": "Formation of COP1:SPA1 complex",
+    "stId": "R-TAE-8933846",
+    "isInDisease": false,
+    "isInferred": true,
+    "name": [
+     "Formation of COP1:SPA1 complex"
+    ],
+    "releaseDate": "2025-02-15",
+    "speciesName": "Triticum aestivum",
+    "className": "Reaction",
+    "schemaClass": "Reaction"
+   }
+  ],
+  "schemaClass": "TopLevelPathway",
+  "className": "TopLevelPathway"
+ }
+}

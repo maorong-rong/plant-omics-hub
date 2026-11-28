@@ -1,0 +1,63 @@
+{
+  "capture": {
+    "request": "GET https://www.ebi.ac.uk/pdbe/search/pdb/select?q=uniprot_accession%3AP17839&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "url": "https://www.ebi.ac.uk/pdbe/search/pdb/select?q=uniprot_accession%3AP17839&wt=json&rows=5&start=0&group=true&group.field=pdb_id&group.limit=1&group.ngroups=true&fl=pdb_id%2Ctitle%2Cexperimental_method%2Cresolution%2Corganism_scientific_name%2Crelease_date%2Cuniprot_coverage",
+    "status": 200,
+    "contentType": "text/plain;charset=utf-8",
+    "sourceBytes": 999,
+    "sourceSha256": "3DC2B8C2D5F3DC4DAA9BD4DD73F3E1497AFA86FE0930DB15C914C869F8680BAC",
+    "durationMs": 1951,
+    "capturedAt": "2026-11-23T15:46:59.198Z",
+    "rawBodySource": "re-collected"
+  },
+  "payload": {
+    "responseHeader": {
+      "status": 0,
+      "QTime": 0,
+      "params": {
+        "q": "uniprot_accession:P17839",
+        "group.limit": "1",
+        "fl": "pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage",
+        "start": "0",
+        "rows": "5",
+        "group.ngroups": "true",
+        "wt": "json",
+        "group.field": "pdb_id",
+        "group": "true"
+      }
+    },
+    "grouped": {
+      "pdb_id": {
+        "matches": 1,
+        "ngroups": 1,
+        "groups": [
+          {
+            "groupValue": "8cra",
+            "doclist": {
+              "numFound": 1,
+              "start": 0,
+              "docs": [
+                {
+                  "experimental_method": [
+                    "X-ray diffraction"
+                  ],
+                  "organism_scientific_name": [
+                    "Arabidopsis thaliana"
+                  ],
+                  "pdb_id": "8cra",
+                  "release_date": "2024-03-27T01:00:00Z",
+                  "resolution": 2.4,
+                  "title": "Structure of the keratin-like domain of SEPALLATA3 and AGAMOUS from Arabidopsis thaliana",
+                  "uniprot_coverage": [
+                    0.37
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rawBody": "{\n  \"responseHeader\":{\n    \"status\":0,\n    \"QTime\":0,\n    \"params\":{\n      \"q\":\"uniprot_accession:P17839\",\n      \"group.limit\":\"1\",\n      \"fl\":\"pdb_id,title,experimental_method,resolution,organism_scientific_name,release_date,uniprot_coverage\",\n      \"start\":\"0\",\n      \"rows\":\"5\",\n      \"group.ngroups\":\"true\",\n      \"wt\":\"json\",\n      \"group.field\":\"pdb_id\",\n      \"group\":\"true\"}},\n  \"grouped\":{\n    \"pdb_id\":{\n      \"matches\":1,\n      \"ngroups\":1,\n      \"groups\":[{\n          \"groupValue\":\"8cra\",\n          \"doclist\":{\"numFound\":1,\"start\":0,\"docs\":[\n              {\n                \"experimental_method\":[\"X-ray diffraction\"],\n                \"organism_scientific_name\":[\"Arabidopsis thaliana\"],\n                \"pdb_id\":\"8cra\",\n                \"release_date\":\"2024-03-27T01:00:00Z\",\n                \"resolution\":2.4,\n                \"title\":\"Structure of the keratin-like domain of SEPALLATA3 and AGAMOUS from Arabidopsis thaliana\",\n                \"uniprot_coverage\":[0.37]}]\n          }}]}}}\n"
+}

@@ -1,0 +1,28 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/MED/99999999/citations?format=json&pageSize=2",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 128,
+  "sourceSha256": "8B29CF73FDB4CA8B9CC42164A4E88436B0D5446CBA62F7AF245806DA9F7E956E",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:43:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:43:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，128 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":0,\"request\":{\"id\":\"99999999\",\"source\":\"MED\",\"offSet\":0,\"pageSize\":2},\"citationList\":{\"citation\":[]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 0,
+  "request": {
+   "id": "99999999",
+   "source": "MED",
+   "offSet": 0,
+   "pageSize": 2
+  },
+  "citationList": {
+   "citation": []
+  }
+ }
+}

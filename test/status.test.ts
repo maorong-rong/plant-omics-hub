@@ -117,6 +117,35 @@ expect(result.raw.sourceTools).toBe(registry.listTools().filter((t) => !t.name.s
     expect(report.text).toContain('未登记语义');
   });
 
+  it('物种超过 2 个只展示前 2 个并标「等 N 种」，raw.sourceList 保留完整列表', () => {
+    const base = realSnapshot();
+    // 单源快照：32 源全库会切到 compact（只报种数），这里要验的是 full 行的「等 N 种」写法。
+    const many: StatusSnapshot = {
+      ...base,
+      sources: [
+        { id: 'many-species', displayName: '多种源', tier: 'T2', toolCount: 0, species: ['A', 'B', 'C', 'D', 'E'], versionNote: '未知' },
+      ],
+      enabledTools: [],
+    };
+    const report = buildStatusReport(many, '2026-10-29T00:00:00.000Z');
+    expect(report.text).toContain('A、B等 5 种');
+    const entry = report.raw.sourceList.find((row) => row.id === 'many-species');
+    expect(entry?.species).toEqual(['A', 'B', 'C', 'D', 'E']);
+  });
+
+  it('>24 源时表内 displayName 用短标签，raw.sourceList 保留全名', () => {
+    const snapshot = realSnapshot();
+    const long = snapshot.sources.find((source) => source.id === 'wheatomics');
+    expect(long?.displayName.length).toBeGreaterThan(16);
+    const report = buildStatusReport(snapshot, '2026-10-29T00:00:00.000Z');
+    const row = report.text.split('\n').find((line) => line.startsWith('| wheatomics（'));
+    expect(row, 'wheatomics 行必须存在').toBeDefined();
+    expect(row).toContain('…');
+    expect(row).not.toContain(long!.displayName);
+    expect(report.raw.sourceList.find((entry) => entry.id === 'wheatomics')?.displayName)
+      .toBe(long!.displayName);
+  });
+
   it('规模是"源工具＋元工具"分开计，总数计入 40 预算', async () => {
     const snapshot = realSnapshot();
     const report = buildStatusReport(snapshot, '2026-10-29T00:00:00.000Z');

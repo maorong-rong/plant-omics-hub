@@ -10,7 +10,7 @@ import { registry } from '../src/sources/index.js';
  * "同源"和"互作"两类完全不同的生物学关系混成一类。所以新开一个意图，但**新意图必须自带边界**：
  *
  *   1. 意图定义要写清"什么算互作"（只指实验/预测的蛋白-蛋白互作伙伴）；
- *   2. **只有 STRING 能命中它**——新意图最容易出的事是别的源描述里恰好有"互作/相互作用"字样，
+ *   2. **只有真正做 PPI 的源能命中它**——新意图最容易出的事是别的源描述里恰好有"互作/相互作用"字样，
  *      被误判成能接这个意图，于是用户问互作、拿到一个根本不做互作的源。
  *
  * 这两条都做成断言：第一条查定义文本，第二条查能力表与真实注册表。
@@ -102,16 +102,17 @@ describe('interaction 意图：定义与独占性', () => {
     }
   });
 
-  it('只有 STRING 与 WheatOmics 的工具声明 interaction，别的源一律不许', () => {
+  it('只有 STRING / WheatOmics / BAR / ThaleMine 的工具声明 interaction，别的源一律不许', () => {
     // 2026-11-10 G6：WheatOmics 的 PPI 出口（/api/ppi/query）也是实验/预测的蛋白-蛋白互作伙伴，
     // 与 STRING 属同一意图；这不是放宽边界，而是把第二份真实 PPI 数据纳入同一意图定义。
+    // 2026-11-24 ThaleMine 接入：BioGRID/IntAct 策展互作同样是真实 PPI 数据。
     const owners = TOOL_CAPABILITIES
       .filter((cap) => cap.intents.includes('interaction'))
       .map((cap) => cap.sourceId);
-    expect([...new Set(owners)].sort()).toEqual(['string', 'wheatomics']);
+    expect([...new Set(owners)].sort()).toEqual(['bar', 'string', 'thalemine', 'wheatomics']);
   });
 
-  it('真实注册表里，声明 interaction 的工具只落在 STRING / WheatOmics 源下', () => {
+  it('真实注册表里，声明 interaction 的工具只落在允许的 PPI 源下', () => {
     const declaring = registry.listTools().filter((tool) =>
       TOOL_CAPABILITIES.some((cap) => cap.tool === tool.name && cap.intents.includes('interaction')),
     ).map((tool) => tool.name);
@@ -155,7 +156,7 @@ describe('interaction 意图：定义与独占性', () => {
     expect(text).toContain('互作伙伴');
   });
 
-  it('实际路由独占性：问「互作伙伴」只落到 STRING，别的源不出现在候选里', async () => {
+  it('实际路由独占性：问拟南芥「互作伙伴」只落到 STRING / BAR / ThaleMine，别的源不出现在候选里', async () => {
     // 审查者 2026-11-01：不能换成关键词规则就替代行为测试，要验真实路由。
     const { findSources } = await import('../src/retrieval/find-sources.js');
     const out = findSources(
@@ -165,9 +166,14 @@ describe('interaction 意图：定义与独占性', () => {
     const intents = out.raw.recognized.intents ?? [];
     expect(intents, '互作问题必须识别出 interaction 意图').toContain('interaction');
     const sourceIds = out.raw.candidates.map((c) => c.sourceId);
-    expect(sourceIds, '只有 STRING 能接互作，别的源不许出现在候选里').toEqual(['string']);
+    // 2026-11-26：候选顺序改由本地重排决定（点名源/编号形状/链上位置），
+    // 这里验的是"候选集合"这条路由契约，不再钉死源之间的先后。
+    expect([...sourceIds].sort(), '拟南芥互作只能由 STRING / BAR / ThaleMine 承接，别的源不许出现在候选里')
+      .toEqual(['bar', 'string', 'thalemine']);
     const tools = out.raw.candidates.flatMap((c) => c.tools);
     expect(tools).toContain('string_interaction_partners');
+    expect(tools).toContain('bar_interactions');
+    expect(tools).toContain('thalemine_interactions');
   });
 
   it('实际路由：问同源基因不得落到 interaction（两类关系不许混）', async () => {

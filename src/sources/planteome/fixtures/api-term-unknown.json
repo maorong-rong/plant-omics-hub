@@ -1,0 +1,30 @@
+{
+ "capture": {
+  "request": "GET https://browser.planteome.org/api/entity/terms?entity=PO%3A9999999",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "sourceBytes": 170,
+  "sourceSha256": "BAE9F1B82DDC73530F122CBA2D79F2B205C8560FDCA292D8F7EB1B2300F51141",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:54:42Z",
+  "rawBodyCollectedAt": "2026-11-23T04:54:42Z",
+  "payloadRelation": "verbatim",
+  "note": "Planteome 匿名 GET 原体全文（裁到工具实际请求的字段/行数，见 URL）；无 token/cookie。"
+ },
+ "payload": {
+  "service": "/api/entity/terms",
+  "status": "failure",
+  "arguments": {
+   "entity": [
+    "PO:9999999"
+   ]
+  },
+  "comments": [
+   "All IDs unknown: 1"
+  ],
+  "data": {},
+  "time": 0,
+  "date": "2026-11-22T20:11:53"
+ },
+ "rawBody": "{\"service\":\"/api/entity/terms\",\"status\":\"failure\",\"arguments\":{\"entity\":[\"PO:9999999\"]},\"comments\":[\"All IDs unknown: 1\"],\"data\":{},\"time\":0,\"date\":\"2026-11-22T20:11:53\"}"
+}

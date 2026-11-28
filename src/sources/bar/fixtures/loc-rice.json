@@ -1,0 +1,21 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/loc/rice/LOC_Os03g19590.1",
+  "status": 200,
+  "contentType": "application/json",
+  "sourceBytes": 95,
+  "sourceSha256": "951A6FBB0771AFA96898214A766C9254080F4F1510919B3427F694F7AF29EC17",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:52.821930+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 200，95 B，耗时 966 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": true, \"data\": {\"gene\": \"LOC_Os03g19590.1\", \"predicted_location\": \"Nucleus\"}}\n",
+ "payload": {
+  "wasSuccessful": true,
+  "data": {
+   "gene": "LOC_Os03g19590.1",
+   "predicted_location": "Nucleus"
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/search/query?query=photosynthesis&species=Oryza%20sativa&types=Pathway",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 9491,
+  "sourceSha256": "E3BD74E406F4C869E06CFAB11EAE6530A6F2BAE0CEBD6CD1A05C3F6F1ACAEC69",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:48:13.209753+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:48:13.209753+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，9491 B，耗时 4148 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"results\":[{\"entries\":[{\"dbId\":\"1119312\",\"stId\":\"R-OSA-1119312\",\"id\":\"R-OSA-1119312\",\"name\":\"Photorespiration\",\"exactType\":\"Pathway\",\"species\":[\"Oryza sativa\"],\"summation\":\"Photorespiration involves three types of organelles: chloroplasts, peroxisomes and mitochondria. The main features of this pathway include: (i) the conversion of two-carbon molecule, 2-phosphoglycolate, into glycine; (ii) the decarboxylation of glycine to generate serine, and (iii) the conversion of serine into 3-phosphoglycerate. The first step of the pathway is oxygenation of RuBP (D-ribulose-1,5- bisphosphate) leads to the production of one molecule of 3-PG (3-Glycerol phosphate) and one of 2-phosphoglycolate catalyzed by Rubisco (ribulose bisphosphate carboxylase/oxygenase). Rubisco is a bifunctional enzyme that catalyzes both the carboxylation and oxygenation (Suzuki and Makino, 2012). The next step of the pathway involves the dephosphorylation of 2-phosphoglycolate to form Glycolate, which is exported to the cytoplasm where it is oxidized in the peroxisomes to Glyoxlate. Glyoxylate is then converted into Glycine by two different enzymes: serine:glyoxylate aminotransferase (SGAT) and glutamate:glyoxylate aminotransferase (GGAT) (Zhang et al., 2015). Glycine is in fact converted into serine in the mitochondrion by Glycine decarboxylase (GDC). GDC has four different subunits (P, H, T and L), which catalyze the transfer of a methylene group from glycine to Tetrahydro folate (THF) with the concomitant release of NH3, CO2 and NADH. The methylene group is then transferred to another glycine molecule to form serine by a serine hydroxylmetyltransferase (SHMT). Back in the peroxisome, serine is used to convert glyoxylate into Hydroxypyruvate via SGAT. The last step in peroxisome is reduction of hydroxypyruvate into Glycerate by an NADH-dependent Hydroxypyruvate reductase (HPR).  Glycerate is then redirected to the chloroplast where it is phosphorylated to 3-PG and reenters the Calvin cycle. Photorespiration is enhanced by high temperature and the outcome of photorespiration is loss of CO2 and energy in photosynthetic cells. Photorespiration is necessary under conditions of high light intensity and low CO2 concentration (i.e. when stomata is closed under water stress) to dissipate excess ATP and reducing power from the <span class=\\\"highlighting\\\" >photosynthesis</span> light reactions, thus, to prevent damage to the photosynthetic apparatus. Sørhagen et al., 2013 proposed a crosstalk pathway between photorespiration and pathogen defence through meta-expression analysis of photorespiratory genes during pathogen attack.\",\"compartmentNames\":[\"chloroplast\",\"peroxisomal matrix\",\"mitochondrial matrix\"],\"compartmentAccession\":[\"0009507\",\"0005782\",\"0005759\"],\"isDisease\":false},{\"dbId\":\"1119519\",\"stId\":\"R-OSA-1119519\",\"id\":\"R-OSA-1119519\",\"name\":\"Calvin cycle\",\"exactType\":\"Pathway\",\"species\":[\"Oryza sativa\"],\"summation\":\"Calvin Cycle<br>Developed by Gramene.org<br>Data source: RiceCyc\",\"compartmentNames\":[\"plastid stroma\"],\"compartmentAccession\":[\"0009532\"],\"isDisease\":false},{\"dbId\":\"9627657\",\"stId\":\"R-OSA-9627657\",\"id\":\"R-OSA-9627657\",\"name\":\"Regulation of leaf development\",\"exactType\":\"Pathway\",\"species\":[\"Oryza sativa\"],\"summation\":\"Rice leaves are initiated by a coordinated process of cell growth and division. The primordium (enclosed within the encircling sheaths of older leaves) undergoes development to form a mature leaf that consists of a flattened blade and a sheath encompassing the younger leaves, which develop sequentially from the shoot apical meristem (Campen et al., 2016). Proximodistal, mediolateral, and adaxial–abaxial axes  establish during leaf development (Hibara et al., 2009). Adaxial–abaxial polarity have an important effect on leaf rolling. Deficiency of ADL1 leads to rolling of leaves abaxially. Loss of function of SLL1 and chromatin remodelling factor RFS cause severe leaf rolling (Shi et al., 2007; Cho et al., 2018). Leaf rolling is controlled by regulation of bulliform cells by SRL1 and NRL1, structure and processes of sclerenchyma cells by SLL1 and SRL2, and leaf polarity by ADL1, RFS. Leaf size is synchronized by interaction of PLA1 and PLA2, NAL1, NRL1, SRL2 in regulation of number of veins (Xu et al., 2018). These genes and several other genes interact in a complex manner during leaf development in rice.\",\"compartmentNames\":[\"plasma membrane\",\"endoplasmic reticulum membrane\",\"nucleoplasm\",\"Golgi membrane\",\"chloroplast stroma\",\"extracellular region\",\"cytosol\"],\"compartmentAccession\":[\"0005886\",\"0005789\",\"0005654\",\"0000139\",\"0009570\",\"0005576\",\"0005829\"],\"isDisease\":false},{\"dbId\":\"9607185\",\"stId\":\"R-OSA-9607185\",\"id\":\"R-OSA-9607185\",\"name\":\"Generation of superoxide radicals\",\"exactType\":\"Pathway\",\"species\":[\"Oryza sativa\"],\"summation\":\"Reactive Oxygen Species (O2-, H2O2, and hydroxyl radical) are produced in the living cell in response to various metabolic activities, and in response to stress conditions. In plants, the majority of the ROS are produced in chloroplast during the light cycle of <span class=\\\"highlighting\\\" >photosynthesis</span> and in mitochondria during respiration. The increased amounts of intracellular ROS have been associated with cellular damage. However, recent studies suggest that ROS  acts as a signaling molecule (secondary messenger) in numerous biological processes that involve programmed cell Death, seed development, root hair growth and elongation, plant defense, and acclimation to different abiotic stresses (drought, waterlogging conditions/submergence, salinity, heat, etc.). Under submergence, ethylene induces expression of RBOH gene (NADH oxidases). RBOHH protein is subsequently activated/phosphorylated by CDPK5 and/or CDPK13 and then produces O2-. This O2-. is spontaneously or enzymatically converted to H2O2, which diffuses or is transported into the cytosol. H2O2 participates in hypoxia signal transduction to modulate the expression of a set of genes encoding heat-shock proteins and other groups of ROS-mediated proteins. In addition, peroxidases play a role in the generation and neutralization of ROS during root growth.\",\"isDisease\":false},{\"dbId\":\"8933811\",\"stId\":\"R-OSA-8933811\",\"id\":\"R-OSA-8933811\",\"name\":\"Circadian rhythm\",\"exactType\":\"TopLevelPathway\",\"species\":[\"Oryza sativa\"],\"summation\":\"Plants use light and dark cycles to predict environmental change and to regulate their developmental processes. They measure changes in day length using their circadian clocks and by sensing the surrounding light environment. The circadian clock is an endogenous molecular oscillator with period of approximately 24 hour. The clock itself regulates light resetting by limiting the timing of maximum responsiveness to light to specific day periods, a phenomenon commonly referred to as gating (Millar and Kay, 1996). Rice is a short day plant and uses two classes of photoreceptors, the red/far-red light sensing phytochromes (Phy) and the blue/UVA-light sensing cryptochromes (CRY), enable clock resetting to day-night cycles. Clock resetting by day length is mediated by members of the ZEITLUPE (ZTL); FLAVIN-BINDING, KELCH REPEAT, F-BOX 1 (FKF1); and LOV, KELCH PROTEIN 2 (LKP2) protein family ( Nelson et al., 2000, Schultz et al., 2001 and Somers et al., 2000). ZTL and FKF1 act as blue light receptors that interact with GIGANTEA (GI), a clock-associated protein whose accumulation is tightly controlled at both transcriptional and post-translational levels (David et al., 2006, Fowler et al., 1999, Kim et al., 2007 and Sawa et al., 2007). Indeed, blue light stabilizes the FKF-GI and ZTL-GI interactions, allowing these complexes to regulate flowering time and circadian rhythms by controlling protein stability of a floral repressor CYCLING DOF FACTOR 1 (CDF1) and a circadian oscillator component TIMING OF CAB EXPRESSION 1 (TOC1), respectively (Imaizumi et al., 2005, Kim et al., 2007, Más et al., 2003 and Sawa et al., 2007). EARLY FLOWERING 3 (ELF3) plays a pivotal role in the circadian gating pathway ( Hicks et al., 1996 and McWatters et al., 2000) thus, rhythmically inhibits the activity of the light input pathways around dusk. CONSTITUTIVE PHOTOMORPHOGENIC 1 (COP1) is also related to the control of light input to the clock, participating in the modulation of circadian rhythms and flowering. COP1 acts as a RING-type E3 ubiquitin-ligase that mediates ubiquitination and targeted degradation of positive regulators of light signal transduction in dark conditions (Yi and Deng, 2005). COP1 and ELF3 function toward GI destabilization plays an important role in the regulation of light input signaling to the clock and the control of the expression modes of flowering-time genes. There are a wide range of processes in plants that show circadian rhythms, including the movement of leaves, stomatal opening, stem elongation, metabolic processes, such as photorespiration and <span class=\\\"highlighting\\\" >photosynthesis</span>, and the expression of a large set of genes. Circadian clock plays an important role as a pacemaker for various physiological events that occur throughout the day. Several positive regulators and multiple intertwined negative-feedback loops exist in the architecture of the circadian clock.\",\"compartmentNames\":[\"cytosol\",\"nucleoplasm\"],\"compartmentAccession\":[\"0005829\",\"0005654\"],\"isDisease\":false}],\"typeName\":\"Pathway\",\"entriesCount\":5,\"rowCount\":5}],\"rowCount\":5,\"numberOfGroups\":1,\"numberOfMatches\":5}",
+ "payload": {
+  "results": [
+   {
+    "entries": [
+     {
+      "dbId": "1119312",
+      "stId": "R-OSA-1119312",
+      "id": "R-OSA-1119312",
+      "name": "Photorespiration",
+      "exactType": "Pathway",
+      "species": [
+       "Oryza sativa"
+      ],
+      "summation": "Photorespiration involves three types of organelles: chloroplasts, peroxisomes and mitochondria. The main features of this pathway include: (i) the conversion of two-carbon molecule, 2-phosphoglycolate, into glycine; (ii) the decarboxylation of glycine to generate serine, and (iii) the conversion of serine into 3-phosphoglycerate. The first step of the pathway is oxygenation of RuBP (D-ribulose-1,5- bisphosphate) leads to the production of one molecule of 3-PG (3-Glycerol phosphate) and one of 2-phosphoglycolate catalyzed by Rubisco (ribulose bisphosphate carboxylase/oxygenase). Rubisco is a bifunctional enzyme that catalyzes both the carboxylation and oxygenation (Suzuki and Makino, 2012). The next step of the pathway involves the dephosphorylation of 2-phosphoglycolate to form Glycolate, which is exported to the cytoplasm where it is oxidized in the peroxisomes to Glyoxlate. Glyoxylate is then converted into Glycine by two different enzymes: serine:glyoxylate aminotransferase (SGAT) and glutamate:glyoxylate aminotransferase (GGAT) (Zhang et al., 2015). Glycine is in fact converted into serine in the mitochondrion by Glycine decarboxylase (GDC). GDC has four different subunits (P, H, T and L), which catalyze the transfer of a methylene group from glycine to Tetrahydro folate (THF) with the concomitant release of NH3, CO2 and NADH. The methylene group is then transferred to another glycine molecule to form serine by a serine hydroxylmetyltransferase (SHMT). Back in the peroxisome, serine is used to convert glyoxylate into Hydroxypyruvate via SGAT. The last step in peroxisome is reduction of hydroxypyruvate into Glycerate by an NADH-dependent Hydroxypyruvate reductase (HPR).  Glycerate is then redirected to the chloroplast where it is phosphorylated to 3-PG and reenters the Calvin cycle. Photorespiration is enhanced by high temperature and the outcome of photorespiration is loss of CO2 and energy in photosynthetic cells. Photorespiration is necessary under conditions of high light intensity and low CO2 concentration (i.e. when stomata is closed under water stress) to dissipate excess ATP and reducing power from the <span class=\"highlighting\" >photosynthesis</span> light reactions, thus, to prevent damage to the photosynthetic apparatus. Sørhagen et al., 2013 proposed a crosstalk pathway between photorespiration and pathogen defence through meta-expression analysis of photorespiratory genes during pathogen attack.",
+      "compartmentNames": [
+       "chloroplast",
+       "peroxisomal matrix",
+       "mitochondrial matrix"
+      ],
+      "compartmentAccession": [
+       "0009507",
+       "0005782",
+       "0005759"
+      ],
+      "isDisease": false
+     },
+     {
+      "dbId": "1119519",
+      "stId": "R-OSA-1119519",
+      "id": "R-OSA-1119519",
+      "name": "Calvin cycle",
+      "exactType": "Pathway",
+      "species": [
+       "Oryza sativa"
+      ],
+      "summation": "Calvin Cycle<br>Developed by Gramene.org<br>Data source: RiceCyc",
+      "compartmentNames": [
+       "plastid stroma"
+      ],
+      "compartmentAccession": [
+       "0009532"
+      ],
+      "isDisease": false
+     },
+     {
+      "dbId": "9627657",
+      "stId": "R-OSA-9627657",
+      "id": "R-OSA-9627657",
+      "name": "Regulation of leaf development",
+      "exactType": "Pathway",
+      "species": [
+       "Oryza sativa"
+      ],
+      "summation": "Rice leaves are initiated by a coordinated process of cell growth and division. The primordium (enclosed within the encircling sheaths of older leaves) undergoes development to form a mature leaf that consists of a flattened blade and a sheath encompassing the younger leaves, which develop sequentially from the shoot apical meristem (Campen et al., 2016). Proximodistal, mediolateral, and adaxial–abaxial axes  establish during leaf development (Hibara et al., 2009). Adaxial–abaxial polarity have an important effect on leaf rolling. Deficiency of ADL1 leads to rolling of leaves abaxially. Loss of function of SLL1 and chromatin remodelling factor RFS cause severe leaf rolling (Shi et al., 2007; Cho et al., 2018). Leaf rolling is controlled by regulation of bulliform cells by SRL1 and NRL1, structure and processes of sclerenchyma cells by SLL1 and SRL2, and leaf polarity by ADL1, RFS. Leaf size is synchronized by interaction of PLA1 and PLA2, NAL1, NRL1, SRL2 in regulation of number of veins (Xu et al., 2018). These genes and several other genes interact in a complex manner during leaf development in rice.",
+      "compartmentNames": [
+       "plasma membrane",
+       "endoplasmic reticulum membrane",
+       "nucleoplasm",
+       "Golgi membrane",
+       "chloroplast stroma",
+       "extracellular region",
+       "cytosol"
+      ],
+      "compartmentAccession": [
+       "0005886",
+       "0005789",
+       "0005654",
+       "0000139",
+       "0009570",
+       "0005576",
+       "0005829"
+      ],
+      "isDisease": false
+     },
+     {
+      "dbId": "9607185",
+      "stId": "R-OSA-9607185",
+      "id": "R-OSA-9607185",
+      "name": "Generation of superoxide radicals",
+      "exactType": "Pathway",
+      "species": [
+       "Oryza sativa"
+      ],
+      "summation": "Reactive Oxygen Species (O2-, H2O2, and hydroxyl radical) are produced in the living cell in response to various metabolic activities, and in response to stress conditions. In plants, the majority of the ROS are produced in chloroplast during the light cycle of <span class=\"highlighting\" >photosynthesis</span> and in mitochondria during respiration. The increased amounts of intracellular ROS have been associated with cellular damage. However, recent studies suggest that ROS  acts as a signaling molecule (secondary messenger) in numerous biological processes that involve programmed cell Death, seed development, root hair growth and elongation, plant defense, and acclimation to different abiotic stresses (drought, waterlogging conditions/submergence, salinity, heat, etc.). Under submergence, ethylene induces expression of RBOH gene (NADH oxidases). RBOHH protein is subsequently activated/phosphorylated by CDPK5 and/or CDPK13 and then produces O2-. This O2-. is spontaneously or enzymatically converted to H2O2, which diffuses or is transported into the cytosol. H2O2 participates in hypoxia signal transduction to modulate the expression of a set of genes encoding heat-shock proteins and other groups of ROS-mediated proteins. In addition, peroxidases play a role in the generation and neutralization of ROS during root growth.",
+      "isDisease": false
+     },
+     {
+      "dbId": "8933811",
+      "stId": "R-OSA-8933811",
+      "id": "R-OSA-8933811",
+      "name": "Circadian rhythm",
+      "exactType": "TopLevelPathway",
+      "species": [
+       "Oryza sativa"
+      ],
+      "summation": "Plants use light and dark cycles to predict environmental change and to regulate their developmental processes. They measure changes in day length using their circadian clocks and by sensing the surrounding light environment. The circadian clock is an endogenous molecular oscillator with period of approximately 24 hour. The clock itself regulates light resetting by limiting the timing of maximum responsiveness to light to specific day periods, a phenomenon commonly referred to as gating (Millar and Kay, 1996). Rice is a short day plant and uses two classes of photoreceptors, the red/far-red light sensing phytochromes (Phy) and the blue/UVA-light sensing cryptochromes (CRY), enable clock resetting to day-night cycles. Clock resetting by day length is mediated by members of the ZEITLUPE (ZTL); FLAVIN-BINDING, KELCH REPEAT, F-BOX 1 (FKF1); and LOV, KELCH PROTEIN 2 (LKP2) protein family ( Nelson et al., 2000, Schultz et al., 2001 and Somers et al., 2000). ZTL and FKF1 act as blue light receptors that interact with GIGANTEA (GI), a clock-associated protein whose accumulation is tightly controlled at both transcriptional and post-translational levels (David et al., 2006, Fowler et al., 1999, Kim et al., 2007 and Sawa et al., 2007). Indeed, blue light stabilizes the FKF-GI and ZTL-GI interactions, allowing these complexes to regulate flowering time and circadian rhythms by controlling protein stability of a floral repressor CYCLING DOF FACTOR 1 (CDF1) and a circadian oscillator component TIMING OF CAB EXPRESSION 1 (TOC1), respectively (Imaizumi et al., 2005, Kim et al., 2007, Más et al., 2003 and Sawa et al., 2007). EARLY FLOWERING 3 (ELF3) plays a pivotal role in the circadian gating pathway ( Hicks et al., 1996 and McWatters et al., 2000) thus, rhythmically inhibits the activity of the light input pathways around dusk. CONSTITUTIVE PHOTOMORPHOGENIC 1 (COP1) is also related to the control of light input to the clock, participating in the modulation of circadian rhythms and flowering. COP1 acts as a RING-type E3 ubiquitin-ligase that mediates ubiquitination and targeted degradation of positive regulators of light signal transduction in dark conditions (Yi and Deng, 2005). COP1 and ELF3 function toward GI destabilization plays an important role in the regulation of light input signaling to the clock and the control of the expression modes of flowering-time genes. There are a wide range of processes in plants that show circadian rhythms, including the movement of leaves, stomatal opening, stem elongation, metabolic processes, such as photorespiration and <span class=\"highlighting\" >photosynthesis</span>, and the expression of a large set of genes. Circadian clock plays an important role as a pacemaker for various physiological events that occur throughout the day. Several positive regulators and multiple intertwined negative-feedback loops exist in the architecture of the circadian clock.",
+      "compartmentNames": [
+       "cytosol",
+       "nucleoplasm"
+      ],
+      "compartmentAccession": [
+       "0005829",
+       "0005654"
+      ],
+      "isDisease": false
+     }
+    ],
+    "typeName": "Pathway",
+    "entriesCount": 5,
+    "rowCount": 5
+   }
+  ],
+  "rowCount": 5,
+  "numberOfGroups": 1,
+  "numberOfMatches": 5
+ }
+}

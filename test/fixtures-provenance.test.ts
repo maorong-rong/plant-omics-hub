@@ -80,6 +80,9 @@ const UNPROVEN: readonly string[] = [
   'icg/publication.json',
   'icg/species-list.json',
   'icg/species.json',
+  'kewpaftol/gene-tree-4471-head.json',
+  'plantreactome/hierarchy-rice-circadian.json',
+  'kewpaftol/species-tree-head.json',
   'strawberry/catalog.json',
   'strawberry/expression-empty.json',
   'strawberry/expression.json',
@@ -115,6 +118,7 @@ const UNPROVEN: readonly string[] = [
   'wheatomics/go-enrichment.json',
   'wheatomics/kegg-enrichment.json',
   'ensemblplants/homology-oryza-os01.json',
+  'gxa/experiments-wheat.json',
 ];
 
 /** `simulated: true` 的合成件：不参与任何「已实测覆盖」统计。 */
@@ -140,7 +144,8 @@ const SIMULATED: readonly string[] = [
  * 闸门仍然要求：每一份有 rawBody 的件都落进上述三类之一（分别是"有 rawBody 的件"那条断言的完备性）。
  * 统计口径上，**实测覆盖只取 CAPTURED**；重建件只到"内部自洽"。
  */
-const CAPTURED_COUNT = 46;
+const CAPTURED_COUNT = 221;
+
 const RECONSTRUCTED_COUNT = 5;
 
 /** 有 rawBody 但没声明 rawBodySource 的件（当前只有未接线的 UniProt）。补声明后从这里删掉。 */
@@ -160,19 +165,71 @@ interface Entry { rel: string; simulated: boolean; cropped: boolean; payloadRela
  * 2026-11-10 G4–G7 四出口补采 9 份 fixture（小麦共线 3 / PPI 2 / regulatory 1 / GO 1 / KEGG 1 / 水稻同源 1）：103 → 112；
  * 均无 rawBody（同源件为裁剪件），见 UNPROVEN。
  * 2026-11-10 第 11 源 InterPro 接线，补 1 份 PF00319 HMM 真采集件（rawBody 为解压后正文）：112 → 113；CAPTURED_COUNT 31 → 32。
- * 2026-11-10 issue #77 封装层补齐，补采 5 份真采集件（regulatory hits / go genes / kegg genes / genes resolve 03G / resolve 01G 空），
+ * 2026-11-10 此前的变更封装层补齐，补采 5 份真采集件（regulatory hits / go genes / kegg genes / genes resolve 03G / resolve 01G 空），
  * 都存了 rawBody + sourceSha256：113 → 118；CAPTURED_COUNT 32 → 37。
- * 2026-11-11 issue #84 零值诊断，补采 3 份真采集件（01G 同源空 / 03G regulatory 404 / 03G GO 空）：
+ * 2026-11-11 此前的变更零值诊断，补采 3 份真采集件（01G 同源空 / 03G regulatory 404 / 03G GO 空）：
  * 118 → 121；CAPTURED_COUNT 37 → 40。
- * 2026-11-11 issue #93 草莓空共线块与混合 geneOntology，补采 3 份真采集件（2x/8x 空块 / 2x 混合注释）：
+ * 2026-11-11 此前的变更草莓空共线块与混合 geneOntology，补采 3 份真采集件（2x/8x 空块 / 2x 混合注释）：
  * 121 → 124；CAPTURED_COUNT 40 → 43。
- * 2026-11-11 issue #94 / RC-04 gramene ID 空间零值诊断，补采 2 份真采集件
+ * 2026-11-11 RC-04 gramene ID 空间零值诊断，补采 2 份真采集件
  * （3 个 MSU LOC_Os… 空数组原样 / 同一基因的 RAP-DB Os… 阳性对照裁剪 xrefs）：124 → 126；均无 rawBody，见 UNPROVEN。
- * 2026-11-11 issue #95（SB-10）STRING 输出上限可对账，补采 3 份真采集件
+ * 2026-11-11 此前的变更（SB-10）STRING 输出上限可对账，补采 3 份真采集件
  * （草莓 2x / 8x 真跑同参数 limit=50 各一份 + 同一基因取全对照一份；带 rawBody + sourceSha256，计入 CAPTURED）：
- * 基线 126（含 #100 / #103 已合入件）→ 129；CAPTURED_COUNT 43 → 46。
+ * 基线 126（含此前的已合入件）→ 129；CAPTURED_COUNT 43 → 46。
+ * 2026-11-16 此前的变更 OrthoFinder 接线，补采 10 份真采集件（目录 / 按基因 search / 4 个亚基因组 members /
+ * tree / alignment / 2 个 200-error 反例），全部带 rawBody + sourceSha256：129 → 139；CAPTURED_COUNT 46 → 56。
+ * 2026-11-18 此前的变更 WheatPanRef 接线（第 12 源），补采 11 份真采集件（gene-id meta/mapped/三态混合/422 +
+ * liftover meta/mapped/reverse/crossmap/1Mb/2 个 422），全部带 rawBody + sourceSha256：139 → 150；CAPTURED_COUNT 56 → 67。
+ * 2026-11-22 此前的变更 Expression Atlas 接线（第 13 源），补 4 份 fixture：E-MTAB-2137 实验详情 / configuration.xml /
+ * not-found 400 三份带 rawBody（captured），实验目录小麦投影一份仅 payload（见 UNPROVEN）：150 → 154；CAPTURED_COUNT 67 → 70。
+ * 2026-11-22 此前的变更 Kew Tree of Life 接线（第 14 源），补 8 份 fixture：species 目录 / gene 目录 / release notes /
+ * family 树 / order 树 / gene_manifest 六份带 rawBody（captured）；1.2 MB 物种树与 1.28 MB 基因树各存 8,192 B
+ * 真实前缀切片、无全文原体（见 UNPROVEN）：154 → 162；CAPTURED_COUNT 70 → 76。
+ * 2026-11-23 此前的变更 Plant Reactome 接线（第 15 源），补 15 份 fixture：物种目录 / top-level / 通路计数 /
+ * 水稻与小麦通路详情 / 反应参与者 / 实体 referenceEntities（含一份 ID 对不上的反例）/ 基因检索 / 通路检索 / 实体反查 / 三种 404 共 14 份
+ * 带 rawBody（captured）；349,766 B 整物种 hierarchy 只保留 R-OSA-8933811 子树（见 UNPROVEN）：
+ * 162 → 177；CAPTURED_COUNT 76 → 90。
+ * 2026-11-23 此前的变更 JASPAR 接线（第 16 源），补 9 份真采集件（植物组 latest / MADS×2 / 小麦 / 空分页 /
+ * MA0570.3 / MA0005.1 / 通用 404 / releases），全部带 rawBody + sourceSha256：177 → 186；CAPTURED_COUNT 90 → 99。
+ * 2026-11-23 此前的变更 AlphaFold DB 接线（第 17 源），补 6 份 fixture：模型元数据 P17839/P46290、
+ * 404 + {}、400 非法格式、逐残基 pLDDT P17839/P46290，全部带 rawBody + sourceSha256：
+ * 186 → 192；CAPTURED_COUNT 99 → 105。PDB/mmCIF 的裁剪前缀件是 .txt，不参与 JSON fixture 计数。
+ * 2026-11-23 此前的变更 QuickGO 接线（第 18 源），补 19 份 fixture（注释 / term / graph / obsolete / 400 / 200 空 / 200 HTML / 404 HTML / OpenAPI 名称补取），
+ * 全部带 rawBody + sourceSha256（captured）：192 → 211；CAPTURED_COUNT 105 → 124。
+ * 2026-11-23 此前的变更 PANTHER 接线（第 24 源），补 5 份真采集件（supportedgenomes / geneinfo 正例+未映射 /
+ * treeinfo taxonFltr=3702 + 无效 family），全部带 rawBody + sourceSha256：260 → 265；CAPTURED_COUNT 173 → 178。
+ * 2026-11-23 此前的变更 BAR 接线（第 19 源），补 22 份真采集件（eFP 物种 / 数据集目录 / 表达值 /
+ * Gaia / rice 互作与定位 / SUBA4 / AIV 互作 / 404 HTML 等），全部带 rawBody + sourceSha256：
+ * 211 → 233；CAPTURED_COUNT 124 → 146。
+ * 2026-11-23 此前的变更 Planteome 接线（第 21 源），补 8 份真采集件：TO leaf 检索 / PO:0009012 术语 /
+ * GO:0002740 obsolete / PO:9999999 业务失败 / TO:0000396 注释 / AT4G32150 注释 / 两个空结果；
+ * 全部带 rawBody + sourceSha256：239 → 247；CAPTURED_COUNT 152 → 160。
+ * 2026-11-23 此前的变更 Europe PMC 接线（第 22 源），补 10 份真采集件（core 检索 / 空检索 / PMID / DOI / PMCID / 零被引 PMID 记录 /
+ * 未知 ID / 被引 / 参考文献 / 空被引），全部带 rawBody + sourceSha256（captured）：247 → 257；CAPTURED_COUNT 160 → 170。
+ * 2026-11-23 此前的变更 Phytozome 接线（第 23 源），补 3 份真采集件（Triticum 目录检索 / 水稻 323 genome+文件清单 /
+ * total=0 空信封），全部带 rawBody + sourceSha256：257 → 260；CAPTURED_COUNT 170 → 173。
+ * 2026-11-24 此前的变更 ThaleMine 接线（第 25 源），补 9 份真采集件（version / AGI 基因 / symbol 基因 /
+ * 符号解析正例与空 / 双向互作与空 / GeneRIF 与空），全部带 rawBody + sourceSha256（captured）：
+ * 265 → 274；CAPTURED_COUNT 178 → 187。
+ * 2026-11-23 此前的变更 OrthoDB 接线（第 20 源），补 6 份 JSON fixture（search 正例/空、group 正例/null、og 404、
+ * species 目录），均带 rawBody + sourceSha256（captured）；成员表 tab 是 .tsv 原文，不参与 JSON 计数：233 → 239；CAPTURED_COUNT 146 → 152。
+ * 2026-11-23 此前的变更 PDBe 接线（第 25 源），补 8 份真采集件：拟南芥检索（分组）/ P17839 检索 / 0 命中检索 /
+ * 1rwt 摘要与实验 / 0abc 无数据 404 / P78348 与 P43247 的 best_structures 映射，
+ * 全部带 rawBody + sourceSha256：265 → 273；CAPTURED_COUNT 178 → 186。
+ *
+ * 2026-11-24 此前的变更七源合一（集成分支）追加 35 份 fixture，计数一次对齐：
+ *   g:Profiler 6 份（富集正例/空、convert 正例/None、orth 正例、organisms_list）：273 → 279；CAPTURED 186 → 192。
+ *   PlantCyc/PMN 1 份 JSON（Data Downloads 页面 WP REST 原体）：279 → 280；CAPTURED 192 → 193。
+ *   AraGWAS 10 份（version / study / 关联信封 / AGI / 基因区 / search / 404 等）：280 → 291；CAPTURED 193 → 204。
+ *   NCBI BLAST 6 份（提交回执 / RID 状态 / Text 与 HTML 结果页；原体非 JSON）：291 → 297；CAPTURED 204 → 210。
+ *   ThaleMine 9 份（version / 基因 / 符号解析 / 互作 / GeneRIF 及空信封）：297 → 306；CAPTURED 210 → 219。
+ *   MaizeGDB 0 份 JSON（只补官方批量文件的裁剪文本，见 NON_JSON_FIXTURE_SOURCES）：306 → 306。
+ *   1001 Genomes 1 份（v3.1 release README 原文 569 B）：306 → 307；CAPTURED 219 → 220。
+ * 2026-11-25 此前的变更工具层契约单：草莓 `/synteny/status` 真采集 1 份（24 个装配；rawBody + sourceSha256），
+ *   用于 strawberry_synteny 的装配 ID 校验：307 → 308；CAPTURED 220 → 221。
+ * 合计：JSON fixture 273 → 308，真采集 186 → 221；PDB/mmCIF/tree/FASTA 等非 JSON 前缀件仍不计入。
  */
-const FIXTURE_TOTAL = 129;
+const FIXTURE_TOTAL = 308;
 
 /**
  * 扫描集合**按接线派生**：源 id 来自 `src/sources/index.ts` 的注册表，而不是"src/sources 下有哪些目录"。
@@ -199,12 +256,27 @@ const REGISTERED_SOURCES: string[] = registry
  */
 const SOURCES_WITHOUT_FIXTURES: string[] = [];
 
+/**
+ * 本地索引型源的 fixture 是真实官方批量文件的裁剪文本（GFF3/TSV/CSV），不是 JSON 回放件。
+ * 它们没有 `rawBody`/`payload` 可做哈希比对，不能塞进下面的 JSON 证据分级；单独登记，
+ * 但目录必须存在且至少有一份 fixture（防“静默少扫”）。
+ */
+const NON_JSON_FIXTURE_SOURCES = new Set(['maizegdb']);
+const NON_JSON_FIXTURE_DIRS: string[] = [];
+
 function allFixtures(): Entry[] {
   const out: Entry[] = [];
   for (const src of REGISTERED_SOURCES) {
     const dir = join(FIXTURES, src, 'fixtures');
     if (!existsSync(dir)) { SOURCES_WITHOUT_FIXTURES.push(src); continue; }
-    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    const files = readdirSync(dir);
+    const jsonFiles = files.filter((n) => n.endsWith('.json')).sort();
+    if (jsonFiles.length === 0 && NON_JSON_FIXTURE_SOURCES.has(src)) {
+      if (files.length === 0) throw new Error(`${src}/fixtures 是空的；本地索引型源也要留裁剪 fixture`);
+      NON_JSON_FIXTURE_DIRS.push(src);
+      continue;
+    }
+    for (const f of jsonFiles) {
       const j = JSON.parse(readFileSync(join(dir, f), 'utf8')) as {
         capture?: {
           sourceSha256?: string; simulated?: boolean; cropping?: unknown;
@@ -314,8 +386,9 @@ describe('fixture 证据层级（原体 / 派生 / 合成）', () => {
    * 总份数对不上 → 这条和上一条都会红（2026-11-03 用摘 string 实测复现）。
    */
   it('扫描集合恰好等于注册表：未接线目录不计数，已接线源一份都不能少', () => {
-    const scanned = [...new Set(entries.map((e) => e.rel.split('/')[0]))].sort();
+    const scanned = [...new Set([...entries.map((e) => e.rel.split('/')[0]), ...NON_JSON_FIXTURE_DIRS])].sort();
     expect(scanned, '扫到的源必须与 src/sources/index.ts 的注册表逐项相等').toEqual(REGISTERED_SOURCES);
+    expect(NON_JSON_FIXTURE_DIRS.sort(), '非 JSON fixture 源也必须在册').toEqual([...NON_JSON_FIXTURE_SOURCES].sort());
     expect(REGISTERED_SOURCES.length, '注册表为空：先看 src/sources/index.ts').toBeGreaterThan(0);
   });
 

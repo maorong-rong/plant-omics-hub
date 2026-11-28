@@ -1,0 +1,5 @@
+"gene_model","assembly_version","annotation_version","gene_model_chr","gene_model_start","gene_model_end","transcript_count","canonical_transcript_name","tandem_count","transcript_chr","transcript_start","transcript_end","locus_symbol","locus_name","gene_products","obo_terms","obo_names"
+"Zm00001eb000010","Zm-B73-REFERENCE-NAM-5.0","Zm00001eb.1","chr1",100,900,1,"Zm00001eb000010_T001",NULL,"chr1",100,900,"LOC100","locusA",NULL,"{""GO:0003690:double-stranded DNA binding"",""GO:0006355:regulation of transcription, DNA-templated""}","{""double-stranded DNA binding:double-stranded DNA binding""}"
+"Zm00001eb000020","Zm-B73-REFERENCE-NAM-5.0","Zm00001eb.1","chr1",2000,2500,1,"Zm00001eb000020_T001",NULL,"chr1",2000,2500,"geneB","locusA",NULL,"{""GO:0005524:ATP binding""}","{""ATP binding:ATP binding""}"
+"Zm00001eb000030","Zm-B73-REFERENCE-NAM-5.0","Zm00001eb.1","chr1",5000,5300,1,"Zm00001eb000030_T001",NULL,"chr1",5000,5300,NULL,"locusB",NULL,NULL,NULL
+"Zm00001eb000040","Zm-B73-REFERENCE-NAM-5.0","Zm00001eb.1","chr1",7000,7100,NULL,NULL,NULL,NULL,NULL,NULL,"geneD",NULL,NULL,NULL,NULL

@@ -1,0 +1,18 @@
+{
+  "capture": {
+    "url": "https://data.orthodb.org/v13/og?id=1000254at33090",
+    "status": 404,
+    "bodyBytes": 190,
+    "timeMs": 855,
+    "contentType": "application/json; charset=utf-8",
+    "capturedAt": "2026-11-23T04:50:09.453222Z",
+    "sourceSha256": "a43f18376afa2a8e1fce9a82559cf735ca24aa7c600f41032c4742976dee36eb",
+    "rawBodySource": "re-collected",
+    "payloadRelation": "verbatim"
+  },
+  "rawBody": "{\"hint\":\"If a new function was created in the database with this name and parameters, try reloading the schema cache.\",\"message\":\"Could not find the api.og(id) function in the schema cache\"}",
+  "payload": {
+    "hint": "If a new function was created in the database with this name and parameters, try reloading the schema cache.",
+    "message": "Could not find the api.og(id) function in the schema cache"
+  }
+}

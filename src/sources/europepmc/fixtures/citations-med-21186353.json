@@ -1,0 +1,67 @@
+{
+ "capture": {
+  "request": "GET https://www.ebi.ac.uk/europepmc/webservices/rest/MED/21186353/citations?format=json&pageSize=3",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1279,
+  "sourceSha256": "14A7282C5E0B7810BDABEB6E421EDDE3C301CC621C887C17831BBCB3037363A2",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T14:43:00.000Z",
+  "rawBodyCollectedAt": "2026-11-23T14:43:00.000Z",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机匿名直连（curl）；HTTP 200，1279 B；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"version\":\"6.9\",\"hitCount\":777,\"request\":{\"id\":\"21186353\",\"source\":\"MED\",\"offSet\":0,\"pageSize\":3},\"citationList\":{\"citation\":[{\"source\":\"MED\",\"id\":\"42688785\",\"citationType\":\"review-article; review; journal article\",\"title\":\"Molecular Mechanisms and Regulation of Anthocyanin Biosynthesis in Rosaceae Fruits: A Review.\",\"authorString\":\"Luo M, Tang W, Yuan X, Hu C.\",\"journalAbbreviation\":\"Food Sci Nutr\",\"pubYear\":2026,\"volume\":\"14\",\"issue\":\"9\",\"pageInfo\":\"e72269\",\"citedByCount\":0},{\"source\":\"MED\",\"id\":\"42629966\",\"citationType\":\"review-article; review; journal article\",\"title\":\"Transforming Life Science Through Chromosome-Level Genome Assemblies.\",\"authorString\":\"Kon T, Kataoka K, Luo YJ, Wibisana JN, Toga K, Uno N, Monden Y, Hamada M.\",\"journalAbbreviation\":\"Genes Cells\",\"pubYear\":2026,\"volume\":\"31\",\"issue\":\"5\",\"pageInfo\":\"e70145\",\"citedByCount\":0},{\"source\":\"MED\",\"id\":\"42665235\",\"citationType\":\"journal article\",\"title\":\"Endogenous rGRF4-GIF1 enables high-efficiency transformation and systemic trichome induction without pleiotropic defects in strawberry.\",\"authorString\":\"Ye M, Wang X, Yang L, Wang X, Cheng J, Huang K, Liu H, Lin L, Yang Z, Yamamuro C, Liu Y.\",\"journalAbbreviation\":\"Plant Sci\",\"pubYear\":2026,\"volume\":\"373\",\"pageInfo\":\"113410\",\"citedByCount\":0}]}}",
+ "payload": {
+  "version": "6.9",
+  "hitCount": 777,
+  "request": {
+   "id": "21186353",
+   "source": "MED",
+   "offSet": 0,
+   "pageSize": 3
+  },
+  "citationList": {
+   "citation": [
+    {
+     "source": "MED",
+     "id": "42688785",
+     "citationType": "review-article; review; journal article",
+     "title": "Molecular Mechanisms and Regulation of Anthocyanin Biosynthesis in Rosaceae Fruits: A Review.",
+     "authorString": "Luo M, Tang W, Yuan X, Hu C.",
+     "journalAbbreviation": "Food Sci Nutr",
+     "pubYear": 2026,
+     "volume": "14",
+     "issue": "9",
+     "pageInfo": "e72269",
+     "citedByCount": 0
+    },
+    {
+     "source": "MED",
+     "id": "42629966",
+     "citationType": "review-article; review; journal article",
+     "title": "Transforming Life Science Through Chromosome-Level Genome Assemblies.",
+     "authorString": "Kon T, Kataoka K, Luo YJ, Wibisana JN, Toga K, Uno N, Monden Y, Hamada M.",
+     "journalAbbreviation": "Genes Cells",
+     "pubYear": 2026,
+     "volume": "31",
+     "issue": "5",
+     "pageInfo": "e70145",
+     "citedByCount": 0
+    },
+    {
+     "source": "MED",
+     "id": "42665235",
+     "citationType": "journal article",
+     "title": "Endogenous rGRF4-GIF1 enables high-efficiency transformation and systemic trichome induction without pleiotropic defects in strawberry.",
+     "authorString": "Ye M, Wang X, Yang L, Wang X, Cheng J, Huang K, Liu H, Lin L, Yang Z, Yamamuro C, Liu Y.",
+     "journalAbbreviation": "Plant Sci",
+     "pubYear": 2026,
+     "volume": "373",
+     "pageInfo": "113410",
+     "citedByCount": 0
+    }
+   ]
+  }
+ }
+}

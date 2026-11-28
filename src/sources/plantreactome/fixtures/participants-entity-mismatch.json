@@ -1,0 +1,26 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/data/participants/R-ATH-8933856/referenceEntities",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 235,
+  "sourceSha256": "12A258D42ECE42F253AE30331190A48247B91D2F9C8860557AAF4E6FA8A8AF8D",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:51:36.137445+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:51:36.137445+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，235 B；payload=JSON.parse(rawBody)。用于“检索命中但 ID 核实不上”的反例。"
+ },
+ "rawBody": "[{\"dbId\":10528550,\"displayName\":\"ENSEMBL:AT2G18790\",\"databaseName\":\"ENSEMBL\",\"identifier\":\"AT2G18790\",\"url\":\"http://ensembl.gramene.org/Gene/Summary?g=AT2G18790\",\"schemaClass\":\"ReferenceGeneProduct\",\"className\":\"ReferenceGeneProduct\"}]",
+ "payload": [
+  {
+   "dbId": 10528550,
+   "displayName": "ENSEMBL:AT2G18790",
+   "databaseName": "ENSEMBL",
+   "identifier": "AT2G18790",
+   "url": "http://ensembl.gramene.org/Gene/Summary?g=AT2G18790",
+   "schemaClass": "ReferenceGeneProduct",
+   "className": "ReferenceGeneProduct"
+  }
+ ]
+}

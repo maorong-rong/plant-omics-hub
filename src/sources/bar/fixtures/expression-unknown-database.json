@@ -1,0 +1,18 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/api/gene_expression/expression/notadb/AT3G24650",
+  "status": 400,
+  "contentType": "application/json",
+  "sourceBytes": 63,
+  "sourceSha256": "1EFAB60F39F7D26C98E75D7D90B07F459CAA13FB627358DAC896A67A23425E34",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T07:53:47.508563+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 python urllib 匿名直连；HTTP 400，63 B，耗时 795 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"wasSuccessful\": false, \"error\": \"Unknown database 'notadb'\"}\n",
+ "payload": {
+  "wasSuccessful": false,
+  "error": "Unknown database 'notadb'"
+ }
+}

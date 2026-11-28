@@ -17,7 +17,7 @@
 
 | 源 | 等级 | 覆盖 | 工具数 | 鉴权 |
 |---|---|---|---|---|
-| **小麦多组学平台（WheatOmics）**（山东农业大学） | T1 | 本仓已封装：小麦族基因、表达、文献、注释ID换算、跨物种同源（wheat/rice/arabidopsis，不区分直系旁系）、共线（区间/单基因；默认表按 01G 编号）、蛋白互作（PPI_poppin/PPI_result）与调控区汇总、GO/KEGG 富集（POST）、变异数据集目录与区间查变异（不含按变异 ID 查）、按基因取序列（本地分块）、按 Pfam 编号查注释；不代表网站全部模块已接入 | 15 | 无 |
+| **小麦多组学平台（WheatOmics）**（山东农业大学） | T1 | 本仓已封装：小麦族基因、表达、文献、注释ID换算、跨物种同源（wheat/rice/arabidopsis，不区分直系旁系）、OrthoFinder 直系同源组（106 装配；summary/members/tree/alignment，树与比对按 max_genes 挡大组；不补 P-05 全基因组锚点表）、共线（区间/单基因；默认表按 01G 编号）、蛋白互作（PPI_poppin/PPI_result）与调控区汇总、GO/KEGG 富集（POST）、变异数据集目录与区间查变异（不含按变异 ID 查）、按基因取序列（本地分块）、按 Pfam 编号查注释；不代表网站全部模块已接入 | 16 | 无 |
 | **草莓及相关病原数据平台（Strawberry）**（海南大学） | T1 | 草莓及相关病原：目录和精确基因注释；表达仅已证实草莓数据集、TF仅Fragaria、共线仅已证实装配 | 5 | 无 |
 | **基因组仓库（GWH）**（NGDC） | T1 | 精确基因组/组装、项目/样本元数据；物种示例非穷尽，不提供物种搜索 | 2 | 无 |
 | **内参基因数据库（ICG）**（NGDC） | T1 | 物种目录及研究验证的内参基因/引物；不提供名称搜索，不作通用推荐 | 2 | 无 |
@@ -28,10 +28,32 @@
 | **蛋白互作数据库（STRING）**（EMBL） | T1 | 实测拟南芥（3702）与水稻（39947 / 4530）：标识符解析成 STRING ID、按 ID 取互作伙伴（含 score）；**不传 species 时上游会跨物种乱解析，本仓强制必填**；未接 `/api/json/interactions`（只处理单标识符单物种） | 2 | 无 |
 | **蛋白知识库（UniProt）** | T1 | 蛋白条目：按 ``organism_id``（只开 3702 拟南芥 / 4565 小麦 / 39947 水稻 / 4577 玉米四个已实测物种）+ ``gene``/``accession`` 检索，或按精确 accession 取单条；**不返回序列本体、不做比对、不接 POST 的 ``idmapping``、不分页**；同基因常多条 reviewed/unreviewed，不替用户挑一条；上游 404 = 没有此条目，不是源坏了 | 2 | 无 |
 | **蛋白域模型库（InterPro/Pfam）**（EMBL-EBI） | T1 | **参考数据集源（第 11 源）**：按 Pfam accession（`PF00319` / `PF00319.25`）取 HMM 域模型正文，返回规范化 accession、InterPro 版本（`interpro-version` 响应头）、md5/sha256 与取数时间并落本地缓存；HMM 正文在 `structuredContent.hmm`。**不提供物种组学数据**，一次一条、不批量、不按物种查询 | 1 | 无 |
+| **小麦泛参考基因组（WheatPanRef，中国农业大学）** | T2 | 小麦泛参考 v1.3：39 个基因组的基因 ID 同行映射（mapped/unmapped/not_found 三态，带 `built_at`/`source_sha256` 版本锚）；41 个组装 ↔ WheatPanRef **单跳**坐标转换（1-based closed，区间 ≤1 Mb；`mappings` 不含输入子区间，不能算覆盖率）；GFF3（38.6 MB，默认）与两个参考 FASTA（5.47/4.30 GB，需显式指定）的异步下载（curl 断点续传 + MD5，不阻塞 A 组查询；站点未找到 licence/terms 声明） | 3 | 无 |
+| **表达图谱（Expression Atlas）** | T1 | 第 13 源。只实测小麦（18 个实验）：实验检索（accession / assay 数 / 分组×重复）、按实验下载 raw counts（sample-level，30 个样本列）或 TPM/FPKM（**assay-group 级 g1…g7，不是 per-sample**）到本地并写 manifest、按 `configuration.xml` 给出 assay→group/生物学重复/技术重复。**raw counts 与 TPM/FPKM 可能不是同一套 ID**（E-MTAB-2137：raw counts=TGACv1；heatmap=IWGSC 02G；TPM 首列混合），不能按行直接对齐；目录的 `species` 参数被上游忽略，本仓本地过滤并缓存；不做差异表达/共表达/变异 | 3 | 无 |
+| **邱园生命之树（Kew Tree of Life / PAFTOL）** | T2 | 第 14 源。release 4.0：树目录（species/family/order + 353 个基因树）、整树取回落盘 + 摘要（tips/物种/order/family/支持值，可选 `contains` 在 tip 标签里定位；Newick 正文不进上下文）、release/许可/署名注释（CC BY 4.0；Baker et al. 2022）、基因树 ↔ 物种树按**完整 tip 标签**对齐（matched / gene_only / species_only）。tip 是 `Order_Family_Genus_Species_Sequence_ID`，**Sequence_ID 不是 taxon ID**；基因 ID 是 Angiosperms353 泛物种基因概念，**不是物种基因模型 ID**；无序列/比对/分歧时间/子树裁剪/Newick 导出。只实测六种作物（小麦/水稻/玉米/拟南芥/甘蔗/节节麦）在物种树里出现 | 4 | 无 |
+| **植物通路数据库（Plant Reactome）**（Gramene） | T1 | 第 15 源。Version 24（Gramene r68，2025-04）：145 物种目录（release 页写 139，两个口径都记）、top-level 与关键词通路检索、单通路层级/直接子事件/参与者基因（明细落盘 + sha256/许可/版本 manifest）、水稻基因 ID 反查通路。**只有水稻是 curated，其余物种是 orthology projected（isInferred=true），投影不当实验证据**；gene 反查只实测水稻 UniProt/RAP-DB/MSU/基因名，其他物种需实体 stId；不计算富集/差异表达。数据 CC BY 4.0（署名 + 版本 + 访问日期） | 4 | 无 |
+| **转录因子结合矩阵库（JASPAR）** | T1 | 第 16 源。植物组 TF 结合矩阵（PFM/PWM）：按物种 / TF 名 / class / family 检索（分页 + 总数，可选当页补家族/物种/长度）、单矩阵详情（PFM 落盘 + IUPAC 共识 + class/family/物种/PubMed/版本）、按 class/family 列有矩阵的 TF 成员。**motif ≠ 调控关系**：JASPAR 不是「某 TF 调控某基因」的实测关系，也没有靶基因预测/调控网络/序列扫描；矩阵按 TF 名组织、**不带物种基因模型 ID**（TraesCS…/Os…/AT…），本仓不做隐式映射。植物组 1,745 条矩阵（含历史版本）/ 1,100 条最新版本，实测 26 个物种有矩阵，**不按总数暗示覆盖全部植物**；release 11（2026），CC BY 4.0 | 3 | 无 |
+| **蛋白结构预测库（AlphaFold DB）**（Google DeepMind + EMBL-EBI） | T1 | 第 17 源。按 UniProt accession（或模型 ID `AF-<accession>-F<n>`）取**预测**结构：模型版本/覆盖区间/平均 pLDDT、逐残基 pLDDT 的窗口分段与低置信区段、PDB/mmCIF 落盘（sha256 + manifest，单文件默认/最大 100 MB）。**预测 ≠ 实验结构**（没有 PDB ID/分辨率）；pLDDT 是模型置信度，不是结构正确性；fragment 不是全长；只接受 accession/模型 ID，基因名与 isoform 不接受；没有 UniProt 条目 ≠ 无结构；数据 CC BY 4.0（署名 + 保留模型版本） | 3 | 无 |
+| **基因本体注释服务（QuickGO，EMBL-EBI）** | T1 | 第 18 源。跨物种 GO 注释：按 UniProt `geneProductId` / NCBI `taxonId`（可再按 `goId`、`qualifier`）查注释，逐条保留 evidence code（含 ECO）、qualifier、aspect、reference、taxon、assignedBy；按 GO term 取定义/直接父级/直接子级/obsolete 与 replacements；按 GO term + taxon 列被注释的基因产物并汇总本页证据码。**GO 注释 ≠ 富集**（没有背景集/超几何/BH/p 值）；**IEA 是电子推断，不是实验证据**；qualifier（含 `NOT`/`contributes_to`）原样保留；geneProductId 只认 UniProt accession，不做隐式跨库映射；无效 GO id 是 200 + 空 results，不写成 term 不存在。实测拟南芥 3702 / 水稻 39947 / 小麦 4565 / 玉米 4577；GO release 2026-11-21；数据 CC BY 4.0（署名 + release + 访问日期） | 3 | 无 |
+| **植物生物学分析资源（BAR）**（多伦多大学） | T1 | 第 19 源。官方 Swagger 2.0（`/api/`）：Gaia 别名检索、14 个物种的 eFP 表达数据集目录、单数据集表达值（25–141 样本/基因；**值是数据集内处理后信号，不是 raw counts**，跨数据集/物种不可直接比较）、水稻互作（无证据类型/文献字段）、水稻 `predicted_location`；拟南芥文献互作（AIV legacy CGI，reference+MI）与 SUBA4 定位（experimental/predicted flags）。**网页 eFP CGI 有 CAPTCHA，本仓不使用、不绕过**；互作/定位 JSON 端点只实测水稻，拟南芥走 AIV legacy CGI（不在 OpenAPI）；不返回 PDI、不做跨物种标准化矩阵/差异表达。数据 CC BY 4.0（BAR Open Data Policy；SUBA 引用 Hooper et al. 2017） | 5 | 无 |
+| **直系同源组数据库（OrthoDB）** | T1 | 第 20 源。v13 查询级：跨物种直系同源组（OG）搜索（关键词/基因 ID/物种；Viridiplantae 用 `level=33090`）、单 OG 注释 + 成员 + 物种分布（完整成员 TSV 落盘，正文只给摘要）、Viridiplantae 物种目录与版本（当前 v13.0 / 旧版 v12.2）。**只查询级**：整包下载 403，不提供全库镜像或批量下载；**OG ≠ 基因家族/结构域家族**；OG ID 是 `<cluster>at<taxid>`，v12/v13 不保证继承，EOG 旧编号不映射；只核了小麦/水稻/玉米/拟南芥四种作物。许可 CC BY 4.0（Kuznetsov et al. 2023） | 3 | 无 |
+| **植物本体与注释库（Planteome）** | T1 | 第 21 源。PO/TO/GO 等本体术语：按关键词检索（可限定本体 idspace）+ 单术语定义/同义名/obsolete/replaced_by/直接父子（来自 topology 边）/外部数据库 xref；以及 gene/QTL ↔ 本体术语的**注释汇总**（按术语给总数与按物种计数，或按实体名查注释记录）。官方 `/api/*` 每次只回 10 条、无 numFound；总数与按物种计数走同一浏览器的 `/solr/select`。**本体术语与注释关联都不是表达量**；xref 不是 term↔term 等价映射；不提供 OBO/OWL 整文件下载或子树裁剪；注释只逐项核了五个物种有数据（水稻/玉米/高粱/燕麦/大麦；facet 另见 Cenchrus americanus） | 3 | 无 |
+| **生命科学文献库（Europe PMC）** | T1 | 第 22 源。文献检索（题录 + 逐条 `license`/`isOpenAccess`）、按 PMID/PMCID/DOI 取单条元数据与摘要、引用/被引与参考文献计数+列表。**只做检索/元数据，不下载、不返回全文，不做事实断言**；`license` 与 `isOpenAccess` 逐条原样透传，CC BY-NC-SA 等非商用许可不得写成整库 CC BY（站点 terms 本机 403，EMBL-EBI Terms 只承诺不额外限制，按 B 档逐条许可接入）；0 条是 HTTP 200 + `hitCount=0`，不写「不存在」；摘要截断、是否可再分发由使用者按逐条许可判断；不按物种覆盖承诺 | 3 | 无 |
+| **植物基因组与基因结构库（Phytozome）**（JGI） | T2 | 第 23 源。JGI 植物基因组文件目录：按关键词检索 genome、单 genome 的注释/组装版本与文件类型计数、GFF3/CDS/蛋白/基因组 FASTA 的下载路径与上游文件状态（`RESTORED` / `BACKUP_COMPLETE`）。**自有 BioMart/PhytoMine 2026-11-23 停服**（89,418 B 维护页，无恢复时间表），改走 JGI Data Portal 目录；**只返回目录与路径，不下载、不解析 GFF3、不做基因级/区间/序列查询**；`genome_id` 是 JGI `phytozome_genome_id`（如 323），不是 NCBI taxid；非 RESTORED 不是文件缺失；数据使用状态按 JGI Data Policy（Unrestricted 才可自由再分发） | 3 | 无 |
+| **蛋白家族分类系统（PANTHER）** | T1 | 第 24 源。基因→家族/亚家族（`geneinfo`；`unmapped_list` 是未映射，不等于基因不存在）；家族→成员（`treeinfo`，`taxonFltr` 可把 7 MB 收到约 70 KB）；家族→GO/蛋白分类（本地缓存的 PAINT 祖先节点注释，按 family 字节区间索引，缓存未就位明确报错）。**官网 HTML 是 Cloudflare 403，不是缺 UA**；REST `/services/oai/pantherdb/*` 与静态 `data.pantherdb.org` 可达。**GO 证据码按 PAINT 方法统一标 IBA，文件不逐行给证据码；不是实验验证的基因家族**。数据层许可**未核实**，只按本地研究用途缓存、不再分发；不接 HMM 打分/MSA/富集/16.5 GB gene→GO bulk | 3 | 无 |
+| **蛋白结构数据库（PDBe，EMBL-EBI）** | T1 | 第 25 源。实验解析的 PDB 结构：按关键词/物种拉丁名/UniProt accession 检索条目（可按实验方法与最高分辨率过滤；按 `pdb_id` 分组去重并同时报实体文档数）、单条目摘要 + 实验（分辨率 / R-work / R-free / 空间群 /实体组分 / 生物学组装 / 沉积·发布·修订日期）、UniProt canonical accession → 实验结构映射（链、方法、分辨率、coverage、残基区间）。**实验结构 ≠ AlphaFold 预测结构**；分辨率缺失（NMR/部分 cryo-EM）写「未给」不是 0；coverage 是序列覆盖比例、不是结构质量；检索 `numFound` 按链计，条目数取 `group.ngroups`；404 的「路由不存在」与「该 ID 无数据」分开报；只做查询级、不下载 PDB/mmCIF 坐标文件；许可 EMBL-EBI Terms（B 档，需署名），PDBe 页面未读到 CC0；物种只写实测到条目的拟南芥/水稻/小麦/玉米（2,852 / 114 / 118 / 287 条） | 3 | 无 |
 
+| **功能富集与基因转换（g:Profiler）** | T1 | 第 26 源。g:GOSt 富集（默认 GO:BP，可换 GO:MF/CC、KEGG、REAC、WP 等；返回 p 值、term 大小、交集、背景与上游校正后阈值；gSCS/bonferroni/fdr）、g:Convert 基因 ID 转换（target 命名空间，一个输入可多行，`None`=本次未转换）、g:Orth 跨物种直系同源映射（`N/A`=本次未给出映射）。**富集是统计结果，不是因果**；分析端点只接受 POST JSON；默认只查 GO:BP，避免不传 sources 时带上 KEGG/TRANSFAC 等底层源；不下载 GMT/注释整包。许可：g:Profiler ToS 允许下载/发布/共享/复用结果，需引用 g:Profiler 并遵守底层数据源条款（KEGG/TRANSFAC 商业再分发另核）；只实测六种作物（拟南芥/水稻/玉米/小麦/高粱/大麦） | 3 | 无 |
+| **植物代谢通路数据库（PlantCyc / PMN）** | T2 | 第 27 源。当前 release `PMN17_December2025`（文件日期 `20261021`）：database 目录（581 个 `*_pathways` 文件，不等于 581 个物种）、通路检索（名称/ID 关键词，聚合反应/EC/蛋白/基因数）、单通路明细（reaction/EC/protein/gene 行 + 落盘 manifest）。**只做查询级**：不碰需要 license agreement form 的 Complete Databases 整库包，一次只取被查询 database 的 tab 文件（目录登记最大 14.9 MB）并缓存；`ftp.plantcyc.org` 证书 2026-11-22 过期，工具走同一 bucket 的 GCS 后端；`pmn.plantcyc.org` 是 Incapsula 拦截页。通路表不含化合物；pathway/gene ID 是 Pathway Tools frame ID，不做 KEGG/Plant Reactome 映射。许可 **PMN Open Database License**（royalty-free，可改可再分发，需署名） | 3 | 无 |
+| **拟南芥 GWAS 关联库（AraGWAS Catalog）** | T1 | 第 28 源。拟南芥单物种：关键词搜 study / 表型 / AGI 基因；单 study 的阈值、样本量、DOI + top associations（permutation/Bonferroni/不过滤，可按 chr / MAF / 注释类型过滤）；单 AGI 基因的注释摘要 + 基因区关联。**GWAS 关联是统计关联，不是因果**；`score` 是 -log10(p)，阈值按 study 各自算；不返回原始基因型/表型值/序列，不整包下载/不再分发；数据条目没有单独数据许可（代码 MIT、2020 论文 CC BY 4.0） | 3 | 无 |
+| **序列相似性比对（NCBI BLAST）** | T1 | 第 29 源。查询级序列相似性比对：提交（blastn/blastp/blastx/tblastn/tblastx，单条 FASTA/accession/纯序列 ≤1000 残基）、查 RID 状态、取比对结果（accession/描述/bitscore/E 值/一致性）。**异步 + 严格限流**（NCBI 要求请求间隔 ≥10 秒、同一 RID 轮询 ≥60 秒，>100 次/24h 进慢队列或被封），工具不自动轮询、不批量、不下载数据库；**默认 taxid=33090（Viridiplantae）只搜植物**，`taxid=0` 才全库；**相似性命中 ≠ 直系/旁系同源判定**；RID 过期 `Status=UNKNOWN` 按 AMBIGUOUS_NO_DATA 呈现（不是「没有命中」）；库内序列来自 GenBank/RefSeq 等贡献数据，NCBI 网页 public domain 不覆盖整库再分发（B 档） | 3 | 无 |
+| **拟南芥整合数据仓库（ThaleMine）**（多伦多大学 BAR） | T1 | 第 30 源。拟南芥单物种：AGI / 精确 symbol 的 TAIR 基因注释（名称、短描述、curator summary、别名、染色体、长度）、BioGRID/IntAct **策展互作**（同时覆盖 participant1/participant2 两个方向；伙伴、数据集、检测方法、关系、PubMed）、NCBI **GeneRIF** 功能语句（按更新时间倒序 + PubMed）。**v35 model 没有表达量 class**（无 Expression/MicroArrayAtlas），主页 “gene expression” 指向 BAR eFP（已接入的 `bar` 源），本源不返回表达量；互作是策展条目、不是 STRING 置信网络，也不是实验验证/预测二选一；不返回 PDI。许可 **B 档**：BAR 站点级 Open Data Policy 为 CC BY 4.0，但 ThaleMine 自身无独立许可页、`DataSet.licence` 逐数据集混合（BioGRID=MIT、IntAct=Apache-2.0、GO/UniProt/PSI=CC BY 4.0、Panther=GPL；TAIR/NCBI/InterPro 为 null）；只做查询级元数据/注释，不整包下载 | 3 | 无 |
+| **玉米遗传学与基因组学数据库（MaizeGDB）** | T2 | 第 31 源。官方静态批量面 `download.maizegdb.org`（主站 / `/api` / MaizeMine / qTeller 均 Cloudflare 403）：B73 NAM v5 基因模型结构/位置（主 GFF + 非编码 GFF）、locus 关联、Walley et al. 2016 B73 **v4** FPKM 表达（23 个组织/条件）。**表达不是 v5 自产；FPKM 不是 raw counts/TPM；v4↔v5 经 locus 映射，一对多不自动合并/平均**；locus 是 MaizeGDB 关联单位，不是跨库通用基因 ID；许可 terms/data policy 页 403、**未核实**，本地索引只研究用、不再分发；不接序列/变异/表型/qTeller 网页抓取 | 3 | 无 |
+| **1001 Genomes（拟南芥自然变异，MPI）** | T2 | 第 32 源。拟南芥 1,135 个 accession 的自然变异：按染色体区间或 TAIR10 基因 ID 查 imputed SNP（10,709,949 位点 × 1,135 accession；返回 value=1 计数/频率）、按生态型名/admixture group/collector/测序方取 accession 集合、按 ID/名称取单条元数据。**三个工具都读本地索引**（矩阵 332 MB + accession 表 + TAIR10 GFF3，落 `~/.cache/plantomics/downloads/1001g/`，不入仓）；矩阵是 0/1 二值，**不含 REF/ALT、indel/SV、表达或表型**；基因坐标来自 Ensembl Plants release 57，不是 1001G 发布物。**MPI Data Usage Policy 要求未经许可不得再分发/重打包**：只本地研究用，不做镜像/转售；**与 AraGWAS 不是互相独立证据** | 3 | 无 |
 <!-- counts:begin -->
-> **当前源码口径：11 源、49 工具（含 2 个元工具）；默认会话下发 2 个元工具，其余 47 个业务工具按需展开。** 本块由 `npm run counts -- --write` 从 `dist/` 实测生成，勿手改；已发布包能装到什么另见 `npm run counts -- --published`（两者可以不同，发布滞后不是索引写错）。
+> **当前源码口径：32 源、117 工具（含 2 个元工具）；默认会话下发 2 个元工具，其余 115 个业务工具按需展开。** 本块由 `npm run counts -- --write` 从 `dist/` 实测生成，勿手改；已发布包能装到什么另见 `npm run counts -- --published`（两者可以不同，发布滞后不是索引写错）。
 <!-- counts:end -->
+
 
 > 对外只提供两种接入方式（远端入口 / 本地 stdio），见下方「接入」。0.7.x 及更早的 `dsh-plugin-plant-omics` 是旧形态，与本包不可同时启用。
 >
@@ -90,6 +112,67 @@
 | `uniprot_search_proteins` | 按 `organism_id`（3702 拟南芥 / 4565 小麦 / 39947 水稻 / 4577 玉米，只开这四个已实测物种）+ `gene` 或 `accession` 检索蛋白条目：accession、基因名、蛋白名、氨基酸长度、`entryType` 已审/未审；**同一基因常多条，不替用户挑一条**；不返回序列本体、不做比对、不接 POST 的 `idmapping`、不分页 |
 | `uniprot_get_entry` | 按精确 accession（6–10 位）取单条：条目类型、蛋白名、基因名、氨基酸长度、物种、关键词、是否有序列；不返回序列本体；**上游 404 表示没有此条目，不是源坏了** |
 | `interpro_get_hmm` | 按 Pfam accession 取 HMM 域模型：`PF00319` 与 `PF00319.25` 都接受，返回 HMM 正文 + md5 + InterPro 版本 + 取数时间；HMM 二进制上游 gzip，解压后放 `structuredContent.hmm`（几十 KB 不进正文预算）；缓存命中不联网，`refresh=true` 强制重取 |
+| `gxa_list_experiments` | 按物种检索 Expression Atlas 实验（本仓只实测小麦 18 个）：accession、assay 数、assay group×重复、更新日期、标题；`include_groups=true` 对每个命中实验多取一次详情（最多 12 个），其余标“未查”；列表的 `numberOfAssays` 不是重复数 |
+| `gxa_expression_matrix` | 下载一个 GXA 实验的矩阵到本地并写 manifest（源/请求/HTTP/时间/字节/sha256/行列/格式/ID 体系）：`raw_counts` 是 sample-level 整数计数；`tpm`/`fpkm` 是 assay-group 级（g1…g7），**不是 per-sample**；默认缓存 `~/.cache/plantomics/gxa/<accession>/`，`refresh=true` 强制重下；不计算表达量、不做标准化 |
+| `gxa_annotate_samples` | 读实验 `configuration.xml` 的 assay_groups：assay→group→生物学重复/技术重复；技术重复（如 E-MTAB-2137 的 g2 t1/t2）合并为同一生物学重复，因此“7 组×4 重复”与 30 assay 同时对得上；不返回表达值 |
+| `kewpaftol_tree_list` | 列 Kew PAFTOL release 4.0 的树文件：species / family / order 级静态 Newick，或 353 个基因树（Angiosperms353 gene ID + exemplar 基因/物种 + 是否进树）；`keyword` 只做本地子串过滤；目录 Size 是 Apache 列表的 1K 取整值，不是 `Content-Length`；不下载树正文 |
+| `kewpaftol_tree_get` | 取一棵树（species / family / order / gene）到本地并写 manifest（URL/状态/字节/sha256/取数时刻/许可/引用），只回摘要：tips、物种、order/family、支持值范围、tip 样例；`contains` 在 tip 标签里做本地定位（如 `Triticum_aestivum`）；species 级 `variant` 只开 main / support_values / wastral；正文不含 Newick，超 8 MB 拒收而不截断 |
+| `kewpaftol_tree_annotate` | 读 release notes：release 4.0 与依据、发布日期（上游未声明）、许可 CC BY 4.0、署名（Baker et al. 2022 + release 编号）、tip 标签与支持值口径；可选按 level/gene_id 给出该文件在目录里的 Size / Last modified（文件时间，不是发布日期） |
+| `kewpaftol_tree_taxon_overlap` | 把一棵基因树与 release 4.0 物种树按完整 tip 标签对齐：两侧 tips/物种/order/family、matched / gene_only / species_only、指定物种（默认小麦）两侧 tip 数、≤5 个只在基因树的标签；是标本/序列级对齐，不是基因模型级，也不做拓扑比较（RF/quartet） |
+| `plantreactome_species` | 列 Plant Reactome 物种目录（实测 145 条）：taxId / 学名 / 缩写，本地子串过滤 + 分页；`include_pathway_counts=true` 时为 ≤5 个物种取 `/data/schema/Pathway/count`，不默认扇出 145 次 |
+| `plantreactome_pathways` | 按物种列通路：不给 `query` 返回 top-level（水稻 6 条），给 `query` 走上游检索（`types=Pathway`，可分页）；每行标 curated / projected，并给出该物种通路总数（水稻 351 / 全库 38,680）；只列通路，不展开反应与基因 |
+| `plantreactome_pathway` | 取单个通路/事件的层级与成员：事件类型计数/深度、直接子事件、参与者基因；query/hierarchy/participants 落盘并写 manifest（URL/状态/字节/sha256/时刻/许可/Version 24）。`isInferred=true` 的投影通路明确标 projected；直接子事件 >40 不展开参与者（上游 top-level participants 极慢） |
+| `plantreactome_gene_pathways` | 基因→通路：`gene_id` 只支持水稻 UniProt / RAP-DB / MSU / 基因名（检索命中后回读 referenceEntities 核实，不隐式映射）；其他物种用 `entity_id`（R-ZMA-… 等实体 stId）直接反查；投影通路标 projected。0 条不等于该基因不参与任何通路 |
+| `jaspar_motifs` | 在 JASPAR 植物组按物种（拉丁名或 tax_id）/ TF 名 / class / family 检索 TF 结合矩阵：matrix_id、名称、集合、版本与总数，支持分页；列表端点不含家族/物种/长度，`include_details=true` 时对当页最多 10 条再取详情补齐；`version=latest` 每个 base_id 只留一条；**motif 不是调控关系**，也不带物种基因模型 ID |
+| `jaspar_motif` | 取单个 JASPAR 矩阵详情：PFM 计数、IUPAC 共识、长度、TF class/family、物种、PubMed、UniProt、矩阵版本与 release 锚；`matrix_id` 可用 `MA0570`（base，取最新版）或 `MA0570.3`；完整响应内容（解析后的 JSON，PFM 计数归一）与请求/上游 body sha256 落成溯源信封，正文只给摘要；不存在的编号是通用 404，不能当作「该 motif 不存在」 |
+| `jaspar_tf_family` | 按 TF class / family（至少给一个，上游子串匹配）列植物组里有矩阵的 TF 成员与 matrix_id：命中矩阵数、不同 TF 名数、成员表；成员 = 有矩阵的 TF 名，不代表该家族全部基因；宽家族按 `max_matrices` 截断聚合并明说只统计已取部分 |
+| `alphafold_model` | 按 UniProt accession / 模型 ID 取 AlphaFold DB **预测**模型元数据：`latestVersion`（实测 v6）/`allVersions`、`sequenceStart–sequenceEnd`（多 fragment 时逐条列出，不把单条当全长）、平均 pLDDT、四档 pLDDT 占比、PDB/mmCIF/逐残基 pLDDT URL；404 + `{}` 是已实测的“无预测”，不写成“该蛋白无结构”；不返回实验结构的 PDB ID/分辨率 |
+| `alphafold_confidence` | 逐残基 pLDDT 分段：整体均值/最小/最大、四档占比、按 `window`（默认 50，10–500）聚合后平均最低的 5 个窗口、连续 `<70`/`<50` 的残基区段；可选 `start`/`end`；多 fragment 需指定 `fragment`。pLDDT 是置信度不是正确性；不做结构域自动切分/叠合/RMSD |
+| `alphafold_file` | 把预测结构文件（`pdb`/`mmcif`）落到 `~/.cache/plantomics/alphafold/`，返回路径/字节/sha256/模型版本与 manifest（URL/状态/时刻/许可/版本）；命中且 sha256 复核通过则不重下，`refresh=true` 强制重下；单文件默认/最大 100 MB，超限拒收；PDB/mmCIF 正文不进上下文；不支持 bcif |
+| `quickgo_annotations` | 按 UniProt `geneProductId` 和/或 NCBI `taxonId`（可再按 `goId`、`qualifier`）查 GO 注释：逐条给 GO term、aspect、evidence code（含 ECO）、qualifier、reference、taxon、assignedBy；证据码按实验 / IEA / 其它计算 / 作者声明分列。**注释 ≠ 富集**；IEA 不是实验证据；qualifier 原样保留；`page` 从 1 起、`limit` ≤100；完整一页明细落盘 |
+| `quickgo_term` | 取单个 GO term 的定义、aspect、直接父级（graph 直接边）与直接子级、同义词、secondaryIds、obsolete/替代状态（obsolete 给 replacements）；只描述 term 本体，不列基因产物；无效 GO id 是 200 + 空 results，不写成“该 term 不存在” |
+| `quickgo_term_genes` | 给 GO term + taxon，列被注释的 UniProt 基因产物（含 symbol、qualifier、assignedBy），并按 evidence code 汇总**本页**计数；分页 `page` 从 1、`limit` ≤100；**只给注释，不做富集统计**；IEA 不是实验证据；0 条不等于该 term 在所有物种都没有注释 |
+| `bar_search` | 用 Gaia 把基因名/别名/ID 解析成跨物种 locus（物种、locus、geneid、别名）；404 `Nothing found` 只表示本次无别名匹配，不是“基因不存在” |
+| `bar_expression_datasets` | 列某物种的 eFP/微阵列数据集目录（view → database，实测 14 个物种有目录）；非拟南芥微阵列数据集多要求探针号，BAR 没有公开的 gene→probe API |
+| `bar_expression` | 取单基因在某 eFP dataset 的样本级表达值（记录数、范围、中位数、最高/最低样本）；**值是数据集内处理后信号，不是 raw counts**；API 不暴露 mode/归一化，跨数据集/物种不可比；空记录不写成“不表达” |
+| `bar_interactions` | 按基因取互作：拟南芥走 AIV 2.0 文献互作（POST legacy CGI，reference+MI+pcc，正文标“有文献+MI/无文献”）；水稻走 `/api/interactions`（只有 total_hits/Num_species/Quality/pcc，**没有证据类型/文献字段，不称实验验证或预测**）；不返回 PDI |
+| `bar_localization` | 按基因取亚细胞定位：拟南芥走 SUBA4（POST legacy CGI，`includes_experimental`/`includes_predicted` flags + 位置分数）；水稻走 `/api/loc`（只有 `predicted_location`，无证据分类、不是 SUBA）；定位不等于表达，空记录不写成“不存在” |
+| `orthodb_search` | 在 OrthoDB v13 按关键词、基因 ID 或物种搜直系同源组（OG）：返回 OG ID、名称、层级、基因数、`present_in` 物种数，并报上游 `count` 与本页条数；Viridiplantae 必须 `level=33090`（不传会混入 Eukaryota 等更高层级）；`skip` 越过末尾单独说明，不当 0 条命中；**OG 不等于 Pfam/InterPro 结构域家族或 MADS-box 等基因家族**；只查询级，不提供整包下载 |
+| `orthodb_og` | 取单个 OG 的 group 注释（名称/层级/`present_in`/层级总物种/单拷贝/多拷贝/InterPro）与 `/tab` 成员表；正文只给物种分布和少量成员样例，**完整 7 列 TSV 落本地缓存并写 manifest**（URL/状态/字节/sha256/取数时刻/许可）；`pub_gene_id` 是物种内公共编号/符号（不保证唯一，可能是 `LRIT1` 这类符号），不能跨物种当模型 ID；200+null 不判“OG 不存在”，也不提供 bulk |
+| `orthodb_species` | 列 OrthoDB v13 某个 clade（默认 33090 Viridiplantae）的物种目录：学名、`taxon_id`（`taxid_version`，如 `3702_0`）、组装；报 `/current`、v13、v12 的 release_id（当前 v13.0 / 旧版 v12.2），**上游没有发布日期，不推断**；目录 413 个 Viridiplantae 物种不等于本仓已逐物种验证；不返回基因、序列或整包下载 |
+| `planteome_terms` | 在 Planteome 本体术语里按关键词检索（名称/定义/同义名），可限定 `ontology`（PO/TO/GO/PATO/PECO…），返回 term ID、名称、所属本体、定义摘要、是否 obsolete；obsolete 原样标出、不静默丢弃；0 条不等于术语不存在 |
+| `planteome_term` | 按 accession 取单个术语：定义与来源、同义名、obsolete/replaced_by、**直接父/子**（来自 topology 边，不是 is_a/part_of 闭包）、外部数据库 xref（AmiGO Mappings，不是 term↔term 等价映射）；未知 ID 写“本次未取到”，不写“不存在” |
+| `planteome_annotations` | 查 gene/QTL ↔ 本体术语的注释关联：按 `term_id` 给总数与按物种计数，或按 `bioentity` 文本检索，可加 `taxon` 过滤；返回实体/类型/物种/术语/注释来源/证据；**注释条数不是表达量或表型测量值** |
+| `phytozome_search_genomes` | 在 Phytozome（JGI）文件目录按关键词检索 genome：返回 JGI `genome_id`、名称、注释版本、文件数、`data_utilization_status`；`q` 是目录文本检索（不是精确物种名），同物种多个组装会各占一行；0 条不等于物种不存在 |
+| `phytozome_genome` | 取单个 genome 摘要：注释/组装版本、文件总数/总大小、按类型计数、GFF3 数与非 RESTORED 数；`genome_id` 是 JGI `phytozome_genome_id`（如 323），不是 NCBI taxid |
+| `phytozome_files` | 列 genome 的文件目录：按 `file_type`（gff/fasta/text…）与 `name_contains` 过滤，返回文件名/大小/状态/`md5sum`/`data_utilization_status` 与 `files-download.jgi.doe.gov` 下载路径；只回清单与链接，不下载、不解析 GFF3；非 RESTORED 需上游恢复 |
+| `panther_classify` | 按基因 ID + taxon ID 查 PANTHER 家族/亚家族：family_id、sf_id、名称、映射记录与 GO 术语数。一次最多 10 个基因；`unmapped_list` 是未映射，不等于基因不存在；family 是进化分类，不是实验验证；geneinfo 不返回证据码 |
+| `panther_family` | 按 PTHR 家族查成员叶节点：基因符号、物种、基因 ID、定义、亚家族；`organism` 作为 `taxonFltr` 收窄上游，全物种大树可能 45 s 超时并报错（不是没有成员）；treeinfo 不带家族名，家族名用 `panther_classify` 查 |
+| `panther_go` | 按家族取 GO 注释（本地 PAINT 缓存）：GO ID、节点计数、亚家族分布、蛋白分类；`subfamily` 可只看一个 SF。证据码统一标 IBA 并写明文件不逐行给证据码；缓存未就位明确报错并给下载/建索引命令，不返回空结果；数据只在本机缓存、不再分发 |
+| `pdbe_search_structures` | 在 PDBe 检索**实验解析**的 PDB 条目：按关键词 / 物种拉丁名 / UniProt accession，可加实验方法与最高分辨率（Å）过滤；返回 PDB ID、方法、分辨率、物种、标题，并同时报「实体文档数（按链）」与「去重条目数（`group.ngroups`）」。0 条不等于 PDB 没有该蛋白/物种（可能被过滤掉）；分辨率「未给」是上游没有值（NMR/部分 cryo-EM），不是 0；**预测结构请用 AlphaFold 源**；只查询级、不下载坐标 |
+| `pdbe_entry_details` | 按 4 字符 PDB ID 取单条目：标题、实验方法与测定方法、分辨率 / 低分辨率限、R-work / R-free、空间群、沉积/发布/修订日期、作者、实体组分（蛋白/DNA/RNA/配体/水…）、生物学组装与 PDBe 条目页链接。**实验结构 ≠ 预测模型**；R-free 低只说明模型与数据吻合、不等于结构一定正确；NMR 等无分辨率/R-free 时原样标「未给」；只读元数据、不下载 PDB/mmCIF |
+| `pdbe_uniprot_structures` | 按 canonical UniProt accession 列 PDBe 的 `best_structures` 实验结构映射：PDB ID、链、方法、分辨率、该链覆盖 UniProt 序列的比例（coverage）与 UniProt/结构残基区间、tax_id；coverage 是序列覆盖比例、**不是结构质量或置信度**，低 coverage 只说明只解析了片段。合法 accession 但 PDB 无条目时上游 404 + 明确 no-data 消息，工具如实报「本次没有数据」；与 AlphaFold（预测模型 + pLDDT）互补 |
+| `gprofiler_enrich` | 对一组植物基因做 g:GOSt 富集：organism + query（1–100 个 ID）+ 可选 `sources`/`threshold`/`correction`/`all_results`/`no_iea`/`domain_scope`/`background`/`include_evidence`；正文给 source、term、p 值、term 大小、交集、查询数与背景。默认 GO:BP / gSCS / 0.05；**富集是统计结果不是因果**，0 条显著不等于没有功能或没有富集；默认不把空 `sources` 解释成“全部源” |
+| `gprofiler_convert` | g:Convert 基因 ID 转换：organism + `target` 命名空间（ENSG / UNIPROTSWISSPROT / ENTREZGENE / TAIR_LOCUS 等）+ query；一个输入可多行（`n_converted>1`）；`converted=None` 只表示本次未转换（target 可能不是该物种可用的命名空间），不等于 ID 不存在；不返回序列/表达/功能注释 |
+| `gprofiler_orth` | g:Orth 跨物种直系同源映射：organism + target 物种 + query；一个输入可多行（`n_result>1`）；`ortholog_ensg=N/A` 只表示上游本次未给出映射，不等于没有同源基因；同源映射不等于功能等价或共线关系 |
+| `plantcyc_databases` | 列 PlantCyc/PMN 当前 release 的 database 目录（id、文件日期、大小、匹配数）；只读桶列表，不下载通路文件；581 个文件是 database 数，不是物种数；不提供整库注册包下载 |
+| `plantcyc_pathways` | 在某个 database 里按 pathway 名/ID 关键词检索：返回 pathway ID、名称、去重反应/EC/蛋白/基因数；首次查询下载该 database 的 8 列 tab 文件并缓存（manifest 写 URL/HTTP/字节/sha256/许可/release）；0 条只表示本次文件无匹配 |
+| `plantcyc_pathway` | 取单个通路（Pathway Tools frame ID，如 `PWY-6554`）：名称、行数与去重计数、reaction/EC/protein/gene 明细；正文有上限，完整行在 structuredContent；不在本文件里的 ID 标 `NO_DATA_CONFIRMED` 并说明“不等于别处不存在” |
+| `aragwas_search` | 在 AraGWAS（拟南芥单物种）按关键词搜 GWAS study / 表型 / AGI 基因；返回三组结果与上游计数，不返回关联记录本身 |
+| `aragwas_study_associations` | 取单个 study 的表型、样本量、阈值与 DOI + top associations；可按 permutation/Bonferroni/不过滤、chr、MAF、注释类型过滤；`score` 是 -log10(p)，不是因果 |
+| `aragwas_gene_associations` | 取单个 AGI 基因的注释摘要（isoform/坐标/描述）+ 基因区关联；只接受基因模型 ID，不接受 `.1` isoform；不返回序列/表达 |
+| `ncbiblast_submit` | 提交一次 NCBI BLAST 比对（blastn/blastp/blastx/tblastn/tblastx；单条 FASTA/accession/纯序列 ≤1000 残基），返回 RID 与 RTOE；**默认 taxid=33090（Viridiplantae）只搜植物**，`taxid=0` 才全库；一次只发一个请求、不自动轮询/重试 |
+| `ncbiblast_status` | 查一个 BLAST RID 的状态（READY/WAITING/UNKNOWN）与 `ThereAreHits`/RTOE；**一次调用只查一次**，NCBI 要求同一 RID ≥60 秒；`UNKNOWN` 是结果不可取（过期/写错），不是「没有命中」 |
+| `ncbiblast_results` | READY 后取比对结果：命中 accession、描述、bitscore、E 值、一致性%，以及 BLAST 程序版本与数据库规模；**相似性命中 ≠ 直系/旁系同源判定**；0 条只写「本次 0 条显著命中」，不下载受试序列/整库 |
+| `thalemine_gene` | 按拟南芥 AGI（`AT3G24650`）或精确 symbol（`ABI3`）取 TAIR 基因注释：名称、物种、染色体、长度、TAIR 短描述/别名/curator summary；**symbol 是精确匹配**，不支持模糊/别名检索；不返回表达量，0 条只说明本次没匹配 |
+| `thalemine_interactions` | 按 AGI/symbol 取 BioGRID/IntAct **策展互作**：伙伴 AGI/symbol、数据集、检测方法、互作类型/关系、PubMed；同时查 participant1 与 participant2 两个方向，一行一条证据，同一伙伴可有多条；**不是 STRING 置信网络**，不返回 PDI；单次最多取 200 行，`limit` 控制展示的伙伴数 |
+| `thalemine_generif` | 按 AGI/symbol 取 NCBI **GeneRIF** 功能语句：annotation、最后更新时间、PubMed 与标题，按更新时间倒序；**功能注释不是表达量/表型测量**，历史语句可能被后续工作修正；0 条不等于没有 GeneRIF |
+| `maizegdb_gene` | 按 MaizeGDB gene model ID 取 B73 NAM v5 基因结构/位置：染色体、起止、链、biotype、转录本/外显子/CDS、canonical、locus、symbol、GO；v4 ID 经 locus 映射到 v5，一对多时列候选、不自动挑；**不返回序列、变异、表型或表达量** |
+| `maizegdb_expression` | 按 gene model ID 取 Walley et al. 2016 发育图谱的 FPKM（B73 v4，23 个组织/条件）：v5 经 locus 映射到 v4，一对多时列候选、不自动合并/平均；`tissue` 可子串过滤；**FPKM 不是 raw counts/TPM，只代表 B73 v4，不是跨物种结论** |
+| `maizegdb_locus` | 按 locus 名（数字/symbol）或 gene model ID 查 MaizeGDB locus：坐标范围、包含的 v5 gene model、symbol、GO 并集、可接 Walley 2016 的 v4 表达基因；同 locus 可有多个 gene model；不返回表达值 |
+| `onekg_variants` | 按染色体区间（`chrom`+`start`+`end`）或 TAIR10 基因 ID（`gene`）查 1001G v3.1 imputed SNP：位置、value=1 的 accession 计数与频率（分母 1,135）。矩阵是 0/1 二值，不含 REF/ALT、indel/SV；不返回逐 accession 基因型、不做 GWAS；正文按 4 KB 预算最多 30 行，完整行在 raw |
+| `onekg_accessions` | 按生态型名子串 / admixture group（精确）/ collector / 测序方筛选 1,135 个 accession，返回 ID、名称、CS 编号、经纬度、admixture group、Seq By。表里没有国家字段，admixture group 不是国家；只给元数据，不含基因型/表型 |
+| `onekg_accession` | 按 accession ID（与 VCF 样本列/矩阵一致）或生态型名称取单条元数据；未收录只说明不在 1,135 表里，不等于该生态型不存在 |
 
 分类分三轴：物种覆盖、数据类型、查询意图；官方MCP/公开API是接入方式，本仓工具是封装层，不重复计源。Strawberry首版仅GET，不包含批量序列、导出、单细胞、表观或GWAS实际查询。HTML404仅说明未获业务响应，不能断定基因不存在。
 
@@ -113,7 +196,7 @@
 
 **入口** `https://datamcp.moilab.net/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <token>`。
 **token 向维护者申请**（当前没有自助发放渠道）；没带或不对会得到 `401 {"error":"unauthorized"}`。
-`GET /healthz` 免鉴权，返回 `{"status":"ok","version":"…","sources":11,"tools":49,"metaTools":2}`，可用来确认入口在线。其中 `tools` 是**目录**规模；默认会话实际下发多少看 `onDemand` 与 `defaultSessionTools` 两个字段。
+`GET /healthz` 免鉴权，返回 `{"status":"ok","version":"…","sources":32,"tools":117,"metaTools":2}`，可用来确认入口在线。其中 `tools` 是**目录**规模；默认会话实际下发多少看 `onDemand` 与 `defaultSessionTools` 两个字段。
 
 **Claude Code**
 
@@ -319,7 +402,7 @@ PLANTOMICS_SOURCES=wheatomics npx -p plantomics-hub@latest plant-omics-mcp
 - **不绕过访问控制。** 需要过 Cloudflare 或登录的源，只登记不实现（见 `docs/源登记表.md` 的 T3 段）。
 - **不做数据镜像。** 要批量下载数据，请回各自的科研项目按那边规则走。
 - **真实 DSH 会话已验收（HTTP 出口）。** 2026-11-13 用真实 DSH（`0.2.1-rc.5`）会话验收了「默认 2 元工具 → `hub_find_sources` 展开 → 宿主收到 `tools/list_changed` 重拉 → 模型当轮调通新工具」这条链路，对照组（不发通知）调不动。证据与逐轮记录见 `docs/architecture/按需展开-2026-11-13/`（私有仓记录，未公开）。stdio 与第三方客户端未在本次验收范围内。
-- **检索层是「发现 + 按需展开」的入口（已实现）。** `hub_find_sources` / `hub_status` 按「明确不做 → 意图 → 物种 → 方向」四道门给候选源与工具名，未命中时如实说没有覆盖。默认会话只下发 2 个元工具，其余 47 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）
+- **检索层是「发现 + 按需展开」的入口（已实现）。** `hub_find_sources` / `hub_status` 按「明确不做 → 意图 → 物种 → 方向」四道门给候选源与工具名，未命中时如实说没有覆盖。默认会话只下发 2 个元工具，其余 115 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）
 - **侧边栏面板是静态清单。** 只显示构建时的源/工具/盲区，不显示探活或调用统计，也不反映运行时的 `sources` 子集配置；它不能用来判断上游是否可用。
 - **上游限流。** Strawberry Data Hub 的公开额度是 120 请求/分钟（导出 12/分钟），超出返 429 带 `Retry-After`。本仓不内置全局限流器，密集调用需自行节流。
 - **工具输出里的上游文本按数据处理。** 数据库内容可能包含看起来像指令的文字，本仓不做过滤；请在客户端侧把工具输出当数据、不当指令。

@@ -43,7 +43,7 @@ const DSH_BIN = process.env.DSH_BIN ?? 'dsh';
 const MODEL = process.env.E2E_MODEL ?? 'deepseek-v4.1-flash';
 const PORT = Number(process.env.E2E_PORT ?? 8793);
 const TIMEOUT_MS = Number(process.env.E2E_TIMEOUT_MS ?? 300_000);
-const SOURCE_DSH_HOME = process.env.E2E_SOURCE_DSH_HOME ?? '/home/yh/ybt/superagent-omics/dsh-home';
+const SOURCE_DSH_HOME = process.env.E2E_SOURCE_DSH_HOME ?? path.join(process.env.HOME ?? '', 'dsh-home');
 const OPENCODE_GO_DIR = process.env.E2E_OPENCODE_GO_DIR
   ?? path.join(SOURCE_DSH_HOME, 'profiles', 'superagent-omics', 'node_modules', 'dsh-opencode-go');
 

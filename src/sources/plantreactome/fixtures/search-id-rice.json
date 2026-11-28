@@ -1,0 +1,72 @@
+{
+ "capture": {
+  "request": "GET https://plantreactome.gramene.org/ContentService/search/query?query=Q10MG9&species=Oryza%20sativa",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 1070,
+  "sourceSha256": "C1CB490978D66A4BCCB1F2722F70C2D9CFE75BCCABD425B9EBED8AB0D777AEB9",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-23T04:44:20.179782+00:00",
+  "rawBodyCollectedAt": "2026-11-23T04:44:20.179782+00:00",
+  "payloadRelation": "verbatim",
+  "note": "2026-11-23 本机 curl 匿名直连；HTTP 200，1070 B，耗时 2015 ms；payload=JSON.parse(rawBody)。"
+ },
+ "rawBody": "{\"results\":[{\"entries\":[{\"dbId\":\"8933856\",\"stId\":\"R-OSA-8933856\",\"id\":\"R-OSA-8933856\",\"name\":\"PfrB\",\"exactType\":\"ReferenceGeneProduct\",\"species\":[\"Oryza sativa\"],\"referenceName\":\"PHYB\",\"referenceIdentifier\":\"<span class=\\\"highlighting\\\" >Q10MG9</span>\",\"isDisease\":false,\"databaseName\":\"UniProt\",\"referenceURL\":\"http://purl.uniprot.org/uniprot/Q10MG9\"},{\"dbId\":\"8933748\",\"stId\":\"R-OSA-8933748\",\"id\":\"R-OSA-8933748\",\"name\":\"PrB\",\"exactType\":\"ReferenceGeneProduct\",\"species\":[\"Oryza sativa\"],\"referenceIdentifier\":\"<span class=\\\"highlighting\\\" >Q10MG9</span>\",\"isDisease\":false,\"databaseName\":\"UniProt\",\"referenceURL\":\"http://purl.uniprot.org/uniprot/Q10MG9\"},{\"dbId\":\"8933757\",\"stId\":\"R-OSA-8933757\",\"id\":\"R-OSA-8933757\",\"name\":\"PfrB\",\"exactType\":\"ReferenceGeneProduct\",\"species\":[\"Oryza sativa\"],\"referenceIdentifier\":\"<span class=\\\"highlighting\\\" >Q10MG9</span>\",\"isDisease\":false,\"databaseName\":\"UniProt\",\"referenceURL\":\"http://purl.uniprot.org/uniprot/Q10MG9\"}],\"typeName\":\"Protein\",\"entriesCount\":3,\"rowCount\":3}],\"rowCount\":3,\"numberOfGroups\":1,\"numberOfMatches\":3}",
+ "payload": {
+  "results": [
+   {
+    "entries": [
+     {
+      "dbId": "8933856",
+      "stId": "R-OSA-8933856",
+      "id": "R-OSA-8933856",
+      "name": "PfrB",
+      "exactType": "ReferenceGeneProduct",
+      "species": [
+       "Oryza sativa"
+      ],
+      "referenceName": "PHYB",
+      "referenceIdentifier": "<span class=\"highlighting\" >Q10MG9</span>",
+      "isDisease": false,
+      "databaseName": "UniProt",
+      "referenceURL": "http://purl.uniprot.org/uniprot/Q10MG9"
+     },
+     {
+      "dbId": "8933748",
+      "stId": "R-OSA-8933748",
+      "id": "R-OSA-8933748",
+      "name": "PrB",
+      "exactType": "ReferenceGeneProduct",
+      "species": [
+       "Oryza sativa"
+      ],
+      "referenceIdentifier": "<span class=\"highlighting\" >Q10MG9</span>",
+      "isDisease": false,
+      "databaseName": "UniProt",
+      "referenceURL": "http://purl.uniprot.org/uniprot/Q10MG9"
+     },
+     {
+      "dbId": "8933757",
+      "stId": "R-OSA-8933757",
+      "id": "R-OSA-8933757",
+      "name": "PfrB",
+      "exactType": "ReferenceGeneProduct",
+      "species": [
+       "Oryza sativa"
+      ],
+      "referenceIdentifier": "<span class=\"highlighting\" >Q10MG9</span>",
+      "isDisease": false,
+      "databaseName": "UniProt",
+      "referenceURL": "http://purl.uniprot.org/uniprot/Q10MG9"
+     }
+    ],
+    "typeName": "Protein",
+    "entriesCount": 3,
+    "rowCount": 3
+   }
+  ],
+  "rowCount": 3,
+  "numberOfGroups": 1,
+  "numberOfMatches": 3
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "capture": {
+  "request": "GET https://bar.utoronto.ca/thalemine/service/query/results?query=%7B%22model%22%3A%7B%22name%22%3A%22genomic%22%7D%2C%22from%22%3A%22Gene%22%2C%22select%22%3A%5B%22Gene.primaryIdentifier%22%2C%22Gene.symbol%22%2C%22Gene.geneRifs.annotation%22%2C%22Gene.geneRifs.timeStamp%22%2C%22Gene.geneRifs.publication.pubMedId%22%2C%22Gene.geneRifs.publication.title%22%5D%2C%22where%22%3A%5B%7B%22path%22%3A%22Gene.primaryIdentifier%22%2C%22op%22%3A%22%3D%22%2C%22value%22%3A%22AT3G24650%22%2C%22code%22%3A%22A%22%7D%5D%2C%22orderBy%22%3A%5B%7B%22Gene.geneRifs.timeStamp%22%3A%22DESC%22%7D%5D%7D&format=json&size=8",
+  "status": 200,
+  "contentType": "application/json;charset=UTF-8",
+  "sourceBytes": 2777,
+  "sourceSha256": "7432D36ED1DA94C5FA91E32CC4FBCA55BB55ED3F8E7B58DCBC6A8A663923F145",
+  "rawBodySource": "re-collected",
+  "capturedAt": "2026-11-24T01:18:14Z",
+  "rawBodyCollectedAt": "2026-11-24T01:18:14Z",
+  "payloadRelation": "verbatim",
+  "note": "ThaleMine 匿名 GET 原体全文（ABI3 GeneRIF（按更新时间倒序，size=8））；无 token/cookie。"
+ },
+ "payload": {
+  "modelName": "genomic",
+  "columnHeaders": [
+   "Gene > DB identifier",
+   "Gene > Symbol",
+   "Gene > Gene Rifs > Annotation",
+   "Gene > Gene Rifs > last updated",
+   "Gene > Gene Rifs > PubMed Id",
+   "Gene > Gene Rifs > Publication > Title"
+  ],
+  "rootClass": "Gene",
+  "start": 0,
+  "views": [
+   "Gene.primaryIdentifier",
+   "Gene.symbol",
+   "Gene.geneRifs.annotation",
+   "Gene.geneRifs.timeStamp",
+   "Gene.geneRifs.publication.pubMedId",
+   "Gene.geneRifs.publication.title"
+  ],
+  "results": [
+   [
+    "AT3G24650",
+    "ABI3",
+    "ABSCISIC ACID INSENSITIVE 3 promotes auxin signalling by regulating SHY2 expression to control primary root growth in response to dehydration stress.",
+    "2024-09-09",
+    "38770693",
+    "ABSCISIC ACID INSENSITIVE 3 promotes auxin signalling by regulating SHY2 expression to control primary root growth in response to dehydration stress."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "The ABI3-ERF1 module mediates ABA-auxin crosstalk to regulate lateral root emergence.",
+    "2023-08-03",
+    "37450369",
+    "The ABI3-ERF1 module mediates ABA-auxin crosstalk to regulate lateral root emergence."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "ABA-INSENSITIVE 3 with or without FUSCA3 highly up-regulates lipid droplet proteins and activates oil accumulation.",
+    "2022-04-16",
+    "34849730",
+    "ABA-INSENSITIVE 3 with or without FUSCA3 highly up-regulates lipid droplet proteins and activates oil accumulation."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "AtMYB32 regulates the ABA response by targeting ABI3, ABI4 and ABI5 and the drought response by targeting CBF4 in Arabidopsis.",
+    "2021-08-07",
+    "34315599",
+    "AtMYB32 regulates the ABA response by targeting ABI3, ABI4 and ABI5 and the drought response by targeting CBF4 in Arabidopsis."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "Direct and indirect targets of the arabidopsis seed transcription factor ABSCISIC ACID INSENSITIVE3.",
+    "2021-04-17",
+    "32445409",
+    "Direct and indirect targets of the arabidopsis seed transcription factor ABSCISIC ACID INSENSITIVE3."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "ARABIDOPSIS NITRATE REGULATED 1 acts as a negative modulator of seed germination by activating ABI3 expression.",
+    "2020-12-05",
+    "31491809",
+    "ARABIDOPSIS NITRATE REGULATED 1 acts as a negative modulator of seed germination by activating ABI3 expression."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "data suggest that BES1-mediated regulation of ABI3 is important in the reproductive phase transition of plants.",
+    "2019-06-29",
+    "30908972",
+    "ABSCISIC ACID-INSENSITIVE 3 is involved in brassinosteroid-mediated regulation of flowering in plants."
+   ],
+   [
+    "AT3G24650",
+    "ABI3",
+    "Genetic and epigenetic essentials required for expression of the ABI3 gene, a crucial factor regulating dehydration stress signalling in Arabidopsis thaliana.",
+    "2019-06-15",
+    "30019436",
+    "Transcription factor ABI3 auto-activates its own expression during dehydration stress response."
+   ]
+  ],
+  "executionTime": "2026.11.23 20:18::14",
+  "wasSuccessful": true,
+  "error": null,
+  "statusCode": 200
+ },
+ "rawBody": "{\"modelName\":\"genomic\",\"columnHeaders\":[\"Gene > DB identifier\",\"Gene > Symbol\",\"Gene > Gene Rifs > Annotation\",\"Gene > Gene Rifs > last updated\",\"Gene > Gene Rifs > PubMed Id\",\"Gene > Gene Rifs > Publication > Title\"],\"rootClass\":\"Gene\",\"start\":0,\"views\":[\"Gene.primaryIdentifier\",\"Gene.symbol\",\"Gene.geneRifs.annotation\",\"Gene.geneRifs.timeStamp\",\"Gene.geneRifs.publication.pubMedId\",\"Gene.geneRifs.publication.title\"],\"results\":[\n[\"AT3G24650\",\"ABI3\",\"ABSCISIC ACID INSENSITIVE 3 promotes auxin signalling by regulating SHY2 expression to control primary root growth in response to dehydration stress.\",\"2024-09-09\",\"38770693\",\"ABSCISIC ACID INSENSITIVE 3 promotes auxin signalling by regulating SHY2 expression to control primary root growth in response to dehydration stress.\"],\n[\"AT3G24650\",\"ABI3\",\"The ABI3-ERF1 module mediates ABA-auxin crosstalk to regulate lateral root emergence.\",\"2023-08-03\",\"37450369\",\"The ABI3-ERF1 module mediates ABA-auxin crosstalk to regulate lateral root emergence.\"],\n[\"AT3G24650\",\"ABI3\",\"ABA-INSENSITIVE 3 with or without FUSCA3 highly up-regulates lipid droplet proteins and activates oil accumulation.\",\"2022-04-16\",\"34849730\",\"ABA-INSENSITIVE 3 with or without FUSCA3 highly up-regulates lipid droplet proteins and activates oil accumulation.\"],\n[\"AT3G24650\",\"ABI3\",\"AtMYB32 regulates the ABA response by targeting ABI3, ABI4 and ABI5 and the drought response by targeting CBF4 in Arabidopsis.\",\"2021-08-07\",\"34315599\",\"AtMYB32 regulates the ABA response by targeting ABI3, ABI4 and ABI5 and the drought response by targeting CBF4 in Arabidopsis.\"],\n[\"AT3G24650\",\"ABI3\",\"Direct and indirect targets of the arabidopsis seed transcription factor ABSCISIC ACID INSENSITIVE3.\",\"2021-04-17\",\"32445409\",\"Direct and indirect targets of the arabidopsis seed transcription factor ABSCISIC ACID INSENSITIVE3.\"],\n[\"AT3G24650\",\"ABI3\",\"ARABIDOPSIS NITRATE REGULATED 1 acts as a negative modulator of seed germination by activating ABI3 expression.\",\"2020-12-05\",\"31491809\",\"ARABIDOPSIS NITRATE REGULATED 1 acts as a negative modulator of seed germination by activating ABI3 expression.\"],\n[\"AT3G24650\",\"ABI3\",\"data suggest that BES1-mediated regulation of ABI3 is important in the reproductive phase transition of plants.\",\"2019-06-29\",\"30908972\",\"ABSCISIC ACID-INSENSITIVE 3 is involved in brassinosteroid-mediated regulation of flowering in plants.\"],\n[\"AT3G24650\",\"ABI3\",\"Genetic and epigenetic essentials required for expression of the ABI3 gene, a crucial factor regulating dehydration stress signalling in Arabidopsis thaliana.\",\"2019-06-15\",\"30019436\",\"Transcription factor ABI3 auto-activates its own expression during dehydration stress response.\"]\n],\"executionTime\":\"2026.11.23 20:18::14\",\"wasSuccessful\":true,\"error\":null,\"statusCode\":200}"
+}
