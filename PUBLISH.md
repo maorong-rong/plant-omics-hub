@@ -6,9 +6,9 @@
 | 项 | 值 |
 |---|---|
 | 对应本地提交 | `dd80143cbd1a8f407f1a53da6be9c938137b04fe` — chore(release): prepare 0.3.0 private release (version/changelog, bilingual README, single-file site) (#478) |
-| 导出时间 | 2026-11-28 08:16:10 UTC |
+| 导出时间 | 2026-11-28 08:19:22 UTC |
 | 文件数 | 723 |
-| 快照基线 | `4bfef6b2811fd63c8ec621daad336cce36691930`（首个快照之后的提交都在此之上快进） |
+| 快照基线 | `7cc4557fb9d4a16d3a9ff40c250e514527116cd1`（首个快照之后的提交都在此之上快进） |
 
 ## 导出范围
 
