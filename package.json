@@ -1,7 +1,7 @@
 {
   "name": "plantomics-hub",
-  "version": "0.2.2",
-  "description": "PlantOmics Hub：把国内植物组学数据库的公开接口聚合成一套工具，一次维护、两个出口：stdio MCP server（Claude Code / Codex / Reasonix 可用）与 DSH 原生插件。",
+  "version": "0.3.0",
+  "description": "A verifiable research data & download layer connecting AI assistants to 32 public plant omics databases. 面向植物组学研究者的可审计取数与下载数据层：让自然语言直达 32 个公开植物数据库，支持查询与本地下载落盘，每份结果自带版本锚与出处。",
   "type": "module",
   "license": "MIT",
   "main": "./dist/dsh/index.js",

@@ -1,510 +1,2910 @@
-<!doctype html>
-<html lang="zh">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlantOmics Hub · 植物组学枢纽 — 让 AI 直接查植物组学公开数据</title>
-<meta name="description" content="把植物组学数据库的公开接口整理成一套模型能真正调用的工具，一次维护、两个出口：远程 MCP 服务与 DeepSeek Harness 插件。输出带可复现出处，单次不超过 4 KB。">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantOmics Hub — 32 个公开植物组学数据库的可审计研究数据层</title>
+  <style>
+    /* =========================================================================
+       1. Archival Botanical Design Tokens (Zero External Dependencies)
+       ========================================================================= */
+    :root {
+      /* Surfaces — Warm Archival Paper & Herbarium Sage */
+      --bg-paper: #FAF9F5;
+      --bg-sage: #F2F5F0;
+      --bg-sage-deep: #E8EFE6;
+      --bg-card: #FFFFFF;
+      --bg-gold-wash: #FBF6EC;
+      --bg-amber-wash: #FEF7EC;
+
+      /* Primary & Botanical Palette */
+      --forest: #1B4332;
+      --forest-hover: #133124;
+      --forest-soft: rgba(27, 67, 50, 0.08);
+      --sage: #3B6E55;
+      --wheat-gold: #B58337;
+      --wheat-gold-border: #E5CFA7;
+      --terracotta: #B45309;
+      --terracotta-border: #F2D0A4;
+
+      /* High-Contrast Ink Typography (WCAG AA+) */
+      --ink-main: #1C2621;
+      --ink-body: #3E4D45;
+      --ink-muted: #5F6F67;
+      --ink-inverse: #FAF9F5;
+
+      /* Hairline Borders & Whisper Shadows */
+      --border-hairline: rgba(27, 67, 50, 0.11);
+      --border-medium: rgba(27, 67, 50, 0.22);
+      --shadow-card: 0 2px 14px rgba(27, 67, 50, 0.045);
+      --shadow-elevated: 0 10px 32px rgba(27, 67, 50, 0.08);
+
+      /* Editorial Typography Stacks (100% System Fonts) */
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+        "Baskerville", Georgia, "Times New Roman", serif;
+      --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+
+      /* Geometry & Rhythm */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --max-w: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. Base Reset & Editorial Typography
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .latin {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .mono, code {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: var(--forest);
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+    }
+
+    /* =========================================================================
+       3. Minimal Sticky Editorial Header
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 68px;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--forest);
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--forest);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      color: var(--sage);
+      border-left: 1px solid var(--border-medium);
+      padding-left: 0.65rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-body);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .nav-link:hover {
+      background-color: var(--bg-sage);
+      color: var(--forest);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Segmented Bilingual Pill */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--bg-sage);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.26rem 0.68rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .lang-btn.active {
+      background: var(--forest);
+      color: var(--ink-inverse);
+      box-shadow: 0 1px 4px rgba(27, 67, 50, 0.2);
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.42rem 0.88rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-card);
+      color: var(--forest);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-github:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ink-inverse);
+    }
+
+    /* =========================================================================
+       4. Editorial Buttons, Badges & Section Scaffolding
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.74rem 1.38rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease),
+        border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--ink-inverse);
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--forest);
+      border-color: var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-sage);
+      border-color: var(--forest);
+    }
+
+    .btn-sm {
+      padding: 0.36rem 0.78rem;
+      font-size: 0.78rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.32rem 0.88rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-sage);
+      border: 1px solid var(--border-hairline);
+      color: var(--forest);
+      font-size: 0.79rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--wheat-gold);
+    }
+
+    .section {
+      padding: 4.75rem 0;
+      position: relative;
+    }
+
+    .section-tinted {
+      background: var(--bg-sage);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wheat-gold);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .section-title {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      line-height: 1.28;
+      color: var(--forest);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+
+    .pill-forest {
+      background: var(--bg-sage);
+      color: var(--forest);
+      border-color: rgba(27, 67, 50, 0.18);
+    }
+
+    .pill-gold {
+      background: var(--bg-gold-wash);
+      color: #8A5E1B;
+      border-color: var(--wheat-gold-border);
+    }
+
+    .pill-amber {
+      background: var(--bg-amber-wash);
+      color: var(--terracotta);
+      border-color: var(--terracotta-border);
+    }
+
+    /* =========================================================================
+       5. Hero Section — Asymmetric Editorial Spread
+       ========================================================================= */
+    .hero {
+      position: relative;
+      padding: 3.75rem 0 4.25rem;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: -20px;
+      right: -40px;
+      width: 460px;
+      height: 460px;
+      color: var(--forest);
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .hero-display {
+      margin: 1.2rem 0 1.15rem;
+      font-size: clamp(2rem, 3.5vw, 2.85rem);
+      line-height: 1.24;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.85rem;
+      font-size: 1.02rem;
+      color: var(--ink-body);
+      line-height: 1.78;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.35rem;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .metric-num {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Interactive Evidence Sheet Showcase (Hero Right) */
+    .evidence-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .scenario-tab {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.38;
+      transition: all 0.2s var(--ease);
+    }
+
+    .scenario-tab:hover {
+      background: var(--bg-card);
+      color: var(--forest);
+      border-color: var(--border-medium);
+    }
+
+    .scenario-tab.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ink-inverse);
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.16);
+    }
+
+    .scenario-tab-index {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      opacity: 0.72;
+      margin-bottom: 0.18rem;
+    }
+
+    .evidence-sheet {
+      padding: 1.55rem 1.65rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      overflow: hidden;
+      animation: fadeLift 0.28s var(--ease);
+    }
+
+    .evidence-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--forest), var(--sage), var(--wheat-gold));
+    }
+
+    @keyframes fadeLift {
+      from { opacity: 0.4; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .sheet-question {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--ink-main);
+    }
+
+    .db-chain {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border-medium);
+    }
+
+    .db-chain-arrow {
+      color: var(--wheat-gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sheet-findings {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .finding-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.58;
+    }
+
+    .finding-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      margin-top: 0.56rem;
+      flex-shrink: 0;
+    }
+
+    .provenance-strip {
+      background: var(--bg-sage);
+      border: 1px solid rgba(27, 67, 50, 0.14);
+      border-left: 3px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 0.95rem;
+      font-size: 0.77rem;
+      color: var(--ink-body);
+    }
+
+    .prov-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.9rem;
+    }
+
+    .prov-item strong {
+      color: var(--forest);
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================================
+       6. Section 1: Researcher Value & Silent Trap Anatomy
+       ========================================================================= */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .value-card {
+      padding: 1.75rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .value-num {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--wheat-gold);
+      letter-spacing: 0.08em;
+    }
+
+    .value-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      color: var(--forest);
+    }
+
+    .value-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      line-height: 1.7;
+    }
+
+    /* Mini Visual Callout inside Card 02 (Wheat 01G/02G/03G Trap) */
+    .trap-diagram {
+      margin-top: auto;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-amber-wash);
+      border: 1px solid var(--terracotta-border);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #7C3608;
+    }
+
+    .trap-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.24rem 0;
+    }
+
+    .trap-line + .trap-line {
+      border-top: 1px dashed rgba(180, 83, 9, 0.22);
+      margin-top: 0.22rem;
+      padding-top: 0.38rem;
+    }
+
+    .tier-legend-box {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-sage);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+    }
+
+    .tier-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-body);
+    }
+
+    .manifest-mini {
+      margin-top: auto;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.77rem;
+      color: var(--ink-body);
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       7. Section 2: 32 Databases · 8-Domain Interactive Data Atlas
+       ========================================================================= */
+    .atlas-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .atlas-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .atlas-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+
+    .atlas-search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .atlas-search-input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-card);
+      font-size: 0.88rem;
+      color: var(--ink-main);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .atlas-search-input:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+    }
+
+    .atlas-count-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .domain-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .domain-pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--ink-body);
+      font-size: 0.81rem;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+    }
+
+    .domain-pill:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .domain-pill.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ink-inverse);
+      font-weight: 600;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .domain-card {
+      padding: 1.6rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .domain-card:hover {
+      border-color: rgba(27, 67, 50, 0.25);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .domain-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .domain-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .domain-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-sage);
+      border: 1px solid var(--border-hairline);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .domain-name {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--forest);
+      line-height: 1.32;
+    }
+
+    .domain-sub {
+      margin: 0.18rem 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .domain-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-body);
+      line-height: 1.68;
+    }
+
+    .db-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .db-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.79rem;
+      color: var(--ink-main);
+      font-weight: 600;
+    }
+
+    .db-tag small {
+      font-weight: 400;
+      color: var(--ink-muted);
+      font-size: 0.73rem;
+    }
+
+    .domain-caveat {
+      margin-top: auto;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-amber-wash);
+      border: 1px solid var(--terracotta-border);
+      font-size: 0.79rem;
+      color: #823908;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .atlas-footnote {
+      margin-top: 1.5rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       8. Section 3: Interactive Species Coverage Explorer & Matrix
+       ========================================================================= */
+    .species-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .species-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      text-align: left;
+      transition: all 0.2s var(--ease);
+    }
+
+    .species-btn:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    .species-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--ink-inverse);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.18);
+    }
+
+    .species-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .species-svg-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-sage);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .species-btn.active .species-svg-badge {
+      background: rgba(250, 249, 245, 0.16);
+      color: #F4E4C1;
+    }
+
+    .species-common {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .species-latin-sm {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.75rem;
+      opacity: 0.76;
+    }
+
+    /* Featured Species Dossier Card */
+    .species-dossier {
+      padding: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeLift 0.25s var(--ease);
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .dossier-header {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .dossier-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--bg-sage);
+      border: 1px solid var(--border-hairline);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dossier-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--forest);
+      line-height: 1.25;
+    }
+
+    .dossier-latin {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--sage);
+      margin-top: 0.15rem;
+    }
+
+    .dossier-summary {
+      margin: 0 0 1.2rem;
+      font-size: 0.93rem;
+      color: var(--ink-body);
+      line-height: 1.72;
+    }
+
+    .dossier-subhead {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 1.15rem 0 0.55rem;
+    }
+
+    .modality-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .modality-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.81rem;
+    }
+
+    .readiness-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .dot-direct { color: var(--forest); }
+    .dot-inferred { color: var(--wheat-gold); }
+    .dot-gap { color: var(--ink-muted); }
+
+    .dossier-benchmark {
+      padding: 1.05rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-sage);
+      border: 1px solid rgba(27, 67, 50, 0.14);
+      font-size: 0.85rem;
+      color: var(--ink-main);
+      line-height: 1.65;
+      margin-bottom: 0.95rem;
+    }
+
+    /* Cross-Species Matrix Table */
+    .matrix-card {
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .matrix-header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--forest);
+    }
+
+    .matrix-legend {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.83rem;
+    }
+
+    .matrix-table th, .matrix-table td {
+      padding: 0.82rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: center;
+    }
+
+    .matrix-table th:first-child, .matrix-table td:first-child {
+      text-align: left;
+      padding-left: 1.5rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .matrix-table thead th {
+      background: var(--bg-paper);
+      color: var(--forest);
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+
+    .matrix-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .matrix-table tbody tr:hover {
+      background: var(--bg-paper);
+    }
+
+    .matrix-table tbody tr.selected-row {
+      background: var(--bg-sage);
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .honesty-callout {
+      padding: 1.35rem 1.6rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-gold-wash);
+      border: 1px solid var(--wheat-gold-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .honesty-callout h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      color: #7D5214;
+    }
+
+    .honesty-callout p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: #634416;
+      line-height: 1.7;
+    }
+
+    /* =========================================================================
+       9. Section 4: Scientific Integrity & Capability Scope
+       ========================================================================= */
+    .integrity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .integrity-card {
+      padding: 1.9rem 1.85rem;
+    }
+
+    .integrity-card.promise {
+      border-top: 3px solid var(--forest);
+    }
+
+    .integrity-card.boundary {
+      border-top: 3px solid var(--terracotta);
+    }
+
+    .integrity-card h3 {
+      margin: 0 0 1.15rem;
+      font-size: 1.24rem;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .integrity-card.boundary h3 {
+      color: #8C3D06;
+    }
+
+    .editorial-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .editorial-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.72rem;
+      font-size: 0.91rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    .list-marker {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .marker-ok {
+      background: var(--bg-sage);
+      color: var(--forest);
+    }
+
+    .marker-limit {
+      background: var(--bg-amber-wash);
+      color: var(--terracotta);
+    }
+
+    /* =========================================================================
+       10. Section 5: Two-Step Researcher Setup
+       ========================================================================= */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .setup-card {
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .setup-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--forest);
+    }
+
+    .setup-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      line-height: 1.7;
+    }
+
+    .command-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: #172720;
+      color: #EFF5F1;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      overflow-x: auto;
+    }
+
+    .btn-copy-dark {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF9F5;
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-copy-dark:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .config-disclosure {
+      margin-top: 0.2rem;
+    }
+
+    .config-pre {
+      margin: 0.65rem 0 0;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.6;
+      color: var(--ink-main);
+      overflow-x: auto;
+    }
+
+    .dsh-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.85rem;
+      color: var(--ink-body);
+    }
+
+    /* =========================================================================
+       11. Editorial Footer & Non-Blocking Toast
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      padding: 2.75rem 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      max-width: 520px;
+      line-height: 1.68;
+    }
+
+    .toast {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 80;
+      background: var(--forest);
+      color: var(--ink-inverse);
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       12. Responsive Breakpoints (Desktop -> Tablet -> Mobile)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .hero-grid, .dossier-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .atlas-grid, .integrity-grid, .setup-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        padding-top: 0.35rem;
+        border-top: 1px solid var(--border-hairline);
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1.1rem;
+      }
+      .hero {
+        padding: 2.35rem 0 3rem;
+      }
+      .section {
+        padding: 3.35rem 0;
+      }
+      .metric-strip {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .scenario-tabs {
+        grid-template-columns: 1fr;
+      }
+      .prov-grid, .modality-list {
+        grid-template-columns: 1fr;
+      }
+      .brand-tag {
+        display: none;
+      }
+      .species-dossier {
+        padding: 1.35rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<a class="skip-link" href="#main"><span lang="zh">跳到正文</span><span lang="en">Skip to content</span></a>
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="PlantOmics Hub">
+        <span id="brand-emblem"></span>
+        <span class="brand-title">PlantOmics Hub</span>
+        <span class="brand-tag" id="hdr-brand-tag"></span>
+      </a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="PlantOmics Hub">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 27V13"/>
-          <path d="M16 17c-5 0-8-3-8-8 5 0 8 3 8 8Z"/>
-          <path d="M16 21c5 0 8-3 8-8-5 0-8 3-8 8Z"/>
-          <path d="M6 27h20"/>
-        </svg>
-      </span>
-      <span class="brand-text">
-        <strong>PlantOmics Hub</strong>
-        <small><span lang="zh">植物组学枢纽</span><span lang="en">plant-omics for LLMs</span></small>
-      </span>
-    </a>
+      <nav class="nav-links" aria-label="Section Navigation">
+        <a href="#value" class="nav-link" id="nav-value"></a>
+        <a href="#atlas" class="nav-link" id="nav-atlas"></a>
+        <a href="#species" class="nav-link" id="nav-species"></a>
+        <a href="#integrity" class="nav-link" id="nav-integrity"></a>
+        <a href="#connect" class="nav-link" id="nav-connect"></a>
+      </nav>
 
-    <nav class="site-nav" aria-label="主导航">
-      <a href="market.html"><span lang="zh">源市场</span><span lang="en">Market</span></a>
-      <a href="#what"><span lang="zh">这是什么</span><span lang="en">Overview</span></a>
-      <a href="#sources"><span lang="zh">能查什么</span><span lang="en">Coverage</span></a>
-      <a href="#install"><span lang="zh">怎么接进来</span><span lang="en">Connect</span></a>
-      <a href="#limits"><span lang="zh">边界</span><span lang="en">Limits</span></a>
-    </nav>
-
-    <div class="header-actions">
-      <button id="lang-toggle" class="btn btn-quiet" type="button" aria-label="切换语言 / Switch language">
-        <span aria-hidden="true" class="lang-toggle-label">EN</span>
-      </button>
-      <a class="btn btn-quiet" href="https://github.com/maorong-rong/plant-omics" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-
-  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="dot" aria-hidden="true"></span>
-        <span lang="zh">MCP 服务 · DeepSeek Harness 插件</span>
-        <span lang="en">MCP service · DeepSeek Harness plugin</span>
-      </p>
-
-      <h1>
-        <span lang="zh">让 AI 直接查<br>植物组学的公开数据</span>
-        <span lang="en">Let an AI query<br>public plant-omics data</span>
-      </h1>
-
-      <p class="lead">
-        <span lang="zh">把植物组学数据库的公开接口整理成 <b>模型真能调用的工具</b>：一次维护，两个出口——远程 MCP 服务与 DSH 插件。每个数据查询结果都带可复现的出处，单次输出有界。</span>
-        <span lang="en">Public plant-omics database APIs, wrapped as <b>tools a model can actually call</b>. Built once, exposed twice: a remote MCP service and a DeepSeek Harness plugin. Every data-query result carries reproducible provenance, and every output is bounded.</span>
-      </p>
-
-      <div class="cta-row">
-        <a class="btn btn-primary" href="market.html">
-          <span lang="zh">打开源市场</span><span lang="en">Open the source market</span>
-        </a>
-        <a class="btn" href="#install">
-          <span lang="zh">三种接法</span><span lang="en">Ways to connect</span>
-        </a>
-        <a class="btn btn-quiet" href="#sources">
-          <span lang="zh">看能查哪些源</span><span lang="en">See coverage</span>
-        </a>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" id="btn-lang-zh" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en">EN</button>
+        </div>
+        <a
+          href="https://github.com/maorong-rong/plant-omics-hub"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-github"
+          id="hdr-github"
+        ></a>
       </div>
+    </div>
+  </header>
 
-      <p class="cta-note">
-        <span lang="zh">源市场按需订阅：<b>这一次请求选哪些源，模型就只看到哪些工具</b>；服务无状态，下一条请求不带这个头就回到全集——这是上下文预算，不是权限隔离。订阅集成本与上限都读自运行中的 <code>GET /catalog</code>，页面不写死任何一个数。</span>
-        <span lang="en">Subscribe source by source: <b>for that one request, the model only sees the tools you pick</b>; the service is stateless, so the next request without the header sees the full set — this is a context-budget control, not access control. Tool counts, token estimates and the subscription cap come from the live <code>GET /catalog</code>; the page hardcodes none of them.</span>
-      </p>
+  <main id="top">
+    <!-- Hero Section: Asymmetric Editorial Spread -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-watermark" id="hero-watermark" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="hero-eyebrow"></span>
+          </span>
+          <h1 class="hero-display" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a href="#atlas" class="btn btn-primary" id="hero-cta-primary"></a>
+            <a href="#species" class="btn btn-secondary" id="hero-cta-secondary"></a>
+          </div>
+
+          <div class="metric-strip" id="hero-metrics"></div>
         </div>
 
-        <!-- 首屏主视觉：手写 SVG，无外链、无位图，颜色全部走 CSS 变量，暗色下自动换一套。 -->
-        <figure class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 440 380" role="presentation" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="leafGrad" x1="0.15" y1="0" x2="0.9" y2="1">
-                <stop offset="0" stop-color="var(--accent)" stop-opacity=".26"/>
-                <stop offset="1" stop-color="var(--accent)" stop-opacity=".04"/>
-              </linearGradient>
-              <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="var(--accent)" stop-opacity=".12"/>
-                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <circle cx="316" cy="96" r="86" fill="url(#beamGrad)"/>
-            <circle cx="128" cy="286" r="64" fill="url(#beamGrad)"/>
-            <circle cx="322" cy="250" r="118" fill="none" stroke="var(--accent)" stroke-opacity=".16" stroke-dasharray="3 7"/>
-
-            <!-- 叶片：主脉 + 侧脉，侧脉末端接数据节点（植物 → 数据） -->
-            <path d="M212 348 C150 300 118 232 128 150 C136 84 176 34 232 20 C258 84 268 166 246 246 C238 284 226 320 212 348 Z"
-                  fill="url(#leafGrad)" stroke="var(--accent)" stroke-opacity=".6" stroke-width="1.6"/>
-            <path d="M214 344 C210 262 212 176 230 34" fill="none" stroke="var(--accent)" stroke-opacity=".75" stroke-width="2"/>
-            <g stroke="var(--accent)" stroke-opacity=".42" stroke-width="1.3" fill="none">
-              <path d="M216 300 C186 276 160 254 138 226"/>
-              <path d="M218 254 C190 236 166 216 148 190"/>
-              <path d="M222 206 C200 192 182 176 170 156"/>
-              <path d="M228 158 C212 148 200 136 192 120"/>
-              <path d="M216 296 C236 274 250 250 258 222"/>
-              <path d="M220 246 C238 228 250 208 256 186"/>
-              <path d="M224 196 C236 182 246 166 250 148"/>
-            </g>
-            <g fill="var(--accent)">
-              <circle cx="138" cy="226" r="4.5"/>
-              <circle cx="148" cy="190" r="4.5"/>
-              <circle cx="170" cy="156" r="4.5"/>
-              <circle cx="192" cy="120" r="4.5"/>
-              <circle cx="258" cy="222" r="4.5"/>
-              <circle cx="256" cy="186" r="4.5"/>
-              <circle cx="250" cy="148" r="4.5"/>
-            </g>
-            <g stroke="var(--accent)" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 4">
-              <path d="M258 222 L332 198"/>
-              <path d="M256 186 L338 168"/>
-              <path d="M250 148 L330 132"/>
-            </g>
-
-            <!-- 右侧：三条「结果行」，比喻有界、带出处的输出 -->
-            <g>
-              <rect x="292" y="196" width="104" height="12" rx="6" fill="var(--accent)" fill-opacity=".22"/>
-              <rect x="292" y="166" width="86" height="12" rx="6" fill="var(--accent)" fill-opacity=".16"/>
-              <rect x="292" y="136" width="118" height="12" rx="6" fill="var(--accent)" fill-opacity=".12"/>
-            </g>
-            <rect x="292" y="222" width="118" height="34" rx="8" fill="none" stroke="var(--accent)" stroke-opacity=".3" stroke-dasharray="4 5"/>
-            <text x="302" y="244" font-family="var(--mono)" font-size="10.5" fill="var(--accent-ink)" fill-opacity=".85">provenance</text>
-
-            <!-- 底部：根系/数据点 -->
-            <g stroke="var(--accent)" stroke-opacity=".3" stroke-width="1.2" fill="none">
-              <path d="M212 348 C204 362 190 370 172 374"/>
-              <path d="M212 348 C222 364 238 372 256 375"/>
-              <path d="M212 348 C212 364 210 372 208 380"/>
-            </g>
-            <g fill="var(--accent)" fill-opacity=".5">
-              <circle cx="172" cy="374" r="2.6"/>
-              <circle cx="256" cy="375" r="2.6"/>
-              <circle cx="208" cy="379" r="2.6"/>
-            </g>
-          </svg>
-        </figure>
+        <!-- Right: Interactive Research Question -> Verifiable Evidence Card -->
+        <div class="evidence-showcase" aria-label="Research Question Evidence Examples">
+          <div class="scenario-tabs" id="scenario-tabs" role="tablist"></div>
+          <div id="evidence-sheet-mount" role="tabpanel"></div>
+        </div>
       </div>
+    </section>
 
-      <!-- SEO / 无 JS 兜底（FE-09 明确要求）：不漂的**定性**介绍，静态写在 HTML 里。
-           不写源清单、不写工具数、不写任何具体数字——那些会漂，一律运行时向 /catalog 取。 -->
-      <p class="lead-soft" id="intro-static">
-        <span lang="zh">把国内植物组学数据库的查询能力聚合成一套模型能调用的工具：基因与功能注释、表达谱、变异、蛋白互作、同源与共线、编号换算、序列与物种分类，覆盖小麦、水稻、玉米、拟南芥、草莓、甘蔗等作物。</span>
-        <span lang="en">Query capabilities from Chinese plant-omics databases, aggregated into tools a model can call: genes and annotation, expression, variants, protein interactions, homology and synteny, ID conversion, sequences and taxonomy — covering wheat, rice, maize, Arabidopsis, strawberries and sugarcane, among others.</span>
-      </p>
-
-      <!-- 能力标签：服务的全局字典来自 /catalog.servicesCatalog（唯一一份），页面不自造同义词 -->
-      <div class="cap-strip" id="cap-strip" aria-label="支持哪些查询">
-        <span class="cap-label"><span lang="zh">能查什么</span><span lang="en">What you can query</span></span>
-        <div class="cap-chips" id="cap-chips"><span class="cap-pending">正在读取服务信息…</span></div>
+    <!-- Section 1: Researcher Value & Silent Trap Prevention -->
+    <section id="value" class="section section-tinted" aria-labelledby="value-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="value-kicker"></span>
+          <h2 class="section-title" id="value-title"></h2>
+          <p class="section-lead" id="value-lead"></p>
+        </div>
+        <div class="value-grid" id="value-cards-mount"></div>
       </div>
+    </section>
 
-      <!-- 取数状态：404 / 超时 / 非 JSON 分别有明确文案，且**不**退回快照 -->
-      <div class="data-state" id="data-state" data-state="loading" role="status">
-        <span class="ds-dot" aria-hidden="true"></span>
-        <span class="ds-text" id="data-state-text">正在向 <code>GET /catalog</code> 取源清单…</span>
-        <button class="ds-retry" id="data-retry" type="button" hidden><span lang="zh">重试</span><span lang="en">Retry</span></button>
-      </div>
+    <!-- Section 2: 32 Databases · 8-Domain Interactive Data Atlas -->
+    <section id="atlas" class="section" aria-labelledby="atlas-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="atlas-kicker"></span>
+          <h2 class="section-title" id="atlas-title"></h2>
+          <p class="section-lead" id="atlas-lead"></p>
+        </div>
 
-      <p class="snapshot" id="snapshot-note">
-        <span class="snapshot-meta" id="snapshot-meta">—</span>
-        <span lang="zh">：数据时刻取自运行中的 <code>GET /catalog</code>，<b>不是本页的构建时间</b>；源清单与能力随服务变化，页面不预先写死。</span>
-        <span lang="en"> — data time read from the live <code>GET /catalog</code>, <b>not from this page's build</b>; the source list and capabilities follow the service, not a baked-in snapshot.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ── What it is ───────────────────────────────────────────────────── -->
-  <section class="section" id="what">
-    <div class="wrap">
-      <header class="section-head">
-        <h2><span lang="zh">这是什么</span><span lang="en">What this is</span></h2>
-        <p>
-          <span lang="zh">一套工具，不是又一个数据库门户。它只做一件事：把公开接口翻译成模型不会用错的意图级工具。</span>
-          <span lang="en">A tool layer, not another database portal. It does one thing: turn public APIs into intent-level tools a model will not misuse.</span>
-        </p>
-      </header>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <h3><span lang="zh">一套工具，两个出口</span><span lang="en">One tool set, two exits</span></h3>
-          <p>
-            <span lang="zh">同一份源注册表产出同一套工具，经 Streamable HTTP 的 MCP 服务或本地 stdio 入口提供。Claude Code、Codex 等客户端两条路都能接；DSH 侧的薄插件只提供面板与 MCP 客户端配置，不重复注册工具。</span>
-            <span lang="en">One registry produces one tool set, served through either the Streamable HTTP MCP service or the local stdio entry. Claude Code, Codex and similar clients can use both; the DSH plugin is a thin shell that adds a panel and MCP-client wiring without registering tools again.</span>
-          </p>
-        </article>
-
-        <article class="feature">
-          <h3><span lang="zh">出处可复现</span><span lang="en">Reproducible provenance</span></h3>
-          <p>
-            <span lang="zh">每个数据查询工具的结果末尾都带「源 / 完整请求（含参数）/ HTTP 状态 / 耗时 / 查询时刻」，数据版本另起一行，未知就写未知，不按 ID 外观猜。</span>
-            <span lang="en">Every data-query tool result ends with source, the full request including parameters, HTTP status, elapsed time and query time; data versions go on their own line, and unknown stays unknown.</span>
-          </p>
-        </article>
-
-        <article class="feature">
-          <h3><span lang="zh">只读，不镜像，不越权</span><span lang="en">Read-only, no mirrors, no bypass</span></h3>
-          <p>
-            <span lang="zh">只调用公开接口，不落任何数据集，不过盾、不模拟登录。需要访问控制的源只登记、不实现。</span>
-            <span lang="en">Only public endpoints are called: no datasets are stored, no challenge or login is bypassed. Sources behind access control are registered but not implemented.</span>
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Sources ──────────────────────────────────────────────────────── -->
-  <section class="section" id="sources">
-    <div class="wrap">
-      <header class="section-head">
-        <h2><span lang="zh">能查什么</span><span lang="en">What you can query</span></h2>
-        <p>
-          <span lang="zh">按<b>服务</b>说话、不数工具：每张卡说清这个源支持哪几类查询、覆盖哪些作物。清单与能力取自运行中的服务——服务加了源，这里就多一张卡，不用等发版。</span>
-          <span lang="en">Described by <b>what you can ask</b>, not by tool counts: each card lists the query types a source supports and the crops it covers. The list follows the running service — add a source there and it appears here, no release needed.</span>
-        </p>
-      </header>
-
-      <div class="source-grid" id="source-grid">
-        <p class="loading"><span lang="zh">正在读取服务信息…</span><span lang="en">Loading service info…</span></p>
-      </div>
-
-      <div class="meta-block">
-        <h3>
-          <span lang="zh">先问「谁能答」，再看「服务里有什么」</span>
-          <span lang="en">Ask who can answer, then see what the service carries</span>
-        </h3>
-        <div class="meta-grid" id="meta-grid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Install / connect ─────────────────────────────────────────────── -->
-  <section class="section" id="install">
-    <div class="wrap">
-      <header class="section-head">
-        <h2><span lang="zh">怎么接进来</span><span lang="en">How to connect</span></h2>
-        <p>
-          <span lang="zh">有云服务了，<b>从最轻的一档开始</b>：能零安装就别装包。两档共用同一套工具定义；云服务随服务端更新，本地包固定在你装到的版本（见下方版本说明）。</span>
-          <span lang="en">A cloud service exists now, so <b>start from the lightest option</b>: never install a package you do not need. Both tiers share the same tool definitions; the cloud follows the server build, while the local package stays at the version you installed (see the version note below).</span>
-        </p>
-      </header>
-
-      <ol class="tiers">
-
-        <!-- ① 零安装 -->
-        <li class="tier-card tier-primary" id="tier-cloud">
-          <div class="tier-head">
-            <span class="tier-num" aria-hidden="true">1</span>
-            <div>
-              <h3>
-                <span lang="zh">零安装：连云服务</span><span lang="en">Zero-install: use the cloud service</span>
-                <span class="tier-badge"><span lang="zh">推荐</span><span lang="en">recommended</span></span>
-              </h3>
-              <p class="tier-lede">
-                <span lang="zh">客户端直接连公网 MCP 端点，不装包、不起服务、不配反代。换电脑、换机器、只想先试两下时选它。</span>
-                <span lang="en">Point the client straight at the public MCP endpoint: no package, no local process, no reverse proxy. Right when you switch machines or just want to try two tools.</span>
-              </p>
+        <div class="atlas-controls">
+          <div class="atlas-top-bar">
+            <div class="atlas-search-wrap">
+              <span class="atlas-search-icon" id="atlas-search-icon"></span>
+              <input
+                type="search"
+                id="atlas-search-input"
+                class="atlas-search-input"
+                autocomplete="off"
+              >
             </div>
+            <div class="atlas-count-note" id="atlas-count-note"></div>
           </div>
+          <div class="domain-pills" id="domain-pills" role="group" aria-label="Domain Filter"></div>
+        </div>
 
-          <p class="tier-when">
-            <span lang="zh"><b>谁在用：</b>外部访客、跨机器使用、先验证能不能查。<b>代价：</b>查询内容过公网，且需要一个 token。</span>
-            <span lang="en"><b>Who:</b> outside visitors, people on several machines, anyone checking whether this is useful at all. <b>Cost:</b> queries leave your network, and you need a token.</span>
-          </p>
+        <div class="atlas-grid" id="atlas-grid-mount"></div>
 
-          <h4>Claude Code</h4>
-          <div class="code" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>claude mcp add --transport http plantomics-hub https://datamcp.moilab.net/mcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+        <div class="atlas-footnote" id="atlas-footnote"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Species Coverage & Research Readiness Explorer -->
+    <section id="species" class="section section-tinted" aria-labelledby="species-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="species-kicker"></span>
+          <h2 class="section-title" id="species-title"></h2>
+          <p class="section-lead" id="species-lead"></p>
+        </div>
+
+        <div class="species-selector" id="species-selector" role="tablist" aria-label="Plant Species"></div>
+        <div class="card species-dossier" id="species-dossier-mount" role="tabpanel"></div>
+
+        <!-- Scannable Cross-Species × Modality Comparison Matrix -->
+        <div class="card matrix-card">
+          <div class="matrix-header">
+            <h3 class="matrix-title" id="matrix-title"></h3>
+            <div class="matrix-legend" id="matrix-legend"></div>
           </div>
+          <div class="table-wrap" id="matrix-table-mount"></div>
+        </div>
 
-          <h4>Codex<span lang="zh">（<code>~/.codex/config.toml</code>）</span><span lang="en"> (<code>~/.codex/config.toml</code>)</span></h4>
-          <div class="code" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>[mcp_servers.plantomics-hub]
-url = "https://datamcp.moilab.net/mcp"
-bearer_token_env_var = "PLANTOMICS_HUB_TOKEN"</code></pre>
-          </div>
-          <p class="hint small">
-            <span lang="zh">token 放环境变量 <code>PLANTOMICS_HUB_TOKEN</code>，不写进配置文件；Codex 会自己加 <code>Authorization: Bearer …</code>。</span>
-            <span lang="en">Keep the token in <code>PLANTOMICS_HUB_TOKEN</code> rather than the file; Codex adds the <code>Authorization: Bearer …</code> header itself.</span>
-          </p>
+        <!-- Editorial Honesty Callout -->
+        <div class="honesty-callout" id="species-honesty-callout"></div>
+      </div>
+    </section>
 
-          <h4>DeepSeek Harness</h4>
-          <p class="small">
-            <span lang="zh">在宿主的接入配置里加一条<b>远端入口</b>（不是装插件）：transport 选 <code>streamable-http</code>，地址 <code>https://datamcp.moilab.net/mcp</code>，加请求头 <code>Authorization: Bearer &lt;token&gt;</code>。装插件是另一条路，不在下面两档里：它只提供面板与 MCP 客户端配置，服务地址另行配置。</span>
-            <span lang="en">Add a <b>remote entry</b> in the host's MCP configuration (not a plugin): transport <code>streamable-http</code>, URL <code>https://datamcp.moilab.net/mcp</code>, header <code>Authorization: Bearer &lt;token&gt;</code>. Installing the plugin is a separate route, not one of the two tiers below: it only adds a panel and MCP-client wiring, and takes its service address from separate configuration.</span>
-          </p>
+    <!-- Section 4: Scientific Integrity & Capability Scope -->
+    <section id="integrity" class="section" aria-labelledby="integrity-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="integrity-kicker"></span>
+          <h2 class="section-title" id="integrity-title"></h2>
+          <p class="section-lead" id="integrity-lead"></p>
+        </div>
+        <div class="integrity-grid" id="integrity-mount"></div>
+      </div>
+    </section>
 
-          <p class="tier-note">
-            <span lang="zh"><b>token 从哪来：</b>目前没有自助发放，向维护者申请；<code>&lt;token&gt;</code> 只是占位符，别把真实值贴进任何仓库或截图。<b>两种失败要分清</b>（2026-11-03 实测）：<code>401 {"error":"unauthorized"}</code> = 没有 token 或 token 不对；<code>403</code> = 来源域名不在服务端白名单。把 401 当成「服务没起来」是最常见的误判。</span>
-            <span lang="en"><b>Where the token comes from:</b> there is no self-service issuance yet; ask the maintainer. <code>&lt;token&gt;</code> is a placeholder — never paste a real value into a repository or a screenshot. <b>Two failures, two meanings</b> (measured 2026-11-03): <code>401 {"error":"unauthorized"}</code> means no token or a wrong one; <code>403</code> means the calling origin is not on the server's allowlist. Reading 401 as “the service is down” is the most common mistake here.</span>
-          </p>
+    <!-- Section 5: Effortless Researcher Setup -->
+    <section id="connect" class="section section-tinted" aria-labelledby="connect-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="connect-kicker"></span>
+          <h2 class="section-title" id="connect-title"></h2>
+          <p class="section-lead" id="connect-lead"></p>
+        </div>
+        <div class="setup-grid" id="setup-mount"></div>
+      </div>
+    </section>
+  </main>
 
-          <p class="hint small">
-            <span lang="zh">端点形状：<code>POST https://datamcp.moilab.net/mcp</code>；服务端契约要求 <code>Content-Type: application/json</code> 与 <code>Accept: application/json, text/event-stream</code>。先在浏览器打开 <code>https://datamcp.moilab.net/healthz</code> 能直接看到服务是否活着（免鉴权）。</span>
-            <span lang="en">Endpoint shape: <code>POST https://datamcp.moilab.net/mcp</code>; the server contract asks for <code>Content-Type: application/json</code> and <code>Accept: application/json, text/event-stream</code>. Check <code>https://datamcp.moilab.net/healthz</code> in a browser first — it needs no token and tells you whether the service is up.</span>
-          </p>
+  <!-- Refined Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid" id="footer-mount"></div>
+  </footer>
 
-          <h4><span lang="zh">请求与响应（JSON-RPC）</span><span lang="en">Request and response (JSON-RPC)</span></h4>
-          <p class="hint small">
-            <span lang="zh">正规客户端会先 <code>initialize</code> 握手，再发 <code>tools/call</code>；服务是无状态的，自检时可以直接 POST 一次 <code>tools/call</code>。下面是同一套服务代码的一次真实调用（本地同版本实测；线上返回同样的 JSON-RPC 形状，token 换成你的，正文与耗时每次不同；末尾出处尾注始终保留，响应正文中间用 <code>…</code> 省略）。</span>
-            <span lang="en">A proper client first does an <code>initialize</code> handshake and then sends <code>tools/call</code>; the service is stateless, so a self-check can POST one <code>tools/call</code> directly. Below is one real call against the same service code (measured locally on the same version; the cloud endpoint returns the same JSON-RPC shape — use your token, and body text and timing vary; the provenance footer is always kept, and the middle of the response text is elided with <code>…</code>).</span>
-          </p>
+  <!-- Non-blocking Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-          <p class="small"><b><span lang="zh">请求体</span><span lang="en">Request body</span></b></p>
-          <div class="code" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"icg_lookup","arguments":{"entity":"species","id":"ICG00115"}}}</code></pre>
-          </div>
+  <script>
+    (function () {
+      "use strict";
 
-          <p class="small"><b><span lang="zh">响应体</span><span lang="en">Response body</span></b></p>
-          <div class="code code-wrap" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
-      {
-        "type": "text",
-        "text": "物种 ICG00115：Zea mays\n- 俗名：Corn, Maize\n- 分类：Plants\n- taxonomyId：4577\n……\n——\n源：内参基因数据库（ICG）｜GET https://ngdc.cncb.ac.cn/…/species/ICG00115｜HTTP 200｜250 ms｜2026-11-07T02:40:59.113Z\n版本/口径：分类/研究数只按响应字段转述；不含联系方式"
+      /* =======================================================================
+         1. Delicate Inline SVG Botanical Art & Editorial Icons
+         ======================================================================= */
+      function ico(paths, size) {
+        var s = size || 18;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
       }
-    ]
-  }
-}</code></pre>
-          </div>
-        </li>
 
-        <!-- ② 本地 stdio -->
-        <li class="tier-card" id="tier-stdio">
-          <div class="tier-head">
-            <span class="tier-num" aria-hidden="true">2</span>
-            <div>
-              <h3>
-                <span lang="zh">本地 stdio：查询不经过我们的服务</span><span lang="en">Local stdio: queries bypass our service</span>
-              </h3>
-              <p class="tier-lede">
-                <span lang="zh">客户端把工具进程直接起在本地，取数从你的机器发出。不需要自己起 HTTP 服务，也不需要 token。</span>
-                <span lang="en">The client spawns the tool process locally, so requests leave from your machine. No HTTP service to run, no token needed.</span>
-              </p>
-            </div>
-          </div>
+      var SVGS = {
+        brand: '<svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">' +
+          '<rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="#F2F5F0" stroke="#1B4332" stroke-width="1.35"/>' +
+          '<path d="M18 28V11.5" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<path d="M18 19.5C12.8 19.5 10 16.5 10 11.8C14.8 11.8 18 14.7 18 19.5Z" fill="#1B4332" fill-opacity="0.14" stroke="#1B4332" stroke-width="1.45" stroke-linejoin="round"/>' +
+          '<path d="M18 16C23.2 16 26 13 26 8.3C21.2 8.3 18 11.2 18 16Z" fill="#B58337" fill-opacity="0.2" stroke="#1B4332" stroke-width="1.45" stroke-linejoin="round"/>' +
+          '<circle cx="12" cy="26" r="1.8" fill="#1B4332"/>' +
+          '<circle cx="18" cy="28" r="1.8" fill="#B58337"/>' +
+          '<circle cx="24" cy="26" r="1.8" fill="#3B6E55"/>' +
+          '<path d="M13.8 26.4L16.3 27.4M22.2 26.4L19.7 27.4" stroke="#1B4332" stroke-width="1.15" stroke-dasharray="1.8 1.8"/>' +
+          '</svg>',
 
-          <p class="tier-when">
-            <span lang="zh"><b>谁在用：</b>不想让查询经过我们的云服务、或云服务抽风时的退路。<b>代价：</b>第一次要下载包（需要 Node.js ≥ 20）；工具清单是包里那一版，不是云上最新版。<b>注意：</b>取数仍从你的机器直接访问各上游数据库，查询内容照样走公网。</span>
-            <span lang="en"><b>Who:</b> anyone who does not want queries to pass through our cloud service, or anyone needing a fallback when the cloud is down. <b>Cost:</b> the first run downloads the package (Node.js ≥ 20), and you get that package's tool list, which need not match the newest cloud build. <b>Note:</b> data is still fetched directly from each upstream database, so those requests also cross the public internet.</span>
-          </p>
+        // Subtle botanical herbarium wheat-and-phylogeny plate watermark
+        watermark: '<svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M210 385 C205 300 212 210 232 95"/>' +
+          '<path d="M232 95 C234 65 240 42 246 22"/>' +
+          '<path d="M224 140 C186 128 168 100 174 72 C202 78 220 105 224 140 Z"/>' +
+          '<path d="M229 112 C265 100 284 72 278 44 C250 50 232 78 229 112 Z"/>' +
+          '<path d="M218 188 C178 176 158 148 166 118 C194 126 214 154 218 188 Z"/>' +
+          '<path d="M223 162 C262 150 282 122 274 92 C246 100 227 128 223 162 Z"/>' +
+          '<path d="M213 238 C172 226 152 198 160 168 C188 176 209 204 213 238 Z"/>' +
+          '<path d="M218 212 C258 200 278 172 270 142 C242 150 222 178 218 212 Z"/>' +
+          '<path d="M209 294 C156 278 122 242 114 196"/>' +
+          '<path d="M212 318 C264 294 306 258 326 212"/>' +
+          '<circle cx="114" cy="196" r="4"/><circle cx="326" cy="212" r="4"/>' +
+          '<circle cx="246" cy="22" r="3"/><circle cx="174" cy="72" r="3"/><circle cx="278" cy="44" r="3"/>' +
+          '<path d="M40 360 H360" stroke-dasharray="3 6"/>' +
+          '</svg>',
 
-          <h4>Claude Code</h4>
-          <div class="code" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>claude mcp add plant-omics -- npx -p <span data-install-spec>plantomics-hub</span> plant-omics-mcp</code></pre>
-          </div>
+        github: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>',
+        search: ico('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', 16),
+        warn: ico('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', 16),
+        arrowRight: ico('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 15),
+        compass: ico('<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>', 18),
 
-          <h4><span lang="zh">其它 stdio 客户端</span><span lang="en">Any other stdio client</span></h4>
-          <div class="code" data-code>
-            <button class="copy" type="button" data-copy><span lang="zh">复制</span><span lang="en">Copy</span></button>
-            <pre><code>npx -p <span data-install-spec>plantomics-hub</span> plant-omics-mcp</code></pre>
-          </div>
-          <p class="hint small">
-            <span lang="zh">包里的这条命令是 stdio 出口：进程起在你的机器上，工具清单就是包里那一版。只为用 stdio 时 <code>npx -p</code> 就够，不必全局安装。</span>
-            <span lang="en">That command is the stdio exit: the process runs on your machine and the tool list is whatever that package carries. If you only need stdio, <code>npx -p</code> is enough — no global install.</span>
-          </p>
-        </li>
+        // 8 Domain Icons
+        domGenome: ico('<path d="M4 5c4 0 4 14 8 14s4-14 8-14"/><path d="M4 19c4 0 4-14 8-14s4 14 8 14"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="14" y1="15" x2="18" y2="15"/>', 19),
+        domFamily: ico('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L10.8 15.8M15.8 7.2L13.2 15.8M8.5 6h7"/>', 19),
+        domPhylo: ico('<path d="M4 12h4"/><path d="M8 6v12"/><path d="M8 6h5"/><path d="M8 18h5"/><path d="M13 3v6"/><path d="M13 15v6"/><path d="M13 3h7M13 9h7M13 15h7M13 21h7"/>', 19),
+        domExpr: ico('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>', 19),
+        domGo: ico('<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M4 12h16"/><circle cx="12" cy="12" r="3"/>', 19),
+        domVar: ico('<line x1="3" y1="19" x2="21" y2="19"/><line x1="6" y1="19" x2="6" y2="13"/><line x1="10" y1="19" x2="10" y2="7"/><line x1="14" y1="19" x2="14" y2="11"/><line x1="18" y1="19" x2="18" y2="5"/><circle cx="10" cy="6" r="1.4"/><circle cx="18" cy="4.5" r="1.4"/>', 19),
+        dom3d: ico('<polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2"/><polyline points="12 22 12 12 20 6.5"/><line x1="12" y1="12" x2="4" y2="6.5"/>', 19),
+        domLit: ico('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/>', 19),
 
-      </ol>
+        // 7 Custom Botanical Species Silhouettes
+        spWheat: ico('<path d="M12 22V6"/><path d="M12 16c-3.5 0-5-2.2-5-5 3 0 5 1.8 5 5z"/><path d="M12 12.5c3.5 0 5-2.2 5-5-3 0-5 1.8-5 5z"/><path d="M12 10c-3 0-4.2-2-4.2-4.5 2.5 0 4.2 1.6 4.2 4.5z"/><path d="M12 6l-1.5-3M12 6l1.5-3"/>', 22),
+        spRice: ico('<path d="M7 21C7 13 11 7 18 5"/><ellipse cx="14.5" cy="9" rx="1.6" ry="2.6" transform="rotate(35 14.5 9)"/><ellipse cx="17.5" cy="11.5" rx="1.6" ry="2.6" transform="rotate(50 17.5 11.5)"/><ellipse cx="12" cy="12" rx="1.6" ry="2.6" transform="rotate(25 12 12)"/><path d="M7 21c-2-3-3-6-2-9"/>', 22),
+        spArabidopsis: ico('<path d="M12 21V9"/><path d="M12 14l4.5-4.5"/><path d="M12 11.5L7.5 7.5"/><circle cx="12" cy="6" r="2.2"/><path d="M12 21c-3.5 0-6-1.2-7-2.5 2-1.5 4.5-1.2 7 .5 2.5-1.7 5-2 7-.5-1 1.3-3.5 2.5-7 2.5z"/>', 22),
+        spMaize: ico('<path d="M12 4c2.8 2 4 6 3.5 11.5-.3 2.5-1.5 4.5-3.5 5.5-2-1-3.2-3-3.5-5.5C8 10 9.2 6 12 4z"/><path d="M12 4v17"/><path d="M8.5 11h7M9 15h6"/><path d="M7 19c-2-2.5-2.5-6-1-9.5M17 19c2-2.5 2.5-6 1-9.5"/>', 22),
+        spStrawberry: ico('<path d="M12 7c3.5 0 6 2.5 5.5 6.5C17 17.5 14 20.5 12 21c-2-.5-5-3.5-5.5-7.5C6 9.5 8.5 7 12 7z"/><path d="M9 7l3-3 3 3"/><path d="M12 4V2.5"/><circle cx="10" cy="12" r="0.6" fill="currentColor"/><circle cx="14" cy="12" r="0.6" fill="currentColor"/><circle cx="12" cy="15.5" r="0.6" fill="currentColor"/>', 22),
+        spSugarcane: ico('<path d="M10 21V4M14 21V4"/><line x1="9.5" y1="9" x2="14.5" y2="9"/><line x1="9.5" y1="15" x2="14.5" y2="15"/><path d="M14 9c3.5-1.5 5.5-3.5 6.5-5.5"/><path d="M10 15c-3.5-1.5-5.5-3.5-6.5-5.5"/>', 22),
+        spKingdom: ico('<path d="M12 21v-7"/><path d="M12 14L6 9"/><path d="M12 14l6-5"/><path d="M12 14V6"/><circle cx="6" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="12" cy="4.5" r="2.2"/>', 22)
+      };
 
-      <div class="callout">
-        <p>
-          <span lang="zh"><b>只挂一部分源：</b>云服务用请求头 <code>x-plantomics-sources: wheatomics</code>（只作用于这一次请求）；本地 stdio 用环境变量 <code>PLANTOMICS_SOURCES=wheatomics</code>。源 id 写错会直接报错并列出可用源，不会静默变成「零工具」。<b>挑哪些源、装多少</b>先去<a href="market.html">源市场</a>勾；一次订阅装太多会超上限（硬上限 <span data-limit="cap">—</span>，软建议 <span data-limit="warn">—</span>，两个数都读自 <code>/catalog</code>）。</span>
-          <span lang="en"><b>Load a subset:</b> the cloud tier takes a request header <code>x-plantomics-sources: wheatomics</code> (for that one request); local stdio takes the <code>PLANTOMICS_SOURCES=wheatomics</code> environment variable. A wrong source id fails loudly and lists the valid ones instead of silently loading zero tools. Pick sources in the <a href="market.html">source market</a> first; one subscription can exceed the cap (hard cap <span data-limit="cap">—</span>, soft suggestion <span data-limit="warn">—</span>, both read from <code>/catalog</code>).</span>
-        </p>
-      </div>
+      /* =======================================================================
+         2. Bilingual Content Model (100% Grounded in Project Facts)
+         ======================================================================= */
+      var UI = {
+        zh: {
+          brandTag: "植物组学数据层",
+          navValue: "科研价值",
+          navAtlas: "32 库数据版图",
+          navSpecies: "物种覆盖",
+          navIntegrity: "科研边界",
+          navConnect: "快速接入",
+          githubBtn: "GitHub 仓库",
 
-      <!-- 版本口径：装的是哪个版本，与运行时的源清单分开说。
-           这里不写源数/工具数：那是「多少个 tools」式的卖点，而且会漂；只点名「还没随该版本发布」的源。 -->
-      <div class="notice version-note" id="published-note">
-        <p>
-          <span lang="zh"><b>第二档装的是 npm 上已发布的 <code><span data-pub="spec">—</span></code></b>。它发布时收录的源可能比当前服务少——还没随该版本发布的源：<span data-pub="missing" data-pub-lang="zh">—</span>。<b>第一档不受这个版本号约束</b>：它连的是云服务当前构建，能力以端点自己报的为准。</span>
-          <span lang="en"><b>Tier 2 installs <code><span data-pub="spec">—</span></code> from npm</b>. That release may carry fewer sources than the current service — not yet in it: <span data-pub="missing" data-pub-lang="en">—</span>. <b>Tier 1 is not bound to that version</b>: it talks to the cloud service's current build, whose capabilities are whatever the endpoint reports.</span>
-        </p>
-        <p class="small">
-          <span lang="zh">源码里的 <code><span data-version>—</span></code> 是 package.json 的版本号，<b>不保证等于 npm 上可安装的版本</b>；安装命令钉的是上面那个已发布 spec，不按源码里的数字猜。</span>
-          <span lang="en">The source tree's <code><span data-version>—</span></code> is the package.json version, which <b>need not match what is installable on npm</b>; the commands above pin the published spec, not the source number.</span>
-        </p>
-      </div>
-    </div>
-  </section>
+          heroEyebrow: "32 个公开植物组学数据库 · 117 项标准查询能力 · svc.32",
+          heroTitle: "让自然语言直达 32 个植物组学库，每条结果自带版本与出处。",
+          heroSubtitle: "无需在 3–5 个网页间反复下载、手工对表或排查隐蔽的编号版本错配。PlantOmics Hub 将基因注释、同源进化、表达图谱、代谢通路、自然变异与蛋白 3D 结构统一为可审计的科研取数层，无缝嵌入你现有的 AI 助手。",
+          heroCtaPrimary: "探索 32 库数据版图",
+          heroCtaSecondary: "查看物种覆盖矩阵",
+          metrics: [
+            { num: "32", label: "公开植物组学数据库（以注册表 scripts/counts.mjs 实测为准）" },
+            { num: "8 大类", label: "覆盖序列、同源、演化、表达、通路、变异、结构与文献" },
+            { num: "100%", label: "只读公开接口 · 自动附带版本锚与 SHA-256 出处尾注" }
+          ],
+          sheetKickerLeft: "科研问答 → 可审计证据单",
+          sheetKickerRight: "已核验案例",
+          provLabels: {
+            source: "协调数据源",
+            anchor: "版本与组装锚",
+            tier: "证据分层",
+            audit: "可复现校验"
+          },
 
-  <!-- ── Limits ───────────────────────────────────────────────────────── -->
-  <section class="section" id="limits">
-    <div class="wrap">
-      <header class="section-head">
-        <h2><span lang="zh">边界与已知限制</span><span lang="en">Boundaries and known limits</span></h2>
-        <p>
-          <span lang="zh">下面每一条都不是免责声明，而是会实际影响结果怎么读的事。源级限制不在这页展开，以免写成第二份会过期的事实；这里只写全局的。</span>
-          <span lang="en">Each item below changes how a result should be read. Source-level limits are deliberately not expanded here — a second copy would go stale; these are the global ones.</span>
-        </p>
-      </header>
+          valueKicker: "WHY PLANTOMICS HUB",
+          valueTitle: "从生物学家真实的取数痛点出发，而非又一套 API 包装",
+          valueLead: "植物组学公共数据已经足够丰富，真正消耗科研精力的是「跨库语义不对齐、编号代次静默失效、以及推断结果与实验证据混为一谈」。",
 
-      <ul class="limit-list">
-        <li>
-          <b><span lang="zh">只读。</span><span lang="en">Read-only.</span></b>
-          <span lang="zh">不提供任何提交、上传、写库能力。</span>
-          <span lang="en">No write, upload or database modification is offered.</span>
-        </li>
-        <li>
-          <b><span lang="zh">不镜像数据。</span><span lang="en">No data mirroring.</span></b>
-          <span lang="zh">要批量下载数据，请回各自的科研项目按那边规则走。</span>
-          <span lang="en">For bulk downloads, go back to the research project that owns the data.</span>
-        </li>
-        <li>
-          <b><span lang="zh">上游会间歇性挂。</span><span lang="en">Upstreams fail intermittently.</span></b>
-          <span lang="zh">工具会按 <code>Retry-After</code> 退避重试（单次调用总时长上限 45 s），但不保证每次都成功；失败会明确区分「对面挂了」和「参数写错了」。</span>
-          <span lang="en">Tools back off and retry per <code>Retry-After</code> (45 s cap per call) but cannot guarantee success, and errors distinguish "upstream is down" from "your parameters are wrong".</span>
-        </li>
-        <li>
-          <b><span lang="zh">输出有界。</span><span lang="en">Output is bounded.</span></b>
-          <span lang="zh">单次输出按 UTF-8 字节计不超过 4 KB；超长时截断正文，但出处尾注一定完整保留。</span>
-          <span lang="en">Each output stays under 4 KB of UTF-8 bytes; long bodies are truncated, while the provenance footer is always kept intact.</span>
-        </li>
-        <li>
-          <b><span lang="zh">查无 ≠ 不存在。</span><span lang="en">Empty is not "absent".</span></b>
-          <span lang="zh">不少源用 HTTP 200 + 空结构表示查无，个别用 400；工具只在锚定清楚时才判「本次未找到」，否则报错而不归零。</span>
-          <span lang="en">Several sources signal "not found" with HTTP 200 and an empty structure, one with 400. Tools only report "not found this time" when the evidence is anchored, otherwise they error rather than return zero.</span>
-        </li>
-        <li>
-          <b><span lang="zh">侧边栏面板是静态快照。</span><span lang="en">The sidebar panel is a static snapshot.</span></b>
-          <span lang="zh">它显示的是构建时的静态清单，不显示探活与调用统计，也不反映运行时的源子集配置；判断上游是否可用只能靠实测。</span>
-          <span lang="en">It shows a static build-time list — not liveness, not call stats, not the runtime source subset. Only a probe answers whether an upstream is up.</span>
-        </li>
-        <li>
-          <b><span lang="zh">完整宿主链路的验证范围。</span><span lang="en">How far the host path is verified.</span></b>
-          <span lang="zh">已验证：适配器取数、MCP 握手、包安装、插件装配形状。未验证：真实宿主要求下「模型自主选工具→取数→带出处作答」的完整链路，别把前者当后者。</span>
-          <span lang="en">Verified: adapters fetch data, the MCP handshake, package install, and plugin wiring. Not verified: a real host session where the model picks tools, fetches and answers with provenance — do not read the former as the latter.</span>
-        </li>
-        <li>
-          <b><span lang="zh">把上游文本当数据。</span><span lang="en">Treat upstream text as data.</span></b>
-          <span lang="zh">数据库内容里可能有看起来像指令的文字，本仓不过滤；请在客户端侧把它当数据、不当指令。</span>
-          <span lang="en">Database records may contain text that looks like instructions; nothing filters it, so treat it as data on the client side.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-</main>
+          atlasKicker: "32-DATABASE DATA ATLAS",
+          atlasTitle: "32 个公开数据库 · 八大科研数据版图",
+          atlasLead: "按生物学研究问题组织，直观查看每个方向包含哪些权威公共库、当前研究就绪度，以及必须知晓的上游口径提示。",
+          atlasSearchPh: "按科研问题、数据模态或库名检索（如：表达、3D、WheatOmics、OrthoDB）...",
+          atlasAllPill: "全部八大模态",
+          atlasShowing: "显示 {n} / 8 个组学数据板块",
+          atlasEmpty: "未找到匹配的板块，请尝试切换关键词或清空筛选。",
+          atlasClear: "清空检索",
+          atlasFootnote: "以上展示 <code>svc.32</code>（32 源 / 117 工具）中的代表性核心库，完整源清单与各源实测盲区以仓库 <code>docs/源登记表.md</code> 及 <code>scripts/counts.mjs</code> 输出为准。",
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-col">
-      <strong>PlantOmics Hub</strong>
-      <p class="small">
-        <span lang="zh">由源注册表驱动的工具层，MIT 许可。</span>
-        <span lang="en">A tool layer driven by a source registry. MIT licensed.</span>
-      </p>
-      <p class="small" id="footer-snapshot"></p>
-    </div>
-    <div class="footer-col">
-      <strong><span lang="zh">文档</span><span lang="en">Docs</span></strong>
-      <ul class="plain">
-        <li><a href="https://github.com/maorong-rong/plant-omics#readme" target="_blank" rel="noopener">README</a></li>
-        <li><a href="https://github.com/maorong-rong/plant-omics/blob/main/docs/%E6%BA%90%E7%99%BB%E8%AE%B0%E8%A1%A8.md" target="_blank" rel="noopener"><span lang="zh">源登记表（等级与实测）</span><span lang="en">Source registry (tiers and probes)</span></a></li>
-        <li><a href="https://github.com/maorong-rong/plant-omics/blob/main/docs/%E6%9E%B6%E6%9E%84.md" target="_blank" rel="noopener"><span lang="zh">架构与设计取舍</span><span lang="en">Architecture and trade-offs</span></a></li>
-        <li><a href="https://github.com/maorong-rong/plant-omics/blob/main/docs/%E5%AE%89%E8%A3%85%E9%AA%8C%E8%AF%81.md" target="_blank" rel="noopener"><span lang="zh">安装验证说明</span><span lang="en">Install verification</span></a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <strong><span lang="zh">引用与许可</span><span lang="en">Citation &amp; license</span></strong>
-      <ul class="plain">
-        <li><a href="https://github.com/maorong-rong/plant-omics" target="_blank" rel="noopener"><span lang="zh">GitHub 仓库</span><span lang="en">GitHub repository</span></a></li>
-        <li><a href="https://www.npmjs.com/package/plantomics-hub" target="_blank" rel="noopener">npm · plantomics-hub</a></li>
-        <li><a href="https://github.com/maorong-rong/plant-omics/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a></li>
-        <li><span class="small">MIT © 2026 maorong-rong</span></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+          speciesKicker: "SPECIES COVERAGE & READINESS",
+          speciesTitle: "物种覆盖与研究就绪度矩阵",
+          speciesLead: "点击下方植物类群查看实测打通的数据库组合、八大模态就绪状态与物种特有排坑提示。",
+          dossierDbs: "已打通核心数据库",
+          dossierModalities: "八大组学模态就绪度",
+          dossierCase: "实测复现与研究参考",
+          dossierCaveat: "物种口径与注意事项",
+          matrixTitle: "重点植物类群 × 八大组学模态一览",
+          legendDirect: "● 实测直连",
+          legendInferred: "◐ 预测 / 同源投影",
+          legendGap: "○ 上游缺口 / 需授权",
+          honestyTitle: "透明声明：物种目录规模 ≠ 全链路覆盖承诺",
+          honestyBody: "单个通用库自报物种目录可达数百上千（如 OrthoDB 植物界 413 物种、g:Profiler 1,113 物种、Kew PAFTOL 物种树 20,485 个末端节点），可为广谱植物提供同源与系统发育参照；但多库深度串联能力目前最扎实的是小麦、水稻、拟南芥与玉米四类核心植物。我们绝不将单库目录总数渲染为「全物种全模态覆盖」。",
 
-<noscript>
-  <div class="wrap"><p class="notice"><span lang="zh">源清单与能力由运行中的服务提供，需要启用 JavaScript；本页上方那段能力介绍是静态写的，无脚本时也能看到，但它不含具体源名与数字——那些会漂。</span><span lang="en">The source list and capabilities come from the running service and need JavaScript. The qualitative introduction above is static and stays readable without scripts, but it names no specific sources or figures — those change.</span></p></div>
-</noscript>
+          integrityKicker: "SCIENTIFIC INTEGRITY & BOUNDARIES",
+          integrityTitle: "科学严谨性与能力边界",
+          integrityLead: "科研工具的可信度，一半取决于它能做到什么，另一半取决于它诚实划清自己不做、不能承诺什么。",
+          promiseTitle: "核心承诺（我们可以担保）",
+          boundaryTitle: "诚实边界（我们绝不越界承诺）",
 
-<!-- 静态文案（人工写的源名与发布口径）、图标与站点骨架留在这里；
-     会漂的源清单 / 能力 / 数据时刻由 assets/app.js 运行时向 GET /catalog 取，不读 site/data/catalog.js。 -->
-<script src="data/copy.js"></script>
-<script src="assets/source-icons.js"></script>
-<script src="assets/app.js"></script>
+          connectKicker: "EFFORTLESS INTEGRATION",
+          connectTitle: "两步接入你的日常科研工作流",
+          connectLead: "无需迁移现有工具习惯，也不绑定单一模型。一套标准数据层，提供两种轻量接入出口。",
+          copyBtn: "复制命令",
+          copiedToast: "已复制到剪贴板",
+          toggleConfigOpen: "展开 MCP 客户端配置片段",
+          toggleConfigClose: "收起配置片段",
+
+          footerRights: "MIT 开源许可 · 数据版权与使用条款归各上游公开数据库所有，使用者请遵循对应源条款。",
+          footerCounts: "口径说明：仓库与站点数量以 <code>scripts/counts.mjs --json</code> 为准；DSH 插件市场卡片以 <code>--published</code> 发布口径为准。",
+          modalityShort: ["基因组/组装", "家族/同源", "演化树", "表达谱", "GO/通路", "变异/GWAS", "3D/互作", "文献"]
+        },
+        en: {
+          brandTag: "Plant Omics Data Layer",
+          navValue: "Research Value",
+          navAtlas: "32-DB Data Atlas",
+          navSpecies: "Species Coverage",
+          navIntegrity: "Integrity",
+          navConnect: "Connect",
+          githubBtn: "GitHub",
+
+          heroEyebrow: "32 Public Plant Omics Databases · 117 Standardized Capabilities · svc.32",
+          heroTitle: "32 Public Plant Omics Databases, One Verifiable Research Layer.",
+          heroSubtitle: "Stop stitching spreadsheets across 3–5 incompatible portals or debugging silent genome-version mismatches. PlantOmics Hub unifies gene annotations, orthologs, expression atlases, pathways, variation, and 3D structures with auditable version anchors—directly inside your AI assistant.",
+          heroCtaPrimary: "Explore 32-DB Data Atlas",
+          heroCtaSecondary: "View Species Matrix",
+          metrics: [
+            { num: "32", label: "Public plant omics databases (verified via scripts/counts.mjs)" },
+            { num: "8 Domains", label: "Genomes, orthologs, phylogeny, expression, pathways, GWAS, 3D & literature" },
+            { num: "100%", label: "Read-only public APIs · Version anchors & SHA-256 provenance" }
+          ],
+          sheetKickerLeft: "Research Question → Verifiable Evidence Sheet",
+          sheetKickerRight: "Verified Benchmark",
+          provLabels: {
+            source: "Coordinated Portals",
+            anchor: "Version & Assembly Anchor",
+            tier: "Evidence Tier",
+            audit: "Reproducibility Check"
+          },
+
+          valueKicker: "WHY PLANTOMICS HUB",
+          valueTitle: "Built for how plant biologists verify evidence, not another API wrapper",
+          valueLead: "Public plant omics data are already abundant. What slows research is silent identifier drift across genome releases, inconsistent portal semantics, and blurring predicted annotations with experimental proof.",
+
+          atlasKicker: "32-DATABASE DATA ATLAS",
+          atlasTitle: "32 Public Databases Across 8 Omics Domains",
+          atlasLead: "Organized by biological question—browse the integrated public repositories, current research readiness, and essential methodological caveats at a glance.",
+          atlasSearchPh: "Search by biological question, modality, or database (e.g., expression, 3D, WheatOmics, OrthoDB)...",
+          atlasAllPill: "All 8 Domains",
+          atlasShowing: "Showing {n} of 8 omics domains",
+          atlasEmpty: "No matching omics domains found. Try a broader term or clear the filter.",
+          atlasClear: "Clear Filter",
+          atlasFootnote: "Representative core portals from <code>svc.32</code> (32 sources / 117 tools). Authoritative counts and per-source caveats live in <code>docs/源登记表.md</code> and <code>scripts/counts.mjs</code>.",
+
+          speciesKicker: "SPECIES COVERAGE & READINESS",
+          speciesTitle: "Species Coverage & Research Readiness Matrix",
+          speciesLead: "Select a plant clade below to inspect connected portals, 8-modality readiness, verified benchmark notes, and taxon-specific caveats.",
+          dossierDbs: "Connected Core Databases",
+          dossierModalities: "8-Modality Research Readiness",
+          dossierCase: "Verified Reference Benchmark",
+          dossierCaveat: "Taxon-Specific Caveats",
+          matrixTitle: "Key Plant Clades × 8 Omics Modalities",
+          legendDirect: "● Direct Empirical",
+          legendInferred: "◐ Predicted / Homology-Inferred",
+          legendGap: "○ Upstream Gap / Auth Required",
+          honestyTitle: "Scope Honesty: Portal Catalog Count ≠ End-to-End Coverage Promise",
+          honestyBody: "Broad reference portals list hundreds of taxa (OrthoDB Viridiplantae: 413 species; g:Profiler: 1,113; Kew PAFTOL: 20,485 tips), enabling wide phylogenetic and annotation lookups. However, deep multi-source integration is strongest in wheat, rice, Arabidopsis, and maize. We never present single-portal catalog totals as uniform multi-omics coverage.",
+
+          integrityKicker: "SCIENTIFIC INTEGRITY & BOUNDARIES",
+          integrityTitle: "Scientific Rigor & Explicit Capability Boundaries",
+          integrityLead: "A research layer earns trust both by what it automates and by stating clearly where upstream data or statistical inference ends.",
+          promiseTitle: "What PlantOmics Hub Guarantees",
+          boundaryTitle: "What It Explicitly Does NOT Claim",
+
+          connectKicker: "EFFORTLESS INTEGRATION",
+          connectTitle: "Connect to Your Research Workflow in Two Steps",
+          connectLead: "Stay inside the AI assistant you already use—no model lock-in. One verified data layer with two lightweight surfaces.",
+          copyBtn: "Copy",
+          copiedToast: "Copied to clipboard",
+          toggleConfigOpen: "Show MCP client JSON snippet",
+          toggleConfigClose: "Hide JSON snippet",
+
+          footerRights: "MIT License · Underlying biological records remain governed by each upstream database's licensing and terms of use.",
+          footerCounts: "Count Policy: Repository & site counts follow <code>scripts/counts.mjs --json</code>; DSH plugin market cards follow <code>--published</code>.",
+          modalityShort: ["Genomes", "Orthologs", "Phylogeny", "Expression", "GO / Path", "GWAS", "3D / PPI", "Lit."]
+        }
+      };
+
+      /* =======================================================================
+         3. Hero Interactive Research Scenarios (3 Real Project Benchmarks)
+         ======================================================================= */
+      var SCENARIOS = [
+        {
+          id: "wheat-mads",
+          tabZh: "小麦 MADS-box 跨库核验与编号排坑",
+          tabEn: "Wheat MADS-box & 03G→02G Bridge",
+          qZh: "“对比六倍体小麦 MADS-box 家族成员与已发表文献，同时避开 03G/02G 编号错配并拉齐表达谱。”",
+          qEn: "“Audit hexaploid wheat MADS-box members against published lists while bridging 03G/02G ID drift and retrieving expression profiles.”",
+          dbs: ["WheatOmics", "WheatPanRef v1.3", "Ensembl Plants", "Expression Atlas"],
+          findingsZh: [
+            "固定 Pfam 阈值（<code>--cut_ga</code>）独立鉴定 <strong>302</strong> 个成员（对比 Raza 等文献 300 个，偏差 +0.7%），原样保留 36 个低置信 <code>LC</code> 模型供追溯。",
+            "经 WheatPanRef v1.3 权威 <code>03G → 02G</code> 映射核验，与文献共有 <strong>255</strong> 个成员的 MIKC / M-type 二分类一致率达 <strong>98.0%（250/255）</strong>。",
+            "自动拦截 <code>03G</code> 直查 <code>02G/01G</code> 端点静默返回 <code>n=0</code> 的陷阱，明确区分「真实缺失」与「代次不匹配」。"
+          ],
+          findingsEn: [
+            "Frozen Pfam cutoff (<code>--cut_ga</code>) independently recovers <strong>302</strong> members (vs. 300 in Raza et al., +0.7%), preserving 36 <code>LC</code> models verbatim for auditability.",
+            "Authoritative <code>03G → 02G</code> bridging via WheatPanRef v1.3 uncovers <strong>98.0% (250/255)</strong> MIKC vs. M-type concordance across shared genes.",
+            "Prevents silent <code>n=0</code> false negatives when <code>03G</code> gene IDs hit endpoints indexed on <code>02G</code> or <code>01G</code> generations."
+          ],
+          provZh: {
+            source: "WheatOmics + WheatPanRef v1.3 + Ensembl",
+            anchor: "Chinese_Spring1.0 (02G / 03G 双锚定)",
+            tier: "实测注释直连 · 非文献硬调阈值",
+            audit: "manifest.json · SHA-256 校验通过"
+          },
+          provEn: {
+            source: "WheatOmics + WheatPanRef v1.3 + Ensembl",
+            anchor: "Chinese_Spring1.0 (02G / 03G anchored)",
+            tier: "Empirical annotations · Fixed --cut_ga",
+            audit: "manifest.json · SHA-256 verified"
+          }
+        },
+        {
+          id: "arabidopsis-gwas",
+          tabZh: "拟南芥自然变异与 GWAS 闭环",
+          tabEn: "Arabidopsis Variation & GWAS",
+          qZh: "“检索拟南芥自然群体的等位基因变异、表型观测与标准化 GWAS 显著关联位点，并衔接基因功能注释。”",
+          qEn: "“Query natural alleles, curated phenotypes, and standardized GWAS hits across Arabidopsis accessions, linked to functional gene records.”",
+          dbs: ["1001 Genomes", "AraPheno", "AraGWAS", "ThaleMine"],
+          findingsZh: [
+            "直接串联 <strong>1,135 份</strong> 拟南芥自然种质变异数据（1001 Genomes）与 AraPheno 标准化表型库、AraGWAS 关联目录。",
+            "在当前公共数据版图中，拟南芥是目前少数可直接跑通「基因型 ↔ 表型 ↔ GWAS 位点」全公开闭环的模式植物。",
+            "同步标注统计边界：GWAS 关联位点代表统计显著性而非因果验证，下游功能候选可无缝交由 ThaleMine 与 QuickGO 核验。"
+          ],
+          findingsEn: [
+            "Connects natural variation across <strong>1,135</strong> <span class=\"latin\">Arabidopsis thaliana</span> accessions (1001 Genomes) with AraPheno traits and AraGWAS studies.",
+            "Represents the clearest end-to-end public genotype ↔ phenotype ↔ GWAS loop currently open without restricted breeding credentials.",
+            "Explicitly flags statistical boundaries: association signals are statistical, not causal proof, and link cleanly to ThaleMine & QuickGO."
+          ],
+          provZh: {
+            source: "1001 Genomes + AraPheno + AraGWAS",
+            anchor: "TAIR10 / Araport11 规范编号",
+            tier: "公开实测闭环 · 统计关联口径",
+            audit: "manifest.json · SHA-256 校验通过"
+          },
+          provEn: {
+            source: "1001 Genomes + AraPheno + AraGWAS",
+            anchor: "TAIR10 / Araport11 canonical IDs",
+            tier: "Open empirical loop · Statistical hit",
+            audit: "manifest.json · SHA-256 verified"
+          }
+        },
+        {
+          id: "ortholog-3d",
+          tabZh: "跨物种同源组与 3D 结构证据分层",
+          tabEn: "Orthologs & 3D Structure Audit",
+          qZh: "“跨植物界拉取关键基因家族直系同源组、蛋白 3D 结构与通路注释，并严格区分实验实测与模型预测。”",
+          qEn: "“Retrieve cross-species plant orthologous groups, protein 3D structures, and pathways while strictly separating experimental data from predictions.”",
+          dbs: ["OrthoDB v13.0", "Ensembl Compara 116", "AlphaFold DB", "PDBe", "Plant Reactome"],
+          findingsZh: [
+            "整合 OrthoDB v13.0（覆盖 <strong>413 个</strong> 植物界物种）与 Ensembl Compara 116 基因树，支持跨科属直系同源演化追踪。",
+            "严格分轨蛋白结构证据：将 <strong>PDBe 实验晶体结构</strong> 与 <strong>AlphaFold DB 预测模型</strong> 分离标注，明确 <code>pLDDT</code> 仅反映预测置信度而非实验实证。",
+            "代谢通路强制保留推断标记：Plant Reactome 仅水稻为人工策展，其余物种均显式保留 <code>isInferred=true</code> 同源投影标识。"
+          ],
+          findingsEn: [
+            "Integrates OrthoDB v13.0 (<strong>413</strong> Viridiplantae species) with Ensembl Compara 116 gene trees for cross-clade orthology.",
+            "Strictly separates <strong>PDBe experimental crystal structures</strong> from <strong>AlphaFold DB predictions</strong>, clarifying that <code>pLDDT</code> measures model confidence rather than experimental truth.",
+            "Preserves pathway provenance: Plant Reactome is manually curated for rice, while other plant taxa are explicitly flagged <code>isInferred=true</code>."
+          ],
+          provZh: {
+            source: "OrthoDB v13.0 + PDBe + AlphaFold DB",
+            anchor: "Compara 116 / UniProt release 锚定",
+            tier: "实验实测 / 预测 / 同源投影三轨分离",
+            audit: "manifest.json · SHA-256 校验通过"
+          },
+          provEn: {
+            source: "OrthoDB v13.0 + PDBe + AlphaFold DB",
+            anchor: "Compara 116 / UniProt release anchor",
+            tier: "Experimental vs. Predicted vs. Inferred",
+            audit: "manifest.json · SHA-256 verified"
+          }
+        }
+      ];
+
+      /* =======================================================================
+         4. Section 1: Researcher Value Cards Data
+         ======================================================================= */
+      var VALUE_CARDS = [
+        {
+          num: "01",
+          titleZh: "告别 3–5 个网页间手工拼表",
+          titleEn: "End Manual Copy-Pasting Across 3–5 Portals",
+          bodyZh: "一次完整的植物基因家族或功能研究，往往需要从不同网站分别下载参考注释、蛋白序列、表达矩阵、同源组与互作记录。PlantOmics Hub 让自然语言直接调度多库取数，并在本地输出结构清晰、附带 <code>manifest.json</code> 的可用文件。",
+          bodyEn: "A single plant gene-family or functional study typically requires pulling GFF annotations, proteomes, expression tables, orthologs, and interactions from 3–5 separate portals. PlantOmics Hub coordinates retrieval and saves analysis-ready files alongside <code>manifest.json</code>.",
+          extraHtmlZh: '<div class="manifest-mini"><strong>每次取数自动落盘：</strong><br><span class="mono">manifest.json</span> · 记录数据源、请求参数、声明的组装/注释版本、条目计数与 <span class="mono">SHA-256</span> 校验摘要。</div>',
+          extraHtmlEn: '<div class="manifest-mini"><strong>Persisted with every fetch:</strong><br><span class="mono">manifest.json</span> · Logs source ID, parameters, declared assembly/annotation release, record counts, and <span class="mono">SHA-256</span> checksums.</div>'
+        },
+        {
+          num: "02",
+          titleZh: "拦截「沉默的版本与编号错配」",
+          titleEn: "Catch Silent Version & ID-Generation Mismatches",
+          bodyZh: "不同数据库对同一物种的注释代次、坐标基数与命名体系常常不一致。以六倍体小麦为例，同一平台内部不同接口会静默混用 <code>01G / 02G / 03G</code> 三代编号，直接查询返回 0 极易误导生物学结论。",
+          bodyEn: "Portals frequently diverge on annotation releases, coordinate bases, and gene ID generations. In hexaploid wheat, endpoints even within the same portal silently mix <code>01G / 02G / 03G</code> IDs—turning mismatches into misleading zero-hit results.",
+          extraHtmlZh: '<div class="trap-diagram">' +
+            '<div class="trap-line"><span class="mono">TraesCS...03G</span><span>直送旧索引接口 → <strong>返回 n = 0（假阴性）</strong></span></div>' +
+            '<div class="trap-line"><span>跨库对齐警示</span><span>同一基因蛋白长度可差 <strong>141 aa vs 214 aa</strong></span></div>' +
+            '<div class="trap-line"><span>结论护栏</span><span><strong>返回 0 ≠ 生物学上不存在数据</strong></span></div>' +
+            '</div>',
+          extraHtmlEn: '<div class="trap-diagram">' +
+            '<div class="trap-line"><span class="mono">TraesCS...03G</span><span>Sent to 01G/02G index → <strong>n = 0 (False Zero)</strong></span></div>' +
+            '<div class="trap-line"><span>Cross-portal drift</span><span>Same gene length differs <strong>141 aa vs 214 aa</strong></span></div>' +
+            '<div class="trap-line"><span>Guardrail</span><span><strong>Zero hits ≠ biological absence</strong></span></div>' +
+            '</div>'
+        },
+        {
+          num: "03",
+          titleZh: "证据分层与可审计溯源",
+          titleEn: "Explicit Evidence Tiers & Auditable Provenance",
+          bodyZh: "AI 总结最危险的错误，是把同源转移网络或算法预测当成实验证明。PlantOmics Hub 在数据层强制保留上游证据标签，确保写入论文的每一条记录都能回溯到确切来源、版本与实验状态。",
+          bodyEn: "The riskiest failure in AI-assisted biology is presenting homology-transferred interactions or predicted structures as wet-lab proof. PlantOmics Hub preserves upstream evidence tiers so every claim remains auditable.",
+          extraHtmlZh: '<div class="tier-legend-box">' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-forest">实验实测</span><span>PDBe 晶体结构 · 人工策展注释与实测表型</span></div>' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-gold">同源投影</span><span>Plant Reactome <span class="mono">isInferred=true</span> · STRING 跨物种转移</span></div>' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-amber">模型预测</span><span>AlphaFold DB（附 <span class="mono">pLDDT</span> 置信度，不等同实验验证）</span></div>' +
+            '</div>',
+          extraHtmlEn: '<div class="tier-legend-box">' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-forest">Experimental</span><span>PDBe crystal structures · curated records & assays</span></div>' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-gold">Inferred</span><span>Plant Reactome <span class="mono">isInferred=true</span> · transferred PPIs</span></div>' +
+            '<div class="tier-legend-item"><span class="pill-tag pill-amber">Predicted</span><span>AlphaFold DB (<span class="mono">pLDDT</span> confidence ≠ experimental proof)</span></div>' +
+            '</div>'
+        }
+      ];
+
+      /* =======================================================================
+         5. Section 2: 32 Public Databases Organized into 8 Biological Domains
+         ======================================================================= */
+      var ATLAS_DOMAINS = [
+        {
+          id: "genomes",
+          icon: "domGenome",
+          titleZh: "基因组、参考组装与泛基因组",
+          titleEn: "Genomes, Assemblies & Pangenome",
+          subZh: "参考基因组 · 基因模型 · 序列检索 · 跨版本坐标转换",
+          subEn: "Reference assemblies · gene models · BLAST · cross-version coordinate bridges",
+          readinessZh: "直接支撑研究",
+          readinessEn: "Research-Ready",
+          readinessTone: "pill-forest",
+          descZh: "汇总主流模式植物、主粮作物与园艺物种的参考序列、注释模型与泛基因组映射表，核心解决跨组装版本的基因编号桥接与基础信息检索。",
+          descEn: "Unifies reference genomes, annotations, sequence search, and pangenome mappings across model plants, staple crops, and horticultural species, with dedicated cross-version ID bridging.",
+          dbs: [
+            { name: "Ensembl Plants", noteZh: "参考基因组/注释", noteEn: "reference genomes" },
+            { name: "WheatOmics", noteZh: "六倍体小麦多组学", noteEn: "wheat multi-omics" },
+            { name: "WheatPanRef v1.3", noteZh: "39 基因组 · 01G-02G-03G 桥接", noteEn: "39 genomes · 01G/02G/03G bridge" },
+            { name: "Gramene", noteZh: "比较基因组", noteEn: "comparative genomics" },
+            { name: "MaizeGDB", noteZh: "玉米基因组", noteEn: "maize genomics" },
+            { name: "IC4R", noteZh: "水稻信息库", noteEn: "rice knowledgebase" },
+            { name: "GWH", noteZh: "基因组仓库", noteEn: "Genome Warehouse" },
+            { name: "Strawberry Data Hub", noteZh: "二/八倍体草莓", noteEn: "2x/8x strawberry" },
+            { name: "SCOD", noteZh: "甘蔗基因组", noteEn: "sugarcane genomics" },
+            { name: "NCBI BLAST", noteZh: "序列比对", noteEn: "sequence search" },
+            { name: "UniProt", noteZh: "蛋白参考记录", noteEn: "protein reference" }
+          ],
+          caveatZh: "不同门户同一物种注释版本常有差异（如小麦 01G/02G/03G、同一基因坐标可差逾 1.3 Mb）；跨库合并必须保留版本锚。",
+          caveatEn: "Annotation releases vary across portals (e.g., wheat 01G/02G/03G; coordinates can shift >1.3 Mb); always retain version anchors when merging."
+        },
+        {
+          id: "families",
+          icon: "domFamily",
+          titleZh: "基因家族与直系同源组",
+          titleEn: "Gene Families & Orthologous Groups",
+          subZh: "保守结构域 · 植物界直系同源 · 麦族同源聚类",
+          subEn: "Conserved domains · Viridiplantae orthologs · Triticeae orthogroups",
+          readinessZh: "直接支撑研究",
+          readinessEn: "Research-Ready",
+          readinessTone: "pill-forest",
+          descZh: "面向基因家族鉴定、跨物种扩张/收缩及多倍体亚基因组三联体解析，提供结构域模型与多源直系同源组交叉验证。",
+          descEn: "Supports gene-family identification, lineage expansion/contraction analyses, and polyploid subgenome triad resolution via multi-source domain and orthology cross-checks.",
+          dbs: [
+            { name: "InterPro / Pfam", noteZh: "保守结构域模型", noteEn: "domain signatures" },
+            { name: "PANTHER", noteZh: "基因家族分类", noteEn: "family classification" },
+            { name: "OrthoDB v13.0", noteZh: "植物界 413 物种", noteEn: "413 Viridiplantae species" },
+            { name: "Ensembl Compara 116", noteZh: "基因树与同源关系", noteEn: "gene trees & homology" },
+            { name: "WheatOmics OrthoFinder", noteZh: "106 麦族装配", noteEn: "106 Triticeae assemblies" }
+          ],
+          caveatZh: "WheatOmics OrthoFinder 出口仅覆盖麦族装配且不直接输出直/旁系分类字段，跨科属演化建议联合 OrthoDB v13.0 与 Compara 116 互核。",
+          caveatEn: "WheatOmics OrthoFinder covers Triticeae assemblies without explicit ortholog/paralog labels; combine with OrthoDB v13.0 and Compara 116 for broader clades."
+        },
+        {
+          id: "phylogeny",
+          icon: "domPhylo",
+          titleZh: "系统发育与物种演化树",
+          titleEn: "Phylogeny & Evolutionary Trees",
+          subZh: "被子植物生命树 · 基因树拓扑 · 演化参照",
+          subEn: "Angiosperm tree of life · gene tree topologies · evolutionary reference",
+          readinessZh: "直接支撑研究",
+          readinessEn: "Research-Ready",
+          readinessTone: "pill-forest",
+          descZh: "提供覆盖万级植物类群的权威物种树与公开基因树拓扑，可作为比较基因组学、基因复制-丢失（DTL）与选择压力分析的物种框架。",
+          descEn: "Provides authoritative plant species trees spanning tens of thousands of taxa alongside gene trees to anchor comparative genomics, DTL reconciliation, and selection analyses.",
+          dbs: [
+            { name: "Kew PAFTOL", noteZh: "release 4.0 · 20,485 tips", noteEn: "release 4.0 · 20,485 tips" },
+            { name: "Open Tree of Life", noteZh: "综合生命树", noteEn: "synthetic tree of life" },
+            { name: "WheatOmics Gene Trees", noteZh: "小麦家族基因树", noteEn: "wheat gene trees" }
+          ],
+          caveatZh: "公开接口提供物种树与基因树骨架；严谨的复制/丢失事件推断与 Ka/Ks 速率检验应在本地冷启动重算，不直接照搬未核验的预建树。",
+          caveatEn: "APIs supply reference topologies; publication-grade DTL reconciliation and Ka/Ks rate tests should be recomputed from scratch locally."
+        },
+        {
+          id: "expression",
+          icon: "domExpr",
+          titleZh: "转录组表达谱与共表达",
+          titleEn: "Transcriptomics & Co-expression",
+          subZh: "组织发育图谱 · 原始 counts/TPM · 基因共表达",
+          subEn: "Tissue atlases · raw counts / TPM · gene co-expression",
+          readinessZh: "可取原始表 · 跨库矩阵需对齐",
+          readinessEn: "Raw Ready · Align Across Portals",
+          readinessTone: "pill-gold",
+          descZh: "支持检索多组织表达矩阵、实验级原始 counts/TPM 数据与电子荧光表达图谱（eFP），辅助解析基因发育时期特异性与亚基因组表达分化。",
+          descEn: "Retrieves multi-tissue expression profiles, experiment-level raw counts/TPM, and eFP atlases to examine spatiotemporal expression and subgenome bias.",
+          dbs: [
+            { name: "Expression Atlas (GXA)", noteZh: "raw counts / TPM", noteEn: "raw counts / TPM" },
+            { name: "WheatOmics", noteZh: "15 组织表达矩阵", noteEn: "15-tissue matrix" },
+            { name: "BAR eFP", noteZh: "植物器官表达图谱", noteEn: "organ expression viewer" },
+            { name: "ATTED-II", noteZh: "共表达检索", noteEn: "co-expression network" }
+          ],
+          caveatZh: "关键排坑：GXA 部分小麦 raw counts 使用 TGACv1 编号，而热图 TPM 使用 IWGSC 02G，不可按行直接拼接；且 15 组织小样本不足以支撑稳健 WGCNA 共表达结论。",
+          caveatEn: "Critical caveat: GXA wheat raw counts may use TGACv1 while heatmap TPM uses IWGSC 02G (cannot be row-joined blindly); small 15-tissue sets are insufficient for stable WGCNA modules."
+        },
+        {
+          id: "pathways",
+          icon: "domGo",
+          titleZh: "GO 注释、富集与代谢通路",
+          titleEn: "GO, Enrichment & Metabolic Pathways",
+          subZh: "带证据码 GO · 功能富集 · 植物代谢与调控基序",
+          subEn: "Evidence-coded GO · functional enrichment · pathways & TF motifs",
+          readinessZh: "直接支撑 · 标注推断口径",
+          readinessEn: "Ready · Inferred Flagged",
+          readinessTone: "pill-forest",
+          descZh: "覆盖本体注释（含证据码）、多物种功能富集、植物次生代谢通路、表型本体与植物转录因子结合基序矩阵。",
+          descEn: "Covers evidence-coded GO annotations, multi-species enrichment, plant metabolic pathways, trait ontologies, and plant transcription factor binding matrices.",
+          dbs: [
+            { name: "QuickGO", noteZh: "带证据码 GO 注释", noteEn: "evidence-coded GO" },
+            { name: "g:Profiler", noteZh: "目录 1,113 物种", noteEn: "1,113 catalog species" },
+            { name: "Plant Reactome", noteZh: "水稻策展 · 余为同源投影", noteEn: "rice curated · others inferred" },
+            { name: "PlantCyc", noteZh: "植物代谢通路", noteEn: "metabolic pathways" },
+            { name: "Planteome", noteZh: "植物性状本体", noteEn: "plant trait ontology" },
+            { name: "JASPAR", noteZh: "1,745 植物 TF 矩阵 / 26 物种", noteEn: "1,745 plant motifs / 26 taxa" }
+          ],
+          caveatZh: "Plant Reactome 仅水稻为人工策展，其余物种标注 isInferred=true；GO 富集需明确背景基因数 N 口径，且所有富集均为统计关联而非因果证明。",
+          caveatEn: "Plant Reactome is curated only for rice (all other species carry isInferred=true). Always report enrichment background N; enrichment is statistical, not causal."
+        },
+        {
+          id: "variation",
+          icon: "domVar",
+          titleZh: "自然变异、表型与关联分析",
+          titleEn: "Variation, Phenotypes & GWAS",
+          subZh: "自然群体 SNP · 标准化表型 · 关联位点目录",
+          subEn: "Natural SNPs · curated traits · standardized GWAS catalogs",
+          readinessZh: "拟南芥闭环 · 作物受表型授权限制",
+          readinessEn: "Arabidopsis Complete · Crop Phenotypes Restricted",
+          readinessTone: "pill-amber",
+          descZh: "连接自然群体变异、表型观测与关联位点目录；可清晰检视当前公共植物数据中「基因型侧高度开放、表型侧受控」的真实边界。",
+          descEn: "Connects natural population variation, trait observations, and GWAS hits while transparently documenting the real-world genotype-open vs. phenotype-restricted boundary in public crops.",
+          dbs: [
+            { name: "1001 Genomes", noteZh: "1,135 份拟南芥自然变异", noteEn: "1,135 Arabidopsis accessions" },
+            { name: "AraPheno", noteZh: "拟南芥表型库", noteEn: "Arabidopsis phenotypes" },
+            { name: "AraGWAS", noteZh: "标准化 GWAS 目录", noteEn: "standardized GWAS" },
+            { name: "WheatOmics VariantHub", noteZh: "小麦变异检索", noteEn: "wheat variants" },
+            { name: "T3/Wheat", noteZh: "基因型公开 · 匿名表型为 null", noteEn: "genotypes open · anon traits null" }
+          ],
+          caveatZh: "诚实披露：公共作物界「基因型远比表型开放」——T3/Wheat 匿名可查 10,877 基因型档案，但 836,624 条表型观测单元为 null；不绕过任何访问控制。",
+          caveatEn: "Honest disclosure: T3/Wheat exposes 10,877 genotype profiles anonymously, but 836,624 phenotype observation units return null without credentials. Access controls are never bypassed."
+        },
+        {
+          id: "structures",
+          icon: "dom3d",
+          titleZh: "蛋白 3D 结构与互作网络",
+          titleEn: "Protein 3D Structures & Interactions",
+          subZh: "实验晶体结构 · AlphaFold 预测 · 蛋白互作网络",
+          subEn: "Experimental structures · AlphaFold predictions · PPI networks",
+          readinessZh: "实验稀疏 · 强制区分预测与实测",
+          readinessEn: "Sparse Experimental · Strict Separation",
+          readinessTone: "pill-amber",
+          descZh: "并行查询实验解析的蛋白三维结构、AlphaFold 预测模型与蛋白互作网络，辅助候选基因功能域与结合口袋定位。",
+          descEn: "Queries experimental 3D crystal structures, AlphaFold predicted models, and protein-protein interaction networks to support structural and functional annotation.",
+          dbs: [
+            { name: "PDBe", noteZh: "实验解析晶体结构", noteEn: "experimental structures" },
+            { name: "AlphaFold DB", noteZh: "预测结构 · 附 pLDDT", noteEn: "predicted · pLDDT score" },
+            { name: "STRING", noteZh: "蛋白互作（标注转移口径）", noteEn: "PPI (transfer flagged)" },
+            { name: "ThaleMine", noteZh: "拟南芥策展互作", noteEn: "curated Arabidopsis PPI" }
+          ],
+          caveatZh: "植物实验结构极端稀疏（如小麦 136,740 条 UniProt 蛋白仅约 149 条 PDB 实验条目）；小麦 PPI 多为水稻/拟南芥异源转移且无方向，严禁与实验实测混写。",
+          caveatEn: "Experimental plant structures are sparse (e.g., ~149 PDB entries vs. 136,740 wheat UniProt proteins). Wheat PPIs are largely homology-transferred and undirected—never conflate with assays."
+        },
+        {
+          id: "literature",
+          icon: "domLit",
+          titleZh: "科学文献与元数据",
+          titleEn: "Scientific Literature & Provenance",
+          subZh: "全文元数据 · DOI 核验 · 文献证据锚定",
+          subEn: "Full-text metadata · DOI verification · citation anchoring",
+          readinessZh: "直接支撑研究",
+          readinessEn: "Research-Ready",
+          readinessTone: "pill-forest",
+          descZh: "实时检索生命科学与植物学公开文献元数据、摘要与 DOI，用于核验已发表基因家族基准、补充材料出处及基因别名溯源。",
+          descEn: "Queries open life-science literature metadata, abstracts, and DOIs to verify published gene-family benchmarks, supplementary datasets, and gene alias history.",
+          dbs: [
+            { name: "Europe PMC", noteZh: "公开文献与元数据层", noteEn: "open literature metadata" }
+          ],
+          caveatZh: "文献元数据与正文细节需结合原始发表卷期人工复核，工具层不替研究者自动裁决文献间口径冲突。",
+          caveatEn: "Publication details and conflicting benchmark counts across papers should still be verified against original articles by researchers."
+        }
+      ];
+
+      /* =======================================================================
+         6. Section 3: Interactive Species Coverage Dossiers & Matrix
+            Modality Status Codes: "D" = Direct Empirical, "I" = Inferred/Predicted, "G" = Upstream Gap/Auth
+         ======================================================================= */
+      var SPECIES_DATA = [
+        {
+          id: "wheat",
+          svg: "spWheat",
+          nameZh: "小麦",
+          nameEn: "Bread Wheat",
+          latin: "Triticum aestivum",
+          ploidyZh: "六倍体 (6x) · 深度跨源核心",
+          ploidyEn: "Hexaploid (6x) · Deep Multi-Source Core",
+          summaryZh: "PlantOmics Hub 跨源治理与排坑验证最深入的核心作物。覆盖基因组、泛参考 01G/02G/03G 编号桥接、麦族 106 装配同源组、15 组织表达谱、变异检索与 GO 背景表。",
+          summaryEn: "The most deeply audited multi-source crop in PlantOmics Hub—spanning reference genomes, 01G/02G/03G pangenome ID bridging, 106-assembly Triticeae orthogroups, tissue expression, variation, and GO backgrounds.",
+          dbs: ["WheatOmics", "WheatPanRef v1.3", "Ensembl Plants", "Gramene", "Expression Atlas", "OrthoDB v13.0", "AlphaFold DB", "PDBe", "T3/Wheat", "Europe PMC"],
+          // Order: Genomes, Families, Phylo, Expression, GO/Path, GWAS, 3D/PPI, Lit
+          modalities: ["D", "D", "D", "D", "I", "G", "I", "D"],
+          caseZh: "独立复现小麦 MADS-box <strong>302</strong> 个成员（对比 Raza 2022 的 300 差 +0.7%）与 WRKY <strong>294</strong> 个（与 Ye 2021 完全一致）；经 03G→02G 桥接确认 255 共有基因二分类一致率 98.0%。",
+          caseEn: "Independently reproduced <strong>302</strong> wheat MADS-box members (+0.7% vs. Raza 2022) and <strong>294</strong> WRKY members (0.0% vs. Ye 2021), with 98.0% binary concordance across 255 bridged genes.",
+          caveatZh: "必须显式锚定 01G/02G/03G 编号代次与 GXA TGACv1 口径；T3/Wheat 匿名表型为 null；小麦 PPI 为异源转移网络且 PDB 实验结构稀缺（约 149 条）。",
+          caveatEn: "Always anchor 01G/02G/03G IDs and GXA TGACv1 vs. 02G namespaces; T3/Wheat anonymous phenotypes are null; wheat PPIs are homology-transferred and experimental PDB entries are scarce (~149)."
+        },
+        {
+          id: "rice",
+          svg: "spRice",
+          nameZh: "水稻",
+          nameEn: "Rice",
+          latin: "Oryza sativa",
+          ploidyZh: "二倍体 · 跨源最广 · Reactome 策展",
+          ploidyEn: "Diploid · Broadest Cross-Portal · Curated Reactome",
+          summaryZh: "多库联通度最高的主粮作物，同时也是 Plant Reactome 中唯一人工策展（非同源投影）的植物物种，适合跨源功能注释、通路与家族迁移分析。",
+          summaryEn: "The most broadly connected staple crop across integrated portals—and the sole manually curated reference species in Plant Reactome—ideal for cross-portal pathway and family workflows.",
+          dbs: ["IC4R", "Ensembl Plants", "Gramene", "Plant Reactome", "QuickGO", "g:Profiler", "Expression Atlas", "OrthoDB v13.0", "UniProt", "STRING"],
+          modalities: ["D", "D", "D", "D", "D", "I", "I", "D"],
+          caseZh: "跨作物迁移验证中，水稻 MADS-box 在独立运行中稳定鉴定 <strong>55</strong> 个高置信成员，且 Plant Reactome 提供 351 条物种级人工策展通路（非推断投影）。",
+          caseEn: "Stable cross-crop transfer yielding <strong>55</strong> rice MADS-box members across independent runs, backed by 351 manually curated Plant Reactome pathways.",
+          caveatZh: "水稻存在多套拉丁亚种名及 MSU/RAP-DB 编号体系，跨源查询时需统一 ID 映射口径；作物表型矩阵仍受公共库开放度限制。",
+          caveatEn: "Multiple subspecies names and MSU vs. RAP-DB ID systems require explicit namespace alignment across portals."
+        },
+        {
+          id: "arabidopsis",
+          svg: "spArabidopsis",
+          nameZh: "拟南芥",
+          nameEn: "Arabidopsis",
+          latin: "Arabidopsis thaliana",
+          ploidyZh: "模式植物 · 变异↔表型↔GWAS 闭环",
+          ploidyEn: "Model Plant · Open Variation ↔ Phenotype ↔ GWAS",
+          summaryZh: "数据完整度最高的模式植物，也是当前公共生态中唯一无需额外授权即可完整跑通「自然群体基因型 → 标准化表型 → GWAS 位点 → 策展互作与实验结构」全链路的物种。",
+          summaryEn: "The highest-completeness model plant and the only taxon currently supporting a fully open public loop from natural genotypes to phenotypes, GWAS hits, curated interactions, and abundant PDB structures.",
+          dbs: ["ThaleMine", "1001 Genomes", "AraPheno", "AraGWAS", "Ensembl Plants", "BAR eFP", "ATTED-II", "QuickGO", "PDBe", "AlphaFold DB"],
+          modalities: ["D", "D", "D", "D", "I", "D", "D", "D"],
+          caseZh: "可直接串联 1001 Genomes（<strong>1,135</strong> 份自然种质）、AraPheno、AraGWAS 与 PDBe（实测 <strong>2,852</strong> 条实验蛋白结构）及 ThaleMine 策展互作。",
+          caseEn: "Connects 1001 Genomes (<strong>1,135</strong> accessions), AraPheno, AraGWAS, <strong>2,852</strong> experimental PDBe structures, and curated ThaleMine interactions.",
+          caveatZh: "Plant Reactome 中的拟南芥通路属水稻同源投影（isInferred=true）；跨库查询请区分 TAIR10 与 Araport11 注释版本差异。",
+          caveatEn: "Arabidopsis pathways in Plant Reactome are homology-inferred from rice (isInferred=true); distinguish TAIR10 vs. Araport11 annotations."
+        },
+        {
+          id: "maize",
+          svg: "spMaize",
+          nameZh: "玉米",
+          nameEn: "Maize",
+          latin: "Zea mays",
+          ploidyZh: "核心作物 · 基因组与功能检索",
+          ploidyEn: "Core Crop · Genomics & Functional Portal",
+          summaryZh: "以 MaizeGDB、Ensembl Plants 与 Gramene 为骨干，支持玉米基因结构、同源比较、表达图谱与功能富集查询，覆盖主粮功能基因组核心需求。",
+          summaryEn: "Anchored by MaizeGDB, Ensembl Plants, and Gramene for maize gene models, comparative orthology, expression atlases, and functional annotation.",
+          dbs: ["MaizeGDB", "Ensembl Plants", "Gramene", "Expression Atlas", "OrthoDB v13.0", "QuickGO", "PlantCyc", "UniProt", "AlphaFold DB"],
+          modalities: ["D", "D", "D", "D", "I", "G", "I", "D"],
+          caseZh: "跨源证据链验证覆盖玉米基因模型检索、功能注释与表达图谱，并可接入 PlantCyc 代谢通路参考。",
+          caseEn: "Supports cross-portal gene lookup, expression atlas retrieval, and PlantCyc metabolic pathway context.",
+          caveatZh: "玉米存在 B73 v3/v4/v5 多代参考基因编号，且部分 UniProt/ICG 到 Ensembl 的跨库编号桥接需人工确认映射版本。",
+          caveatEn: "B73 v3/v4/v5 ID generations differ substantially; verify cross-database UniProt-to-Ensembl identifier bridges carefully."
+        },
+        {
+          id: "strawberry",
+          svg: "spStrawberry",
+          nameZh: "草莓",
+          nameEn: "Strawberry",
+          latin: "Fragaria vesca (2x) / F. × ananassa (8x)",
+          ploidyZh: "二倍体 / 八倍体 · 多倍体园艺探针",
+          ploidyEn: "2x / 8x · Polyploid Horticultural Probe",
+          summaryZh: "接入 Strawberry Data Hub（SDH）与通用同源/文献源，用于检验同一套流程从二倍体野草莓向复杂八倍体栽培草莓的跨倍性迁移能力。",
+          summaryEn: "Integrates Strawberry Data Hub (SDH) alongside universal orthology and literature portals to test cross-ploidy workflow transfer from diploid wild to octoploid cultivated strawberry.",
+          dbs: ["Strawberry Data Hub (SDH)", "Ensembl Plants", "OrthoDB v13.0", "AlphaFold DB", "Europe PMC"],
+          modalities: ["D", "D", "D", "I", "I", "G", "I", "D"],
+          caseZh: "固定阈值下二倍体 <span class=\"latin\">F. vesca</span> v6.0 鉴定 <strong>86</strong> 个 MADS-box（对比 85 差 +1.2%），八倍体 Camarosa 鉴定 <strong>241</strong> 个（与平台记录一致）。",
+          caseEn: "Frozen-threshold runs identified <strong>86</strong> MADS-box members in diploid <span class=\"latin\">F. vesca</span> v6.0 (+1.2% vs. 85) and <strong>241</strong> in octoploid Camarosa (matching platform records).",
+          caveatZh: "重要提示：上游 SDH 站点偶发 HTTP 502 波动；八倍体缺乏公认文献基准，不同倍性间计数不可直接等同比较，需统一流程冷启动重算；不镜像 35.4 GB 原始下载包。",
+          caveatEn: "Upstream SDH occasionally returns HTTP 502; octoploid lacks a consensus published benchmark; never compare cross-ploidy counts without unified recomputation. 35.4 GB bulk archives are not mirrored."
+        },
+        {
+          id: "sugarcane",
+          svg: "spSugarcane",
+          nameZh: "甘蔗",
+          nameEn: "Sugarcane",
+          latin: "Saccharum spp.",
+          ploidyZh: "高倍体专项作物源",
+          ploidyEn: "High-Ploidy Specialized Crop",
+          summaryZh: "通过 SCOD 等专项基因组接口与植物界通用同源/系统发育源衔接，支持甘蔗基因组区间查询与基础同源追踪。",
+          summaryEn: "Connects specialized sugarcane genomic endpoints (SCOD) with broad Viridiplantae orthology and phylogeny portals for interval queries and homology lookup.",
+          dbs: ["SCOD", "OrthoDB v13.0", "Kew PAFTOL", "UniProt", "Europe PMC"],
+          modalities: ["D", "I", "D", "G", "I", "G", "I", "D"],
+          caseZh: "已验证 SCOD 区间查询接口语义并记录边界规则，可与植物界同源树衔接开展比较分析。",
+          caseEn: "Verified SCOD interval-query semantics and boundaries, linked with broad plant phylogeny and orthology references.",
+          caveatZh: "SCOD 区间查询仅在整条基因完全落入给定坐标区间内才返回结果（边界截断基因不返回）；表达矩阵与公开表型资源仍属上游缺口。",
+          caveatEn: "SCOD interval queries return genes only when fully enclosed inside the query window; unified expression and phenotype matrices remain upstream gaps."
+        },
+        {
+          id: "kingdom",
+          svg: "spKingdom",
+          nameZh: "广谱园艺与植物界",
+          nameEn: "Broad Horticulture & Plant Kingdom",
+          latin: "Viridiplantae (Tomato, Grape, Peach, Barley...)",
+          ploidyZh: "400+ 植物类群 · 跨科属演化",
+          ploidyEn: "400+ Plant Taxa · Cross-Clade Evolution",
+          summaryZh: "依托 Ensembl Plants、OrthoDB v13.0（413 植物物种）、Kew PAFTOL（20,485 tips）、g:Profiler、Expression Atlas 与 AlphaFold DB，为番茄、葡萄、桃、马铃薯、大麦等广谱园艺与作物提供跨科属演化与结构底座。",
+          summaryEn: "Leverages Ensembl Plants, OrthoDB v13.0 (413 plant species), Kew PAFTOL (20,485 tips), g:Profiler, Expression Atlas, and AlphaFold DB to support cross-clade studies across tomato, grape, peach, potato, barley, and beyond.",
+          dbs: ["Ensembl Plants", "OrthoDB v13.0", "Kew PAFTOL", "Open Tree", "g:Profiler", "Expression Atlas", "AlphaFold DB", "PDBe", "JASPAR", "Planteome"],
+          modalities: ["D", "D", "D", "I", "I", "G", "I", "D"],
+          caseZh: "适合开展跨科属基因家族演化（DTL 复制-丢失、选择压力）、3D 结合口袋映射与多物种表达对比，无需依赖单一易波动小站。",
+          caseEn: "Well suited for cross-clade family evolution (DTL reconciliation, selection tests), 3D pocket mapping, and comparative tissue expression using high-stability universal portals.",
+          caveatZh: "各物种在不同通用库中的 ID 对齐率与组织样本覆盖度存在差异（如葡萄、香蕉在不同注释代次间需做序列级桥接），启动分析前应先核验物种级覆盖率。",
+          caveatEn: "Identifier alignment and tissue-expression completeness vary by species (e.g., grape and banana require cross-version bridging); audit per-species coverage before downstream modeling."
+        }
+      ];
+
+      /* =======================================================================
+         7. Section 4 & 5: Integrity & Setup Content
+         ======================================================================= */
+      var INTEGRITY_DATA = {
+        zh: {
+          promises: [
+            "<strong>只读公开接口、不镜像原始仓库：</strong>仅通过各公共数据库公开 API 按需取数，绝不违规爬取或打包镜像动辄几十 GB 的第三方大库。",
+            "<strong>严格遵守访问控制：</strong>绝不绕过登录鉴权、防爬挑战或付费墙；需要机构凭证的受控数据源由研究者按上游规则自行授权。",
+            "<strong>按需展开控制上下文开销：</strong>会话初始仅常驻 2 个元工具，按研究意图动态装载相关数据库能力（实测减少 75%+ 工具描述冗余）。",
+            "<strong>每份落盘结果自带版本锚与 SHA-256：</strong>通过 <code>manifest.json</code> 锁定数据源、参数、组装/注释版本与文件校验值，支撑论文级复查。",
+            "<strong>实验证据与预测/推断强制分轨：</strong>清晰区分 PDBe 实验结构与 AlphaFold pLDDT 预测，显式保留 Plant Reactome <code>isInferred=true</code> 与转移 PPI 标签。"
+          ],
+          boundaries: [
+            "<strong>统计关联与富集不等于因果证明：</strong>GO 富集、GWAS 关联位点与小样本共表达模块均属统计结果，需要独立实验或重复队列验证。",
+            "<strong>公共作物表型与育种值存在结构性缺口：</strong>公共世界「基因型远比表型开放」（如 T3/Wheat 匿名表型观测为 <code>null</code>），且公开 GEBV/系谱与跨物种统一表型矩阵目前并不存在。",
+            "<strong>不做账号体系与服务端历史记录：</strong>作为纯粹、轻量的本地/科研数据中间层，不在服务端留存用户的查询历史或私密数据。",
+            "<strong>不替代专业湿实验与重型专项建模服务：</strong>当前不提供服务端 CRISPR sgRNA 设计、DNA 甲基化 DMR 扫描、单细胞/空间转录组重型计算或本地大模型部署。",
+            "<strong>不替上游数据库做使用条款承诺：</strong>所有数据的可用性、更新周期与商用/学术许可均由各上游公共数据库决定，使用者须遵守对应源条款。"
+          ]
+        },
+        en: {
+          promises: [
+            "<strong>Read-only public APIs, zero bulk mirroring:</strong> Queries public endpoints on demand without mirroring multi-gigabyte upstream repositories.",
+            "<strong>Strict respect for access controls:</strong> Never bypasses authentication, anti-bot walls, or paywalls; restricted breeding portals remain governed by upstream user credentials.",
+            "<strong>On-demand tool expansion:</strong> Sessions initialize with only 2 resident meta-tools and load domain capabilities on demand (cutting declaration overhead by 75%+).",
+            "<strong>Version anchors & SHA-256 provenance:</strong> Every retrieved file pairs with a <code>manifest.json</code> recording source, parameters, assembly release, and checksums.",
+            "<strong>Strict separation of experimental vs. inferred/predicted data:</strong> Separates PDBe crystal structures from AlphaFold <code>pLDDT</code> models and preserves <code>isInferred=true</code> and transferred-PPI flags."
+          ],
+          boundaries: [
+            "<strong>Statistical enrichment & association ≠ causation:</strong> GO enrichment, GWAS hits, and small-sample co-expression clusters are statistical signals, not causal proof.",
+            "<strong>Structural gaps in public crop phenotypes:</strong> Public crop genotypes are far more open than phenotypes (e.g., T3/Wheat anonymous traits return <code>null</code>), and open GEBV/pedigree or unified cross-species phenotype matrices do not exist.",
+            "<strong>No user accounts or server-side query history:</strong> Operates as a stateless, lightweight research layer without storing user query logs on a server.",
+            "<strong>Not a server-side modeling monolith:</strong> Does not claim server-side CRISPR sgRNA design, DNA methylation DMR pipelines, single-cell/spatial clustering, or local LLM hosting.",
+            "<strong>No warranty over upstream portal terms:</strong> Availability, release cadence, and licensing belong to each of the 32 upstream public databases."
+          ]
+        }
+      };
+
+      var SETUP_DATA = {
+        zh: {
+          mcpBadge: "Claude Code · Codex · Reasonix",
+          mcpTitle: "出口一：接入常用 AI 助手（MCP 标准协议）",
+          mcpDesc: "支持任意兼容 Model Context Protocol（MCP）的桌面或终端 AI 助手。只需一行启动命令，即可在自然语言对话中按需调用 32 个植物组学公开库。",
+          mcpCmd: "npx -y plantomics-hub",
+          dshBadge: "薄插件 + 远程 MCP 服务",
+          dshTitle: "出口二：DeepSeek Harness (DSH) 原生插件",
+          dshDesc: "以极轻量的原生插件接入 PlantOmics Hub 远程 MCP 服务，自动在对话轮次内按需展开工具，并无缝衔接本地复现脚本与出版级分析流程。",
+          dshSteps: [
+            "<strong>① 零重型本地依赖：</strong>薄插件形态连接远程只读 MCP 服务，无需在个人电脑镜像数据库。",
+            "<strong>② 按需装载 + 版本溯源：</strong>初始仅常驻 2 个元工具，取数自动附带 <code>manifest.json</code> 与出处尾注。",
+            "<strong>③ 口径透明区分：</strong>项目仓库/站点统计以源码注册表（<code>scripts/counts.mjs --json</code>）为准，DSH 市场卡片以发布包口径（<code>--published</code>）为准。"
+          ]
+        },
+        en: {
+          mcpBadge: "Claude Code · Codex · Reasonix",
+          mcpTitle: "Surface 1: Connect to Your AI Assistant (Standard MCP)",
+          mcpDesc: "Works with any Model Context Protocol (MCP) client. Launch with a single command so your assistant can query 32 public plant omics databases on demand.",
+          mcpCmd: "npx -y plantomics-hub",
+          dshBadge: "Thin Plugin + Remote MCP",
+          dshTitle: "Surface 2: DeepSeek Harness (DSH) Native Plugin",
+          dshDesc: "Connects DeepSeek Harness as a thin native plugin to the remote MCP service—dynamically refreshing tools within the same turn and handing off versioned files to local analysis scripts.",
+          dshSteps: [
+            "<strong>1. Zero heavy local mirrors:</strong> Thin plugin calls read-only public endpoints remotely without cloning gigabytes locally.",
+            "<strong>2. On-demand loading + provenance:</strong> Starts with 2 meta-tools and attaches <code>manifest.json</code> & version anchors to every fetch.",
+            "<strong>3. Transparent count policy:</strong> Site & repo follow source counts (<code>scripts/counts.mjs --json</code>); DSH market cards follow published counts (<code>--published</code>)."
+          ]
+        }
+      };
+
+      /* =======================================================================
+         8. Application State & Helper Utilities
+         ======================================================================= */
+      var state = {
+        lang: "zh",
+        activeScenarioId: "wheat-mads",
+        activeDomainFilter: "ALL",
+        atlasSearch: "",
+        activeSpeciesId: "wheat",
+        showMcpJson: false
+      };
+
+      function t(key) {
+        return UI[state.lang][key];
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      function copyText(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(t("copiedToast"));
+            return;
+          }
+        } catch (err) {}
+        showToast(state.lang === "zh" ? "请手动选中复制" : "Please select and copy manually");
+      }
+
+      function readinessSymbol(code, withText) {
+        if (code === "D") {
+          var lblD = state.lang === "zh" ? "实测直连" : "Direct";
+          return '<span class="readiness-dot dot-direct" title="' + lblD + '">●' + (withText ? ' ' + lblD : '') + '</span>';
+        }
+        if (code === "I") {
+          var lblI = state.lang === "zh" ? "预测/投影" : "Inferred";
+          return '<span class="readiness-dot dot-inferred" title="' + lblI + '">◐' + (withText ? ' ' + lblI : '') + '</span>';
+        }
+        var lblG = state.lang === "zh" ? "缺口/需授权" : "Gap / Auth";
+        return '<span class="readiness-dot dot-gap" title="' + lblG + '">○' + (withText ? ' ' + lblG : '') + '</span>';
+      }
+
+      /* =======================================================================
+         9. Targeted Section Renderers
+         ======================================================================= */
+      function renderHeaderAndHero() {
+        document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+        document.title = state.lang === "zh"
+          ? "PlantOmics Hub — 32 个公开植物组学数据库的可审计研究数据层"
+          : "PlantOmics Hub — Verifiable Research Data Layer for 32 Plant Omics Databases";
+
+        document.getElementById("brand-emblem").innerHTML = SVGS.brand;
+        document.getElementById("hero-watermark").innerHTML = SVGS.watermark;
+        document.getElementById("hdr-brand-tag").textContent = t("brandTag");
+        document.getElementById("nav-value").textContent = t("navValue");
+        document.getElementById("nav-atlas").textContent = t("navAtlas");
+        document.getElementById("nav-species").textContent = t("navSpecies");
+        document.getElementById("nav-integrity").textContent = t("navIntegrity");
+        document.getElementById("nav-connect").textContent = t("navConnect");
+        document.getElementById("hdr-github").innerHTML = SVGS.github + '<span>' + esc(t("githubBtn")) + '</span>';
+
+        document.getElementById("btn-lang-zh").classList.toggle("active", state.lang === "zh");
+        document.getElementById("btn-lang-en").classList.toggle("active", state.lang === "en");
+
+        document.getElementById("hero-eyebrow").textContent = t("heroEyebrow");
+        document.getElementById("hero-title").textContent = t("heroTitle");
+        document.getElementById("hero-subtitle").textContent = t("heroSubtitle");
+        document.getElementById("hero-cta-primary").innerHTML = '<span>' + esc(t("heroCtaPrimary")) + '</span>' + SVGS.arrowRight;
+        document.getElementById("hero-cta-secondary").textContent = t("heroCtaSecondary");
+
+        document.getElementById("hero-metrics").innerHTML = t("metrics").map(function (m) {
+          return '<div><div class="metric-num">' + esc(m.num) + '</div><div class="metric-label">' + esc(m.label) + '</div></div>';
+        }).join("");
+
+        renderHeroEvidence();
+      }
+
+      function renderHeroEvidence() {
+        var tabsEl = document.getElementById("scenario-tabs");
+        tabsEl.innerHTML = SCENARIOS.map(function (sc, idx) {
+          var active = sc.id === state.activeScenarioId ? " active" : "";
+          var label = state.lang === "zh" ? sc.tabZh : sc.tabEn;
+          return '<button type="button" role="tab" aria-selected="' + (sc.id === state.activeScenarioId) + '" class="scenario-tab' + active + '" data-scenario="' + sc.id + '">' +
+            '<span class="scenario-tab-index">0' + (idx + 1) + '</span>' +
+            esc(label) +
+            '</button>';
+        }).join("");
+
+        var activeSc = SCENARIOS.find(function (s) { return s.id === state.activeScenarioId; }) || SCENARIOS[0];
+        var q = state.lang === "zh" ? activeSc.qZh : activeSc.qEn;
+        var findings = state.lang === "zh" ? activeSc.findingsZh : activeSc.findingsEn;
+        var prov = state.lang === "zh" ? activeSc.provZh : activeSc.provEn;
+        var pLbl = t("provLabels");
+
+        var chainHtml = activeSc.dbs.map(function (db, i) {
+          return '<span class="pill-tag pill-forest">' + esc(db) + '</span>' +
+            (i < activeSc.dbs.length - 1 ? '<span class="db-chain-arrow" aria-hidden="true">+</span>' : '');
+        }).join("");
+
+        var findingsHtml = findings.map(function (line) {
+          return '<div class="finding-row"><span class="finding-bullet" aria-hidden="true"></span><div>' + line + '</div></div>';
+        }).join("");
+
+        document.getElementById("evidence-sheet-mount").innerHTML =
+          '<article class="evidence-sheet">' +
+            '<div class="sheet-kicker"><span>' + esc(t("sheetKickerLeft")) + '</span><span class="pill-tag pill-gold">' + esc(t("sheetKickerRight")) + '</span></div>' +
+            '<p class="sheet-question">' + esc(q) + '</p>' +
+            '<div class="db-chain" aria-label="Databases">' + chainHtml + '</div>' +
+            '<div class="sheet-findings">' + findingsHtml + '</div>' +
+            '<div class="provenance-strip">' +
+              '<div class="prov-grid">' +
+                '<div class="prov-item"><strong>' + esc(pLbl.source) + '</strong><span>' + esc(prov.source) + '</span></div>' +
+                '<div class="prov-item"><strong>' + esc(pLbl.anchor) + '</strong><span class="mono" style="font-size:0.74rem;">' + esc(prov.anchor) + '</span></div>' +
+                '<div class="prov-item"><strong>' + esc(pLbl.tier) + '</strong><span>' + esc(prov.tier) + '</span></div>' +
+                '<div class="prov-item"><strong>' + esc(pLbl.audit) + '</strong><span class="mono" style="font-size:0.74rem;">' + esc(prov.audit) + '</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+
+      function renderValueSection() {
+        document.getElementById("value-kicker").textContent = t("valueKicker");
+        document.getElementById("value-title").textContent = t("valueTitle");
+        document.getElementById("value-lead").textContent = t("valueLead");
+
+        document.getElementById("value-cards-mount").innerHTML = VALUE_CARDS.map(function (c) {
+          return '<article class="card value-card">' +
+            '<div class="value-num">' + c.num + '</div>' +
+            '<h3>' + esc(state.lang === "zh" ? c.titleZh : c.titleEn) + '</h3>' +
+            '<p>' + (state.lang === "zh" ? c.bodyZh : c.bodyEn) + '</p>' +
+            (state.lang === "zh" ? c.extraHtmlZh : c.extraHtmlEn) +
+          '</article>';
+        }).join("");
+      }
+
+      function renderAtlasControls() {
+        document.getElementById("atlas-kicker").textContent = t("atlasKicker");
+        document.getElementById("atlas-title").textContent = t("atlasTitle");
+        document.getElementById("atlas-lead").textContent = t("atlasLead");
+        document.getElementById("atlas-search-icon").innerHTML = SVGS.search;
+
+        var searchInput = document.getElementById("atlas-search-input");
+        searchInput.placeholder = t("atlasSearchPh");
+        searchInput.setAttribute("aria-label", t("atlasSearchPh"));
+        if (document.activeElement !== searchInput) {
+          searchInput.value = state.atlasSearch;
+        }
+
+        var pills = ['<button type="button" class="domain-pill' + (state.activeDomainFilter === "ALL" ? " active" : "") + '" data-domain="ALL">' + esc(t("atlasAllPill")) + '</button>'];
+        ATLAS_DOMAINS.forEach(function (d) {
+          var active = state.activeDomainFilter === d.id ? " active" : "";
+          pills.push('<button type="button" class="domain-pill' + active + '" data-domain="' + d.id + '">' + esc(state.lang === "zh" ? d.titleZh : d.titleEn) + '</button>');
+        });
+        document.getElementById("domain-pills").innerHTML = pills.join("");
+        document.getElementById("atlas-footnote").innerHTML = '<div>' + t("atlasFootnote") + '</div>';
+
+        renderAtlasCardsOnly();
+      }
+
+      function renderAtlasCardsOnly() {
+        var q = state.atlasSearch.trim().toLowerCase();
+        var filtered = ATLAS_DOMAINS.filter(function (d) {
+          if (state.activeDomainFilter !== "ALL" && d.id !== state.activeDomainFilter) return false;
+          if (!q) return true;
+          var text = [
+            d.titleZh, d.titleEn, d.subZh, d.subEn, d.descZh, d.descEn, d.caveatZh, d.caveatEn,
+            d.dbs.map(function (x) { return x.name + " " + x.noteZh + " " + x.noteEn; }).join(" ")
+          ].join(" ").toLowerCase();
+          return text.indexOf(q) !== -1;
+        });
+
+        document.getElementById("atlas-count-note").textContent = t("atlasShowing").replace("{n}", String(filtered.length));
+
+        var mount = document.getElementById("atlas-grid-mount");
+        if (filtered.length === 0) {
+          mount.innerHTML = '<div class="card" style="grid-column:1/-1; padding:2.5rem; text-align:center;">' +
+            '<p style="margin:0 0 1rem; color:var(--ink-muted);">' + esc(t("atlasEmpty")) + '</p>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-atlas-clear">' + esc(t("atlasClear")) + '</button>' +
+          '</div>';
+          return;
+        }
+
+        mount.innerHTML = filtered.map(function (d) {
+          var dbHtml = d.dbs.map(function (db) {
+            var note = state.lang === "zh" ? db.noteZh : db.noteEn;
+            return '<span class="db-tag">' + esc(db.name) + ' <small>· ' + esc(note) + '</small></span>';
+          }).join("");
+
+          return '<article class="card domain-card">' +
+            '<div class="domain-card-head">' +
+              '<div class="domain-title-group">' +
+                '<div class="domain-icon-circle">' + SVGS[d.icon] + '</div>' +
+                '<div>' +
+                  '<h3 class="domain-name">' + esc(state.lang === "zh" ? d.titleZh : d.titleEn) + '</h3>' +
+                  '<p class="domain-sub">' + esc(state.lang === "zh" ? d.subZh : d.subEn) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="pill-tag ' + d.readinessTone + '">' + esc(state.lang === "zh" ? d.readinessZh : d.readinessEn) + '</span>' +
+            '</div>' +
+            '<p class="domain-desc">' + esc(state.lang === "zh" ? d.descZh : d.descEn) + '</p>' +
+            '<div class="db-tags">' + dbHtml + '</div>' +
+            '<div class="domain-caveat"><span style="flex-shrink:0; margin-top:2px;">' + SVGS.warn + '</span><span>' + esc(state.lang === "zh" ? d.caveatZh : d.caveatEn) + '</span></div>' +
+          '</article>';
+        }).join("");
+      }
+
+      function renderSpeciesSection() {
+        document.getElementById("species-kicker").textContent = t("speciesKicker");
+        document.getElementById("species-title").textContent = t("speciesTitle");
+        document.getElementById("species-lead").textContent = t("speciesLead");
+
+        document.getElementById("species-selector").innerHTML = SPECIES_DATA.map(function (sp) {
+          var active = sp.id === state.activeSpeciesId ? " active" : "";
+          return '<button type="button" role="tab" aria-selected="' + (sp.id === state.activeSpeciesId) + '" class="species-btn' + active + '" data-species="' + sp.id + '">' +
+            '<div class="species-btn-top">' +
+              '<span class="species-svg-badge">' + SVGS[sp.svg] + '</span>' +
+            '</div>' +
+            '<span class="species-common">' + esc(state.lang === "zh" ? sp.nameZh : sp.nameEn) + '</span>' +
+            '<span class="species-latin-sm">' + esc(sp.latin.split(" ")[0] + (sp.latin.split(" ")[1] ? " " + sp.latin.split(" ")[1] : "")) + '</span>' +
+          '</button>';
+        }).join("");
+
+        renderSpeciesDossierAndMatrix();
+
+        document.getElementById("species-honesty-callout").innerHTML =
+          '<div style="color:#8A5E1B; flex-shrink:0; margin-top:2px;">' + SVGS.compass + '</div>' +
+          '<div><h3>' + esc(t("honestyTitle")) + '</h3><p>' + esc(t("honestyBody")) + '</p></div>';
+      }
+
+      function renderSpeciesDossierAndMatrix() {
+        var sp = SPECIES_DATA.find(function (s) { return s.id === state.activeSpeciesId; }) || SPECIES_DATA[0];
+        var modLabels = t("modalityShort");
+
+        var dbPills = sp.dbs.map(function (db) {
+          return '<span class="pill-tag pill-forest">' + esc(db) + '</span>';
+        }).join("");
+
+        var modItems = sp.modalities.map(function (code, i) {
+          return '<div class="modality-item"><span>' + esc(modLabels[i]) + '</span>' + readinessSymbol(code, true) + '</div>';
+        }).join("");
+
+        document.getElementById("species-dossier-mount").innerHTML =
+          '<div class="dossier-grid">' +
+            '<div>' +
+              '<div class="dossier-header">' +
+                '<div class="dossier-emblem">' + SVGS[sp.svg] + '</div>' +
+                '<div>' +
+                  '<h3 class="dossier-title">' + esc(state.lang === "zh" ? sp.nameZh : sp.nameEn) + '</h3>' +
+                  '<div class="dossier-latin">' + esc(sp.latin) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="margin-bottom:0.9rem;"><span class="pill-tag pill-gold">' + esc(state.lang === "zh" ? sp.ploidyZh : sp.ploidyEn) + '</span></div>' +
+              '<p class="dossier-summary">' + esc(state.lang === "zh" ? sp.summaryZh : sp.summaryEn) + '</p>' +
+              '<div class="dossier-subhead">' + esc(t("dossierDbs")) + '</div>' +
+              '<div class="db-tags">' + dbPills + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="dossier-subhead" style="margin-top:0;">' + esc(t("dossierModalities")) + '</div>' +
+              '<div class="modality-list">' + modItems + '</div>' +
+              '<div class="dossier-subhead">' + esc(t("dossierCase")) + '</div>' +
+              '<div class="dossier-benchmark">' + (state.lang === "zh" ? sp.caseZh : sp.caseEn) + '</div>' +
+              '<div class="domain-caveat"><span style="flex-shrink:0; margin-top:2px;">' + SVGS.warn + '</span><span><strong>' + esc(t("dossierCaveat")) + '：</strong>' + esc(state.lang === "zh" ? sp.caveatZh : sp.caveatEn) + '</span></div>' +
+            '</div>' +
+          '</div>';
+
+        // Matrix Table
+        document.getElementById("matrix-title").textContent = t("matrixTitle");
+        document.getElementById("matrix-legend").innerHTML =
+          '<span class="dot-direct">' + esc(t("legendDirect")) + '</span>' +
+          '<span class="dot-inferred">' + esc(t("legendInferred")) + '</span>' +
+          '<span class="dot-gap">' + esc(t("legendGap")) + '</span>';
+
+        var headCols = '<th>' + esc(state.lang === "zh" ? "植物类群" : "Plant Clade") + '</th>' +
+          modLabels.map(function (m) { return '<th>' + esc(m) + '</th>'; }).join("");
+
+        var rows = SPECIES_DATA.map(function (row) {
+          var sel = row.id === state.activeSpeciesId ? ' class="selected-row"' : '';
+          var cells = row.modalities.map(function (code) {
+            return '<td>' + readinessSymbol(code, false) + '</td>';
+          }).join("");
+          return '<tr' + sel + ' data-matrix-species="' + row.id + '">' +
+            '<td>' + esc(state.lang === "zh" ? row.nameZh : row.nameEn) + ' <span class="latin" style="color:var(--ink-muted); font-size:0.76rem; font-weight:400;">' + esc(row.latin.split(" ")[0]) + '</span></td>' +
+            cells +
+          '</tr>';
+        }).join("");
+
+        document.getElementById("matrix-table-mount").innerHTML =
+          '<table class="matrix-table"><thead><tr>' + headCols + '</tr></thead><tbody>' + rows + '</tbody></table>';
+      }
+
+      function renderIntegritySection() {
+        document.getElementById("integrity-kicker").textContent = t("integrityKicker");
+        document.getElementById("integrity-title").textContent = t("integrityTitle");
+        document.getElementById("integrity-lead").textContent = t("integrityLead");
+
+        var d = INTEGRITY_DATA[state.lang];
+        var pItems = d.promises.map(function (line) {
+          return '<li><span class="list-marker marker-ok" aria-hidden="true">✓</span><div>' + line + '</div></li>';
+        }).join("");
+        var bItems = d.boundaries.map(function (line) {
+          return '<li><span class="list-marker marker-limit" aria-hidden="true">!</span><div>' + line + '</div></li>';
+        }).join("");
+
+        document.getElementById("integrity-mount").innerHTML =
+          '<article class="card integrity-card promise">' +
+            '<h3>' + esc(t("promiseTitle")) + '</h3>' +
+            '<ul class="editorial-list">' + pItems + '</ul>' +
+          '</article>' +
+          '<article class="card integrity-card boundary">' +
+            '<h3>' + esc(t("boundaryTitle")) + '</h3>' +
+            '<ul class="editorial-list">' + bItems + '</ul>' +
+          '</article>';
+      }
+
+      function renderSetupAndFooter() {
+        document.getElementById("connect-kicker").textContent = t("connectKicker");
+        document.getElementById("connect-title").textContent = t("connectTitle");
+        document.getElementById("connect-lead").textContent = t("connectLead");
+
+        var s = SETUP_DATA[state.lang];
+        var mcpJson = JSON.stringify({
+          mcpServers: {
+            "plantomics-hub": {
+              command: "npx",
+              args: ["-y", "plantomics-hub"]
+            }
+          }
+        }, null, 2);
+
+        document.getElementById("setup-mount").innerHTML =
+          '<article class="card setup-card">' +
+            '<div><span class="pill-tag pill-forest">' + esc(s.mcpBadge) + '</span></div>' +
+            '<h3>' + esc(s.mcpTitle) + '</h3>' +
+            '<p>' + esc(s.mcpDesc) + '</p>' +
+            '<div class="command-box">' +
+              '<code>' + esc(s.mcpCmd) + '</code>' +
+              '<button type="button" class="btn-copy-dark" data-copy="' + esc(s.mcpCmd) + '">' + esc(t("copyBtn")) + '</button>' +
+            '</div>' +
+            '<div class="config-disclosure">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-mcp-json">' +
+                esc(state.showMcpJson ? t("toggleConfigClose") : t("toggleConfigOpen")) +
+              '</button>' +
+              (state.showMcpJson ? '<pre class="config-pre">' + esc(mcpJson) + '</pre>' : '') +
+            '</div>' +
+          '</article>' +
+          '<article class="card setup-card">' +
+            '<div><span class="pill-tag pill-gold">' + esc(s.dshBadge) + '</span></div>' +
+            '<h3>' + esc(s.dshTitle) + '</h3>' +
+            '<p>' + esc(s.dshDesc) + '</p>' +
+            '<div class="dsh-steps">' +
+              s.dshSteps.map(function (st) { return '<div>' + st + '</div>'; }).join("") +
+            '</div>' +
+          '</article>';
+
+        document.getElementById("footer-mount").innerHTML =
+          '<div>' +
+            '<div class="brand" style="margin-bottom:0.4rem;">' + SVGS.brand + '<span class="brand-title">PlantOmics Hub</span></div>' +
+            '<div style="font-size:0.8rem;">npm: <span class="mono">plantomics-hub</span> · MIT License</div>' +
+            '<div class="footer-links">' +
+              '<a href="https://github.com/maorong-rong/plant-omics-hub" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+              '<a href="https://www.npmjs.com/package/plantomics-hub" target="_blank" rel="noopener noreferrer">npm Registry</a>' +
+              '<a href="#atlas">' + esc(t("navAtlas")) + '</a>' +
+              '<a href="#species">' + esc(t("navSpecies")) + '</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="footer-meta">' +
+            '<p style="margin:0 0 0.5rem;">' + esc(t("footerRights")) + '</p>' +
+            '<p style="margin:0;">' + t("footerCounts") + '</p>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        renderHeaderAndHero();
+        renderValueSection();
+        renderAtlasControls();
+        renderSpeciesSection();
+        renderIntegritySection();
+        renderSetupAndFooter();
+      }
+
+      /* =======================================================================
+         10. Event Delegation (Focus-Safe & Responsive)
+         ======================================================================= */
+      function bindEvents() {
+        // Language switcher
+        document.querySelector(".lang-switch").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-lang]");
+          if (!btn) return;
+          var nextLang = btn.getAttribute("data-lang");
+          if (nextLang !== state.lang) {
+            state.lang = nextLang;
+            renderAll();
+          }
+        });
+
+        // Hero Evidence Scenario Tabs
+        document.getElementById("scenario-tabs").addEventListener("click", function (e) {
+          var tab = e.target.closest("[data-scenario]");
+          if (!tab) return;
+          state.activeScenarioId = tab.getAttribute("data-scenario");
+          renderHeroEvidence();
+        });
+
+        // Atlas Search Input (Focus-safe live filter)
+        document.getElementById("atlas-search-input").addEventListener("input", function (e) {
+          state.atlasSearch = e.target.value;
+          renderAtlasCardsOnly();
+        });
+
+        // Atlas Domain Filter Pills
+        document.getElementById("domain-pills").addEventListener("click", function (e) {
+          var pill = e.target.closest("[data-domain]");
+          if (!pill) return;
+          state.activeDomainFilter = pill.getAttribute("data-domain");
+          document.querySelectorAll("#domain-pills .domain-pill").forEach(function (el) {
+            el.classList.toggle("active", el.getAttribute("data-domain") === state.activeDomainFilter);
+          });
+          renderAtlasCardsOnly();
+        });
+
+        // Atlas Empty-State Clear Button
+        document.getElementById("atlas-grid-mount").addEventListener("click", function (e) {
+          if (e.target.closest("#btn-atlas-clear")) {
+            state.atlasSearch = "";
+            state.activeDomainFilter = "ALL";
+            renderAtlasControls();
+          }
+        });
+
+        // Species Selector Tabs
+        document.getElementById("species-selector").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-species]");
+          if (!btn) return;
+          state.activeSpeciesId = btn.getAttribute("data-species");
+          document.querySelectorAll("#species-selector .species-btn").forEach(function (el) {
+            var isAct = el.getAttribute("data-species") === state.activeSpeciesId;
+            el.classList.toggle("active", isAct);
+            el.setAttribute("aria-selected", String(isAct));
+          });
+          renderSpeciesDossierAndMatrix();
+        });
+
+        // Clicking a Row in the Cross-Species Matrix selects that Species Dossier
+        document.getElementById("matrix-table-mount").addEventListener("click", function (e) {
+          var row = e.target.closest("[data-matrix-species]");
+          if (!row) return;
+          state.activeSpeciesId = row.getAttribute("data-matrix-species");
+          renderSpeciesSection();
+        });
+
+        // Setup Copy & JSON Config Disclosure
+        document.getElementById("setup-mount").addEventListener("click", function (e) {
+          var cp = e.target.closest("[data-copy]");
+          if (cp) {
+            copyText(cp.getAttribute("data-copy"));
+            return;
+          }
+          if (e.target.closest("#btn-toggle-mcp-json")) {
+            state.showMcpJson = !state.showMcpJson;
+            renderSetupAndFooter();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          bindEvents();
+          renderAll();
+        });
+      } else {
+        bindEvents();
+        renderAll();
+      }
+    })();
+  </script>
 </body>
 </html>

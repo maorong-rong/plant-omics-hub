@@ -5,10 +5,10 @@
 
 | 项 | 值 |
 |---|---|
-| 对应本地提交 | `6e6615b576c075c44f94df4e89e064ea656157f6` — chore(publish): 公仓快照白名单与文案脱敏 |
-| 导出时间 | 2026-11-28 03:44:50 UTC |
-| 文件数 | 737 |
-| 快照基线 | `a2992196e7b0c58406785d8366274e355b04d078`（首个快照之后的提交都在此之上快进） |
+| 对应本地提交 | `dd80143cbd1a8f407f1a53da6be9c938137b04fe` — chore(release): prepare 0.3.0 private release (version/changelog, bilingual README, single-file site) (#478) |
+| 导出时间 | 2026-11-28 08:14:59 UTC |
+| 文件数 | 723 |
+| 快照基线 | `2d9149d3c9b2027468df2ba475892b74e8ce698f`（首个快照之后的提交都在此之上快进） |
 
 ## 导出范围
 
@@ -29,6 +29,28 @@
 导出时会把 `package.json` 的 `repository` / `homepage` / `bugs` 重写为公开仓并在最终树上读回断言：
 npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有仓字段会被 422 拒绝。
 
+## 本次相对基线移除 / 迁移的路径
+
+这些路径在上一次快照里还有、这次快照里没有了（或换了位置）——**是有意为之，不是误删**。
+找文件先看这张表：迁移过的在新路径，下线的已从公开树移除。
+
+| 处理 | 原路径 | 现路径 |
+|---|---|---|
+| 下线 | `site/assets/app.js` | — |
+| 下线 | `site/assets/market.css` | — |
+| 下线 | `site/assets/market.js` | — |
+| 下线 | `site/assets/source-icons.js` | — |
+| 下线 | `site/assets/style.css` | — |
+| 下线 | `site/data/catalog.js` | — |
+| 下线 | `site/data/catalog.json` | — |
+| 下线 | `site/data/copy.js` | — |
+| 下线 | `site/data/copy.json` | — |
+| 下线 | `site/market.html` | — |
+| 下线 | `site/scripts/build-data.mjs` | — |
+| 下线 | `site/scripts/labels.mjs` | — |
+| 下线 | `site/scripts/serve.mjs` | — |
+| 下线 | `site/scripts/shot.mjs` | — |
+
 ## 本次导出对内部链接的降级
 
 公开仓不含私有仓的 `记录/`。本次导出把 40 处指向它的相对链接降级为纯文本
@@ -36,7 +58,7 @@ npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有�
 
 | 文件 | 行 | 原链接 |
 |---|---|---|
-| `CHANGELOG.md` | 394 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
+| `CHANGELOG.md` | 396 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
 | `PUBLISH.md` | 29 | `[实测记录](../记录/20261030-调研-WheatOmics-VariantHub实测.md)` |
 | `PUBLISH.md` | 30 | `[实测记录](../记录/20261030-调研-EnsemblPlants拟南芥实测.md)` |
 | `PUBLISH.md` | 31 | `[str 自检记录](../记录/20261101-自检-STR-01三条契约阻塞.md)` |
@@ -49,7 +71,7 @@ npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有�
 | `PUBLISH.md` | 38 | `[分页上限](../../../../记录/20261029-调研-SCOD区间上限与匹配规则实测.md)` |
 | `PUBLISH.md` | 39 | `[区间语义终局](../../../../记录/20261029-调研-SCOD区间语义终局-完全包含.md)` |
 | `PUBLISH.md` | 40 | `[原始响应交接](../../../../记录/20261029-调研-SCOD原始响应交接清单.md)` |
-| `README.md` | 404 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
+| `README.md` | 511 | `[`docs/architecture/按需展开-2026-11-13/`](docs/architecture/按需展开-2026-11-13/)` |
 | `docs/源登记表.md` | 323 | `[缺陷报告:70-84](../analysis/gene-family/缺陷报告-2026-11-10.md#L70-L84)` |
 | `docs/源登记表.md` | 324 | `[缺陷报告:78-80](../analysis/gene-family/缺陷报告-2026-11-10.md#L78-L80)` |
 | `docs/源登记表.md` | 324 | `[缺陷报告:180-181](../analysis/gene-family/缺陷报告-2026-11-10.md#L180-L181)` |

@@ -85,15 +85,13 @@ export const EXCLUDED_PATHS = [
   'docs/PLAN-tribe.yaml',
   // 内部审查流程的自动化（审查机器人 / 收件箱仓库标识），不属于公开工程产物。
   '.github/workflows/review-request.yml',
-  // 2026-11-28：市场索引与站点/演示的发布数据是**发版环节**的产物。
-  // 私仓 main 里这几份停在更早的已发布版本（0.1.2），直接导出会把公仓索引从 0.2.2 退回。
-  // 本单不发版，所以这几份按公仓基线保留（见 KEEP_FROM_BASE），等正式发版再更新。
+  // 2026-11-28：市场索引的发布数据是**发版环节**的产物。
+  // 私仓 main 里这两份停在更早的已发布版本（0.1.2），直接导出会把公仓索引从 0.2.2 退回。
+  // 本单不发版，所以按公仓基线保留（见 KEEP_FROM_BASE），等正式发版再更新。
+  // 0.3.0 起站点改为自包含单文件 `site/index.html`，`site/data/*` 已从本仓删除，
+  // 不再需要导出白名单或基线保留项。
   'market/index.json',
   'market/copy.json',
-  'site/data/catalog.js',
-  'site/data/catalog.json',
-  'site/data/copy.js',
-  'site/data/copy.json',
   'web/data/catalog.js',
 ];
 
@@ -104,13 +102,10 @@ export const EXCLUDED_PATHS = [
  */
 const KEEP_FROM_BASE = [
   '.github/workflows/publish-npm.yml',
-  // 发版环节生成的发布数据：本单不发版，按基线保留，避免公仓索引/站点数据倒退。
+  // 发版环节生成的发布数据：本单不发版，按基线保留，避免公仓索引倒退。
+  // 站点已改为自包含单文件（site/index.html），旧 site/data/* 不再有基线保留项。
   'market/index.json',
   'market/copy.json',
-  'site/data/catalog.js',
-  'site/data/catalog.json',
-  'site/data/copy.js',
-  'site/data/copy.json',
   'web/data/catalog.js',
 ];
 

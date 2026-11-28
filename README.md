@@ -1,17 +1,250 @@
 # PlantOmics Hub
 
-让 AI 更方便地查询植物组学公开数据。
+**A verifiable research data & download layer connecting AI assistants to 32 public plant omics databases.**
 
-将植物组学数据库的公开接口整理为易调用的查询工具，一套工具同时面向 **MCP 客户端**与 **DeepSeek Harness 插件**。
+**面向植物组学研究者的可审计取数与下载数据层：让自然语言直达 32 个公开植物数据库，支持查询与本地下载落盘，每份结果自带版本锚与出处。**
 
-- **查询方向**：基因信息、表达谱、文献与基因 ID 转换。
-- **结果可追溯**：返回精简文本，并保留查询出处。
-- **访问原则**：只读调用公开接口，不镜像数据，不绕过访问控制。
+[English](#english) · [简体中文](#简体中文) · [32-DB Data Atlas](#32-public-databases--8-omics-domains) · [Species Coverage](#species-coverage--readiness) · [Quick Start](#quick-start) · [现在支持什么](#现在支持什么)
 
-项目持续开发中，当前实现与限制见下方说明。
+## English
 
-<details>
-<summary>查看工具清单、安装与开发说明</summary>
+### Why PlantOmics Hub?
+
+Public plant omics repositories are already rich, yet preparing a single gene-family, comparative-genomics, or functional study still forces researchers to bounce across 3–5 incompatible portals, reconcile drifting annotation releases, and check whether an empty result means biological absence or a silent identifier mismatch.
+
+**PlantOmics Hub** (`plantomics-hub`) aggregates public APIs from plant omics databases into one standardized retrieval and download toolset with **two lightweight surfaces**:
+
+1. **Standard MCP Server (`stdio` / HTTP)** — works directly inside Claude Code, Codex, Reasonix, and other MCP-compatible AI clients.
+
+2. **DSH (DeepSeek Harness) Native Thin Plugin** — connects to the remote MCP service without mirroring upstream databases locally or on a server.
+
+> [!IMPORTANT]
+> **Core Principle:** Thin plugin + MCP service; **read-only access to public upstream APIs**, **built-in download tools for analysis-ready local files**, **zero server-side database mirroring**, and **never bypasses access controls**. Every query response and downloaded file carries explicit provenance (`manifest.json`, source, request parameters, assembly/version anchors, and SHA-256 checksums).
+
+### What Researchers Gain
+
+* **Query & Download Analysis-Ready Files in One Flow** — Retrieve and download reference annotations (`genes.gff`), protein/CDS sequences (`proteome.fa`, `cds.fa`), orthologous groups, expression matrices (`expression.tsv`), pathways, variation records, 3D structures, and literature metadata directly to your workspace alongside an auditable `manifest.json` with SHA-256 checksums.
+
+* **Guardrails Against Silent Version & ID Drift** — Explicitly anchors assembly and annotation generations (for example, preventing hexaploid wheat `03G` IDs from returning false `n = 0` hits on `01G`/`02G` endpoints, or preventing unaligned row joins between `TGACv1` raw counts and `IWGSC 02G` TPM tables).
+
+* **Strict Evidence-Tier Separation** — Keeps **experimental records** (e.g., PDBe crystal structures, curated annotations) clearly separated from **homology-inferred annotations** (e.g., Plant Reactome `isInferred=true`, transferred PPIs) and **computational predictions** (e.g., AlphaFold DB `pLDDT` confidence scores).
+
+* **On-Demand Context Control** — Sessions start with only **2 resident meta tools** (`hub_find_sources`, `hub_status`) and load relevant domain tools on demand, keeping prompt context clean for scientific reasoning.
+
+### 32 Public Databases · 8 Omics Domains
+
+> Current source snapshot (`svc.32`): **32 sources / 117 tools** (2 resident meta tools + 115 domain tools). Authoritative counts are generated from the registry via `scripts/counts.mjs`.
+
+| Omics Domain | Representative Public Sources | Research Readiness | Key Methodological Caveats |
+| ----- | ----- | ----- | ----- |
+| **1. Genomes, Assemblies & Pangenome** | Ensembl Plants, WheatOmics, WheatPanRef v1.3, Gramene, MaizeGDB, IC4R, GWH, Strawberry Data Hub (SDH), SCOD, NCBI BLAST, UniProt | ● Research-ready | Annotation releases differ across portals (e.g., wheat `01G`/`02G`/`03G` generations; coordinate shifts >1.3 Mb). Always retain version anchors. |
+| **2. Gene Families & Orthologous Groups** | InterPro / Pfam, PANTHER, OrthoDB v13.0 (413 Viridiplantae), Ensembl Compara 116, WheatOmics OrthoFinder (106 Triticeae) | ● Research-ready | WheatOmics OrthoFinder covers Triticeae assemblies without explicit ortholog/paralog labels; cross-check with OrthoDB v13.0 and Compara 116. |
+| **3. Phylogeny & Evolutionary Trees** | Kew PAFTOL (release 4.0, 20,485 tips), Open Tree of Life, WheatOmics Gene Trees | ● Research-ready | Provides reference species/gene tree topologies; publication-grade DTL reconciliation and $K_a/K_s$ rate tests should be computed locally from scratch. |
+| **4. Transcriptomics & Co-expression** | Expression Atlas (GXA), WheatOmics (15-tissue matrix), BAR eFP, ATTED-II | ◐ Raw ready; align across portals | GXA wheat raw counts may use `TGACv1` while heatmap TPM uses `IWGSC 02G` (do not row-join blindly). Small 15-tissue sets are insufficient for stable WGCNA modules. |
+| **5. GO, Enrichment & Pathways** | QuickGO, g:Profiler, Plant Reactome, PlantCyc, Planteome, JASPAR (1,745 plant motifs) | ● Ready (inferred flagged) | Plant Reactome is manually curated for rice only; all other taxa carry `isInferred=true`. Enrichment is statistical, not causal; always report background $N$. |
+| **6. Variation, Phenotypes & GWAS** | 1001 Genomes (1,135 Arabidopsis), AraPheno, AraGWAS, WheatOmics VariantHub, T3/Wheat | ◐ Arabidopsis open; crop traits restricted | Public crop genotypes are far more open than phenotypes: T3/Wheat exposes 10,877 genotype profiles anonymously, while 836,624 phenotype observation units return `null` without credentials. |
+| **7. Protein 3D Structures & Interactions** | PDBe (experimental), AlphaFold DB (predicted), STRING, ThaleMine | ◐ Experimental sparse; strict separation | Experimental plant structures are sparse (e.g., ~149 PDB entries vs. 136,740 wheat UniProt proteins). Wheat PPIs are largely homology-transferred and undirected; `pLDDT` is model confidence, not experimental truth. |
+| **8. Literature & Metadata** | Europe PMC | ● Research-ready | Provides open abstracts, DOIs, and bibliographic metadata; conflicting benchmark counts across papers still require human verification. |
+
+*For the complete 32-source registry, tier ratings (`T1`/`T2`/`T3`), and per-source caveats, see `docs/源登记表.md`.*
+
+### Species Coverage & Readiness
+
+Legend: **●** Direct empirical API support · **◐** Predicted / homology-inferred / partial alignment · **○** Upstream gap or authentication required
+
+| Plant Clade | Genomes | Orthologs | Phylogeny | Expression | GO / Pathways | Variation / GWAS | 3D / PPI | Literature | Core Portals & Taxon Notes |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| **Bread Wheat** (*Triticum aestivum*, 6x) | ● | ● | ● | ● | ◐ | ○ | ◐ | ● | WheatOmics, WheatPanRef v1.3, Ensembl, GXA, T3/Wheat. Anchor `01G`/`02G`/`03G` IDs; anonymous T3 traits are `null`. |
+| **Rice** (*Oryza sativa*) | ● | ● | ● | ● | ● | ◐ | ◐ | ● | IC4R, Ensembl, Gramene, Plant Reactome (sole curated plant taxon), QuickGO. Align MSU vs. RAP-DB IDs. |
+| **Arabidopsis** (*Arabidopsis thaliana*) | ● | ● | ● | ● | ◐ | ● | ● | ● | ThaleMine, 1001 Genomes, AraPheno, AraGWAS, PDBe (2,852 structures), BAR eFP. Full open genotype ↔ phenotype ↔ GWAS loop. |
+| **Maize** (*Zea mays*) | ● | ● | ● | ● | ◐ | ○ | ◐ | ● | MaizeGDB, Ensembl, Gramene, PlantCyc, GXA. Verify B73 v3/v4/v5 gene ID generations. |
+| **Strawberry** (*F. vesca* 2x / *F. × ananassa* 8x) | ● | ● | ● | ◐ | ◐ | ○ | ◐ | ● | Strawberry Data Hub (SDH), Ensembl, OrthoDB. Upstream SDH occasionally returns HTTP 502; 35.4 GB upstream archive dumps are not mirrored. |
+| **Sugarcane** (*Saccharum* spp.) | ● | ◐ | ● | ○ | ◐ | ○ | ◐ | ● | SCOD, OrthoDB, Kew PAFTOL. SCOD interval queries return genes only when fully enclosed in the coordinate window. |
+| **Broad Horticulture & Plant Kingdom** (*Tomato, Grape, Peach, Barley...*) | ● | ● | ● | ◐ | ◐ | ○ | ◐ | ● | Ensembl Plants, OrthoDB v13.0, Kew PAFTOL, g:Profiler, GXA, AlphaFold DB. Audit per-species ID alignment before modeling. |
+
+> [!NOTE]
+> **Scope Honesty:** Individual reference portals list hundreds or thousands of taxa (e.g., OrthoDB Viridiplantae: 413 species; g:Profiler: 1,113; Kew PAFTOL: 20,485 tips). **Catalog totals do not imply uniform multi-omics coverage.** Multi-source cross-portal depth is currently strongest in wheat, rice, Arabidopsis, and maize.
+
+### Representative Verified Use Cases
+
+These reproducible workflows illustrate how PlantOmics Hub coordinates cross-portal retrieval while maintaining explicit evidence boundaries (positive controls / cross-species transfers, not claimed as novel biological discoveries):
+
+* **Hexaploid Wheat Gene-Family Audit (`03G → 02G` Bridging):** Under fixed Pfam thresholds (`--cut_ga`), independent local analysis retrieved **302** wheat MADS-box members (preserving 36 `LC` models for traceability) and **294** WRKY members. Authoritative `03G → 02G` bridging via WheatPanRef v1.3 established **98.0% (250/255)** MIKC vs. M-type concordance across shared members, avoiding silent `n = 0` mismatches.
+
+* **Cross-Species Workflow Transfer (Rice & Strawberry):** The same workflow reproduced **55** rice MADS-box members across independent runs and retrieved **86** (*F. vesca* 2x) and **241** (Camarosa 8x) strawberry members (with upstream SDH HTTP 502 instability explicitly documented).
+
+* **Arabidopsis Open Variation-to-GWAS Loop:** Chains natural variation across **1,135** accessions (`1001 Genomes`) with `AraPheno`, `AraGWAS`, curated `ThaleMine` records, and `PDBe` experimental structures.
+
+### Scientific Integrity & Capability Boundaries
+
+| What PlantOmics Hub Guarantees | What It Explicitly Does NOT Do |
+| ----- | ----- |
+| ✅ **On-demand query & local download tools** for analysis-ready files (`proteome.fa`, `cds.fa`, `genes.gff`, `expression.tsv`), via read-only public upstream APIs. | ❌ **No server-side repository mirroring** — we do not mirror or re-host multi-gigabyte third-party database dumps (e.g., 35.4 GB raw archive repositories). |
+| ✅ **Verifiable provenance** on every call and download (`manifest.json`, source, request, status, latency, timestamp, version anchors, and SHA-256 checksums). | ❌ **No user accounts or server-side query history** — stateless, lightweight data layer that does not store user logs remotely. |
+| ✅ **Strict separation** of experimental assays, homology projections (`isInferred=true`), and predictions (`pLDDT`). | ❌ **No access-control bypass** — restricted breeding portals require users' own authorized access. |
+| ✅ **On-demand tool loading** starting from 2 resident meta tools to minimize prompt overhead. | ❌ **No statistical-to-causal overclaiming** — GO enrichment and GWAS hits are statistical signals, not causal proof. |
+| ✅ **Transparent disclosure** of upstream gaps and silent ID-generation caveats. | ❌ **No built-in charting/modeling monolith or local LLM hosting**, and no warranty over upstream database terms. |
+
+### Quick Start
+
+#### Option 1: MCP Clients (Claude Code / Codex / Reasonix)
+
+Run with `npx` (requires Node.js; `plant-omics-mcp` is the stdio client bin):
+
+```bash
+npx -p plantomics-hub@latest plant-omics-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "plantomics-hub": {
+      "command": "npx",
+      "args": ["-p", "plantomics-hub@latest", "plant-omics-mcp"]
+    }
+  }
+}
+```
+
+#### Option 2: DSH (DeepSeek Harness) Native Thin Plugin
+
+PlantOmics Hub is available as a lightweight **DSH native plugin** backed by the remote MCP service:
+
+* Starts with 2 resident meta tools and expands domain tools on demand within the same turn.
+
+* Supports both structured queries and local file downloads with complete provenance footnotes, version anchors, and `manifest.json`.
+
+* See `market/` for the DSH plugin index and bilingual market card metadata.
+
+### Counts Policy, Repository Map & License
+
+* **Single Source of Truth for Counts:** Source counts (`scripts/counts.mjs --json`) reflect what is built in this repository; the self-contained landing page (`site/index.html`) carries a static snapshot of the same figures, refreshed by hand when counts change. Published counts (`scripts/counts.mjs --published`) reflect the published npm tarball installed by DSH market users. Minor lag between source and published counts is expected.
+
+* **Repository Highlights:** `src/` (MCP server & source adapters), `site/` (zero-dependency, self-contained static landing page), `web/` (same-origin workbench), `market/` (DSH plugin index), `docs/` (`docs/源登记表.md` & audit records).
+
+* **License:** Code is released under the [MIT License](LICENSE). All underlying biological records remain subject to the licensing terms and data-use policies of their respective upstream public databases.
+
+---
+
+## 简体中文
+
+### 这是什么？
+
+**PlantOmics Hub**（npm 包名 `plantomics-hub`）将国内外公开的植物组学数据库接口聚合成一套可审计、可调用的**科研取数与下载工具层**，提供**两个轻量化出口**：
+
+1. **标准 MCP 服务（`stdio` / HTTP）** — 直接接入 Claude Code、Codex、Reasonix 等任意兼容 MCP 协议的 AI 客户端。
+
+2. **DSH（DeepSeek Harness）原生薄插件** — 连接远程 MCP 服务，按需查询与下载分析文件，无需镜像庞大的第三方数据库。
+
+> [!IMPORTANT]
+> **核心定位：** 薄插件 + MCP 服务；**对上游仅只读调用公开接口，对本地提供按需下载工具；不镜像第三方大库、不绕过访问控制**。每次查询与下载落盘均附带完整出处尾注与 `manifest.json`（含数据源、请求参数、组装/注释版本锚与 SHA-256 校验值）。
+
+### 站在植物组学研究者视角，它解决什么问题？
+
+植物组学公共数据本身已经相当丰富，但完成一次基因家族鉴定、跨物种演化或功能注释研究，往往仍要在 3–5 个网页库之间反复下载、手工对表，还要小心隐蔽的「跨版本编号陷阱」。PlantOmics Hub 专注解决四件实实在在的取数痛点：
+
+* **查询与下载一体落盘，告别跨站手工拼表**：用自然语言按需查询并直接调用下载工具，将参考注释（`genes.gff`）、蛋白/CDS 序列（`proteome.fa`、`cds.fa`）、同源组、表达矩阵（`expression.tsv`）、通路、变异记录、3D 结构与文献元数据落盘到本地目录，自动附带含版本锚与 SHA-256 的 `manifest.json`。
+
+* **拦截静默的版本与编号错配**：显式锚定组装与注释版本——例如防止六倍体小麦 `03G` 编号直送 `01G`/`02G` 接口静默返回 `n = 0` 造成「假阴性」，或提醒 GXA 中 `TGACv1` raw counts 与 `IWGSC 02G` TPM 不可按行直接拼接。
+
+* **强制区分实验实测、同源投影与模型预测**：将 **PDBe 实验结构**、**Plant Reactome 同源投影（`isInferred=true`）** 与 **AlphaFold DB 预测模型（`pLDDT` 置信度 ≠ 实验正确性）** 清晰分轨，避免写入论文时混淆证据层级。
+
+* **按需展开控制上下文开销**：会话初始仅常驻 **2 个元工具**（`hub_find_sources`、`hub_status`），根据具体研究问题动态展开对应源工具，不把大量工具说明塞满模型上下文。
+
+### 32 个公开数据库 · 八大科研数据版图
+
+> 当前源码口径快照（`svc.32`）：**32 源 / 117 工具**（含 2 个常驻元工具与 115 个业务工具）。实际数字一律以注册表脚本 `scripts/counts.mjs` 输出为准。
+
+| 组学数据板块 | 代表性公共数据库 | 当前研究就绪度 | 关键口径与排坑提示 |
+| ----- | ----- | ----- | ----- |
+| **1. 基因组、参考组装与泛基因组** | Ensembl Plants、WheatOmics、WheatPanRef v1.3、Gramene、MaizeGDB、IC4R、GWH、Strawberry Data Hub (SDH)、SCOD、NCBI BLAST、UniProt | ● 直接支撑研究 | 不同门户同一物种注释版本常有差异（如小麦 `01G`/`02G`/`03G` 代次、同一基因跨库坐标可差逾 1.3 Mb），跨库合并必须保留版本锚。 |
+| **2. 基因家族与直系同源组** | InterPro / Pfam、PANTHER、OrthoDB v13.0（植物界 413 物种）、Ensembl Compara 116、WheatOmics OrthoFinder（106 麦族装配） | ● 直接支撑研究 | WheatOmics OrthoFinder 仅覆盖麦族装配且不直接输出直/旁系分类字段，跨科属分析建议结合 OrthoDB v13.0 与 Compara 116 互核。 |
+| **3. 系统发育与物种演化树** | Kew PAFTOL（release 4.0，20,485 tips）、Open Tree of Life、WheatOmics Gene Trees | ● 直接支撑研究 | 提供权威物种树与基因树拓扑；论文级复制-丢失（DTL）调和与 $K_a/K_s$ 选择压力建议在本地冷启动重算。 |
+| **4. 转录组表达谱与共表达** | Expression Atlas (GXA)、WheatOmics（15 组织矩阵）、BAR eFP、ATTED-II | ◐ 可取原始表，跨库需对齐 | GXA 部分小麦 raw counts 使用 `TGACv1` 而热图 TPM 使用 `IWGSC 02G`，不可按行硬拼；15 组织小样本不足以支撑稳健 WGCNA 共表达模块。 |
+| **5. GO 注释、富集与代谢通路** | QuickGO、g:Profiler、Plant Reactome、PlantCyc、Planteome、JASPAR（1,745 植物 TF 矩阵） | ● 直接支撑（标注推断） | Plant Reactome **仅水稻为人工策展**，其余物种均为同源投影（`isInferred=true`）；GO 富集须声明背景基因数 $N$，且统计富集不等于因果证明。 |
+| **6. 自然变异、表型与 GWAS** | 1001 Genomes（1,135 份拟南芥）、AraPheno、AraGWAS、WheatOmics VariantHub、T3/Wheat | ◐ 拟南芥闭环；作物表型受控 | 公共世界「基因型远比表型开放」：T3/Wheat 匿名可查 10,877 份基因型档案，但 836,624 条表型观测单元为 `null`；本项目不绕过任何访问控制。 |
+| **7. 蛋白 3D 结构与互作网络** | PDBe（实验晶体结构）、AlphaFold DB（预测模型）、STRING、ThaleMine | ◐ 实验稀疏，严格分轨 | 植物实验结构稀疏（如小麦 136,740 条 UniProt 蛋白仅约 149 条 PDB 实验条目）；小麦 PPI 多为异源转移网络且无方向，`pLDDT` 不等同实验验证。 |
+| **8. 科学文献与元数据** | Europe PMC | ● 直接支撑研究 | 检索公开文献摘要、DOI 与元数据，辅助基准核验；文献间口径冲突仍需研究者人工复核原文。 |
+
+*完整 32 源清单、等级（`T1`/`T2`/`T3`）与各源实测盲区请查阅仓库内的 `docs/源登记表.md`。*
+
+### 物种覆盖与研究就绪度矩阵
+
+图例：**●** 实测直连公开接口 · **◐** 模型预测 / 同源投影 / 跨库需对齐 · **○** 上游缺口或需授权凭证
+
+| 植物类群 | 基因组/组装 | 家族/同源 | 演化树 | 表达谱 | GO/通路 | 变异/GWAS | 3D/互作 | 文献 | 已打通核心源与物种注意事项 |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| **小麦**（*Triticum aestivum*，六倍体） | ● | ● | ● | ● | ◐ | ○ | ◐ | ● | WheatOmics、WheatPanRef v1.3、Ensembl、GXA、T3/Wheat。须锚定 `01G`/`02G`/`03G`；T3 匿名表型为 `null`。 |
+| **水稻**（*Oryza sativa*） | ● | ● | ● | ● | ● | ◐ | ◐ | ● | IC4R、Ensembl、Gramene、Plant Reactome（唯一人工策展植物）、QuickGO。注意 MSU 与 RAP-DB 编号对齐。 |
+| **拟南芥**（*Arabidopsis thaliana*） | ● | ● | ● | ● | ◐ | ● | ● | ● | ThaleMine、1001 Genomes、AraPheno、AraGWAS、PDBe（2,852 实验结构）、BAR eFP。可跑通完整公开变异↔表型↔GWAS 闭环。 |
+| **玉米**（*Zea mays*） | ● | ● | ● | ● | ◐ | ○ | ◐ | ● | MaizeGDB、Ensembl、Gramene、PlantCyc、GXA。需核验 B73 v3/v4/v5 编号代次。 |
+| **草莓**（*F. vesca* 2x / *F. × ananassa* 8x） | ● | ● | ● | ◐ | ◐ | ○ | ◐ | ● | Strawberry Data Hub (SDH)、Ensembl、OrthoDB。上游 SDH 偶发 HTTP 502；不镜像 35.4 GB 原始整库归档包。 |
+| **甘蔗**（*Saccharum* spp.） | ● | ◐ | ● | ○ | ◐ | ○ | ◐ | ● | SCOD、OrthoDB、Kew PAFTOL。SCOD 区间查询仅返回整条基因完全落入区间内的记录。 |
+| **广谱园艺与植物界**（番茄、葡萄、桃、大麦等） | ● | ● | ● | ◐ | ◐ | ○ | ◐ | ● | Ensembl Plants、OrthoDB v13.0、Kew PAFTOL、g:Profiler、GXA、AlphaFold DB。启动建模前应先核验单物种 ID 对齐率。 |
+
+> [!NOTE]
+> **透明声明：** 单个通用库自报目录可达数百至上千物种（如 OrthoDB 植物界 413 物种、g:Profiler 1,113 物种、Kew PAFTOL 20,485 个末端节点），但**目录规模绝不等于全物种全模态覆盖承诺**。目前多库深度串联最扎实的是小麦、水稻、拟南芥与玉米四类核心植物。
+
+### 已核验的科研应用示例
+
+以下示例用于说明 PlantOmics Hub 的跨库取数、下载落盘与版本治理能力（属文献阳性对照或流程迁移验证，不夸大为独立新生物学发现）：
+
+* **六倍体小麦基因家族跨版本审计（`03G → 02G` 桥接）：** 固定 Pfam 阈值（`--cut_ga`）独立鉴定小麦 MADS-box **302** 个成员（原样保留 36 个 `LC` 模型供追溯）与 WRKY **294** 个成员；经 WheatPanRef v1.3 权威 `03G → 02G` 映射后，与文献共有 255 个成员的 MIKC / M-type 二分类一致率达 **98.0%（250/255）**，避免代次不匹配导致的假阴性。
+
+* **跨物种迁移核验（水稻与草莓）：** 同一流程在水稻中跨独立运行稳定复现 **55** 个 MADS-box 成员；在二倍体野草莓（`86` 个）与八倍体栽培草莓（`241` 个）上验证跨倍性取数，同时如实记录上游 SDH 站点偶发 HTTP 502 风险。
+
+* **拟南芥公开变异与 GWAS 闭环：** 串联 1001 Genomes（**1,135** 份自然种质）、AraPheno、AraGWAS、ThaleMine 策展记录与 PDBe 实验晶体结构。
+
+### 能力边界与科学严谨性声明
+
+| 我们明确做到 | 我们明确不做 / 不越界承诺 |
+| ----- | ----- |
+| ✅ **只读上游公开接口 + 提供本地下载工具**：支持按需查询，也支持将序列、注释、表达矩阵等分析文件下载到本地工作区。 | ❌ **不做服务端全库镜像**：不在服务端复制或托管动辄数十 GB 的第三方公共数据库整库归档（如 35.4 GB 原始下载包）。 |
+| ✅ **结果与下载文件全程可追溯**：每次调用返回精简正文 + 完整出处尾注，本地下载自动生成含版本锚与 SHA-256 的 `manifest.json`。 | ❌ **不做账号体系与服务端历史留存**：无状态轻量数据层，不在服务端保存用户查询历史。 |
+| ✅ **证据严格分轨**：明确标注实验实测、同源投影（`isInferred=true`）与算法预测（`pLDDT`）。 | ❌ **不绕过访问控制**：受控育种库（如 T3/Wheat 匿名 `null` 表型）须遵循上游授权规范。 |
+| ✅ **按需展开省上下文**：初始仅 2 个元工具，减少无效工具声明占用。 | ❌ **不做因果过度推断**：GO 富集、GWAS 关联与小样本共表达均为统计结果，非因果证明。 |
+| ✅ **如实披露上游盲区**：所有已知编号陷阱与覆盖缺口公开记入源登记表。 | ❌ **不做内置图表建模一体机或本地模型部署**，也不替上游数据库作使用条款承诺。 |
+
+### 快速接入
+
+#### 方式一：MCP 客户端（Claude Code / Codex / Reasonix）
+
+一行命令直接启动（需本地已安装 Node.js；`plant-omics-mcp` 是 stdio 入口）：
+
+```bash
+npx -p plantomics-hub@latest plant-omics-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "plantomics-hub": {
+      "command": "npx",
+      "args": ["-p", "plantomics-hub@latest", "plant-omics-mcp"]
+    }
+  }
+}
+```
+
+#### 方式二：DSH（DeepSeek Harness）原生薄插件
+
+以薄插件形态连接 PlantOmics Hub 远程 MCP 服务：
+
+* 会话初始仅常驻 2 个元工具，按研究问题在同轮对话内按需展开所需工具。
+
+* 支持在线查询与本地文件下载落盘，自动附带完整出处尾注与 `manifest.json`，便于直接对接本地统计与分析脚本。
+
+* 插件市场索引与双语卡片文案见仓库 `market/` 目录。
+
+### 口径说明、仓库结构与开源许可
+
+* **两套口径互不混用**：仓库以 `scripts/counts.mjs --json` 为**源码口径**，从当前构建产物实测生成；`site/index.html` 是自包含静态页，其中数量是同一口径的人工同步快照；DSH 插件市场卡片（`market/`）展示**发布口径**，由 `scripts/counts.mjs --published` 按已发布 npm 包统计。两者因发布节奏存在短暂差异属正常现象。
+
+* **核心目录**：`src/`（MCP 服务与源适配器）、`site/`（纯静态、自包含落地页）、`web/`（同源 Web 工作台）、`market/`（DSH 插件市场索引）、`docs/`（`docs/源登记表.md` 与核验记录）。
+
+* **开源许可**：本仓库代码基于 [MIT License](LICENSE) 开源；各上游公开数据库的生物学数据版权、引用要求与使用条款归对应数据源所有，使用者须自行遵守。
+
+---
 
 ## 现在支持什么
 
@@ -42,7 +275,6 @@
 | **植物基因组与基因结构库（Phytozome）**（JGI） | T2 | 第 23 源。JGI 植物基因组文件目录：按关键词检索 genome、单 genome 的注释/组装版本与文件类型计数、GFF3/CDS/蛋白/基因组 FASTA 的下载路径与上游文件状态（`RESTORED` / `BACKUP_COMPLETE`）。**自有 BioMart/PhytoMine 2026-11-23 停服**（89,418 B 维护页，无恢复时间表），改走 JGI Data Portal 目录；**只返回目录与路径，不下载、不解析 GFF3、不做基因级/区间/序列查询**；`genome_id` 是 JGI `phytozome_genome_id`（如 323），不是 NCBI taxid；非 RESTORED 不是文件缺失；数据使用状态按 JGI Data Policy（Unrestricted 才可自由再分发） | 3 | 无 |
 | **蛋白家族分类系统（PANTHER）** | T1 | 第 24 源。基因→家族/亚家族（`geneinfo`；`unmapped_list` 是未映射，不等于基因不存在）；家族→成员（`treeinfo`，`taxonFltr` 可把 7 MB 收到约 70 KB）；家族→GO/蛋白分类（本地缓存的 PAINT 祖先节点注释，按 family 字节区间索引，缓存未就位明确报错）。**官网 HTML 是 Cloudflare 403，不是缺 UA**；REST `/services/oai/pantherdb/*` 与静态 `data.pantherdb.org` 可达。**GO 证据码按 PAINT 方法统一标 IBA，文件不逐行给证据码；不是实验验证的基因家族**。数据层许可**未核实**，只按本地研究用途缓存、不再分发；不接 HMM 打分/MSA/富集/16.5 GB gene→GO bulk | 3 | 无 |
 | **蛋白结构数据库（PDBe，EMBL-EBI）** | T1 | 第 25 源。实验解析的 PDB 结构：按关键词/物种拉丁名/UniProt accession 检索条目（可按实验方法与最高分辨率过滤；按 `pdb_id` 分组去重并同时报实体文档数）、单条目摘要 + 实验（分辨率 / R-work / R-free / 空间群 /实体组分 / 生物学组装 / 沉积·发布·修订日期）、UniProt canonical accession → 实验结构映射（链、方法、分辨率、coverage、残基区间）。**实验结构 ≠ AlphaFold 预测结构**；分辨率缺失（NMR/部分 cryo-EM）写「未给」不是 0；coverage 是序列覆盖比例、不是结构质量；检索 `numFound` 按链计，条目数取 `group.ngroups`；404 的「路由不存在」与「该 ID 无数据」分开报；只做查询级、不下载 PDB/mmCIF 坐标文件；许可 EMBL-EBI Terms（B 档，需署名），PDBe 页面未读到 CC0；物种只写实测到条目的拟南芥/水稻/小麦/玉米（2,852 / 114 / 118 / 287 条） | 3 | 无 |
-
 | **功能富集与基因转换（g:Profiler）** | T1 | 第 26 源。g:GOSt 富集（默认 GO:BP，可换 GO:MF/CC、KEGG、REAC、WP 等；返回 p 值、term 大小、交集、背景与上游校正后阈值；gSCS/bonferroni/fdr）、g:Convert 基因 ID 转换（target 命名空间，一个输入可多行，`None`=本次未转换）、g:Orth 跨物种直系同源映射（`N/A`=本次未给出映射）。**富集是统计结果，不是因果**；分析端点只接受 POST JSON；默认只查 GO:BP，避免不传 sources 时带上 KEGG/TRANSFAC 等底层源；不下载 GMT/注释整包。许可：g:Profiler ToS 允许下载/发布/共享/复用结果，需引用 g:Profiler 并遵守底层数据源条款（KEGG/TRANSFAC 商业再分发另核）；只实测六种作物（拟南芥/水稻/玉米/小麦/高粱/大麦） | 3 | 无 |
 | **植物代谢通路数据库（PlantCyc / PMN）** | T2 | 第 27 源。当前 release `PMN17_December2025`（文件日期 `20261021`）：database 目录（581 个 `*_pathways` 文件，不等于 581 个物种）、通路检索（名称/ID 关键词，聚合反应/EC/蛋白/基因数）、单通路明细（reaction/EC/protein/gene 行 + 落盘 manifest）。**只做查询级**：不碰需要 license agreement form 的 Complete Databases 整库包，一次只取被查询 database 的 tab 文件（目录登记最大 14.9 MB）并缓存；`ftp.plantcyc.org` 证书 2026-11-22 过期，工具走同一 bucket 的 GCS 后端；`pmn.plantcyc.org` 是 Incapsula 拦截页。通路表不含化合物；pathway/gene ID 是 Pathway Tools frame ID，不做 KEGG/Plant Reactome 映射。许可 **PMN Open Database License**（royalty-free，可改可再分发，需署名） | 3 | 无 |
 | **拟南芥 GWAS 关联库（AraGWAS Catalog）** | T1 | 第 28 源。拟南芥单物种：关键词搜 study / 表型 / AGI 基因；单 study 的阈值、样本量、DOI + top associations（permutation/Bonferroni/不过滤，可按 chr / MAF / 注释类型过滤）；单 AGI 基因的注释摘要 + 基因区关联。**GWAS 关联是统计关联，不是因果**；`score` 是 -log10(p)，阈值按 study 各自算；不返回原始基因型/表型值/序列，不整包下载/不再分发；数据条目没有单独数据许可（代码 MIT、2020 论文 CC BY 4.0） | 3 | 无 |
@@ -54,10 +286,273 @@
 > **当前源码口径：32 源、117 工具（含 2 个元工具）；默认会话下发 2 个元工具，其余 115 个业务工具按需展开。** 本块由 `npm run counts -- --write` 从 `dist/` 实测生成，勿手改；已发布包能装到什么另见 `npm run counts -- --published`（两者可以不同，发布滞后不是索引写错）。
 <!-- counts:end -->
 
-
-> 对外只提供两种接入方式（远端入口 / 本地 stdio），见下方「接入」。0.7.x 及更早的 `dsh-plugin-plant-omics` 是旧形态，与本包不可同时启用。
+> 对外只提供两种接入方式（远端入口 / 本地 stdio），见下方「接入与开发」。0.7.x 及更早的 `dsh-plugin-plant-omics` 是旧形态，与本包不可同时启用。
 >
 > 已验证：源码离线检查、候选包构建与包内内容一致性、六源最小 HTTP MCP 回放（回放覆盖 6 个源，不等于全部源都有回放）、服务层安全反例。**未验证**：真实宿主装载新包、动态刷新、公网链路的端到端呼叫。npm 上已发布的版本以 `npm view plantomics-hub dist-tags.latest` 现查（本行不写死）；**包内实际数量以 `npm run counts -- --published` 现查，本行不写死**。源等级与实测以[源登记表](docs/源登记表.md)为准。
+
+---
+
+## 接入与开发 · Setup & Operations
+
+### 接入（两种方式，二选一）
+
+> 对外只提供这两种接入方式。本项目自己托管的那份实例属于内部实现，不是用户选项。
+> 两种方式的工具名都带命名空间前缀（如 `mcp__plantomics-hub__wheatomics_search_known_genes`），输出末尾带出处尾注。
+
+#### 方式一 · 零安装：连远端入口（推荐）
+
+**入口** `https://datamcp.moilab.net/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <token>`。
+**token 向维护者申请**（当前没有自助发放渠道）；没带或不对会得到 `401 {"error":"unauthorized"}`。
+`GET /healthz` 免鉴权，返回 `{"status":"ok","version":"…","sources":32,"tools":117,"metaTools":2}`，可用来确认入口在线。其中 `tools` 是**目录**规模；默认会话实际下发多少看 `onDemand` 与 `defaultSessionTools` 两个字段。
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http plantomics-hub https://datamcp.moilab.net/mcp --header "Authorization: Bearer <token>"
+```
+
+**Codex**（`~/.codex/config.toml`）
+
+```toml
+[mcp_servers.plantomics-hub]
+url = "https://datamcp.moilab.net/mcp"
+bearer_token_env_var = "PLANTOMICS_HUB_TOKEN"
+```
+
+token 放环境变量 `PLANTOMICS_HUB_TOKEN`，不写进配置文件；Codex 会自己加 `Authorization: Bearer …`。
+
+**DSH**：在宿主的 MCP 配置里加一条**远端入口**（不是装插件）——transport 选 `streamable-http`，地址同上，加请求头 `Authorization: Bearer <token>`。
+
+**401 与 403 不是一回事**：401 = token 没带或不对；403 = 请求来源未被放行（`Origin` 不在白名单），用户侧遇到时先确认用的是 `https` 入口、请求头拼写完整。
+
+#### 方式二 · 本地 stdio：数据不出本机
+
+进程起在你自己的机器上，工具清单就是当前包那一版；适合不想让查询经过公网的人。
+
+```bash
+npx -p plantomics-hub@latest plant-omics-mcp
+```
+
+**Claude Code**
+
+```bash
+claude mcp add plant-omics -- npx -p plantomics-hub@latest plant-omics-mcp
+```
+
+**通用 JSON**（Codex / Reasonix / 其它客户端）
+
+```json
+{
+  "mcpServers": {
+    "plant-omics": {
+      "command": "npx",
+      "args": ["-p", "plantomics-hub@latest", "plant-omics-mcp"]
+    }
+  }
+}
+```
+
+> 版本号要写**已发布版本**：先跑 `npm view plantomics-hub dist-tags.latest` 现查，而源码 `package.json` 可能已经更新；用未发布版本号会直接装不上。
+
+#### 两种方式都支持：按请求只装你要的源
+
+用请求头 `x-plantomics-sources`，值是逗号/分号/空白分隔的源 id。不带该头的请求行为与全集一致。
+
+```bash
+# 这条请求只看得到 icg 与 scod 的工具（外加 hub_* 元工具）
+curl -s -X POST https://datamcp.moilab.net/mcp \
+  -H 'content-type: application/json' \
+  -H 'authorization: Bearer <token>' \
+  -H 'x-plantomics-sources: icg,scod' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+（方式二没有 HTTP 层，不涉及这个请求头；它按包内注册表全量提供工具。）
+
+约定三条：
+
+| 情况 | 行为 |
+|---|---|
+| 不带该头 / 头为空 | 与端点注册表一致（默认全集，行为不变） |
+| 头里有**注册表没有**的 id | `400 invalid source subset`，`detail` 点名拼错的 id 并列出已登记源；**不许静默返回零工具** |
+| 头里有**有但未启用**的 id | `400`，说明当前启用了哪些（服务端环境变量是上限，请求头只能选、不能扩张） |
+
+**两条必须知道的性质**：
+
+1. **这是上下文预算手段，不是权限隔离。** 无状态服务每条请求各自判断：同一客户端下一条请求不带这个头，
+   照样拿到全集的全部工具。别把它当成"用户访问不到别的源"——要控访问权得另做鉴权设计。
+2. **`initialize` 的 `instructions` 随子集变化，这是有意的。** 其中写明本次启用的源数与工具数，
+   并提示"本请求只启用了部分源"。客户端若缓存握手结果，注意它只对那次请求成立。
+
+**`/healthz` 始终报端点全集**，不受该头影响；工具清单以客户端实际收到的 `tools/list` 为准。
+
+#### 前置环境
+
+- **方式一**：不需要装 Node，也不需要 DSH；客户端需支持 Streamable HTTP。
+- **方式二**：Node.js ≥ 20；客户端需能起本地 stdio 进程。
+- 方式一需能访问 `https://datamcp.moilab.net`；方式二需能直连各数据库。
+- 没有 API key 要求，但不保证各地区网络均可达。
+
+### 升级与验证
+
+- **方式一**：没有安装物，无所谓升级；能力以入口当时返回的 `/healthz` 与工具清单为准。
+- **方式二**：换版本号即升级（`npx -p plantomics-hub@<version> plant-omics-mcp`）；回滚就是把命令改回旧版本，旧版本是否仍在 npm 上以 registry 为准。
+- **验证一次真实调用**：让模型调 `gwh_assembly_lookup`（`entity=assembly`、`id=GWHAAAA00000000`）或 `icg_lookup`（`entity=species`、`id=ICG00115`），确认结果里带出处尾注；再问一个未被覆盖的问题，确认它如实说没有覆盖，而不是拿别的物种数据凑答案。
+- 改完配置要重启客户端的 MCP 进程（方式二）或重新加载配置（方式一）；已开着的会话不会自动换工具清单。
+
+### 开发
+
+```bash
+npm run typecheck   # 类型
+npm test            # 单元 + MCP 协议测试（全离线，不联网）
+npm run probe       # 可达性实测（联网；任一源失败则非零退出）
+npm run stats       # 预算自检（全库只报数；订阅集 > 80 才非零退出）
+npm run counts      # 数量事实（源/工具/逐源/构建信息；--json 出机器产物）
+npm run doctor      # 装机快照自检（已装插件 vs 仓库构建，有实质漂移则非零退出）
+npm run check       # typecheck + test + build + check:counts + check:site + check:wording + stats + check:contracts，提交前最低门槛
+npm run check:wording # web/ 措辞闸（离线）：把 token 生命周期写成确定清除就非零退出
+npm run check:market # 市场双闸（联网）：数量闸 + 措辞闸，任一道红都指出该改哪边
+```
+
+**数量与市场两道闸的分工**（都靠机器核，不靠人记得改）：
+
+| 命令 | 联网 | 锁什么 | 什么时候跑 |
+|---|---|---|---|
+| `npm run check:counts` | 否 | README 标记块、逐源表格、`/healthz` 示例、**按需展开句（默认下发元工具数 / 可展开业务工具数 / 每次上限）**、三处预算常量 vs 本地 `dist` | 每次 `npm run check`（已内置） |
+| `npm run check:contracts` | 否 | 默认集三处读数必须相等：`/catalog.budget.defaultSetTools` = `hub_status` 正文 = `tools/list` 条数；起临时回环服务走运行时接口，不读源码常量 | 每次 `npm run check`（已内置） |
+| `npm run check:wording` | 否 | `web/` 里会误导安全判断的措辞：把「关闭标签页」写成确定清除即失败；README 与输入框提示必须同时有「通常会清除 + 恢复会话可能保留 + 点按钮」 | 每次 `npm run check`（已内置） |
+| `npm run counts:published` | 是 | 市场描述的数量短语 vs **npm 上最新 tarball 的真实数量**（重下载、核 sha512） | 发布前后单独跑 |
+| `npm run check:market` | 是 | 单一入口，两道都跑：**数字闸**（描述数量短语 vs npm 最新 tarball，含 sha512）＋**措辞闸**（`market/scripts/check-index.mjs`：文案逐字等于 `copy.json`、官方校验器、版本、图标）。任一道红都分别点名并给方向 | 发布前、改市场描述后；**刻意不进 `npm run check`** |
+
+为什么市场要两道而不是一道：`counts:published` 只比数量短语，句中其他措辞不在它的判定范围（把「薄插件」改成「插件」它照样绿）；措辞由 `check-index.mjs` 与 `copy.json` 逐字比对来锁。**两道同绿才算市场描述被锁住**，命名单一入口就是为了不再靠人记两条命令。离线 `check` 里不放联网闸，否则没网就等于红灯。
+
+`check:wording` 拦的不是文风，是**会误导安全判断的断言**：读者会按「关闭标签页即清除」判断风险，所以它必须在提交门槛上，而不是靠谁记得手动跑。这个闸第一次运行就拦下了作者自己文档里引用旧措辞的段落——能拦住作者，才说明它在工作。
+
+`npm run build` 除了 `tsc`，还会跑 `scripts/build-client.mjs` 产出 **客户端半边** `dist/client/panel.js`：
+它把包名（= 客户端模块 id）与构建期工具清单注入 `src/client/bundle.js`，并在构建期断言
+「id 与包名一致、`exports["./client"]` 与 `dsh.client.platform` 已声明、产物语法正确」——
+这三件错了在浏览器里的表现都是「装了但没入口」，很难查。清单与注册表漂移由 `test/client.test.ts` 兜住。
+
+**`npm test` 里不许出现真实网络请求。** 上游是否活着由 `probe` 单独回答——两者的红必须能一眼分开。
+
+#### `npm run doctor`：为什么需要它
+
+DSH 装插件是**插件包解包后的物理拷贝**，不是软链。所以同一份代码同时存在两处：
+
+| 你看到的 | 实际跑的是 |
+|---|---|
+| 会话里调工具 | 已装快照（`~/.dsh/profiles/<profile>/node_modules/…`） |
+| `npm test` / `npm run probe` | 仓库 `dist/` |
+
+两者一分叉，最危险的动作就是「改完代码 → 用工具调用验证 → 以为验过了」，而实际验的是旧拷贝
+（§五：静默失效比报错危险）。`doctor` 把这个隐式风险变成随时可查的事实：
+
+```bash
+npm run build && npm run doctor     # 实质漂移 → 退出码 1
+npm run doctor -- --allow-drift     # 明知未重装，只看报告 → 退出码 0
+npm run doctor -- --json            # 机器可读
+npm run doctor -- --installed <dir> # 指定临时 profile 或插件目录（干净安装验收用）
+```
+
+判定口径（2026-10-28 首次实跑后定）：
+
+- **按当前包名 `plantomics-hub` 查**，旧包名 `dsh-plugin-plant-omics` 保留兼容；`--installed` 既可给
+  profile 目录（含 `node_modules/plantomics-hub`），也可直接给插件目录（含 `package.json` + `dist/`）。
+- **`.js` 先剥注释再比哈希**。只改注释或注释里的引用文字不算漂移——否则每次整理注释都亮红灯，红灯一多就会被 `--skip`。
+- 只在一侧存在的文件、`.js` 实质内容不同 → 算漂移，退出码 1。
+- **刻意不进 `npm run check`**：开发期未重装是常态，把常态做成红灯等于逼人跳过检查。
+
+> **为什么不用软链省掉这一步？** desktop profile 由 pnpm 托管（`package.json` 里记本地包路径、
+> lockfile 记 integrity），手工把 `node_modules/plantomics-hub` 换成软链有两个后果：
+> ① 等于热更新，与本项目「攒一批再装」的做法相反；② pnpm 下次 install 按 lockfile 对账，
+> 软链会被静默还原成拷贝。所以选择「不改变安装方式，但让差异可见」。
+
+---
+
+### 代理
+
+本仓不内置代理实现。Node ≥ 24 可直接吃系统代理环境变量：
+
+```bash
+NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7897 node dist/mcp/cli.js
+```
+
+（Windows PowerShell：`$env:NODE_USE_ENV_PROXY=1; $env:HTTPS_PROXY="http://127.0.0.1:7897"`）
+
+---
+
+### 只启用部分源
+
+两种接入方式各有一个口子，按需选用：
+
+- **远端入口（方式一）**：请求头 `x-plantomics-sources: wheatomics,gwh`，见上方「按请求只装你要的源」。
+  只影响这一次请求的上下文预算，不是权限隔离。
+- **本地 stdio（方式二）**：环境变量 `PLANTOMICS_SOURCES`。
+
+```bash
+PLANTOMICS_SOURCES=wheatomics npx -p plantomics-hub@latest plant-omics-mcp
+```
+
+⚠️ 写错源 id 会**直接报错并列出可用源**，不会静默变成「零工具」。这个取舍是刻意的：
+「装上了但什么都没出现」是最难查的失效。
+
+---
+
+### raw 与隐私边界
+
+`ToolResult.raw` 不进入 MCP/DSH 模型上下文。WheatOmics/Strawberry 保留上游结构；GWH/ICG 的 raw 是源级白名单投影，不是原始响应，也不承诺完整字段或条目。两源对已识别联系人键及邮箱模式做删除/省略，邮箱字符串在投影中置 null；无标签电话、微信及自由文本人名不在自动检查范围，不能视为全面脱敏保证。
+
+### 已知限制
+
+- **上游会间歇性挂。** 2026-10-27 实测：WheatOmics 静态首页 200，而 `/api/*` 在 22:12 之后全部 503（上游网关返回）。工具会按 `Retry-After` 退避重试（单次调用总时长上限 45 s），但**不能保证每次都成功**。
+- **只读。** 不提供任何提交/上传/写库能力。
+- **不绕过访问控制。** 需要过 Cloudflare 或登录的源，只登记不实现（见 `docs/源登记表.md` 的 T3 段）。
+- **不做数据镜像。** 要批量下载数据，请回各自的科研项目按那边规则走。
+- **真实 DSH 会话已验收（HTTP 出口）。** 2026-11-13 用真实 DSH（`0.2.1-rc.5`）会话验收了「默认 2 元工具 → `hub_find_sources` 展开 → 宿主收到 `tools/list_changed` 重拉 → 模型当轮调通新工具」这条链路，对照组（不发通知）调不动。证据与逐轮记录见 `docs/architecture/按需展开-2026-11-13/`（私有仓记录，未公开）。stdio 与第三方客户端未在本次验收范围内。
+- **检索层是「发现 + 按需展开」的入口（已实现）。** `hub_find_sources` / `hub_status` 按「明确不做 → 意图 → 物种 → 方向」四道门给候选源与工具名，未命中时如实说没有覆盖。默认会话只下发 2 个元工具，其余 115 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）
+- **侧边栏面板是静态清单。** 只显示构建时的源/工具/盲区，不显示探活或调用统计，也不反映运行时的 `sources` 子集配置；它不能用来判断上游是否可用。
+- **上游限流。** Strawberry Data Hub 的公开额度是 120 请求/分钟（导出 12/分钟），超出返 429 带 `Retry-After`。本仓不内置全局限流器，密集调用需自行节流。
+- **工具输出里的上游文本按数据处理。** 数据库内容可能包含看起来像指令的文字，本仓不做过滤；请在客户端侧把工具输出当数据、不当指令。
+
+---
+
+### 兼容性
+
+| 依赖 | 验过的版本 | 说明 |
+|---|---|---|
+| DeepSeek Harness | **44.7.0** | 插件加载契约（`name`/`inject`/`apply`、`ctx.inject(['tools'])`、`cordis.patch.yml` 的 `insert`）按此版本核对；dsh 仍在快速迭代，升级后请先跑 `npm run check` 再装 |
+| Node.js | ≥ 20（本机 24.14.0） | 用到全局 `fetch`、`AbortController` |
+| `@modelcontextprotocol/sdk` | 1.32.x | 只用低层 `Server`，不用 `McpServer`，故对 zod 版本不敏感 |
+
+⚠️ dsh 对 `cordis.patch.yml` 里**未知的 `name` 是静默跳过**的。升级 dsh 后若工具消失，
+第一件事是核对 `name` 与安装后的包名是否仍一致。
+
+侧边栏入口同理：它依赖宿主的 `sidebar.footer.action` 槽位与 `react` / `react-dom` 平台模块表
+（按本机已装 `@deepseek-ai/dsh-client-ui-sidebar` 的实际声明核对，2026-10-28）。宿主升级若改了槽位名，
+表现是**入口静默消失而工具还在**——先看 `dist/client/panel.js` 是否仍随包安装，再查槽位声明。
+
+---
+
+### 加一个源
+
+照 [`docs/新增一个源.md`](docs/新增一个源.md) 的清单做。核心是三步：**实测定级 → 按实际能力写 manifest 与意图级工具（数量规则见新增源指引） → 抓 fixture 写离线测试**。
+
+---
+
+### 引用
+
+若本工具对你有帮助，引用信息见 [`CITATION.cff`](CITATION.cff)。正式发表前请以仓库最新版本号为准。
+
+设计取舍（为什么不用 zod、为什么单包、为什么输出要有界等）见 [`docs/架构.md`](docs/架构.md)——
+这部分是给"应用笔记 / 论文方法节"准备的素材，不只是给开发者看的。
+
+
+### 迁移提示：长请求先拒绝，不省略出处
+
+完整实际URL（含编码后的所有参数）及本地呈现选项合计超过1536 UTF-8字节时，工具在联网前明确拒绝；尾注预留2560B，正文最多1408B。已发布WheatOmics参数名、类型、名义ID数量上限不改，但达到数量上限并不保证能满足字节预算。
+
+例如一次200个长转录本ID的换算可能不再接受：请按原顺序拆成更小批次（如先试10个），若仍超预算继续减小；中文筛选按URL编码后字节计算。不要通过删掉species/version等消歧参数绕过预算。新错误属于兼容性收紧，不能把它当上游无记录。返回完整请求的错误已分别验证MCP文本和DSH工具错误（离线装配，不等同宿主会话）。
+
 
 ---
 
@@ -179,267 +674,8 @@
 每个工具的输出末尾都带出处：`源 / 完整请求（含参数）/ HTTP 状态 / 耗时 / 查询时刻`，
 数据版本口径另起一行，未知就写未知。单次输出上限 **4 KB（UTF-8 字节）**，超出会截断正文但**保留完整出处**。
 
-### 0.4.0迁移：长请求先拒绝，不省略出处
-
-完整实际URL（含编码后的所有参数）及本地呈现选项合计超过1536 UTF-8字节时，工具在联网前明确拒绝；尾注预留2560B，正文最多1408B。已发布WheatOmics参数名、类型、名义ID数量上限不改，但达到数量上限并不保证能满足字节预算。
-
-例如一次200个长转录本ID的换算可能不再接受：请按原顺序拆成更小批次（如先试10个），若仍超预算继续减小；中文筛选按URL编码后字节计算。不要通过删掉species/version等消歧参数绕过预算。新错误属于兼容性收紧，不能把它当上游无记录。返回完整请求的错误已分别验证MCP文本和DSH工具错误（离线装配，不等同宿主会话）。
 
 ---
-
-## 接入（两种方式，二选一）
-
-> 对外只提供这两种接入方式。本项目自己托管的那份实例属于内部实现，不是用户选项。
-> 两种方式的工具名都带命名空间前缀（如 `mcp__plantomics-hub__wheatomics_search_known_genes`），输出末尾带出处尾注。
-
-### 方式一 · 零安装：连远端入口（推荐）
-
-**入口** `https://datamcp.moilab.net/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <token>`。
-**token 向维护者申请**（当前没有自助发放渠道）；没带或不对会得到 `401 {"error":"unauthorized"}`。
-`GET /healthz` 免鉴权，返回 `{"status":"ok","version":"…","sources":32,"tools":117,"metaTools":2}`，可用来确认入口在线。其中 `tools` 是**目录**规模；默认会话实际下发多少看 `onDemand` 与 `defaultSessionTools` 两个字段。
-
-**Claude Code**
-
-```bash
-claude mcp add --transport http plantomics-hub https://datamcp.moilab.net/mcp --header "Authorization: Bearer <token>"
-```
-
-**Codex**（`~/.codex/config.toml`）
-
-```toml
-[mcp_servers.plantomics-hub]
-url = "https://datamcp.moilab.net/mcp"
-bearer_token_env_var = "PLANTOMICS_HUB_TOKEN"
-```
-
-token 放环境变量 `PLANTOMICS_HUB_TOKEN`，不写进配置文件；Codex 会自己加 `Authorization: Bearer …`。
-
-**DSH**：在宿主的 MCP 配置里加一条**远端入口**（不是装插件）——transport 选 `streamable-http`，地址同上，加请求头 `Authorization: Bearer <token>`。
-
-**401 与 403 不是一回事**：401 = token 没带或不对；403 = 请求来源未被放行（`Origin` 不在白名单），用户侧遇到时先确认用的是 `https` 入口、请求头拼写完整。
-
-### 方式二 · 本地 stdio：数据不出本机
-
-进程起在你自己的机器上，工具清单就是当前包那一版；适合不想让查询经过公网的人。
-
-```bash
-npx -p plantomics-hub@latest plant-omics-mcp
-```
-
-**Claude Code**
-
-```bash
-claude mcp add plant-omics -- npx -p plantomics-hub@latest plant-omics-mcp
-```
-
-**通用 JSON**（Codex / Reasonix / 其它客户端）
-
-```json
-{
-  "mcpServers": {
-    "plant-omics": {
-      "command": "npx",
-      "args": ["-p", "plantomics-hub@latest", "plant-omics-mcp"]
-    }
-  }
-}
-```
-
-> 版本号要写**已发布版本**：先跑 `npm view plantomics-hub dist-tags.latest` 现查，而源码 `package.json` 可能已经更新；用未发布版本号会直接装不上。
-
-### 两种方式都支持：按请求只装你要的源
-
-用请求头 `x-plantomics-sources`，值是逗号/分号/空白分隔的源 id。不带该头的请求行为与全集一致。
-
-```bash
-# 这条请求只看得到 icg 与 scod 的工具（外加 hub_* 元工具）
-curl -s -X POST https://datamcp.moilab.net/mcp \
-  -H 'content-type: application/json' \
-  -H 'authorization: Bearer <token>' \
-  -H 'x-plantomics-sources: icg,scod' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-```
-
-（方式二没有 HTTP 层，不涉及这个请求头；它按包内注册表全量提供工具。）
-
-约定三条：
-
-| 情况 | 行为 |
-|---|---|
-| 不带该头 / 头为空 | 与端点注册表一致（默认全集，行为不变） |
-| 头里有**注册表没有**的 id | `400 invalid source subset`，`detail` 点名拼错的 id 并列出已登记源；**不许静默返回零工具** |
-| 头里有**有但未启用**的 id | `400`，说明当前启用了哪些（服务端环境变量是上限，请求头只能选、不能扩张） |
-
-**两条必须知道的性质**：
-
-1. **这是上下文预算手段，不是权限隔离。** 无状态服务每条请求各自判断：同一客户端下一条请求不带这个头，
-   照样拿到全集的全部工具。别把它当成"用户访问不到别的源"——要控访问权得另做鉴权设计。
-2. **`initialize` 的 `instructions` 随子集变化，这是有意的。** 其中写明本次启用的源数与工具数，
-   并提示"本请求只启用了部分源"。客户端若缓存握手结果，注意它只对那次请求成立。
-
-**`/healthz` 始终报端点全集**，不受该头影响；工具清单以客户端实际收到的 `tools/list` 为准。
-
-### 前置环境
-
-- **方式一**：不需要装 Node，也不需要 DSH；客户端需支持 Streamable HTTP。
-- **方式二**：Node.js ≥ 20；客户端需能起本地 stdio 进程。
-- 方式一需能访问 `https://datamcp.moilab.net`；方式二需能直连各数据库。
-- 没有 API key 要求，但不保证各地区网络均可达。
-
-## 升级与验证
-
-- **方式一**：没有安装物，无所谓升级；能力以入口当时返回的 `/healthz` 与工具清单为准。
-- **方式二**：换版本号即升级（`npx -p plantomics-hub@<version> plant-omics-mcp`）；回滚就是把命令改回旧版本，旧版本是否仍在 npm 上以 registry 为准。
-- **验证一次真实调用**：让模型调 `gwh_assembly_lookup`（`entity=assembly`、`id=GWHAAAA00000000`）或 `icg_lookup`（`entity=species`、`id=ICG00115`），确认结果里带出处尾注；再问一个未被覆盖的问题，确认它如实说没有覆盖，而不是拿别的物种数据凑答案。
-- 改完配置要重启客户端的 MCP 进程（方式二）或重新加载配置（方式一）；已开着的会话不会自动换工具清单。
-
-## 开发
-
-```bash
-npm run typecheck   # 类型
-npm test            # 单元 + MCP 协议测试（全离线，不联网）
-npm run probe       # 可达性实测（联网；任一源失败则非零退出）
-npm run stats       # 预算自检（全库只报数；订阅集 > 80 才非零退出）
-npm run counts      # 数量事实（源/工具/逐源/构建信息；--json 出机器产物）
-npm run doctor      # 装机快照自检（已装插件 vs 仓库构建，有实质漂移则非零退出）
-npm run check       # typecheck + test + build + check:counts + check:site + check:wording + stats + check:contracts，提交前最低门槛
-npm run check:wording # web/ 措辞闸（离线）：把 token 生命周期写成确定清除就非零退出
-npm run check:market # 市场双闸（联网）：数量闸 + 措辞闸，任一道红都指出该改哪边
-```
-
-**数量与市场两道闸的分工**（都靠机器核，不靠人记得改）：
-
-| 命令 | 联网 | 锁什么 | 什么时候跑 |
-|---|---|---|---|
-| `npm run check:counts` | 否 | README 标记块、逐源表格、`/healthz` 示例、**按需展开句（默认下发元工具数 / 可展开业务工具数 / 每次上限）**、三处预算常量 vs 本地 `dist` | 每次 `npm run check`（已内置） |
-| `npm run check:contracts` | 否 | 默认集三处读数必须相等：`/catalog.budget.defaultSetTools` = `hub_status` 正文 = `tools/list` 条数；起临时回环服务走运行时接口，不读源码常量 | 每次 `npm run check`（已内置） |
-| `npm run check:wording` | 否 | `web/` 里会误导安全判断的措辞：把「关闭标签页」写成确定清除即失败；README 与输入框提示必须同时有「通常会清除 + 恢复会话可能保留 + 点按钮」 | 每次 `npm run check`（已内置） |
-| `npm run counts:published` | 是 | 市场描述的数量短语 vs **npm 上最新 tarball 的真实数量**（重下载、核 sha512） | 发布前后单独跑 |
-| `npm run check:market` | 是 | 单一入口，两道都跑：**数字闸**（描述数量短语 vs npm 最新 tarball，含 sha512）＋**措辞闸**（`market/scripts/check-index.mjs`：文案逐字等于 `copy.json`、官方校验器、版本、图标）。任一道红都分别点名并给方向 | 发布前、改市场描述后；**刻意不进 `npm run check`** |
-
-为什么市场要两道而不是一道：`counts:published` 只比数量短语，句中其他措辞不在它的判定范围（把「薄插件」改成「插件」它照样绿）；措辞由 `check-index.mjs` 与 `copy.json` 逐字比对来锁。**两道同绿才算市场描述被锁住**，命名单一入口就是为了不再靠人记两条命令。离线 `check` 里不放联网闸，否则没网就等于红灯。
-
-`check:wording` 拦的不是文风，是**会误导安全判断的断言**：读者会按「关闭标签页即清除」判断风险，所以它必须在提交门槛上，而不是靠谁记得手动跑。这个闸第一次运行就拦下了作者自己文档里引用旧措辞的段落——能拦住作者，才说明它在工作。
-
-`npm run build` 除了 `tsc`，还会跑 `scripts/build-client.mjs` 产出 **客户端半边** `dist/client/panel.js`：
-它把包名（= 客户端模块 id）与构建期工具清单注入 `src/client/bundle.js`，并在构建期断言
-「id 与包名一致、`exports["./client"]` 与 `dsh.client.platform` 已声明、产物语法正确」——
-这三件错了在浏览器里的表现都是「装了但没入口」，很难查。清单与注册表漂移由 `test/client.test.ts` 兜住。
-
-**`npm test` 里不许出现真实网络请求。** 上游是否活着由 `probe` 单独回答——两者的红必须能一眼分开。
-
-### `npm run doctor`：为什么需要它
-
-DSH 装插件是**插件包解包后的物理拷贝**，不是软链。所以同一份代码同时存在两处：
-
-| 你看到的 | 实际跑的是 |
-|---|---|
-| 会话里调工具 | 已装快照（`~/.dsh/profiles/<profile>/node_modules/…`） |
-| `npm test` / `npm run probe` | 仓库 `dist/` |
-
-两者一分叉，最危险的动作就是「改完代码 → 用工具调用验证 → 以为验过了」，而实际验的是旧拷贝
-（§五：静默失效比报错危险）。`doctor` 把这个隐式风险变成随时可查的事实：
-
-```bash
-npm run build && npm run doctor     # 实质漂移 → 退出码 1
-npm run doctor -- --allow-drift     # 明知未重装，只看报告 → 退出码 0
-npm run doctor -- --json            # 机器可读
-npm run doctor -- --installed <dir> # 指定临时 profile 或插件目录（干净安装验收用）
-```
-
-判定口径（2026-10-28 首次实跑后定）：
-
-- **按当前包名 `plantomics-hub` 查**，旧包名 `dsh-plugin-plant-omics` 保留兼容；`--installed` 既可给
-  profile 目录（含 `node_modules/plantomics-hub`），也可直接给插件目录（含 `package.json` + `dist/`）。
-- **`.js` 先剥注释再比哈希**。只改注释或注释里的引用文字不算漂移——否则每次整理注释都亮红灯，红灯一多就会被 `--skip`。
-- 只在一侧存在的文件、`.js` 实质内容不同 → 算漂移，退出码 1。
-- **刻意不进 `npm run check`**：开发期未重装是常态，把常态做成红灯等于逼人跳过检查。
-
-> **为什么不用软链省掉这一步？** desktop profile 由 pnpm 托管（`package.json` 里记本地包路径、
-> lockfile 记 integrity），手工把 `node_modules/plantomics-hub` 换成软链有两个后果：
-> ① 等于热更新，与本项目「攒一批再装」的做法相反；② pnpm 下次 install 按 lockfile 对账，
-> 软链会被静默还原成拷贝。所以选择「不改变安装方式，但让差异可见」。
-
----
-
-## 代理
-
-本仓不内置代理实现。Node ≥ 24 可直接吃系统代理环境变量：
-
-```bash
-NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7897 node dist/mcp/cli.js
-```
-
-（Windows PowerShell：`$env:NODE_USE_ENV_PROXY=1; $env:HTTPS_PROXY="http://127.0.0.1:7897"`）
-
----
-
-## 只启用部分源
-
-两种接入方式各有一个口子，按需选用：
-
-- **远端入口（方式一）**：请求头 `x-plantomics-sources: wheatomics,gwh`，见上方「按请求只装你要的源」。
-  只影响这一次请求的上下文预算，不是权限隔离。
-- **本地 stdio（方式二）**：环境变量 `PLANTOMICS_SOURCES`。
-
-```bash
-PLANTOMICS_SOURCES=wheatomics npx -p plantomics-hub@latest plant-omics-mcp
-```
-
-⚠️ 写错源 id 会**直接报错并列出可用源**，不会静默变成「零工具」。这个取舍是刻意的：
-「装上了但什么都没出现」是最难查的失效。
-
----
-
-## raw 与隐私边界
-
-`ToolResult.raw` 不进入 MCP/DSH 模型上下文。WheatOmics/Strawberry 保留上游结构；GWH/ICG 的 raw 是源级白名单投影，不是原始响应，也不承诺完整字段或条目。两源对已识别联系人键及邮箱模式做删除/省略，邮箱字符串在投影中置 null；无标签电话、微信及自由文本人名不在自动检查范围，不能视为全面脱敏保证。
-
-## 已知限制
-
-- **上游会间歇性挂。** 2026-10-27 实测：WheatOmics 静态首页 200，而 `/api/*` 在 22:12 之后全部 503（上游网关返回）。工具会按 `Retry-After` 退避重试（单次调用总时长上限 45 s），但**不能保证每次都成功**。
-- **只读。** 不提供任何提交/上传/写库能力。
-- **不绕过访问控制。** 需要过 Cloudflare 或登录的源，只登记不实现（见 `docs/源登记表.md` 的 T3 段）。
-- **不做数据镜像。** 要批量下载数据，请回各自的科研项目按那边规则走。
-- **真实 DSH 会话已验收（HTTP 出口）。** 2026-11-13 用真实 DSH（`0.2.1-rc.5`）会话验收了「默认 2 元工具 → `hub_find_sources` 展开 → 宿主收到 `tools/list_changed` 重拉 → 模型当轮调通新工具」这条链路，对照组（不发通知）调不动。证据与逐轮记录见 `docs/architecture/按需展开-2026-11-13/`（私有仓记录，未公开）。stdio 与第三方客户端未在本次验收范围内。
-- **检索层是「发现 + 按需展开」的入口（已实现）。** `hub_find_sources` / `hub_status` 按「明确不做 → 意图 → 物种 → 方向」四道门给候选源与工具名，未命中时如实说没有覆盖。默认会话只下发 2 个元工具，其余 115 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）
-- **侧边栏面板是静态清单。** 只显示构建时的源/工具/盲区，不显示探活或调用统计，也不反映运行时的 `sources` 子集配置；它不能用来判断上游是否可用。
-- **上游限流。** Strawberry Data Hub 的公开额度是 120 请求/分钟（导出 12/分钟），超出返 429 带 `Retry-After`。本仓不内置全局限流器，密集调用需自行节流。
-- **工具输出里的上游文本按数据处理。** 数据库内容可能包含看起来像指令的文字，本仓不做过滤；请在客户端侧把工具输出当数据、不当指令。
-
----
-
-## 兼容性
-
-| 依赖 | 验过的版本 | 说明 |
-|---|---|---|
-| DeepSeek Harness | **44.7.0** | 插件加载契约（`name`/`inject`/`apply`、`ctx.inject(['tools'])`、`cordis.patch.yml` 的 `insert`）按此版本核对；dsh 仍在快速迭代，升级后请先跑 `npm run check` 再装 |
-| Node.js | ≥ 20（本机 24.14.0） | 用到全局 `fetch`、`AbortController` |
-| `@modelcontextprotocol/sdk` | 1.32.x | 只用低层 `Server`，不用 `McpServer`，故对 zod 版本不敏感 |
-
-⚠️ dsh 对 `cordis.patch.yml` 里**未知的 `name` 是静默跳过**的。升级 dsh 后若工具消失，
-第一件事是核对 `name` 与安装后的包名是否仍一致。
-
-侧边栏入口同理：它依赖宿主的 `sidebar.footer.action` 槽位与 `react` / `react-dom` 平台模块表
-（按本机已装 `@deepseek-ai/dsh-client-ui-sidebar` 的实际声明核对，2026-10-28）。宿主升级若改了槽位名，
-表现是**入口静默消失而工具还在**——先看 `dist/client/panel.js` 是否仍随包安装，再查槽位声明。
-
----
-
-## 加一个源
-
-照 [`docs/新增一个源.md`](docs/新增一个源.md) 的清单做。核心是三步：**实测定级 → 按实际能力写 manifest 与意图级工具（数量规则见新增源指引） → 抓 fixture 写离线测试**。
-
----
-
-## 引用
-
-若本工具对你有帮助，引用信息见 [`CITATION.cff`](CITATION.cff)。正式发表前请以仓库最新版本号为准。
-
-设计取舍（为什么不用 zod、为什么单包、为什么输出要有界等）见 [`docs/架构.md`](docs/架构.md)——
-这部分是给"应用笔记 / 论文方法节"准备的素材，不只是给开发者看的。
-
-</details>
 
 ## License
 

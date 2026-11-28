@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
@@ -116,27 +116,26 @@ describe('generatedAt：注册表快照时刻（创建后不可变）', () => {
 });
 
 /**
- * site 渲染路径防回退（负责人 2026-11-03 裁定）。
+ * site 渲染路径防回退（负责人 2026-11-03 裁定；2026-11-28 站点改为自包含单文件）。
  *
  * 要防的是「把内部代号当用户看的标签」；`PLANTOMICS_SOURCES=wheatomics` 这类命令行示例
  * 属于另一类文本，允许存在——但它必须待在 `<code>` / `<pre>` / 命令行上下文里，
  * 一旦写进普通段落或标题就红。
+ *
+ * 0.3.0 起 `site/` 只剩 `site/index.html`：页面文案与数据都在内联 `<script>` 里，
+ * `<script>` / `<style>` / 注释不是静态正文，扫描前按等长空格剥掉（行号不变）。
+ * 同样规则由 `scripts/check-site.mjs` 在 `npm run check:site` 里执行。
  */
 describe('site 渲染路径：源 id 只许待在代码/命令上下文里', () => {
+  const blank = (match: string): string => match.replace(/[^\n]/g, ' ');
   const readRendering = (): { file: string; line: string; index: number }[] => {
     const out: { file: string; line: string; index: number }[] = [];
-    // `source-icons.js` 是生成的数据表（源 id → 图标与主色），源 id 是它的键，
-    // 从 `src/core/source-icons.json` 经 build-data 生成，不是渲染文案。算进来这道闸
-    // 就天生是红的——第一次运行即误报的检查，下一个人会直接关掉。
-    const GENERATED_DATA = new Set(['site/assets/source-icons.js']);
-    const files = ['site/index.html', ...readdirSync('site/assets')
-      .filter((name) => name.endsWith('.js'))
-      .map((name) => `site/assets/${name}`)
-      .filter((file) => !GENERATED_DATA.has(file))];
-    for (const file of files) {
-      const lines = readFileSync(file, 'utf8').split('\n');
-      lines.forEach((line, index) => out.push({ file, line, index: index + 1 }));
-    }
+    const file = 'site/index.html';
+    const text = readFileSync(file, 'utf8')
+      .replace(/<script\b[\s\S]*?<\/script>/gi, blank)
+      .replace(/<style\b[\s\S]*?<\/style>/gi, blank)
+      .replace(/<!--[\s\S]*?-->/g, blank);
+    text.split('\n').forEach((line, index) => out.push({ file, line, index: index + 1 }));
     return out;
   };
 
