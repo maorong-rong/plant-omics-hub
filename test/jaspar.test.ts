@@ -18,7 +18,7 @@ import {
   parseMatrixDetail,
   resolveSpecies,
 } from '../src/sources/jaspar/tools.js';
-import { SPECIES_NAMES_ZH } from '../src/service/species-names.js';
+import { SPECIES_NAMES_ZH } from '../src/core/species-names.js';
 
 const FIXTURE_DIR = path.join(process.cwd(), 'src', 'sources', 'jaspar', 'fixtures');
 const fixture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURE_DIR, name), 'utf8')) as {

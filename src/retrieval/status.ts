@@ -25,7 +25,7 @@ import { InvalidArgumentError } from '../core/errors.js';
 import { validateArgs } from '../core/invoke.js';
 // v2.3「源市场制」：**全库不设上限**，唯一硬阈值是单次订阅集 ≤80，默认集 ≤40 只是软建议。
 // 旧的 MAX_SOURCES/MAX_TOOLS（20/40）只为 `raw.budget` 兼容字段仍在导出，**不参与任何判定**。
-import { DEFAULT_SET_TOOLS_SOFT_MAX, MAX_SOURCES, MAX_TOOLS, SUBSET_TOOLS_HARD_MAX } from '../service/budget.js';
+import { DEFAULT_SET_TOOLS_SOFT_MAX, MAX_SOURCES, MAX_TOOLS, SUBSET_TOOLS_HARD_MAX } from '../core/budget.js';
 import type { ToolDefinition, ToolResult } from '../core/types.js';
 import {
   INTENT_BY_ID,

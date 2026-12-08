@@ -84,6 +84,7 @@ const UNPROVEN: readonly string[] = [
   'plantreactome/hierarchy-rice-circadian.json',
   'kewpaftol/species-tree-head.json',
   'strawberry/catalog.json',
+  'strawberry/expression-ananassa.json',
   'strawberry/expression-empty.json',
   'strawberry/expression.json',
   'strawberry/gene-lookup-404.json',
@@ -93,6 +94,7 @@ const UNPROVEN: readonly string[] = [
   'strawberry/synteny.json',
   'strawberry/tf-empty.json',
   'strawberry/tf-matches.json',
+  'strawberry/tf-status.json',
   'strawberry/tf-summary.json',
   'wheatomics/expression-projects.json',
   'wheatomics/expression-query.json',
@@ -118,6 +120,12 @@ const UNPROVEN: readonly string[] = [
   'wheatomics/go-enrichment.json',
   'wheatomics/kegg-enrichment.json',
   'ensemblplants/homology-oryza-os01.json',
+  'ensemblplants/homology-oryza-zea-ta.json',
+  'ensemblplants/homology-wheat-homoeolog.json',
+  'ensemblplants/lookup-traescs1a02g0000300.json',
+  'ensemblplants/lookup-traescs5a02g391700.json',
+  'ensemblplants/sequence-genomic-expand-neg.json',
+  'ensemblplants/sequence-genomic-expand-pos.json',
   'gxa/experiments-wheat.json',
 ];
 
@@ -228,8 +236,12 @@ interface Entry { rel: string; simulated: boolean; cropped: boolean; payloadRela
  * 2026-11-25 此前的变更工具层契约单：草莓 `/synteny/status` 真采集 1 份（24 个装配；rawBody + sourceSha256），
  *   用于 strawberry_synteny 的装配 ID 校验：307 → 308；CAPTURED 220 → 221。
  * 合计：JSON fixture 273 → 308，真采集 186 → 221；PDB/mmCIF/tree/FASTA 等非 JSON 前缀件仍不计入。
+ * 2026-11-30 v0.3.1 spike 补 6 份无 rawBody 的回放件（homology 跨物种/同种 2 份 + sequence expand 正负链 2 份 +
+ *   两个真实 lookup 2 份）：308 → 314；CAPTURED_COUNT 不变（均无原体，见 UNPROVEN）。
+ * 2026-12-08 SDH 新契约止血：补 2 份回放件（`tf/status` 动态 family 枚举、八倍体表达响应）：314 → 316；
+ *   CAPTURED_COUNT 不变（均无 rawBody，见 UNPROVEN）。
  */
-const FIXTURE_TOTAL = 308;
+const FIXTURE_TOTAL = 316;
 
 /**
  * 扫描集合**按接线派生**：源 id 来自 `src/sources/index.ts` 的注册表，而不是"src/sources 下有哪些目录"。

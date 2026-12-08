@@ -1392,7 +1392,7 @@ export interface ExpansionOutcome {
   readonly hardReached: boolean;
 }
 
-/** 会话侧展开能力（由 `src/on-demand/session.ts` 实现；检索层不碰注册表）。 */
+/** 检索结果只暴露纯数据，不碰注册表实例。 */
 export interface ExpansionSession {
   /** 本会话当前已加载的业务工具名（不含元工具） */
   loadedTools(): readonly string[];

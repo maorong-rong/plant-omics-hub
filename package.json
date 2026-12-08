@@ -1,6 +1,6 @@
 {
   "name": "plantomics-hub",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A verifiable research data & download layer connecting AI assistants to 32 public plant omics databases. 面向植物组学研究者的可审计取数与下载数据层：让自然语言直达 32 个公开植物数据库，支持查询与本地下载落盘，每份结果自带版本锚与出处。",
   "type": "module",
   "license": "MIT",
@@ -11,10 +11,6 @@
       "types": "./dist/dsh/index.d.ts",
       "default": "./dist/dsh/index.js"
     },
-    "./mcp": {
-      "types": "./dist/mcp/server.d.ts",
-      "default": "./dist/mcp/server.js"
-    },
     "./client": "./dist/client/panel.js",
     "./registry": {
       "types": "./dist/core/registry.d.ts",
@@ -23,16 +19,11 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "bin": {
-    "plantomics-hub-mcp": "dist/service/cli.js",
-    "plant-omics-mcp": "dist/mcp/cli.js"
-  },
   "files": [
     "dist",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE",
-    "scripts/start-service.ps1"
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/build-client.mjs",
@@ -45,31 +36,21 @@
     "stats": "node scripts/stats.mjs",
     "counts": "node scripts/counts.mjs",
     "check:counts": "node scripts/counts.mjs --check",
-    "check:contracts": "node scripts/check-contracts.mjs",
-    "check:on-demand": "node scripts/check-on-demand.mjs",
-    "check:on-demand:tokens": "node scripts/measure-on-demand-payload.mjs",
-    "e2e:on-demand": "node scripts/e2e-dsh-on-demand.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:wording": "node web/scripts/check-wording.mjs",
     "counts:published": "node scripts/counts.mjs --published",
-    "status:report": "node scripts/status-report.mjs",
-    "status:check": "node scripts/status-report.mjs --check",
     "check:market": "node scripts/check-market.mjs",
     "doctor": "node scripts/doctor.mjs",
     "install:dsh": "node scripts/install-dsh.mjs",
-    "check": "npm run typecheck && npm run test && npm run build && npm run check:counts && npm run check:site && npm run check:wording && npm run stats && npm run check:contracts",
-    "mcp": "node dist/mcp/cli.js",
+    "check": "npm run typecheck && npm run test && npm run build && npm run check:counts && npm run check:site && npm run check:wording && npm run stats",
     "download": "node dist/download/cli.js",
     "panther:index": "node dist/sources/panther/index-cli.js",
     "maizegdb:index": "node dist/sources/maizegdb/index-cli.js",
-    "onekg:index": "node dist/sources/onekg/index-cli.js",
-    "serve": "node dist/service/cli.js"
+    "onekg:index": "node dist/sources/onekg/index-cli.js"
   },
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
-    "mcp",
-    "model-context-protocol",
     "植物组学",
     "植物",
     "组学",
@@ -82,9 +63,6 @@
     "ic4r",
     "ngdc"
   ],
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2"
-  },
   "devDependencies": {
     "@deepseek-ai/dsh-plugin-market-index": "0.2.1-rc.2",
     "@types/node": "^24.0.0",

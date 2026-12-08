@@ -25,10 +25,9 @@ function findSources(question: string): Promise<string> {
 }
 
 describe('方向门：按方向短语判，不按集合交集判', () => {
-  it('反查（水稻基因→小麦）不可执行，写明方向相反', async () => {
+  it('反查（水稻基因→小麦）在 v0.3.1 补丁后改为可执行：走 ensemblplants 同源', async () => {
     const text = await findSources('水稻基因对应小麦哪个同源基因');
-    expect(text).toContain('方向相反');
-    expect(text).toContain('查询主体是水稻');
+    expect(text).toContain('ensemblplants_homology');
     expect(text).not.toContain('wheatomics_cross_species_homologs');
   });
 
@@ -44,9 +43,9 @@ describe('方向门：按方向短语判，不按集合交集判', () => {
     expect(text).not.toContain('方向相反');
   });
 
-  it('「在X中」是目标端：在小麦里找水稻的同源 → 不可执行', async () => {
+  it('「在X中」是目标端：在小麦里找水稻的同源 → 走 ensemblplants（查询=水稻）', async () => {
     const text = await findSources('在小麦里找水稻的同源基因');
-    expect(text).toContain('方向相反');
+    expect(text).toContain('ensemblplants_homology');
     expect(text).not.toContain('wheatomics_cross_species_homologs');
   });
 
@@ -63,9 +62,9 @@ describe('方向门：按方向短语判，不按集合交集判', () => {
     expect(text).not.toContain('方向相反');
   });
 
-  it('反向同样成立：小麦中查找水稻基因的同源 → 方向相反', async () => {
+  it('反向同样成立：小麦中查找水稻基因的同源 → 走 ensemblplants', async () => {
     const text = await findSources('小麦中查找水稻基因的同源基因');
-    expect(text).toContain('方向相反');
+    expect(text).toContain('ensemblplants_homology');
     expect(text).not.toContain('wheatomics_cross_species_homologs');
   });
 
@@ -76,10 +75,9 @@ describe('方向门：按方向短语判，不按集合交集判', () => {
   });
 
   it('「X的同源基因在Y里」：X 是查询主体，Y 是目标端', async () => {
-    // 水稻基因的同源基因在小麦里 → 是"水稻→小麦"，与本工具（小麦→水稻/拟南芥）方向相反
+    // 水稻基因的同源基因在小麦里 → 是"水稻→小麦"，补丁后由 ensemblplants 承接（不是 wheatomics 反向）
     const reverse = await findSources('水稻的同源基因在小麦里是哪个');
-    expect(reverse).toContain('方向相反');
-    expect(reverse).toContain('查询主体是水稻');
+    expect(reverse).toContain('ensemblplants_homology');
     expect(reverse).not.toContain('wheatomics_cross_species_homologs');
 
     // 反过来：小麦的同源基因在水稻里 → 可执行
@@ -89,7 +87,7 @@ describe('方向门：按方向短语判，不按集合交集判', () => {
   });
 
   it('目标物种不在目标端 → 缺口「目标物种不覆盖」，不是方向相反', async () => {
-    const text = await findSources('小麦基因在玉米里的同源基因');
+    const text = await findSources('小麦基因在高粱里的同源基因');
     expect(text).toContain('目标物种不覆盖');
     expect(text).not.toContain('wheatomics_cross_species_homologs');
   });

@@ -44,7 +44,7 @@ const QUERY_URL = `${BASE}/service/query/results`;
 const MODEL = { name: 'genomic' } as const;
 const BODY_BUDGET = MAX_BODY_BYTES;
 const VERSION = 'InterMine API 35 / BAR ThaleMine v5.1.0-20250704';
-// BAR 的 WAF 对共享默认 UA（`plant-omics-mcp/0.1 …`）返回 403 HTML；同一 URL 换项目 UA 返回 200 JSON。
+// BAR 的 WAF 对共享默认 UA（`plantomics-hub/0.1 …`）返回 403 HTML；同一 URL 换项目 UA 返回 200 JSON。
 // 只在 ThaleMine 请求上显式覆盖，不改全局 UA（与 bar 源同一处理）。
 const THALEMINE_UA = 'plant-omics-agent/1.0 (+https://github.com/maorong-rong/plant-omics)';
 const LICENSE = 'BAR 站点 CC BY 4.0（逐数据集许可混合，见 manifest）';

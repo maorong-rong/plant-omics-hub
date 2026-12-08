@@ -57,7 +57,7 @@ export const manifest: SourceManifest = {
     'eFP 值不是 raw counts：eFP 网页默认 Absolute 模式，帮助页说明显示的是按阈值缩放的归一化信号'
       + '（TGT 500 / RMA / TGT 100 等），Relative 模式才是相对对照值；API 不暴露 mode/阈值/归一化字段。'
       + '因此本仓只写“数据集内处理后信号值”，不写 raw counts，也不跨数据集/物种比较数值。',
-    'WAF/UA：BAR 对共享默认 UA（`plant-omics-mcp/0.1 (research aggregation; see README)`）返回 403 HTML'
+    'WAF/UA：BAR 对共享默认 UA（`plantomics-hub/0.1 (research aggregation; see README)`）返回 403 HTML'
       + '「Request forbidden by administrative rules」；同一 URL 换成带项目地址的 UA 返回 200 JSON。'
       + '本仓只在 BAR 请求上显式覆盖 user-agent，不改全局 UA；这不是 CAPTCHA，也不是源不可用。',
     '网页 eFP CGI 有 CAPTCHA：POST /efp_arabidopsis/cgi-bin/efpWeb.cgi 返回「An error has occurred: Captcha failed」，'

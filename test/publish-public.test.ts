@@ -88,7 +88,7 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
     }
   });
 
-  it('2026-11-14：研究、论文、截图与过程规划文档不进公开树，用户文档放行', () => {
+  it('2026-12-08（NPM031）：docs/ 与 ops/ 整类不导出，工程产物放行', () => {
     const sample = [
       'analysis/context-scaling/README.md',
       'explore/annotation-gap/README.md',
@@ -104,6 +104,10 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
       'docs/现状-2026-11-07.md',
       'docs/架构.md',
       'docs/机制说明.md',
+      'ops/directives/TASK-OMICS-NPM031.md',
+      'ops/briefs/20261208_omics_native3_closeout.md',
+      'src/core/http.ts',
+      'README.md',
     ];
     const { kept, skipped } = whitelist(sample) as { kept: string[]; skipped: string[] };
     for (const forbidden of [
@@ -119,13 +123,19 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
       'site/screenshots/copy-json-2026-11-07/after-full.jpg',
       'docs/agent-host-note.md',
       'docs/现状-2026-11-07.md',
+      'docs/架构.md',
+      'docs/机制说明.md',
+      'ops/directives/TASK-OMICS-NPM031.md',
+      'ops/briefs/20261208_omics_native3_closeout.md',
     ]) {
       expect(skipped, `${forbidden} 应被排除`).toContain(forbidden);
       expect(kept, `${forbidden} 不许进公开树`).not.toContain(forbidden);
     }
-    // 用户文档必须留下：README 链接的架构/机制文档不能因排除研究目录而消失
-    expect(kept).toContain('docs/架构.md');
-    expect(kept).toContain('docs/机制说明.md');
+    // 2026-12-08 收窄口径：研究/流程文档整类不导出，工程产物仍要发（否则包不可用）
+    expect(kept.some((p: string) => p.startsWith('docs/'))).toBe(false);
+    expect(kept.some((p: string) => p.startsWith('ops/'))).toBe(false);
+    expect(kept).toContain('src/core/http.ts');
+    expect(kept).toContain('README.md');
   });
 
   it('2026-11-16：导出的 package.json 必须重写为公开仓元数据（provenance 会核对）', () => {
@@ -160,14 +170,27 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
     const source = readFileSync(new URL('../scripts/publish-public.mjs', import.meta.url), 'utf8');
     const patched = source
       .replace(/export const EXCLUDED_PATHS = \[[^\]]*\];/, 'export const EXCLUDED_PATHS = [];')
-      .replace(/\s*'docs\/任务看板\.md',/g, '');
+      .replace(/\s*'docs\/任务看板\.md',/g, '')
+      .replace(/\s*'docs\/',/g, '');
     expect(patched, '负控：EXCLUDED_PATHS 必须真的被清空（否则负控空转）').toContain('EXCLUDED_PATHS = [];');
     expect(patched, '负控：FORBIDDEN_PREFIXES 里那条也必须去掉').not.toContain("'docs/任务看板.md',");
+    expect(patched, '负控：docs/ 整类前缀也必须去掉').not.toContain("'docs/',");
 
     const mod = await loadPatched(patched, 'neg-kanban');
     const { kept } = mod.whitelist(SAMPLE);
     expect(kept, '去掉排除后看板必须出现——否则说明别处有硬编码兜底，排除项不是承重的')
       .toContain('docs/任务看板.md');
+  });
+
+  it('负控：去掉 docs/ 整类前缀后，普通文档必须重新出现（证明新前缀承重）', async () => {
+    const source = readFileSync(new URL('../scripts/publish-public.mjs', import.meta.url), 'utf8');
+    const patched = source.replace(/\s*'docs\/',/g, '');
+    expect(patched, '负控：docs/ 前缀必须真的被删掉').not.toContain("'docs/',");
+
+    const mod = await loadPatched(patched, 'neg-docs-prefix');
+    const { kept } = mod.whitelist(SAMPLE);
+    expect(kept, '去掉 docs/ 前缀后普通文档必须出现——否则前缀没起作用')
+      .toContain('docs/架构.md');
   });
 
   it('负控：去掉 deploy/ 前缀后，运维物料必须重新出现（证明排除不是空转）', async () => {
@@ -188,6 +211,9 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
     const source = readFileSync(new URL('../scripts/publish-public.mjs', import.meta.url), 'utf8');
     expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'docs\/任务看板\.md'/);
     expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'deploy\/'/);
+    // 2026-12-08（NPM031）：整类目录前缀也必须是承重的，不能只靠逐路径条目。
+    expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'docs\/'/);
+    expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'ops\/'/);
     expect(source).toMatch(/INTERNAL_LINK\s*=.*docs\\\/任务看板\\\.md/);
     // deploy/ 既然不发布，指向它的链接也必须能被降级/拦截，否则公开仓 404
     expect(source).toMatch(/INTERNAL_LINK\s*=.*deploy\\\//);

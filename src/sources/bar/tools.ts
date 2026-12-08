@@ -79,7 +79,7 @@ const LICENSE_BAR = '许可=CC BY 4.0（BAR Open Data Policy，需引用数据�
 const LICENSE_SUBA = '许可=CC BY 4.0（SUBA；BAR 托管，需引用 Hooper et al. 2017）';
 const VERSION_NOTE = '版本=BAR 23-09（about 页）；API swagger 0.0.1';
 /**
- * BAR 的 WAF 对共享默认 UA 返回 403（实测 2026-11-23：`plant-omics-mcp/0.1 …` → 403 HTML；
+ * BAR 的 WAF 对共享默认 UA 返回 403（实测 2026-11-23：`plantomics-hub/0.1 …` → 403 HTML；
  * 换成带项目地址的 UA → 200 JSON）。这是源级差异，只在 BAR 请求上覆盖，不改全局 UA。
  */
 const BAR_UA = 'plant-omics-agent/1.0 (+https://github.com/maorong-rong/plant-omics)';

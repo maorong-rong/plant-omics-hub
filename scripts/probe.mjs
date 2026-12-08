@@ -25,7 +25,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
-const UA = 'plant-omics-mcp-probe/0.1';
+const UA = 'plantomics-hub-probe/0.1';
 const TIMEOUT_MS = 20_000;
 
 /**

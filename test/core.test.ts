@@ -10,7 +10,7 @@ import { DEFAULT_MAX_BYTES, truncateToBytes, utf8Bytes } from '../src/core/forma
 import { validateArgs } from '../src/core/invoke.js';
 import { ToolRegistry } from '../src/core/registry.js';
 import { optionalArrayField, requireArrayField, requireStringArg, splitIds } from '../src/core/shape.js';
-import { SERVER_INFO } from '../src/mcp/server.js';
+import { PACKAGE_VERSION } from '../src/core/package-version.js';
 import type { SourceBundle, ToolDefinition } from '../src/core/types.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,9 +119,9 @@ describe('注册表原子性（审查 P2）', () => {
 });
 
 describe('版本单一来源', () => {
-  it('SERVER_INFO.version 与 package.json 一致', () => {
+  it('PACKAGE_VERSION 与 package.json 一致', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
-    expect(SERVER_INFO.version).toBe(pkg.version);
+    expect(PACKAGE_VERSION).toBe(pkg.version);
   });
 });
 

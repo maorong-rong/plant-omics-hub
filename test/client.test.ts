@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
 import { MAX_SOURCES, MAX_TOOLS, buildCatalog } from '../src/client/catalog.js';
-import { DEFAULT_SET_TOOLS_SOFT_MAX, SUBSET_TOOLS_HARD_MAX } from '../src/service/budget.js';
+import { DEFAULT_SET_TOOLS_SOFT_MAX, SUBSET_TOOLS_HARD_MAX } from '../src/core/budget.js';
 import { createRegistry } from '../src/sources/index.js';
 
 /**

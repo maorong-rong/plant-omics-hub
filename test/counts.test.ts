@@ -8,7 +8,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   checkBudgetConstants,
-  checkInlineNumbers,
   checkPublishedScope,
   checkReadmeBlock,
   checkReadmeTable,
@@ -18,7 +17,6 @@ import {
   inspectRulesAnchor,
   renderDescriptionClause,
   renderReadmeBlock,
-  rewriteInlineNumbers,
   verifyIntegrity,
 } from '../scripts/counts.mjs';
 
@@ -50,9 +48,10 @@ const counts = {
   // 回滚口径的默认集（清单内源 + 元工具）
   defaultSetSources: ['alpha'],
   defaultSetTools: 4,
-  // 产品默认（按需展开）的默认会话下发数 / 可展开数
-  defaultSessionTools: 1,
-  expandableTools: 4,
+  // 统一插件版：默认 static3 三工具；expandableTools 不再使用
+  pluginTools: 3,
+  defaultSessionTools: 3,
+  expandableTools: 0,
   buildInfo: null,
 };
 
@@ -63,53 +62,6 @@ const table = (alpha = 3, beta = 1, alphaTier = 'T1') =>
   + `| **Beta 数据库** | T2 | 覆盖说明 | ${beta} | 无 |\n`;
 
 const readme = (block = renderReadmeBlock(counts), rows = table()) => `${block}\n${head(rows)}`;
-
-/** README 里另外两处内联数量（`/healthz` 示例与「按需展开」句）的规范行。 */
-const DEFAULT_LINE = '默认会话只下发 1 个元工具，其余 4 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）';
-const inlineLines = (healthz = '"sources":2,"tools":5,"metaTools":1', budget = DEFAULT_LINE) =>
-  `- \`GET /healthz\` 返回 \`{${healthz}}\`\n- ${budget}\n`;
-
-describe('README 内联数量（/healthz 示例与「按需展开」句）', () => {
-  it('与 dist 一致时无问题', () => {
-    expect(checkInlineNumbers(inlineLines(), counts)).toEqual([]);
-  });
-
-  it('/healthz 示例写旧数字时点名（这正是「手写必过期」的实证）', () => {
-    const problems = checkInlineNumbers(inlineLines('"sources":6,"tools":25'), counts);
-    expect(problems.length).toBe(1);
-    expect(problems[0]).toContain('/healthz');
-    expect(problems[0]).toContain('"sources":2,"tools":5,"metaTools":1');
-  });
-
-  it('预算句写旧数字时点名', () => {
-    const problems = checkInlineNumbers(inlineLines(undefined, '默认会话只下发 1 个元工具，其余 34 个业务工具按需展开（每次 ≤ 5，会话累计硬上限 80 / 软建议 40）；要静态装齐，用 `x-plantomics-sources` 或 `PLANTOMICS_SOURCES` 显式订阅（订阅集上限 80 个）'), counts);
-    expect(problems.length).toBe(1);
-    expect(problems[0]).toContain('按需展开');
-  });
-
-  it('句子被改写到认不出时也判红（改措辞必须同步生成器）', () => {
-    const problems = checkInlineNumbers('- 这段没有任何可核的数量\n', counts);
-    expect(problems.length).toBe(2);
-    expect(problems.every((problem) => problem.includes('找不到'))).toBe(true);
-  });
-
-  it('--write 会把旧数字改成规范值，改完即通过', () => {
-    // 旧措辞也要能被 --write 归一：这是 README 从「默认全部加载」迁到「默认加载清单」的关键一步。
-    // 断言写成"写完能过检查器"，而不是把整句话再抄一遍到测试里——
-    // 抄一遍等于两份真相，措辞一改测试就得跟着抄，抄错还会假绿。
-    const stale = inlineLines('"sources":6,"tools":25', '当前源码的 34 个工具默认全部加载（订阅集上限 80 个）');
-    const rewritten = rewriteInlineNumbers(stale, counts);
-    expect(rewritten).not.toContain('默认全部加载');
-    expect(checkInlineNumbers(rewritten, counts)).toEqual([]);
-  });
-
-  it('旧口径措辞（「仍全量常驻（规则允许到 N 个）」）能被 --write 迁移到新口径', () => {
-    const legacy = inlineLines(undefined, '当前源码的 5 个工具仍全量常驻（规则允许到 40 个）');
-    const migrated = rewriteInlineNumbers(legacy, counts);
-    expect(migrated).not.toContain('仍全量常驻');
-    expect(checkInlineNumbers(migrated, counts)).toEqual([]);
-  });
-});
 
 describe('README 标记块：由生成器写，手改即红', () => {
   it('与当前生成结果一致时无问题', () => {
@@ -419,11 +371,11 @@ describe('发布口径：市场描述必须等于 tarball 真实数量', () => {
   const clause = renderDescriptionClause(counts);
   const matching = market(`含 ${clause.zh}，覆盖若干物种。`, `${clause.en}, plus more.`);
 
-  it('主句讲按需展开：默认下发数与可展开数来自 counts', () => {
-    expect(clause.zh).toContain('默认会话只下发');
-    expect(clause.zh).toContain('按需展开');
-    expect(clause.en).toContain('by default');
-    expect(clause.en).toContain('on demand');
+  it('主句讲统一插件：默认元工具数与覆盖工具数来自 counts', () => {
+    expect(clause.zh).toContain('插件默认暴露');
+    expect(clause.zh).toContain('覆盖');
+    expect(clause.en).toContain('meta tools');
+    expect(clause.en).toContain('covering');
   });
 
   it('短语一致时无问题', () => {
@@ -437,7 +389,7 @@ describe('发布口径：市场描述必须等于 tarball 真实数量', () => {
     });
     expect(problems.length).toBe(2);
     expect(problems[0]).toContain(renderDescriptionClause(counts).zh);
-    expect(problems[1]).toContain('tools by default');
+    expect(problems[1]).toContain('meta tools');
   });
 
   it('市场第一条就是 npm latest → 版本闸通过', () => {

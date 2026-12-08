@@ -240,12 +240,12 @@ const outPath = path.join(outDir, 'panel.js');
 writeFileSync(outPath, output, 'utf8');
 
 /**
- * 服务端构建标识：写进 dist 供运行时读取，用来拼 `+svc.N.g<sha>`。
+ * 构建标识：写进 dist 供运行时读取，用来拼 `+svc.N.g<sha>`。
  *
  * 为什么不运行时调 git：装到 profile 里的包不是 git 仓库，`git rev-parse` 会失败；
  * 构建期算一次写进产物，运行时只读文件，失败也不致命（退化成没有 sha）。
  */
-const serviceDir = path.join(root, 'dist', 'service');
+const serviceDir = path.join(root, 'dist', 'core');
 mkdirSync(serviceDir, { recursive: true });
 writeFileSync(
   path.join(serviceDir, 'build-info.json'),

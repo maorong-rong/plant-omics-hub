@@ -48,8 +48,8 @@ import { gunzipSync } from 'node:zlib';
  * - `MAX_SOURCES` / `MAX_TOOLS`：为了不破坏已有导入保留的**兼容别名**，值与上面的职责常量相同。
  */
 export const MAX_SUBSCRIPTION_TOOLS = 80;
-/** 每次按需展开上限（与 src/on-demand/config.ts 的 DEFAULT_EXPAND_PER_CALL_MAX 同步；由 checks 交叉核对） */
-export const EXPAND_PER_CALL_MAX = 5;
+/** 插件默认内核 static3 暴露的元工具数（native3：search / help / call）。 */
+export const PLUGIN_TOOL_COUNT = 3;
 export const DEFAULT_SET_TOOLS_SOFT_MAX = 40;
 export const HISTORICAL_SOURCE_LIMIT = 20;
 export const HISTORICAL_TOOL_LIMIT = 40;
@@ -73,7 +73,7 @@ export const README_BEGIN = '<!-- counts:begin -->';
 export const README_END = '<!-- counts:end -->';
 
 /** 读构建信息；dist 不存在（干净克隆、build 之前）时返回 null，不抛。 */
-export function readBuildInfo(buildInfoPath = path.join(ROOT, 'dist', 'service', 'build-info.json')) {
+export function readBuildInfo(buildInfoPath = path.join(ROOT, 'dist', 'core', 'build-info.json')) {
   try {
     const raw = JSON.parse(readFileSync(buildInfoPath, 'utf8'));
     return {
@@ -93,15 +93,15 @@ export function readBuildInfo(buildInfoPath = path.join(ROOT, 'dist', 'service',
  * @param {{ scope?: string, buildInfo?: object|null, buildInfoPath?: string }} [options]
  */
 /**
- * 默认推荐集的源清单：**直接读 src/service/budget.ts 的 DEFAULT_SET_SOURCES**。
+ * 默认推荐集的源清单：**直接读 src/core/budget.ts 的 DEFAULT_SET_SOURCES**。
  *
  * 为什么不在这里再抄一份：抄一份就等于有两个真相，改一边忘一边时，
  * 算出来的「默认推荐集」和运行时下发的集合会悄悄不一致。这里只解析源码里的数组字面量。
  */
 function readDefaultSetSources() {
-  const source = readFileSync(path.join(ROOT, 'src', 'service', 'budget.ts'), 'utf8');
+  const source = readFileSync(path.join(ROOT, 'src', 'core', 'budget.ts'), 'utf8');
   const match = /DEFAULT_SET_SOURCES[^=]*=\s*\[([\s\S]*?)\]/.exec(source);
-  if (!match) throw new Error('读不到 src/service/budget.ts 的 DEFAULT_SET_SOURCES：默认集口径无法确定');
+  if (!match) throw new Error('读不到 src/core/budget.ts 的 DEFAULT_SET_SOURCES：默认集口径无法确定');
   return [...match[1].matchAll(/'([a-z0-9-]+)'/g)].map((hit) => hit[1]);
 }
 
@@ -139,9 +139,10 @@ export function collectCounts(registry, options = {}) {
     defaultSetSources: DEFAULT_SET_SOURCES,
     /** 回滚模式的默认下发数 = 清单内源工具 + 元工具 */
     defaultSetTools,
-    /** 按需展开（产品默认）：默认会话只下发元工具，其余按需展开 */
-    defaultSessionTools: metaToolNames.length,
-    expandableTools: tools - metaToolNames.length,
+    /** 插件默认内核 static3：进程内只注册 3 个元工具，覆盖全量注册表 */
+    pluginTools: PLUGIN_TOOL_COUNT,
+    defaultSessionTools: PLUGIN_TOOL_COUNT,
+    expandableTools: 0,
     tools,
     perSource: built,
     buildInfo: options.buildInfo !== undefined ? options.buildInfo : readBuildInfo(options.buildInfoPath),
@@ -162,20 +163,17 @@ export function buildBudgetReport(counts, subscription, options = {}) {
   const subscriptionTools = subscription ? subscription.tools : undefined;
   const overSubscription = subscriptionTools !== undefined && subscriptionTools > MAX_SUBSCRIPTION_TOOLS;
   const tokenEstimate = counts.tools * TOKENS_PER_TOOL;
-  // 产品默认按需展开；`PLANTOMICS_ON_DEMAND=0` 的回归演练传 onDemand:false。
-  const onDemand = options.onDemand ?? true;
-  const productDefaultTools = counts.defaultSessionTools ?? counts.defaultSetTools ?? 0;
-  const defaultSessionTools = onDemand ? productDefaultTools : counts.defaultSetTools;
-  const expandableTools = onDemand ? counts.expandableTools : 0;
+  // 0.3.1 统一插件版：默认 static3 三工具；`--mode default` 回退 117 工具。
+  const defaultSessionTools = counts.pluginTools ?? PLUGIN_TOOL_COUNT;
+  const expandableTools = 0;
 
   return {
     sources: counts.sources,
     tools: counts.tools,
     metaTools: counts.metaTools,
-    onDemand,
+    onDemand: false,
     defaultSessionTools,
     expandableTools,
-    perCallMax: EXPAND_PER_CALL_MAX,
     defaultSetSources: counts.defaultSetSources,
     defaultSetTools: counts.defaultSetTools,
     perSource: counts.perSource,
@@ -188,7 +186,7 @@ export function buildBudgetReport(counts, subscription, options = {}) {
     tokenEstimate,
     subscriptionTokens: subscriptionTools === undefined ? undefined : subscriptionTools * TOKENS_PER_TOOL,
     subscription: subscription ?? null,
-    overDefaultSuggestion: defaultSessionTools > MAX_TOOLS,
+    overDefaultSuggestion: counts.defaultSetTools > MAX_TOOLS,
     /** 唯一硬阈值：**指定的订阅集**超 80 才为真。全库再大也不会置真 */
     overBudget: overSubscription,
     /** 数字取自哪个构建产物（含 `-dirty` 标记）；`stats` 会把它打在首行 */
@@ -219,11 +217,9 @@ export function renderStatsText(report) {
     '|---|---|---|',
     ...report.perSource.map((source) => `| ${source.id} | ${source.tier} | ${source.tools} |`),
     '',
-    report.onDemand
-      ? `默认会话：${report.defaultSessionTools} 个工具（元工具）；可展开业务工具 ${report.expandableTools} 个`
-        + `（每次 ≤ ${report.perCallMax}；会话累计硬上限 ${report.maxSubscriptionTools} / 软建议 ${report.maxDefaultSetTools}）`
-      : `默认推荐集（清单 ${report.defaultSetSources.join(', ')}）：${report.defaultSetTools} 工具，软建议 ≤ ${report.maxDefaultSetTools}`
-        + (report.overDefaultSuggestion ? ' ⚠️ 已超建议，32K 级上下文会明显拥挤（仅警示，不失败）' : ' ✅'),
+    `插件默认内核：static3，进程内注册 ${report.defaultSessionTools} 个元工具（search / help / call），覆盖 ${report.tools} 个目录工具。`,
+    `回退 --mode default：进程内注册全部 ${report.defaultSetTools} 个工具，软建议 ≤ ${report.maxDefaultSetTools}`
+      + (report.overDefaultSuggestion ? ' ⚠️ 已超建议，32K 级上下文会明显拥挤（仅警示，不失败）' : ' ✅'),
   ];
 
   if (report.subscription) {
@@ -234,14 +230,13 @@ export function renderStatsText(report) {
     );
   } else {
     lines.push(
-      `订阅集：本次未指定（未设 PLANTOMICS_SOURCES）→ 只报默认集；` +
+      `订阅集：本次未指定（未设 PLANTOMICS_SOURCES）→ 只报插件默认；` +
         `硬上限 ${report.maxSubscriptionTools} 工具只对**指定了订阅集**的请求生效`,
     );
   }
 
-  // 语义要说准：有订阅集时报订阅集；没有订阅集时，按需展开模式报「默认会话」而不是「默认集」。
   // 百分比不在脚本里另算一套——占比口径的唯一真相是 AGENTS §10.2，脚本只报 token 数。
-  const scopeLabel = report.subscription ? '订阅集' : (report.onDemand ? '默认会话' : '默认集');
+  const scopeLabel = report.subscription ? '订阅集' : '插件默认';
   const scopeTokens = report.subscription
     ? report.subscriptionTokens
     : report.defaultSessionTools * report.tokensPerTool;
@@ -268,7 +263,7 @@ export function renderReadmeBlock(counts) {
   const metaNote = counts.metaTools > 0 ? `（含 ${counts.metaTools} 个元工具）` : '';
   return [
     README_BEGIN,
-    `> **当前源码口径：${counts.sources} 源、${counts.tools} 工具${metaNote}；默认会话下发 ${counts.defaultSessionTools} 个元工具，其余 ${counts.expandableTools} 个业务工具按需展开。**`
+    `> **当前源码口径：${counts.sources} 源、${counts.tools} 工具${metaNote}；插件默认 static3 暴露 ${counts.pluginTools} 个元工具（search / help / call），\`--mode default\` 回退时进程内注册全部 ${counts.tools} 个工具。**`
       + ' 本块由 `npm run counts -- --write` 从 `dist/` 实测生成，勿手改；'
       + '已发布包能装到什么另见 `npm run counts -- --published`（两者可以不同，发布滞后不是索引写错）。',
     README_END,
@@ -283,65 +278,11 @@ export function renderReadmeBlock(counts) {
  * 两个数都来自发布包 tarball 的实测（`--published`），不许手写。
  */
 export function renderDescriptionClause(counts) {
-  const defaultTools = counts.defaultSessionTools ?? counts.metaTools ?? 0;
-  const expandable = counts.expandableTools ?? Math.max(0, counts.tools - defaultTools);
+  const defaultTools = counts.pluginTools ?? PLUGIN_TOOL_COUNT;
   return {
-    zh: `默认会话只下发 ${defaultTools} 个工具，按需展开 ${expandable} 个业务工具`,
-    en: `ships ${defaultTools} tools by default and expands ${expandable} more on demand`,
+    zh: `插件默认暴露 ${defaultTools} 个元工具，覆盖 ${counts.tools} 个工具`,
+    en: `ships ${defaultTools} meta tools covering ${counts.tools} tools`,
   };
-}
-
-/**
- * README 里散落的数量：每条 = 一个正则 + 它的规范渲染。
- *
- * 为什么不都做成标记块：`/healthz` 示例与已知限制是句子里夹的数字，硬塞块会把句子切断，
- * 读起来更糟。这里用「唯一正则 + 唯一渲染」，`--write` 会照着改，`--check` 会照着核，
- * 另写一套文案就会红——这就是要的效果。
- */
-export function inlineNumberRules(counts) {
-  const metaField = counts.metaTools > 0 ? `,"metaTools":${counts.metaTools}` : '';
-  return [
-    {
-      label: '/healthz 示例里的源数与工具数',
-      pattern: /"sources":\s*\d+,\s*"tools":\s*\d+(?:,\s*"metaTools":\s*\d+)?/g,
-      render: `"sources":${counts.sources},"tools":${counts.tools}${metaField}`,
-    },
-    {
-      label: '「按需展开」句里的默认下发数与可展开数',
-      // 2026-11-13：默认集从"静态清单全量下发"改成"默认 2 个元工具 + 按需展开"。
-      // 锁两件事：① README 必须写清默认只下发多少、可展开多少；② 这些数字与 counts 一致。
-      // 旧措辞（「默认加载清单…」）保留兼容分支，`--write` 会把它归一成新句。
-      pattern: /(?:默认会话只下发\s*\d+\s*个元工具[^\n]*|默认加载清单[^\n]*?（订阅集上限\s*\d+\s*个）|当前源码的\s*\d+\s*个工具(?:仍全量常驻（规则允许到|默认全部加载（订阅集上限)\s*\d+\s*个）)/g,
-      render: `默认会话只下发 ${counts.defaultSessionTools} 个元工具，其余 ${counts.expandableTools} 个业务工具按需展开`
-        + `（每次 ≤ ${EXPAND_PER_CALL_MAX}，会话累计硬上限 ${MAX_SUBSCRIPTION_TOOLS} / 软建议 ${DEFAULT_SET_TOOLS_SOFT_MAX}）；`
-        + `要静态装齐，用 \`x-plantomics-sources\` 或 \`PLANTOMICS_SOURCES\` 显式订阅（订阅集上限 ${MAX_SUBSCRIPTION_TOOLS} 个）`,
-    },
-  ];
-}
-
-/** 逐条核对内联数量：缺句子或数不对都算问题。 */
-export function checkInlineNumbers(readme, counts) {
-  const problems = [];
-  for (const rule of inlineNumberRules(counts)) {
-    const matches = readme.match(rule.pattern) ?? [];
-    if (matches.length === 0) {
-      problems.push(`README 找不到「${rule.label}」，或措辞已改（改措辞要同步 scripts/counts.mjs 的规则）`);
-      continue;
-    }
-    for (const match of matches) {
-      if (match !== rule.render) {
-        problems.push(`README「${rule.label}」写的是 ${match}，应为 ${rule.render}`);
-      }
-    }
-  }
-  return problems;
-}
-
-/** 把内联数量改写成规范结果。 */
-export function rewriteInlineNumbers(readme, counts) {
-  let next = readme;
-  for (const rule of inlineNumberRules(counts)) next = next.replace(rule.pattern, rule.render);
-  return next;
 }
 
 function readReadme(readmePath = path.join(ROOT, 'README.md')) {
@@ -622,7 +563,7 @@ export function checkBudgetConstants(root = ROOT) {
   ];
   for (const pair of pairs) {
     const inCounts = constantOf(path.join('scripts', 'counts.mjs'), pair.countsName);
-    const inBudget = constantOf(path.join('src', 'service', 'budget.ts'), pair.budgetName);
+    const inBudget = constantOf(path.join('src', 'core', 'budget.ts'), pair.budgetName);
     if (inCounts !== null && inBudget !== null && inCounts !== inBudget) {
       problems.push(`${pair.label}不一致：counts.${pair.countsName}=${inCounts}，budget.${pair.budgetName}=${inBudget}`);
     }
@@ -855,7 +796,6 @@ export function checkSourceScope({ counts, readme = readReadme(), root = ROOT, c
     ...safely('预算口径检查', () => checkBudgetConstants(root)),
     ...safely('README 标记块', () => checkReadmeBlock(readme, counts)),
     ...safely('README 逐源表格', () => checkReadmeTable(readme, counts)),
-    ...safely('README 内联数量', () => checkInlineNumbers(readme, counts)),
     ...safely('置顶顺序', () => checkPinnedSources({ counts, root, catalog })),
     ...safely('源图标', () => checkSourceIcons({ counts, root })),
   ];
@@ -869,8 +809,7 @@ export function writeReadme(counts, readmePath = path.join(ROOT, 'README.md')) {
   if (begin < 0 || end < begin) {
     throw new Error(`README 缺少 ${README_BEGIN} / ${README_END} 标记块，先补上标记再生成`);
   }
-  const withBlock = readme.slice(0, begin) + renderReadmeBlock(counts) + readme.slice(end + README_END.length);
-  const next = rewriteInlineNumbers(withBlock, counts);
+  const next = readme.slice(0, begin) + renderReadmeBlock(counts) + readme.slice(end + README_END.length);
   writeFileSync(readmePath, next);
   return next;
 }
@@ -965,7 +904,7 @@ export async function collectPublishedCounts({ marketPath = path.join(ROOT, 'mar
     const { createRegistry } = await import(entry);
     const counts = collectCounts(createRegistry(), {
       scope: 'published',
-      buildInfoPath: path.join(tempDir, 'dist', 'service', 'build-info.json'),
+      buildInfoPath: path.join(tempDir, 'dist', 'core', 'build-info.json'),
     });
     return {
       counts,

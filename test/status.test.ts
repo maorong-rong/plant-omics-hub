@@ -17,7 +17,7 @@ import { utf8Bytes } from '../src/core/format.js';
 import { InvalidArgumentError } from '../src/core/errors.js';
 import type { Fetcher, ToolDefinition } from '../src/core/types.js';
 import { createRegistry } from '../src/sources/index.js';
-import { DEFAULT_SET_TOOLS_SOFT_MAX, MAX_SOURCES, MAX_TOOLS, SUBSET_TOOLS_HARD_MAX } from '../src/service/budget.js';
+import { DEFAULT_SET_TOOLS_SOFT_MAX, MAX_SOURCES, MAX_TOOLS, SUBSET_TOOLS_HARD_MAX } from '../src/core/budget.js';
 import { INTENTS, SOURCE_SEMANTICS, TOOL_CAPABILITIES } from '../src/retrieval/capability-catalog.js';
 import { buildStatusReport, createStatusTool, type StatusSnapshot } from '../src/retrieval/status.js';
 import { statusSnapshotOf } from '../src/retrieval/index.js';

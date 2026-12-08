@@ -383,6 +383,8 @@ export const lookupGene: ToolDefinition = {
  */
 async function verifySpeciesById(ctx: ToolContext, species: SpeciesId, id: string): Promise<{
   lookupRequest: string; status: number; durationMs: number; at: string; assembly: string;
+  /** 该基因在基因组上的链向（lookup 实测返回 1 / -1）；缺失即 undefined，不做默认推断。 */
+  strand?: 1 | -1; start?: number; end?: number;
 }> {
   const url = `${manifest.apiBase}/lookup/id/${encodeURIComponent(id)}?content-type=application/json;species=${species}`;
   const prepared = prepareRequest({ url, sourceName: manifest.displayName });
@@ -421,7 +423,10 @@ async function verifySpeciesById(ctx: ToolContext, species: SpeciesId, id: strin
   }
   return { lookupRequest: prepared.request, status: res.status,
     durationMs: Date.now() - started, at,
-    assembly: text(data.assembly_name, prepared.url, 'assembly_name', 60) };
+    assembly: text(data.assembly_name, prepared.url, 'assembly_name', 60),
+    ...(data.strand === 1 || data.strand === -1 ? { strand: data.strand } : {}),
+    ...(typeof data.start === 'number' && Number.isSafeInteger(data.start) && data.start > 0 ? { start: data.start } : {}),
+    ...(typeof data.end === 'number' && Number.isSafeInteger(data.end) && data.end > 0 ? { end: data.end } : {}) };
 }
 
 /** 序列字符集校验：DNA 只有 ACGTN 等；蛋白含 20 种氨基酸与终止符。 */
@@ -432,7 +437,30 @@ function assertAlphabet(seq: string, kind: 'dna' | 'protein', url: string): void
   if (!target.test(seq)) throw new UpstreamShapeError(`序列含非 ${kind} 字符，结构漂移`, { url });
 }
 
-interface SeqRecord { id: string; molecule: string; seq: string; /** 原始长度，固定不变，避免截断后口径漂移 */ length: number }
+interface SeqRecord {
+  id: string; molecule: string; seq: string;
+  /** 原始长度，固定不变，避免截断后口径漂移 */
+  length: number;
+  /** 基因链向（来自前置 lookup，非序列接口）；缺失即 undefined。 */
+  strand?: 1 | -1;
+  /** `expand_5prime` 请求下的 5' 上游切片（已按链向取头部/尾部）。 */
+  upstream?: string;
+}
+
+/** Ensembl 单次 `expand_5prime` 的本地上限：超过 10 kb 已不属于启动子窗口，拒绝联网。 */
+const MAX_EXPAND_5PRIME = 10_000;
+
+function expand5Prime(raw: unknown, type: 'genomic' | 'protein'): number | undefined {
+  if (raw === undefined || raw === null || raw === '') return undefined;
+  if (type !== 'genomic') {
+    throw new InvalidArgumentError('expand_5prime 只支持 type=genomic；protein 不取上游（尚未联网）');
+  }
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw.trim()) : Number.NaN;
+  if (!Number.isInteger(n) || n < 1 || n > MAX_EXPAND_5PRIME) {
+    throw new InvalidArgumentError(`expand_5prime 必须是 1–${MAX_EXPAND_5PRIME} 的整数（尚未联网）`);
+  }
+  return n;
+}
 
 export const sequence: ToolDefinition = {
   name: 'ensemblplants_sequence',
@@ -440,6 +468,9 @@ export const sequence: ToolDefinition = {
     '按 Ensembl 基因 ID 取该基因的基因组序列（genomic，单位 bp）或蛋白序列（protein，单位 aa）。'
     + '当用户要“这个基因的序列/蛋白序列/翻译产物”时用它。'
     + '**先查 lookup 核验物种再取序列**，因此每次调用会发两次上游请求，两处出处都会列出。'
+    + '可选 `expand_5prime`（仅 genomic，1–10000 bp）向 5\' 端扩展取启动子窗口：'
+    + '返回序列按基因组方向（正链）排列，因此**正链上游在开头 `seq[:N]`、负链上游在末尾 `seq[-N:]`**；'
+    + '本工具按前置 lookup 的链向给出 `upstream` 切片与实际长度。'
     + '一次可能返回多条第转录本序列（实测一个基因回 2 条），**逐条列出、绝不拼接**，最多展示 3 条。'
     + '序列超过正文预算时只展示前缀，并会同时给出**完整长度、展示区间、已截断**三项。'
     + '只支持 genomic 与 protein 两种类型（**cdna/cds 未开放**）；只覆盖已实测四物种；不接区间取序列。',
@@ -453,22 +484,31 @@ export const sequence: ToolDefinition = {
         default: 'genomic',
         description: 'genomic=基因组序列（bp）；protein=蛋白序列（aa）。cdna/cds 未开放',
       },
+      expand_5prime: {
+        type: 'integer', minimum: 1, maximum: MAX_EXPAND_5PRIME,
+        description: '向 5\' 端扩展的碱基数（仅 genomic；用于取启动子窗口，例如 2000）',
+      },
     },
     required: ['species', 'id'],
     additionalProperties: false,
   },
   async run(args, ctx) {
-    only(args, ['species', 'id', 'type']);
+    only(args, ['species', 'id', 'type', 'expand_5prime']);
     const species = requireSpeciesId(args);
     const id = exactlyOne(args, ['id', 'symbol']).value;
     const type = args.type === undefined ? 'genomic' : args.type;
     if (type !== 'genomic' && type !== 'protein') {
       throw new InvalidArgumentError('type 只接受 genomic 或 protein；cdna/cds 未开放（尚未联网）');
     }
+    const expand = expand5Prime(args.expand_5prime, type);
     const verified = await verifySpeciesById(ctx, species, id);
 
+    // `species` 必须随请求发出：实测不带 species 时 REST 会解析到另一个组装
+    // （同一 ID 的 desc 从 chromosome:IWGSC:5A 变成 primary_assembly:GCA951799155v1:Un001），
+    // 对 expand_5prime 的方向判断是致命的。这里显式绑定已核验物种。
     const url = type === 'genomic'
-      ? `${manifest.apiBase}/sequence/id/${encodeURIComponent(id)}?type=genomic;content-type=application/json`
+      ? `${manifest.apiBase}/sequence/id/${encodeURIComponent(id)}?type=genomic;species=${species}`
+        + `${expand === undefined ? '' : `;expand_5prime=${expand}`};content-type=application/json`
       : `${manifest.apiBase}/sequence/id/${encodeURIComponent(id)}?type=protein;multiple_sequences=1;content-type=application/json`;
     const got = await fetchClassified(ctx, url, { endpoint: 'sequence-id', requestKey: id });
     if (got.kind === 'not-found') {
@@ -528,7 +568,15 @@ export const sequence: ToolDefinition = {
       if (typeof seqText !== 'string' || !seqText) throw new UpstreamShapeError('序列缺失或不是非空字符串', { url: prepared.url });
       const molecule = text(r.molecule, prepared.url, 'molecule', 20).toLowerCase();
       assertAlphabet(seqText, molecule === 'protein' ? 'protein' : 'dna', prepared.url);
-      return { id: text(r.id, prepared.url, 'id', 60), molecule, seq: seqText, length: seqText.length };
+      const strand = verified.strand;
+      // Ensembl `expand_5prime` 返回的仍是**正链基因组序列**（实测：
+      // TraesCS5A02G391700 链=-1 时扩展区间在末尾，seq 以基因序列开头、上游 2000 bp 结尾）。
+      // 因此上游切片随链向取头/尾；链向缺失时不给切片，宁可报缺失也不默认正链。
+      const upstream = expand === undefined || strand === undefined
+        ? undefined
+        : strand === -1 ? seqText.slice(-expand) : seqText.slice(0, expand);
+      return { id: text(r.id, prepared.url, 'id', 60), molecule, seq: seqText, length: seqText.length,
+        ...(strand === undefined ? {} : { strand }), ...(upstream === undefined ? {} : { upstream }) };
     });
     const expectMolecule = type === 'genomic' ? 'dna' : 'protein';
     const wrong = records.find((r) => r.molecule !== expectMolecule);
@@ -564,6 +612,11 @@ export const sequence: ToolDefinition = {
       const head = [
         `${id}｜${type}（${unit}）｜共 ${records.length} 条序列`,
         `物种归属：由第 1 步 lookup/id 对基因 ID ${id} 确认为 ${species}；组装 ${verified.assembly}。`,
+        ...(expand === undefined ? [] : [
+          `5'上游扩展：请求 ${expand} bp；按前置 lookup 链向（${verified.strand === -1 ? '负链 -1' : verified.strand === 1 ? '正链 +1' : '缺失'}）取${verified.strand === -1 ? '返回序列末尾' : verified.strand === 1 ? '返回序列开头' : '（链向缺失，未生成切片）'}；`
+            + `实际 ${records.map((r) => r.upstream?.length ?? 0).join(' / ')} bp（按 seq 字符数计；小于请求值是染色体边界截断）`
+            + `${verified.start === undefined || verified.end === undefined ? '' : `；lookup 基因本体 ${verified.end - verified.start + 1} bp`}。`,
+        ]),
         '注：序列接口不含 species 字段，转录本条目的物种归属依赖上游一致性，属已知残余风险；长度按 seq 字符数计。',
       ];
       let used = utf8Bytes(head.join('\n')) + 200;
@@ -577,6 +630,7 @@ export const sequence: ToolDefinition = {
         rendered += 1;
         const truncated = take < r.length;
         const label = `${rendered}. ${r.id}｜共 ${r.length} ${unit}｜第 1–${take} ${unit}`
+          + (expand === undefined ? '' : `｜5'上游 ${r.upstream?.length ?? 'NA'} bp（${r.strand === -1 ? '负链取末尾' : r.strand === 1 ? '正链取开头' : '链向缺失'}）`)
           + (truncated ? '｜**已截断，非完整序列**' : '（完整序列）');
         renderedLines.push('', label, r.seq.slice(0, take));
         used += PER_RECORD_OVERHEAD + take;
@@ -631,10 +685,14 @@ export const sequence: ToolDefinition = {
       extra: `${VERSION}；前置物种核验请求=${verified.lookupRequest}（HTTP ${verified.status}，${verified.durationMs} ms，查询时刻 ${verified.at}）；`
         + `响应体字节数与序列长度是两个量（本条示例：响应字节数 ≠ 碱基数）`,
       raw: { species, requested_id: id, type, unit, assembly: verified.assembly,
+        strand: verified.strand, expand_5prime: expand,
+        gene_length: verified.start === undefined || verified.end === undefined ? undefined : verified.end - verified.start + 1,
         total_records: records.length, shown: shownCount, omitted: omittedCount,
         lookup_request: verified.lookupRequest,
         records: candidates.slice(0, shownCount).map((r, i) => ({ id: r.id, molecule: r.molecule, length: r.length,
           shown_length: built.perRecord[i] ?? 0, truncated: (built.perRecord[i] ?? 0) < r.length,
+          upstream_length: r.upstream?.length,
+          upstream_sequence: r.upstream,
           sequence: r.seq.slice(0, built.perRecord[i] ?? 0) })) },
     });
   },
@@ -778,28 +836,55 @@ export const xrefs: ToolDefinition = {
  */
 const HOMOLOGY_DEFAULT_TARGETS = ['arabidopsis_thaliana'] as const;
 const HOMOLOGY_MAX_PER_SPECIES = 10;
+/** 跨物种目标白名单：v1.2 R5 只要求放开小麦/玉米；水稻仍只作查询主体（避免把小麦→水稻也改道）。 */
+const HOMOLOGY_TARGETS: readonly SpeciesId[] = ['arabidopsis_thaliana', 'triticum_aestivum', 'zea_mays'];
+/** 同种 homoeologues 只对小麦开放（v1.2 R5 的小麦 A/B/D 同源群需求）。 */
+const HOMOEOLOG_SPECIES: SpeciesId = 'triticum_aestivum';
 
 /**
- * 目标物种**只开放拟南芥**。
+ * 跨物种目标白名单：四物种内任选，但**同种请走 `same_species`**。
  *
- * 这是 G5 的实测方向（水稻→拟南芥），也是检索层方向门的现有契约：WheatOmics 的同源工具
- * 只承诺小麦→水稻/拟南芥；若这里放开水稻/小麦/玉米做目标，`水稻→小麦` 这类反查会从
- * "方向相反"变成"可执行"，等于顺手改掉方向门的行为——不在本单授权内。
- * 其他目标物种以后要开，必须同时改这里、能力表的 `speciesScope.target` 与方向门测试。
+ * 2026-11-30 实测：`/homology/id/...?type=all` 里已含 `ortholog_one2one`
+ * `target.species=zea_mays/triticum_aestivum` 的记录（水稻 Os01g0100100 →
+ * 玉米 1 条、小麦 3 条），所以放宽的只是本地白名单，不是新端点。
  */
-function homologyTargets(raw: unknown): SpeciesId[] {
+function homologyTargets(raw: unknown, query: SpeciesId): SpeciesId[] {
   if (raw === undefined || raw === null || raw === '') return [...HOMOLOGY_DEFAULT_TARGETS];
   if (typeof raw !== 'string') throw new InvalidArgumentError('target_species 必须是字符串（尚未联网）');
   const ids = raw.split(/[\s,;]+/).map((item) => item.trim()).filter(Boolean);
   if (ids.length === 0) return [...HOMOLOGY_DEFAULT_TARGETS];
   for (const id of ids) {
-    if (id !== 'arabidopsis_thaliana') {
+    if (!HOMOLOGY_TARGETS.includes(id as SpeciesId)) {
+      throw new InvalidArgumentError(`target_species 不在已开放目标白名单（拟南芥/小麦/玉米）：${id}（尚未联网）`);
+    }
+    if (id === query) {
       throw new InvalidArgumentError(
-        `target_species 目前只开放 arabidopsis_thaliana（G5 实测方向：水稻→拟南芥）；收到 ${id}（尚未联网）`,
+        `target_species 与查询物种相同（${id}）：同种 homoeologues 请用 same_species=true（仅小麦）（尚未联网）`,
       );
     }
   }
-  return ['arabidopsis_thaliana'];
+  return [...new Set(ids as SpeciesId[])];
+}
+
+/**
+ * 同种 homoeologues 模式。
+ *
+ * 实测（2026-11-30）：`?type=homoeolog_one2one` 上游返回 **HTTP 400**
+ * `The type 'homoeolog_one2one' is not a known available type`；同种记录只能从
+ * `type=all` 的整包里按 `type==='homoeolog_one2one' && target.species===query species`
+ * 本地过滤。小麦 TraesCS3A02G087000 实测整包 834,939 B / 357 条，其中同种 homoeolog 2 条。
+ */
+function sameSpeciesMode(raw: unknown, species: SpeciesId, targetRaw: unknown): boolean {
+  if (raw === undefined || raw === null || raw === '') return false;
+  if (typeof raw !== 'boolean') throw new InvalidArgumentError('same_species 必须是布尔值（尚未联网）');
+  if (!raw) return false;
+  if (species !== HOMOEOLOG_SPECIES) {
+    throw new InvalidArgumentError('same_species 目前只支持小麦 triticum_aestivum（尚未联网）');
+  }
+  if (targetRaw !== undefined && targetRaw !== null && targetRaw !== '') {
+    throw new InvalidArgumentError('same_species 与 target_species 不能同时给（尚未联网）');
+  }
+  return true;
 }
 
 function homologyLimit(raw: unknown): number {
@@ -820,13 +905,16 @@ function percId(value: unknown): number | undefined {
 export const homology: ToolDefinition = {
   name: 'ensemblplants_homology',
   description:
-    '在 Ensembl Plants 查一个基因的同源基因（ortholog/paralog），按目标物种过滤并裁剪体积。'
-    + '当用户问「水稻 Os01g0100100 在拟南芥里的同源基因是哪个」时用。'
-    + '**目标物种只开放拟南芥**（arabidopsis_thaliana，默认值）；传其它物种会在联网前被拒绝。'
+    '在 Ensembl Plants 查一个基因的同源基因（ortholog/paralog）；跨物种可按目标物种过滤并裁剪体积，'
+    + '小麦还可用 `same_species=true` 查同种 A/B/D 同源群（homoeolog_one2one）。'
+    + '当用户问「水稻 Os01g0100100 在玉米里的同源基因是哪个」或「小麦这个拷贝的 A/B/D homoeologues 是谁」时用。'
+    + '`target_species` 已开放四物种白名单（拟南芥/水稻/小麦/玉米，默认拟南芥）；'
+    + '**同种记录必须用 `same_species=true`（仅小麦）**，不能用 target_species 指向查询物种。'
     + '每个目标物种正文最多展示 `max_per_species` 条（上限 10）。'
-    + '每条含 `type`（ortholog_one2one/one2many/many2many/other_paralog）、目标基因 ID、`perc_id`/`perc_pos` 与 `dn_ds`。'
-    + '**不把上游 644 KB 整包放进正文**；完整记录在 structuredContent。'
-    + '只支持已实测四物种（拟南芥/水稻/小麦/玉米），不按符号查，也不返回比对序列。',
+    + '每条含 `type`（ortholog_one2one/one2many/many2many/homoeolog_one2one/other_paralog）、目标基因 ID、`perc_id`/`perc_pos` 与 `dn_ds`。'
+    + '**不把上游整包放进正文**；完整记录在 structuredContent。'
+    + '同种 homoeologues 需先拉整包再本地过滤（上游不支持 type=homoeolog_one2one，实测 HTTP 400）。'
+    + '只支持已实测四物种，不按符号查，也不返回比对序列。',
   parameters: {
     type: 'object',
     properties: {
@@ -834,7 +922,12 @@ export const homology: ToolDefinition = {
       id: { type: 'string', description: 'Ensembl 基因 ID，例如水稻 Os01g0100100、拟南芥 AT1G65480' },
       target_species: {
         type: 'string',
-        description: '目标物种；目前只开放 arabidopsis_thaliana（默认值，G5 实测方向）',
+        description: '目标物种（拟南芥/水稻/小麦/玉米，逗号分隔可多选）；默认 arabidopsis_thaliana。不能等于查询物种',
+      },
+      same_species: {
+        type: 'boolean',
+        default: false,
+        description: '小麦专用：查同种 homoeolog_one2one（A/B/D 同源群）；与 target_species 互斥',
       },
       max_per_species: {
         type: 'integer',
@@ -848,10 +941,11 @@ export const homology: ToolDefinition = {
     additionalProperties: false,
   },
   async run(args, ctx) {
-    only(args, ['species', 'id', 'target_species', 'max_per_species']);
+    only(args, ['species', 'id', 'target_species', 'same_species', 'max_per_species']);
     const species = requireSpeciesId(args);
     const id = exactlyOne(args, ['id']).value;
-    const targets = homologyTargets(args.target_species);
+    const sameSpecies = sameSpeciesMode(args.same_species, species, args.target_species);
+    const targets = sameSpecies ? [species] : homologyTargets(args.target_species, species);
     const maxPerSpecies = homologyLimit(args.max_per_species);
 
     const url = `${manifest.apiBase}/homology/id/${species}/${encodeURIComponent(id)}?type=all;content-type=application/json`;
@@ -916,7 +1010,10 @@ export const homology: ToolDefinition = {
       };
     });
     const wanted = new Set<string>(targets);
-    const filtered = records.filter((record) => wanted.has(record.target_species));
+    // 同种 homoeologues：上游 type=homoeolog_one2one 实测 400，只能从 type=all 整包本地过滤。
+    const filtered = sameSpecies
+      ? records.filter((record) => record.type === 'homoeolog_one2one' && record.target_species === species)
+      : records.filter((record) => wanted.has(record.target_species));
     const speciesCounts: Record<string, number> = {};
     for (const target of targets) speciesCounts[target] = 0;
     for (const record of filtered) speciesCounts[record.target_species] = (speciesCounts[record.target_species] ?? 0) + 1;
@@ -927,16 +1024,20 @@ export const homology: ToolDefinition = {
         .slice(0, 8)
         .map((name) => `${name} ${records.filter((record) => record.target_species === name).length}`)
         .join('、');
+      const scope = sameSpecies
+        ? `同种 homoeolog_one2one（${label(species)}）`
+        : `目标物种（${targets.map(label).join('、')}）`;
       return finishResult({
-        body: `「${id}」共 ${records.length} 条同源记录，但目标物种（${targets.map(label).join('、')}）0 条。\n`
+        body: `「${id}」共 ${records.length} 条同源记录，但${scope} 0 条。\n`
+          + (sameSpecies ? '同种 homoeolog_one2one 只能用 type=all 整包本地过滤取得（上游不接受该 type 单独请求）。\n' : '')
           + `本次响应里出现的物种（前 8 个）：${observed || '(无)'}。\n`
           + '0 条只表示该目标物种本次无记录；可换 target_species 或确认基因 ID 的代次。',
         res, prepared, sourceId: manifest.id,
-        extra: `${VERSION}；目标物种过滤后 0 条`,
-        raw: { species, query_id: id, target_species: targets, total_homologies: records.length,
-          filtered: 0, species_counts: speciesCounts, records: [] },
-        structured: { species, query_id: id, target_species: targets, total_homologies: records.length,
-          filtered: 0, species_counts: speciesCounts, records: [] },
+        extra: sameSpecies ? `${VERSION}；同种 homoeolog 过滤后 0 条（type=all 整包 ${records.length} 条）` : `${VERSION}；目标物种过滤后 0 条`,
+        raw: { species, query_id: id, target_species: targets, same_species: sameSpecies,
+          total_homologies: records.length, filtered: 0, species_counts: speciesCounts, records: [] },
+        structured: { species, query_id: id, target_species: targets, same_species: sameSpecies,
+          total_homologies: records.length, filtered: 0, species_counts: speciesCounts, records: [] },
       });
     }
 
@@ -955,10 +1056,13 @@ export const homology: ToolDefinition = {
       record.protein_id ?? '-',
     ]);
     const head = (shown: number): string[] => [
-      `「${id}」（${SPECIES[species].label}）同源查询：共 ${records.length} 条 homology；`
-        + `目标物种 ${targets.map((target) => `${label(target)} ${speciesCounts[target] ?? 0} 条`).join('、')}；`
+      `「${id}」（${SPECIES[species].label}）${sameSpecies ? '同种 homoeologues' : '同源'}查询：共 ${records.length} 条 homology；`
+        + (sameSpecies
+          ? `同种 homoeolog_one2one ${filtered.length} 条；`
+          : `目标物种 ${targets.map((target) => `${label(target)} ${speciesCounts[target] ?? 0} 条`).join('、')}；`)
         + `正文每物种最多 ${maxPerSpecies} 条，展示 ${shown} 条`,
-      '注：type 为上游 homology 类型；perc_id/perc_pos 单位为 %；dn_ds 缺失显示「-」；完整记录见 structuredContent。',
+      '注：type 为上游 homology 类型；perc_id/perc_pos 单位为 %；dn_ds 缺失显示「-」；完整记录见 structuredContent。'
+        + (sameSpecies ? ' 同种记录由 type=all 整包本地过滤（上游 type=homoeolog_one2one 实测 HTTP 400）。' : ''),
     ];
     let shown = shownRecords.length;
     const render = (count: number): string => `${head(count).join('\n')}\n`
@@ -971,11 +1075,13 @@ export const homology: ToolDefinition = {
     return finishResult({
       body: `${body}${omitted > 0 ? `\n（本次正文展示 ${shown} 条，另有 ${omitted} 条目标物种记录未展示；完整记录见 structuredContent）` : ''}`,
       res, prepared, sourceId: manifest.id,
-      extra: `${VERSION}；上游原体 643,943 B（实测 2026-11-10），本工具只回裁剪后的字段`,
+      extra: `${VERSION}；上游原体实测 643,943 B（水稻 Os01g0100100）/ 834,939 B（小麦 TraesCS3A02G087000），本工具只回裁剪后的字段`
+        + `${sameSpecies ? '；同种 homoeolog_one2one 由 type=all 本地过滤' : ''}`,
       raw: {
         species,
         query_id: id,
         target_species: targets,
+        same_species: sameSpecies,
         total_homologies: records.length,
         filtered: filtered.length,
         species_counts: speciesCounts,
@@ -987,6 +1093,7 @@ export const homology: ToolDefinition = {
         species,
         query_id: id,
         target_species: targets,
+        same_species: sameSpecies,
         total_homologies: records.length,
         filtered: filtered.length,
         species_counts: speciesCounts,

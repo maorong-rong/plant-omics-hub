@@ -46,15 +46,17 @@ describe('G5 ensemblplants_homology：水稻→拟南芥，裁剪 644 KB 整包'
     expect(out.structured?.shown).toBe(1);
   });
 
-  it('目标物种只开放拟南芥（G5 实测方向），其他物种在联网前拒绝', async () => {
+  it('目标物种为四物种白名单；同种 target_species 与范围外物种在联网前拒绝', async () => {
     const { ctx, calls } = ok(read('homology-oryza-os01.json').payload);
-    await expect(homology.run({ species: 'oryza_sativa', id: 'Os01g0100100', target_species: 'triticum_aestivum' }, ctx))
+    await expect(homology.run({ species: 'oryza_sativa', id: 'Os01g0100100', target_species: 'homo_sapiens' }, ctx))
       .rejects.toBeInstanceOf(InvalidArgumentError);
-    expect(calls).toHaveLength(0);
+    await expect(homology.run({ species: 'oryza_sativa', id: 'Os01g0100100', target_species: 'oryza_sativa' }, ctx))
+      .rejects.toBeInstanceOf(InvalidArgumentError);
     await expect(homology.run({ species: 'oryza_sativa', id: 'Os01g0100100', max_per_species: 11 }, ctx))
       .rejects.toBeInstanceOf(InvalidArgumentError);
     await expect(homology.run({ species: 'homo_sapiens', id: 'Os01g0100100' }, ctx))
       .rejects.toBeInstanceOf(InvalidArgumentError);
+    expect(calls).toHaveLength(0);
   });
 
   it('上游 data=[] 是合法空：不冒充“没有同源基因”，并提示可重试', async () => {

@@ -1,0 +1,93 @@
+{
+  "capture": {
+    "url": "https://rest.ensembl.org/homology/id/triticum_aestivum/TraesCS3A02G087000?type=all;content-type=application/json",
+    "at": "2026-11-30T06:40:00Z",
+    "status": 200,
+    "contentType": "application/json",
+    "originalBytes": 834939,
+    "simulated": false,
+    "cropping": "trimmed: 只保留 2 条同种 homoeolog_one2one + 1 条 zea_mays ortholog_one2one；删除 align_seq/cigar_line；原始 834,939 B / 357 条",
+    "note": "真实抓取 2026-11-30；同种 homoeolog 需从 type=all 本地过滤（上游 type=homoeolog_one2one 返回 400）"
+  },
+  "payload": {
+    "data": [
+      {
+        "id": "TraesCS3A02G087000",
+        "homologies": [
+          {
+            "source": {
+              "species": "triticum_aestivum",
+              "taxon_id": 4565,
+              "cigar_line": "699M",
+              "protein_id": "TraesCS3A02G087000.1",
+              "align_seq": "MSQPHRRSTGNGGAVSGAGGGGDYIKSWIMCGNLQRSFGSLVREPCGLNPDPYYLKGGKMLRPEKWNACFDTDGKVIGFRKALKFIVLGGMDPSIRAEVWEFLLGCYALSSTTEYRRKLRAARRERYQCLVRQCKSMHPSIGTGELAYAVGSKLMDVRTMPKENDSREEVSTSQRDSENAPGSTVENSNLNYDSGGAPQSQSCSKSAEVAGFNTHNDSPVYNSSKFMVSSTVVNSCLSDSGDYNDMGEPRYDSETFMEYPSLPGTNLFANDGGDVNGVDESLCSFSVPEDRLRQRDECMHSFQINNNIDLIMESNSSDLFQASNSDSAIFHSDAFKQDRWLDDIGYNREIVDSLKISDAPEADFVDGTKSDSPVANKDRVAEWLWTLHRIVVDVVRTDSHLDFYGESRNMARMSDILAVYAWVDPSTGYCQGMSDLLSPFVVLYEDDADAFWCFEMLLRRMRENFQLEGPTGVMKQLEALWKIMELTDTELFEHLSAIGAESLHFAFRMLLVLFRRELSFEESLSMWEMMWAADFDEDAIRNLEANCLEPLLLDVKNDFSCEVKEESRVNKYTRRKSKSRRSHRRNGEIRVSCNPGVKSSTRNPLCGLSGATIWARHQHMPHLSTNVLTKNGDDELPIFCVAAILIINRHKIIRDTHSIDDAIKMFNDNILKINVKRCVRLAVRLRKKYQYKLLKGGSE",
+              "perc_pos": 97.9971,
+              "id": "TraesCS3A02G087000",
+              "perc_id": 97.568
+            },
+            "taxonomy_level": "Triticinae",
+            "dn_ds": null,
+            "target": {
+              "taxon_id": 4565,
+              "species": "triticum_aestivum",
+              "protein_id": "TraesCS3D02G087200.1",
+              "perc_pos": 97.9971,
+              "id": "TraesCS3D02G087200",
+              "perc_id": 97.568
+            },
+            "type": "homoeolog_one2one",
+            "method_link_type": "ENSEMBL_HOMOEOLOGUES"
+          },
+          {
+            "source": {
+              "id": "TraesCS3A02G087000",
+              "perc_id": 93.5622,
+              "align_seq": "----MSQPHRRSTGNGGAVSGAGGGGDYIKSWIMCGNLQRSFGSLVREPCGLNPDPYYLKGGKMLRPEKWNACFDTDGKVIGFRKALKFIVLGGMDPSIRAEVWEFLLGCYALSSTTEYRRKLRAARRERYQCLVRQCKSMHPSIGTGELAYAVGSKLMDVRTMPKENDSREEVSTSQRDSENAPGSTVENSNLNYDSGGAPQSQSCSKSAEVAGFNTHNDSPVYNSSKFMVSSTVVNSCLSDSGDYNDMGEPRYDSETFMEYPSLPGTNLFANDGGDVNGVDESLCSFSVPEDRLRQRDECMHSFQINNNIDLIMESNSSDLFQASNSDSAIFHSDAFKQDRWLDDIGYNREIVDSLKISDAPEADFVDGTKSDSPVANKDRVAEWLWTLHRIVVDVVRTDSHLDFYGESRNMARMSDILAVYAWVDPSTGYCQGMSDLLSPFVVLYEDDADAFWCFEMLLRRMRENFQLEGPTGVMKQLEALWKIMELTDTELFEHLSAIGAESLHFAFRMLLVLFRRELSFEESLSMWEMMWAADFDEDAIRNLEANCLEPLLLDVKNDFSCEVKEESRVNKYTRRKSKSRRSHRRNGEIRVSCNPGVKSSTRNPLCGLSGATIWARHQHMPHLSTNVLTKNGDDELPIFCVAAILIINRHKIIRDTHSIDDAIKMFNDNILKINVKRCVRLAVRLRKKYQYKLLKGGSE---",
+              "protein_id": "TraesCS3A02G087000.1",
+              "perc_pos": 94.7067,
+              "taxon_id": 4565,
+              "species": "triticum_aestivum",
+              "cigar_line": "4D699M3D"
+            },
+            "taxonomy_level": "Triticinae",
+            "dn_ds": null,
+            "target": {
+              "perc_id": 92.6346,
+              "id": "TraesCS3B02G102400",
+              "taxon_id": 4565,
+              "species": "triticum_aestivum",
+              "perc_pos": 93.7677,
+              "protein_id": "TraesCS3B02G102400.1"
+            },
+            "type": "homoeolog_one2one",
+            "method_link_type": "ENSEMBL_HOMOEOLOGUES"
+          },
+          {
+            "target": {
+              "protein_id": "Zm00001eb127200_P002",
+              "perc_pos": 80.9869,
+              "species": "zea_mays",
+              "taxon_id": 4577,
+              "id": "Zm00001eb127200",
+              "perc_id": 71.9884
+            },
+            "type": "ortholog_one2one",
+            "method_link_type": "ENSEMBL_ORTHOLOGUES",
+            "source": {
+              "perc_pos": 79.8283,
+              "protein_id": "TraesCS3A02G087000.1",
+              "align_seq": "MSQPHRRSTGNGGAVSGAGGGGDYIKSWIMC----------GNLQRSFGSLVRE---PCGLNPDPYYLKGGKMLRPEKWNACFDTDGKVIGFRKALKFIVLGGMDPSIRAEVWEFLLGCYALSSTTEYRRKLRAARRERYQCLVRQCKSMHPSIGTGELAYAVGSKLMDVRTMPKENDSREEVSTSQRDSENAPGSTVENSNLNYD--SGGAPQ-SQSCSKSAEVAGFNTHNDSPVYNSSKFMVSSTVVNSCLSDSGDYNDMGEPRYDSETFMEYPSLPGTNLFANDGGDVNGVDESLCSFSVPEDRLRQRDECMHSFQINNNIDLIMESNS--SDLFQASNSDSAIFHSDAFKQDRWLDDIGYNREIVDSLKISDAPEADFVDGTKSDSPVANKDRVAEWLWTLHRIVVDVVRTDSHLDFYGESRNMARMSDILAVYAWVDPSTGYCQGMSDLLSPFVVLYEDDADAFWCFEMLLRRMRENFQLEGPTGVMKQLEALWKIMELTDTELFEHLSAIGAESLHFAFRMLLVLFRRELSFEESLSMWEMMWAADFDEDAIRNLEANCLEPLLLDVKNDFSCEVKEESRVNKYTRRKSKSRRSHRRNGEIR--VSCNPGV-KSSTRNPLCGLSGATIWARHQHMPHLSTNVLTKNG-DDELPIFCVAAILIINRHKIIRDTHSIDDAIKMFNDNILKINVKRCVRLAVRLRKKYQYKLLKGGSE-----",
+              "cigar_line": "31M10D13M3D149M2D6MD117M2D274M2D7MD35MD67M5D",
+              "species": "triticum_aestivum",
+              "taxon_id": 4565,
+              "perc_id": 70.9585,
+              "id": "TraesCS3A02G087000"
+            },
+            "taxonomy_level": "Poaceae",
+            "dn_ds": null
+          }
+        ]
+      }
+    ]
+  }
+}

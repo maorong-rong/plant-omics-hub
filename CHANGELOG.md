@@ -5,6 +5,19 @@
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-12-08（源码版本；未发布）
+
+### ⚠️ 破坏性变更：统一插件版，MCP 出口与服务层整体移除
+
+- **一个 npm 包 = 一个 DSH 插件 = 全部能力**：`src/dsh/index.ts` 改为 `inject = ['tools']`，在插件进程内直接注册工具；不再有远程 MCP / Streamable HTTP 服务、stdio bin 或按需展开会话。
+- **默认内核 `static3`**：进程内注册 `search` / `help` / `call` 三个元工具，覆盖注册表全部 117 个工具；无 FUSE、无子进程、无原生编译，Windows / macOS / Linux 同一份包。
+- **回退开关**：`PLANTOMICS_TOOL_MODE=default` 或 `--mode default` 在同一插件进程内注册全部 117 个工具（含 `hub_find_sources` / `hub_status`），不依赖任何 HTTP。
+- **删除**：`src/mcp/**`、`src/service/**`、`src/on-demand/**`、两个 MCP bin、`./mcp` export、`@modelcontextprotocol/sdk` 依赖、`PLANTOMICS_HUB_URL` / `PLANTOMICS_HUB_TOKEN`、`scripts/start-service.ps1` 与服务侧检查脚本。
+- **计数锚点迁移**：`SERVICE_REVISION=32`、32 源 / 117 工具与预算常量搬到 `src/core/`；`SERVICE_REVISION` 的值不变。
+- **升级方式**：`dsh plugin --profile <name> add plantomics-hub@0.3.1`，装完重启宿主；旧 MCP 入口与 `plant-omics-mcp` bin 不再可用。
+- **发布通道**：恢复 `.github/workflows/publish-npm.yml`（`v*` tag 触发 `npm publish --provenance`）；本 PR 不执行发布，也不改 `market/index.json`。
+- 包版本 `0.3.0` → `0.3.1`（`package-version.ts` 单一来源同步）。
+
 ## [0.3.0] — 2026-11-28（源码版本；未发布）
 
 ### 新增：七源合一（第 26–32 源）+ 21 个工具，一次推到 32 源 117 工具（此前的变更）

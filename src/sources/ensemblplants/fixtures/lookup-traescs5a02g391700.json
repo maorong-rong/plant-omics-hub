@@ -1,0 +1,27 @@
+{
+  "capture": {
+    "url": "https://rest.ensembl.org/lookup/id/TraesCS5A02G391700?content-type=application/json;species=triticum_aestivum",
+    "at": "2026-11-30T06:45:00Z",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 334,
+    "simulated": false,
+    "note": "真实抓取 2026-11-30；lookup 响应原样入库，用于 expand_5prime 链向/坐标断言"
+  },
+  "payload": {
+    "db_type": "core",
+    "species": "triticum_aestivum",
+    "seq_region_name": "5A",
+    "display_name": "Vrn-A1",
+    "assembly_name": "IWGSC",
+    "logic_name": "iwgsc_high_conf",
+    "biotype": "protein_coding",
+    "source": "IWGSC",
+    "start": 587411454,
+    "canonical_transcript": "TraesCS5A02G391700.1.",
+    "id": "TraesCS5A02G391700",
+    "end": 587423416,
+    "object_type": "Gene",
+    "strand": -1
+  }
+}

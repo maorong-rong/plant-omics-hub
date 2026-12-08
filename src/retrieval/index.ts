@@ -9,13 +9,13 @@
  *
  * 2026-11-13：新增 `HubSessionOptions`。按需展开的会话用它把「本会话已装什么、
  * 还有什么没装、三个上限」注入两个元工具；不传就是切换前的静态语义。
- * 会话实例的构造在 `src/on-demand/session.ts`，本文件只搬运只读视图。
+ * 本文件只搬运只读视图，不持有会话状态。
  */
 
 import type { ToolRegistry } from '../core/registry.js';
 import type { ToolDefinition } from '../core/types.js';
 import { PACKAGE_VERSION } from '../core/package-version.js';
-import { SERVICE_REVISION } from '../service/version.js';
+import { SERVICE_REVISION } from '../core/service-version.js';
 import { createFindSourcesTool, type CatalogSnapshot, type ExpansionSession } from './find-sources.js';
 import { createStatusTool, type StatusSessionView, type StatusSnapshot, type StatusSourceView } from './status.js';
 

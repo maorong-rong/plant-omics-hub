@@ -26,8 +26,11 @@ export function validateArgs(tool: ToolDefinition, args: Record<string, unknown>
   const schema = tool.parameters;
   const known = new Set(Object.keys(schema.properties ?? {}));
 
+  const emptyAllowed = tool.allowEmptyRequired === true;
   for (const key of schema.required ?? []) {
-    if (!(key in args) || args[key] === undefined || args[key] === null || args[key] === '') {
+    const missing = !(key in args) || args[key] === undefined || args[key] === null;
+    // 空串默认视同缺参；只有显式声明 allowEmptyRequired 的工具放行（如 search.query）。
+    if (missing || (!emptyAllowed && args[key] === '')) {
       throw new InvalidArgumentError(`缺少必填参数 ${key}`);
     }
   }

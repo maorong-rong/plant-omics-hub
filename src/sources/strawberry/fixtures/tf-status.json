@@ -1,0 +1,320 @@
+{
+  "capture": {
+    "at": "2026-12-08T12:31:43.241040Z",
+    "url": "https://sci.hainanu.edu.cn/strawberry/api/v1/tf/status",
+    "status": 200,
+    "contentType": "application/json",
+    "originalBytes": 22535,
+    "trimmed": [
+      "catalogue.species 与 catalogue.assemblies 未入库；families 58 项完整保留"
+    ]
+  },
+  "payload": {
+    "available": true,
+    "message": "Available",
+    "catalogue": {
+      "release": {
+        "id": "tfv2_20260908_gdr8",
+        "displayName": "Fragaria TF v2 (PlantTFDB v5 rules / Pfam 38.0)",
+        "methodVersion": "fragaria-tf-hybrid-1.0",
+        "plantTfdbVersion": "5.0",
+        "pfamVersion": "38.0",
+        "createdAt": "2026-09-08T10:48:25Z",
+        "activatedAt": "2026-09-08T10:48:55Z"
+      },
+      "totalTfGenes": 166947,
+      "families": [
+        {
+          "name": "AP2",
+          "tfCount": 2011,
+          "assemblyCount": 52
+        },
+        {
+          "name": "ARF",
+          "tfCount": 2051,
+          "assemblyCount": 52
+        },
+        {
+          "name": "ARR-B",
+          "tfCount": 1182,
+          "assemblyCount": 52
+        },
+        {
+          "name": "B3",
+          "tfCount": 7159,
+          "assemblyCount": 52
+        },
+        {
+          "name": "BBR-BPC",
+          "tfCount": 390,
+          "assemblyCount": 52
+        },
+        {
+          "name": "BES1",
+          "tfCount": 888,
+          "assemblyCount": 52
+        },
+        {
+          "name": "bHLH",
+          "tfCount": 12935,
+          "assemblyCount": 52
+        },
+        {
+          "name": "bZIP",
+          "tfCount": 5832,
+          "assemblyCount": 52
+        },
+        {
+          "name": "C2H2",
+          "tfCount": 8395,
+          "assemblyCount": 52
+        },
+        {
+          "name": "C3H",
+          "tfCount": 3787,
+          "assemblyCount": 52
+        },
+        {
+          "name": "CAMTA",
+          "tfCount": 732,
+          "assemblyCount": 52
+        },
+        {
+          "name": "CO-like",
+          "tfCount": 1177,
+          "assemblyCount": 52
+        },
+        {
+          "name": "CPP",
+          "tfCount": 687,
+          "assemblyCount": 52
+        },
+        {
+          "name": "DBB",
+          "tfCount": 570,
+          "assemblyCount": 52
+        },
+        {
+          "name": "Dof",
+          "tfCount": 3027,
+          "assemblyCount": 52
+        },
+        {
+          "name": "E2F/DP",
+          "tfCount": 872,
+          "assemblyCount": 52
+        },
+        {
+          "name": "EIL",
+          "tfCount": 524,
+          "assemblyCount": 52
+        },
+        {
+          "name": "ERF",
+          "tfCount": 10677,
+          "assemblyCount": 52
+        },
+        {
+          "name": "FAR1",
+          "tfCount": 6606,
+          "assemblyCount": 52
+        },
+        {
+          "name": "G2-like",
+          "tfCount": 3982,
+          "assemblyCount": 52
+        },
+        {
+          "name": "GATA",
+          "tfCount": 2303,
+          "assemblyCount": 52
+        },
+        {
+          "name": "GeBP",
+          "tfCount": 983,
+          "assemblyCount": 52
+        },
+        {
+          "name": "GRAS",
+          "tfCount": 6089,
+          "assemblyCount": 52
+        },
+        {
+          "name": "GRF",
+          "tfCount": 1226,
+          "assemblyCount": 52
+        },
+        {
+          "name": "HB-other",
+          "tfCount": 623,
+          "assemblyCount": 52
+        },
+        {
+          "name": "HB-PHD",
+          "tfCount": 233,
+          "assemblyCount": 48
+        },
+        {
+          "name": "HD-ZIP",
+          "tfCount": 3826,
+          "assemblyCount": 52
+        },
+        {
+          "name": "HRT-like",
+          "tfCount": 261,
+          "assemblyCount": 51
+        },
+        {
+          "name": "HSF",
+          "tfCount": 2294,
+          "assemblyCount": 52
+        },
+        {
+          "name": "LBD",
+          "tfCount": 4237,
+          "assemblyCount": 52
+        },
+        {
+          "name": "LFY",
+          "tfCount": 274,
+          "assemblyCount": 51
+        },
+        {
+          "name": "LSD",
+          "tfCount": 346,
+          "assemblyCount": 52
+        },
+        {
+          "name": "M-type_MADS",
+          "tfCount": 3389,
+          "assemblyCount": 52
+        },
+        {
+          "name": "MIKC_MADS",
+          "tfCount": 4385,
+          "assemblyCount": 52
+        },
+        {
+          "name": "MYB",
+          "tfCount": 14956,
+          "assemblyCount": 52
+        },
+        {
+          "name": "MYB_related",
+          "tfCount": 5716,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NAC",
+          "tfCount": 12587,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NF-X1",
+          "tfCount": 248,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NF-YA",
+          "tfCount": 798,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NF-YB",
+          "tfCount": 1716,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NF-YC",
+          "tfCount": 1199,
+          "assemblyCount": 52
+        },
+        {
+          "name": "Nin-like",
+          "tfCount": 1094,
+          "assemblyCount": 52
+        },
+        {
+          "name": "NZZ/SPL",
+          "tfCount": 127,
+          "assemblyCount": 51
+        },
+        {
+          "name": "RAV",
+          "tfCount": 648,
+          "assemblyCount": 52
+        },
+        {
+          "name": "S1Fa-like",
+          "tfCount": 133,
+          "assemblyCount": 51
+        },
+        {
+          "name": "SAP",
+          "tfCount": 104,
+          "assemblyCount": 47
+        },
+        {
+          "name": "SBP",
+          "tfCount": 2046,
+          "assemblyCount": 52
+        },
+        {
+          "name": "SRS",
+          "tfCount": 737,
+          "assemblyCount": 52
+        },
+        {
+          "name": "STAT",
+          "tfCount": 141,
+          "assemblyCount": 52
+        },
+        {
+          "name": "TALE",
+          "tfCount": 2274,
+          "assemblyCount": 52
+        },
+        {
+          "name": "TCP",
+          "tfCount": 2229,
+          "assemblyCount": 52
+        },
+        {
+          "name": "Trihelix",
+          "tfCount": 4373,
+          "assemblyCount": 52
+        },
+        {
+          "name": "VOZ",
+          "tfCount": 283,
+          "assemblyCount": 52
+        },
+        {
+          "name": "Whirly",
+          "tfCount": 206,
+          "assemblyCount": 52
+        },
+        {
+          "name": "WOX",
+          "tfCount": 1813,
+          "assemblyCount": 52
+        },
+        {
+          "name": "WRKY",
+          "tfCount": 7632,
+          "assemblyCount": 52
+        },
+        {
+          "name": "YABBY",
+          "tfCount": 733,
+          "assemblyCount": 52
+        },
+        {
+          "name": "ZF-HD",
+          "tfCount": 1201,
+          "assemblyCount": 52
+        }
+      ]
+    }
+  }
+}

@@ -174,6 +174,15 @@ export interface ToolResultMeta {
 export interface ToolResult {
   /** 给模型看的成品文本（已排版，含出处尾注） */
   text: string;
+  /**
+   * 工具层的结构化失败标记（可选）。
+   *
+   * 缺省 false：既有工具用抛异常表达失败，MCP 出口把异常映射成 `isError`。
+   * 原生 3 工具后端需要把 `param_error` / `timeout` / `policy_denied` 等**结构化类别**
+   * 放进文本同时标记失败，但不希望经异常再被包装一层；MCP 出口看到该字段就原样透出
+   * `isError: true`。对既有工具是纯增量，不改变任何现有行为。
+   */
+  isError?: boolean;
   /** 可选的原始结构，便于程序化消费与调试；不进模型上下文 */
   raw?: unknown;
   /**
@@ -193,6 +202,15 @@ export interface ToolDefinition {
   /** 说清「什么时候该用它」，而不是「它内部做了什么」 */
   description: string;
   parameters: JsonSchema;
+  /**
+   * 必填参数是否允许空串。
+   *
+   * 缺省 false：`validateArgs` 把空串视同缺参（既有工具全部按这个口径，改不得）。
+   * 原生 3 工具后端的 `search.query` 例外——契约明确规定空 query 表示
+   * 「列出全部工具名」，所以它显式打开这个开关。`required` 仍然生效：完全不传
+   * query 依旧在进入后端前被拦下。
+   */
+  allowEmptyRequired?: boolean;
   run(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolResult>;
 }
 

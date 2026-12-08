@@ -108,8 +108,8 @@ import { manifest as ncbiblastManifest } from './ncbiblast/manifest.js';
 import { tools as ncbiblastTools } from './ncbiblast/tools.js';
 import { validateProbe as validateNcbiblastProbe } from './ncbiblast/probe.js';
 import { createHubTools } from '../retrieval/index.js';
-import { assertSubsetBudget } from '../service/budget.js';
-import { speciesNameZh } from '../service/species-names.js';
+import { assertSubsetBudget } from '../core/budget.js';
+import { speciesNameZh } from '../core/species-names.js';
 
 const bundles: SourceBundle[] = [
   { manifest: wheatomicsManifest, tools: wheatomicsTools, validateProbe: validateWheatomicsProbe },

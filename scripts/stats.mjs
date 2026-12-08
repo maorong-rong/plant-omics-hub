@@ -21,7 +21,6 @@
  */
 
 import { createRegistry, parseSourceList } from '../dist/sources/index.js';
-import { onDemandEnabled } from '../dist/on-demand/config.js';
 
 import { buildBudgetReport, collectCounts, renderStatsText } from './counts.mjs';
 
@@ -37,7 +36,7 @@ if (enabled) {
   subscription = { requested: enabled, sources: subset.sources, tools: subset.tools };
 }
 
-const report = buildBudgetReport(counts, subscription, { onDemand: onDemandEnabled() });
+const report = buildBudgetReport(counts, subscription);
 
 if (asJson) {
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

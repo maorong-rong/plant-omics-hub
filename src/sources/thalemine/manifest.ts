@@ -64,7 +64,7 @@ export const manifest: SourceManifest = {
       + '不能把 GeneRIF/TAIR 注释条数写成“表达量/实验数”。',
     'InterMine query/results 的每个 where 约束必须带 `code`；同一查询去掉 code 上游返回 HTTP 500 '
       + '“Service failed”（2026-11-24 实测），不是“数据不存在”。本仓所有查询都显式带 code。',
-    'BAR 的 WAF 对共享默认 UA（`plant-omics-mcp/0.1 …`）返回 403 HTML（`Request forbidden by administrative rules`），'
+    'BAR 的 WAF 对共享默认 UA（`plantomics-hub/0.1 …`）返回 403 HTML（`Request forbidden by administrative rules`），'
       + '同一 URL 换项目 UA 返回 200 JSON；本仓只在 ThaleMine 请求上覆盖 user-agent（与 `bar` 源同一处理），'
       + '不改全局 UA。403 不是“数据不存在”。',
     '互作是 BioGRID / IntAct 的策展条目：一行对应一条证据，同一伙伴可有多条（不同检测方法/文献）；'

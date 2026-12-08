@@ -227,9 +227,25 @@ const FORBIDDEN_PREFIXES = [
   'docs/overview/',
   'docs/tribe-evo/',
   'docs/hort-fruit-evo/',
+  // 2026-12-08（0.3.1 发布，公开仓口径）：本轮新增的论文事实包与评测/题库过程产物，
+  // 全部涉及未发表数字与题面，整类不进公开树。脚本是「默认全导 + 黑名单」，
+  // 漏一条就会把未发表内容带进公仓，所以这里按目录逐个钉死。
+  'docs/paper-v30-facts/',
+  'docs/native3-eval-2026-12-08/',
+  'docs/dual-judge-runner-2026-12-07/',
+  'docs/eval-cfull-ffast-2026-12-07/',
+  // 本清单做的是**字面前缀**匹配而非 glob：`docs/mcpfs-v2-` 覆盖全部 mcpfs-v2-* 目录
+  // （attribution / gate2 / opt / td05a / wave3 / wave3-singlesource / wave4-e2test …），
+  // 本轮只钉到 2026-12-08 已存在的那批，日后新增 mcpfs-v2-* 也会自动被挡。
+  'docs/mcpfs-v2-',
   // 内部运维与研究脚本（可复现实验的流水线，不是使用者要的构建/校验脚本）。
   'scripts/automation/',
   'scripts/novel_family_pilot/',
+  // 2026-12-08（TASK-OMICS-NPM031，作者授权「只推需要推的部分」）：
+  // docs/ 整类不导出（含未发表数字与内网地址），ops/ 是内部流程物料；
+  // 公仓文档是否完整不在本次范围，npm 包只依赖 dist/、cordis.patch.yml、README.md、LICENSE。
+  'docs/',
+  'ops/',
 ];
 
 /**
@@ -582,8 +598,8 @@ export function renderPublishMd({ localSha, localSubject, date, fileCount, baseS
     '',
     '## 导出范围',
     '',
-    '- 包含：源码（`src/`）、测试（`test/`）、脚本（`scripts/`）、文档（`README.md`、`CHANGELOG.md`、`CITATION.cff`、',
-    '  `docs/` 的公开部分）、评测判分器与说明（`eval-public/`，只含判分逻辑与示例，不含题面与期望值）、',
+    '- 包含：源码（`src/`）、测试（`test/`）、脚本（`scripts/`）、文档（`README.md`、`CHANGELOG.md`、`CITATION.cff`）、',
+    '  评测判分器与说明（`eval-public/`，只含判分逻辑与示例，不含题面与期望值）、',
     '  两个出口配置、市场素材（`market/`）、站点与 Web 应用（`site/`、`web/`）。',
     '- 不含：团队内部分工（`docs/协作分工.md`）、内部任务看板（`docs/任务看板.md`，含内部卡点与 Bot 分工）、',
     '  过程记录（`记录/`）、论文与评测私有产物（`论文/`、`eval/` 的题面与期望值）、',
@@ -595,6 +611,8 @@ export function renderPublishMd({ localSha, localSubject, date, fileCount, baseS
     '  （`docs/retrieval-*`、`docs/results/`、`docs/baseline/`、`docs/steps/`、`docs/novel-family-*`、',
     '  `docs/paper-*` 等）与内部规划文档；工程产物（源码、测试、构建/校验脚本、公开使用文档、',
     '  市场素材、站点与前端演示）继续发布。',
+    '- 2026-12-08 起另不含：研究文档与内部流程物料（`docs/`、`ops/`）整类；按作者授权「只推需要推的部分」，',
+    '  本快照只保证 `npm install plantomics-hub` 可用，公仓文档完整性不在发布范围内。',
     '',
     '导出时会把 `package.json` 的 `repository` / `homepage` / `bugs` 重写为公开仓并在最终树上读回断言：',
     'npm provenance 会核对 `repository.url` 与构建来源仓库，沿用私有仓字段会被 422 拒绝。',

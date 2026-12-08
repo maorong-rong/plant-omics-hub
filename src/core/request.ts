@@ -134,7 +134,7 @@ export interface FetchPreparedOptions {
   /**
    * 源级请求头（只在源明确需要时用）。
    *
-   * 第一个真实用例：BAR 的 WAF 对共享默认 UA 返回 403（`plant-omics-mcp/0.1 …`），
+   * 第一个真实用例：BAR 的 WAF 对共享默认 UA 返回 403（`plantomics-hub/0.1 …`），
    * 换成一个带项目地址的 UA 才放行。请求头不进 `request` 证据（证据仍由 prepared 决定），
    * 但必须由源层显式声明，不能悄悄改全局 UA 影响所有源。
    */

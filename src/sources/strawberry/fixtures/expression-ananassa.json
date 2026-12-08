@@ -1,0 +1,117 @@
+{
+  "capture": {
+    "at": "2026-12-08T12:31:43.447726Z",
+    "url": "https://sci.hainanu.edu.cn/strawberry/api/v1/transcriptome/search?geneId=FxaC_13g22210&dataset=fragaria-ananassa-prjna508389-organ-atlas",
+    "status": 200,
+    "contentType": "application/json",
+    "originalBytes": 1599
+  },
+  "payload": {
+    "dataset": "fragaria-ananassa-prjna508389-organ-atlas",
+    "profileType": "replicate_matrix",
+    "geneId": "FxaC_13g22210",
+    "unit": "TPM",
+    "maximum": 320.233,
+    "detectedSamples": 2,
+    "topTissue": "Root",
+    "tissues": [
+      {
+        "code": "runner",
+        "label": "Runner",
+        "sampleCount": 1,
+        "detectedSamples": 0,
+        "mean": 0.258201,
+        "median": 0.258201,
+        "minimum": 0.258201,
+        "maximum": 0.258201
+      },
+      {
+        "code": "leaf_day",
+        "label": "Leaf (day)",
+        "sampleCount": 1,
+        "detectedSamples": 0,
+        "mean": 0.090667,
+        "median": 0.090667,
+        "minimum": 0.090667,
+        "maximum": 0.090667
+      },
+      {
+        "code": "flower_bud",
+        "label": "Flower bud",
+        "sampleCount": 1,
+        "detectedSamples": 0,
+        "mean": 0.045607,
+        "median": 0.045607,
+        "minimum": 0.045607,
+        "maximum": 0.045607
+      },
+      {
+        "code": "flower_anthesis",
+        "label": "Flower at anthesis",
+        "sampleCount": 1,
+        "detectedSamples": 1,
+        "mean": 285.591,
+        "median": 285.591,
+        "minimum": 285.591,
+        "maximum": 285.591
+      },
+      {
+        "code": "root",
+        "label": "Root",
+        "sampleCount": 1,
+        "detectedSamples": 1,
+        "mean": 320.233,
+        "median": 320.233,
+        "minimum": 320.233,
+        "maximum": 320.233
+      }
+    ],
+    "samples": [
+      {
+        "index": 1,
+        "code": "SRR8298763",
+        "tissueCode": "runner",
+        "tissueLabel": "Runner",
+        "stageCode": "",
+        "stageLabel": "",
+        "value": 0.258201
+      },
+      {
+        "index": 2,
+        "code": "SRR8298768",
+        "tissueCode": "leaf_day",
+        "tissueLabel": "Leaf (day)",
+        "stageCode": "",
+        "stageLabel": "",
+        "value": 0.090667
+      },
+      {
+        "index": 3,
+        "code": "SRR8298770",
+        "tissueCode": "flower_bud",
+        "tissueLabel": "Flower bud",
+        "stageCode": "",
+        "stageLabel": "",
+        "value": 0.045607
+      },
+      {
+        "index": 4,
+        "code": "SRR8298769",
+        "tissueCode": "flower_anthesis",
+        "tissueLabel": "Flower at anthesis",
+        "stageCode": "",
+        "stageLabel": "",
+        "value": 285.591
+      },
+      {
+        "index": 5,
+        "code": "SRR8298772",
+        "tissueCode": "root",
+        "tissueLabel": "Root",
+        "stageCode": "",
+        "stageLabel": "",
+        "value": 320.233
+      }
+    ]
+  }
+}

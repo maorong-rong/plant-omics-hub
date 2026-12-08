@@ -1,7 +1,7 @@
 # AlphaFold DB fixtures
 
 采集日期：**2026-11-23**（Asia/Shanghai 15:36 前后；UTC 07:36）。采集方式：本机
-`curl -sS -A 'plant-omics-mcp/0.1'` 匿名直连 `https://alphafold.ebi.ac.uk`，无 token / cookie。
+`curl -sS -A 'plantomics-hub/0.1'` 匿名直连 `https://alphafold.ebi.ac.uk`，无 token / cookie。
 
 共 **8 份**：6 份 JSON（带 `rawBody` 真采集件，计入 `test/fixtures-provenance.test.ts` 的
 `FIXTURE_TOTAL`/`CAPTURED_COUNT`）+ 2 份 PDB/mmCIF **前缀裁剪件**（`.txt`，不属于 JSON fixture，

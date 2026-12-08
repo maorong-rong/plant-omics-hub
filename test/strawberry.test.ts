@@ -2,10 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../src/core/errors.js';
 import { utf8Bytes } from '../src/core/format.js';
+import { createFetcher } from '../src/core/http.js';
 import { invokeTool } from '../src/core/invoke.js';
 import type { Fetcher } from '../src/core/types.js';
 import { diagnoseZero, renderZeroDiagnosis } from '../src/sources/strawberry/diagnosis.js';
+import { SdhParamError, SdhUpstreamError } from '../src/sources/strawberry/errors.js';
 import { manifest } from '../src/sources/strawberry/manifest.js';
+import { assertSdhQueryContract, resolveExpressionDataset } from '../src/sources/strawberry/transcriptome.js';
 import { tools } from '../src/sources/strawberry/tools.js';
 
 type Obj = Record<string, unknown>;
@@ -18,21 +21,24 @@ function def(name: string) {
   if (!tool) throw new Error(`Missing ${name}`);
   return tool;
 }
-function replay(name: string, mutate?: (data: Obj) => void) {
+function replay(name: string, mutate?: (data: Obj) => void, statuses?: { tf?: ReturnType<typeof fixture> }) {
   const { capture, payload } = fixture(name);
-  const status = fixture('synteny-status');
+  const syntenyStatus = fixture('synteny-status');
+  const tfStatus = statuses?.tf ?? fixture('tf-status');
   mutate?.(payload);
   const urls: string[] = [];
   const signals: Array<AbortSignal | undefined> = [];
   const http: Fetcher = async <T>(url: string, opts?: { signal?: AbortSignal }) => {
     urls.push(url);
     signals.push(opts?.signal);
-    // strawberry_synteny 搜索前先读 /synteny/status 校验装配 ID；其余工具仍是一次请求。
-    const isStatus = url.endsWith('/synteny/status');
-    const response = isStatus
-      ? { data: status.payload as T, url, status: 200, contentType: 'application/json', durationMs: 7, attempts: 1, originalBytes: status.capture.originalBytes }
-      : { data: payload as T, url, status: capture.status, contentType: capture.contentType, durationMs: 7, attempts: 1, originalBytes: capture.originalBytes };
-    return response;
+    // 搜索前先读状态目录：synteny 校验装配 ID，tf 动态取合法 family 枚举。
+    let respond = { data: payload as T, url, status: capture.status, contentType: capture.contentType, durationMs: 7, attempts: 1, originalBytes: capture.originalBytes };
+    if (url.endsWith('/synteny/status')) {
+      respond = { data: syntenyStatus.payload as T, url, status: 200, contentType: 'application/json', durationMs: 7, attempts: 1, originalBytes: syntenyStatus.capture.originalBytes };
+    } else if (url.endsWith('/tf/status')) {
+      respond = { data: tfStatus.payload as T, url, status: 200, contentType: 'application/json', durationMs: 7, attempts: 1, originalBytes: tfStatus.capture.originalBytes };
+    }
+    return respond;
   };
   return { ctx: { http }, urls, signals, payload, capture };
 }
@@ -66,7 +72,7 @@ describe('Strawberry five GET tools (offline replay only)', () => {
   it.each(Object.keys(argsFor))('%s returns bounded formatted text and complete provenance; raw stays separate', async (name) => {
     const r = replay(fixtureFor[name]!);
     const result = await invokeTool(def(name), argsFor[name]!, { http: r.ctx.http });
-    expect(r.urls).toHaveLength(name === 'synteny' ? 2 : 1);
+    expect(r.urls).toHaveLength(['synteny', 'tf_members'].includes(name) ? 2 : 1);
     expect(utf8Bytes(result.text)).toBeLessThanOrEqual(4096);
     expect(result.text).toContain(`GET ${r.urls.at(-1)}`);
     expect(result.text).toContain('HTTP 200');
@@ -171,21 +177,49 @@ describe('Strawberry five GET tools (offline replay only)', () => {
     expect(result.text).toContain('检测样本数233');
     expect(result.text).toContain('不是总样本数');
     expect(result.text).toContain('batch-corrected TPM');
-    expect(result.text).toContain('dataset=fragaria-vesca-strawberry-atlas-2026');
+    expect(result.text).toContain('实际dataset=fragaria-vesca-strawberry-atlas-2026（路由=gene_prefix_FvesChr）');
+    expect(result.text).toContain('响应generatedAt=未知（本次响应未声明）');
     expect(result.text).toContain('profileType=replicate_matrix');
     expect(result.text).toContain('| Carpel |');
     expect(dataRows(result.text)).toBe(2);
     expect(r.capture.originalSampleCount).toBe(233);
     expect((r.payload.samples as unknown[]).length).toBe(2);
     expect(new URL(r.urls[0]!).searchParams.has('top')).toBe(false);
+    // C2：未传 dataset 时必须显式路由，不再依赖服务端默认值。
+    expect(new URL(r.urls[0]!).searchParams.get('dataset')).toBe('fragaria-vesca-strawberry-atlas-2026');
     expect(result.meta.request).toContain('"top":2');
+    expect(result.structured?.dataset_route).toBe('gene_prefix_FvesChr');
+    expect(result.structured?.generated_at).toBeNull();
+  });
+
+  it('expression routes FxaC_ genes to the octoploid organ atlas and marks absent generatedAt unknown', async () => {
+    const r = replay('expression-ananassa');
+    const result = await def('expression').run({ geneId: 'FxaC_13g22210' }, r.ctx);
+    expect(new URL(r.urls[0]!).searchParams.get('dataset')).toBe('fragaria-ananassa-prjna508389-organ-atlas');
+    expect(result.structured?.dataset_route).toBe('gene_prefix_FxaC');
+    expect(result.text).toContain('组织5个');
+    expect(result.text).toContain('实际dataset=fragaria-ananassa-prjna508389-organ-atlas（路由=gene_prefix_FxaC）');
+    expect(result.text).toContain('响应generatedAt=未知（本次响应未声明）');
+    expect(result.text).toContain('detectedSamples，不是总样本数');
+    expect(result.text).toContain('| Root | 320.233 | 1 | 1 |');
   });
 
   it('expression dataset is sent unchanged and top defaults are explicit', async () => {
     const r = replay('expression');
     const result = await def('expression').run({ ...argsFor.expression, dataset: 'fragaria-vesca-strawberry-atlas-2026' }, r.ctx);
     expect(new URL(r.urls[0]!).searchParams.get('dataset')).toBe('fragaria-vesca-strawberry-atlas-2026');
+    expect(result.structured?.dataset_route).toBe('explicit');
     expect(result.meta.request).toContain('"top":8');
+  });
+
+  it('expression refuses to guess the dataset for unknown gene-ID styles (Fves_/FvH4_) before HTTP', async () => {
+    for (const geneId of ['Fves_1g00010', 'FvH4_c10g00030.1', 'NOT_A_REAL_GENE_999']) {
+      const r = replay('expression');
+      await expect(def('expression').run({ geneId }, r.ctx)).rejects.toMatchObject({ code: 'DATASET_REQUIRED' });
+      expect(r.urls).toHaveLength(0);
+    }
+    expect(resolveExpressionDataset('FxaC_13g22210').dataset).toBe('fragaria-ananassa-prjna508389-organ-atlas');
+    expect(resolveExpressionDataset('FvesChr1G00279070.1').dataset).toBe('fragaria-vesca-strawberry-atlas-2026');
   });
 
   it('synteny reports true counts, real versions and upstream truncation; local maxBlocks does not leak', async () => {
@@ -258,19 +292,83 @@ describe('Strawberry five GET tools (offline replay only)', () => {
   it('TF preserves matches total/returned/shown and reports this-response release unknown', async () => {
     const r = replay('tf-matches');
     const result = await def('tf_members').run(argsFor.tf_members!, r.ctx);
+    expect(r.urls).toHaveLength(2);
+    expect(r.urls[0]).toContain('/tf/status');
+    expect(r.urls[1]).toContain('/tf/search');
     expect(result.text).toContain('total=10677；本页返回2；实际展示2');
     expect(result.text).toContain('release=未知（本次响应未声明）');
-    expect(new URL(r.urls[0]!).searchParams.get('page')).toBe('1');
-    expect(new URL(r.urls[0]!).searchParams.get('pageSize')).toBe('2');
-    expect(new URL(r.urls[0]!).searchParams.has('maxShown')).toBe(false);
+    expect(result.text).toContain('family=ERF 已按 /tf/status 的 58 个合法 family 校验');
+    expect(new URL(r.urls[1]!).searchParams.get('page')).toBe('1');
+    expect(new URL(r.urls[1]!).searchParams.get('pageSize')).toBe('2');
+    expect(new URL(r.urls[1]!).searchParams.has('maxShown')).toBe(false);
     expect(result.meta.request).toContain('"maxShown":20');
   });
 
-  it('TF true zero matches fixture is legal, including page metadata', async () => {
+  it('TF rejects the retired MADS-box alias before /tf/search and points at the two split families', async () => {
+    const r = replay('tf-matches');
+    let caught: unknown;
+    try {
+      await def('tf_members').run({ family: 'MADS-box' }, r.ctx);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(SdhParamError);
+    expect((caught as SdhParamError).code).toBe('PARAM_ERROR');
+    expect((caught as Error).message).toContain('MADS-box -> [MIKC_MADS, M-type_MADS]');
+    expect((caught as Error).message).toContain('MIKC_MADS');
+    expect((caught as Error).message).toContain('M-type_MADS');
+    // 只读了 /tf/status，没有把非法 family 发给 /tf/search。
+    expect(r.urls).toHaveLength(1);
+    expect(r.urls[0]).toContain('/tf/status');
+  });
+
+  it('TF rejects a family outside the dynamic /tf/status enum instead of accepting 200 + total=0', async () => {
     const r = replay('tf-empty');
-    const result = await def('tf_members').run({ family: 'NOT_A_FAMILY' }, r.ctx);
+    let caught: unknown;
+    try {
+      await def('tf_members').run({ family: 'NOT_A_FAMILY' }, r.ctx);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(SdhParamError);
+    expect((caught as Error).message).toContain('不在 /tf/status 的 58 个合法 family 里');
+    expect((caught as Error).message).toContain('合法值：');
+    expect(r.urls.some((url) => url.includes('/tf/search'))).toBe(false);
+  });
+
+  it('TF family enum is read dynamically, not hardcoded: removing ERF from /tf/status rejects ERF', async () => {
+    const tf = fixture('tf-status');
+    (tf.payload.catalogue as Obj).families = ((tf.payload.catalogue as Obj).families as Obj[])
+      .filter((family) => family.name !== 'ERF');
+    const r = replay('tf-matches', undefined, { tf });
+    await expect(def('tf_members').run({ family: 'ERF' }, r.ctx)).rejects.toMatchObject({ code: 'PARAM_ERROR' });
+    expect(r.urls.some((url) => url.includes('/tf/search'))).toBe(false);
+  });
+
+  it('TF accepts a legal zero for a validated family, including page metadata', async () => {
+    const r = replay('tf-empty');
+    const result = await def('tf_members').run({ family: 'ERF' }, r.ctx);
     expect(result.text).toContain('total=0；本页返回0；实际展示0');
     expect(result.text).toContain('已验证合法空结果');
+    expect(result.text).toContain('family=ERF 已按 /tf/status 的 58 个合法 family 校验');
+  });
+
+  it('TF family unreachable + total=0 is a shape error, never a legal zero', async () => {
+    const http: Fetcher = async <T>(url: string) => {
+      if (url.endsWith('/tf/status')) return { data: {} as T, url, status: 503, contentType: 'application/json', attempts: 1, durationMs: 1 };
+      return { data: { ...fixture('tf-empty').payload } as T, url, status: 200, contentType: 'application/json', attempts: 1, durationMs: 1 };
+    };
+    await expect(def('tf_members').run({ family: 'ERF' }, { http })).rejects.toBeInstanceOf(UpstreamShapeError);
+  });
+
+  it('TF family unreachable but positive results are still returned with an explicit unchecked warning', async () => {
+    const http: Fetcher = async <T>(url: string) => {
+      if (url.endsWith('/tf/status')) return { data: {} as T, url, status: 503, contentType: 'application/json', attempts: 1, durationMs: 1 };
+      return { data: { ...fixture('tf-matches').payload } as T, url, status: 200, contentType: 'application/json', attempts: 1, durationMs: 1 };
+    };
+    const result = await def('tf_members').run({ family: 'ERF', pageSize: 2 }, { http });
+    expect(result.text).toContain('family=ERF 未校验（/tf/status 本次不可达）');
+    expect(result.text).toContain('total=10677');
   });
 
   it('TF refuses summary even when a supplied filter produced it', async () => {
@@ -354,16 +452,82 @@ describe('Strawberry five GET tools (offline replay only)', () => {
     expect(r.signals).toEqual([signal]);
   });
 
-  it.each([['gene_lookup', 'gene-lookup-404'], ['expression', 'expression-empty'], ['synteny', 'synteny-empty']])('%s real missing-query fixture is HTML404, not biological absence', async (name, file) => {
-    const r = replay(file);
-    await expect(def(name).run(argsFor[name]!, r.ctx)).rejects.toThrow(/无法据此判断基因是否存在/);
+  it.each([
+    ['gene_lookup', 'gene-lookup-404', argsFor.gene_lookup!, 'RESOURCE_NOT_FOUND'],
+    ['expression', 'expression-empty', { geneId: 'NOT_A_REAL_GENE_999', dataset: 'fragaria-vesca-strawberry-atlas-2026' }, 'INVALID_DATASET_GENE_PAIR'],
+    ['synteny', 'synteny-empty', argsFor.synteny!, 'RESOURCE_NOT_FOUND'],
+  ])('%s real missing-query fixture is HTML404, not biological absence', async (name, file, args, code) => {
+    const r = replay(file!);
+    let caught: unknown;
+    try {
+      await def(name!).run(args!, r.ctx);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(SdhUpstreamError);
+    expect((caught as SdhUpstreamError).code).toBe(code);
+    expect((caught as Error).message).toContain(`[${code}]`);
+    expect((caught as Error).message).toMatch(/无法据此判断基因是否存在|dataset 与 geneId 的组合无效/);
+    // 错误路径绝不返回 TPM=0 / 空数组形式的成功结果。
+    expect(caught).not.toHaveProperty('text');
   });
 
-  it('simulated non-JSON success is format error, not zero or field drift', async () => {
-    const r = replay('catalog');
+  it('simulated non-JSON success is UPSTREAM_HTML_ERROR, not zero or field drift', async () => {
     const http: Fetcher = async <T>(url: string) => ({ data: '<html>fallback</html>' as T, url, status: 200, contentType: 'text/html', attempts: 1, durationMs: 1 });
-    await expect(def('catalog').run({}, { http })).rejects.toThrow(/响应格式错误/);
-    expect(r.urls).toHaveLength(0);
+    await expect(def('catalog').run({}, { http })).rejects.toMatchObject({
+      code: 'UPSTREAM_HTML_ERROR',
+      message: expect.stringContaining('上游返回 HTML 而非 JSON'),
+    });
+  });
+
+  it('simulated HTML 5xx is UPSTREAM_HTML_ERROR and never parsed as data', async () => {
+    const http: Fetcher = async <T>(url: string) => ({ data: '<html>gateway</html>' as T, url, status: 500, contentType: 'text/html', attempts: 1, durationMs: 1 });
+    await expect(def('catalog').run({}, { http })).rejects.toMatchObject({ code: 'UPSTREAM_HTML_ERROR' });
+  });
+
+  it('simulated 400 maps to PARAM_ERROR with the endpoint required-param hint', async () => {
+    const http: Fetcher = async <T>(url: string) => ({
+      data: { status: 400, error: 'Bad Request', path: '/strawberry/api/v1/transcriptome/samples' } as T,
+      url, status: 400, contentType: 'application/json', attempts: 1, durationMs: 1,
+    });
+    await expect(def('expression').run({ geneId: 'FvesChr1G00279070.1' }, { http })).rejects.toMatchObject({
+      code: 'PARAM_ERROR',
+      message: expect.stringContaining('必填参数'),
+    });
+  });
+
+  it('simulated 502 is BLOCKED-SDH-502, bounded retries, no TPM=0 invention', async () => {
+    const calls: string[] = [];
+    const http = createFetcher({ retries: 2 }, (async (input: RequestInfo | URL) => {
+      calls.push(String(input));
+      return new Response(readFileSync(new URL('./fixtures/six-state/unreachable-strawberry-502.bin', import.meta.url), 'utf8'), {
+        status: 502,
+        headers: { 'content-type': 'application/json' },
+      });
+    }) as typeof globalThis.fetch);
+    let caught: unknown;
+    try {
+      await def('expression').run({ geneId: 'FvesChr1G00279070.1' }, { http });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(SdhUpstreamError);
+    expect((caught as SdhUpstreamError).code).toBe('BLOCKED-SDH-502');
+    expect((caught as UpstreamError).meta.dataState).toBe('UPSTREAM_UNREACHABLE');
+    expect((caught as Error).message).toContain('[BLOCKED-SDH-502]');
+    expect((caught as Error).message).toContain('不返回 TPM=0/空数组');
+    // 有界重试：默认 2 次重试 = 3 次尝试，不会无限重试到底。
+    expect(calls).toHaveLength(3);
+    expect(caught).not.toHaveProperty('text');
+  });
+
+  it('C4 required-query contract covers /transcriptome/samples and /transcriptome/suggest before HTTP', () => {
+    expect(() => assertSdhQueryContract('/transcriptome/samples', {})).toThrowError(SdhParamError);
+    expect(() => assertSdhQueryContract('/transcriptome/samples', {})).toThrowError(/缺少必填参数：dataset/);
+    expect(() => assertSdhQueryContract('/transcriptome/samples', { dataset: 'x' })).not.toThrow();
+    expect(() => assertSdhQueryContract('/transcriptome/suggest', {})).toThrowError(/缺少必填参数：q/);
+    expect(() => assertSdhQueryContract('/transcriptome/suggest', { q: 'FxaC' })).not.toThrow();
+    expect(() => assertSdhQueryContract('/transcriptome/search', {})).toThrowError(/缺少必填参数：geneId/);
   });
 
   const drift: Array<[string, (data: Obj) => void]> = [
@@ -391,13 +555,13 @@ describe('Strawberry five GET tools (offline replay only)', () => {
   it('injected transport errors keep full GET and presentation evidence, never raw payload', async () => {
     const http: Fetcher = async (url) => { throw new UpstreamError('模拟限流', { url, status: 429 }); };
     try {
-      await def('expression').run({ geneId: 'x', top: 3 }, { http });
+      await def('expression').run({ geneId: 'FvesChr1G00279070.1', top: 3 }, { http });
       throw new Error('expected rejection');
     } catch (error) {
       expect(error).toBeInstanceOf(UpstreamError);
       expect((error as UpstreamError).meta.status).toBe(429);
       expect((error as UpstreamError).meta.request).toContain('"top":3');
-      expect((error as UpstreamError).meta.request).toContain('geneId=x');
+      expect((error as UpstreamError).meta.request).toContain('geneId=FvesChr1G00279070.1');
     }
   });
 });

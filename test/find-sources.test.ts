@@ -414,12 +414,11 @@ describe('候选口径（v2.2：全部命中源，不设固定候选数区间）
 
 
 describe('方向门与排除门（审查反例）', () => {
-  it('反向同源（水稻→小麦）不得推荐同源工具，且说明方向相反', async () => {
+  it('补丁后水稻→小麦可执行：走 ensemblplants 同源，不误配 wheatomics 反向工具', async () => {
     const result = await run('水稻基因对应小麦哪个同源');
-    expect(result.raw.state).toBe('B');
+    expect(result.raw.state).toBe('ok');
+    expect(result.text).toContain('ensemblplants_homology');
     expect(result.text).not.toContain('wheatomics_cross_species_homologs');
-    expect(result.text).toContain('方向相反');
-    expect(result.text).toContain('查询主体是水稻');
   });
 
   it('正向同源（小麦→水稻）正常命中', async () => {
@@ -442,11 +441,13 @@ describe('方向门与排除门（审查反例）', () => {
     expect(result.text).not.toMatch(/明确不做[^\n]*(按基因组区间|模糊搜索)/);
   });
 
-  it('两个物种同时出现时，以先出现的为查询主体', async () => {
+  it('两个物种同时出现时，以先出现的为查询主体（正向走 wheatomics，补丁后反向走 ensemblplants）', async () => {
     const forward = await run('小麦对应水稻同源');
     const reverse = await run('水稻对应小麦同源');
     expect(forward.raw.state).toBe('ok');
-    expect(reverse.raw.state).toBe('B');
+    expect(forward.text).toContain('wheatomics_cross_species_homologs');
+    expect(reverse.raw.state).toBe('ok');
+    expect(reverse.text).toContain('ensemblplants_homology');
   });
 });
 

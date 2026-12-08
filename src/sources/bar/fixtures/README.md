@@ -39,7 +39,7 @@
 - **CAPTCHA**：网页 eFP CGI `POST /efp_arabidopsis/cgi-bin/efpWeb.cgi` 实测返回
   `An error has occurred: Captcha failed`，页面要求算术题；本仓不使用该 CGI，未尝试绕过。
   上述 `/api/` 与 `interactions2/cgi-bin/` 端点本次均未出现 CAPTCHA。
-- **WAF/UA**：共享默认 UA `plant-omics-mcp/0.1 (research aggregation; see README)` 实测被 BAR 返回
+- **WAF/UA**：共享默认 UA `plantomics-hub/0.1 (research aggregation; see README)` 实测被 BAR 返回
   **403 HTML**（`Request forbidden by administrative rules`）；换成
   `plant-omics-agent/1.0 (+https://github.com/maorong-rong/plant-omics)` 后同一 URL 200 JSON。
   本仓只在 BAR 请求上覆盖 user-agent，不改全局 UA。上述 fixture 用后一个 UA 采集。

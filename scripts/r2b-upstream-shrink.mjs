@@ -26,7 +26,7 @@ import { join } from 'node:path';
 
 import { tmpdir } from 'node:os';
 
-const UA = 'plant-omics-mcp/0.1 (research aggregation; see README)';
+const UA = 'plantomics-hub/0.1 (research aggregation; see README)';
 const argv = process.argv.slice(2);
 const getArg = (n) => { const i = argv.indexOf(n); return i > -1 ? argv[i + 1] : undefined; };
 const force = argv.includes('--force');

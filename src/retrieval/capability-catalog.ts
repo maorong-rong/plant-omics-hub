@@ -1172,6 +1172,7 @@ const BASE_TOOL_CAPABILITIES: readonly Omit<ToolCapability, 'step'>[] = [
     blindSpots: [
       ...ENSEMBL_BLIND,
       '只接 genomic（bp）与 protein（aa）；cdna/cds 未开放，不拼接多条转录本',
+      '`expand_5prime` 仅 genomic（1–10000 bp），上游按链向把 5\' 侧放在返回序列头/尾，工具按 lookup 链向给 upstream 切片',
       '序列接口无 species 字段，转录本物种靠前置 lookup 核验，属已知残余风险',
     ],
   },
@@ -1186,10 +1187,12 @@ const BASE_TOOL_CAPABILITIES: readonly Omit<ToolCapability, 'step'>[] = [
     tool: 'ensemblplants_homology',
     sourceId: 'ensemblplants',
     intents: ['homolog'],
-    speciesScope: { query: ['拟南芥', '水稻', '小麦', '玉米'], target: ['拟南芥'] },
+    speciesScope: { query: ['拟南芥', '水稻', '小麦', '玉米'], target: ['拟南芥', '小麦', '玉米'] },
     blindSpots: [
       ...ENSEMBL_BLIND,
-      '目标物种目前只开放拟南芥（G5 实测方向：水稻→拟南芥）；正文最多 10 条，完整记录在 structuredContent',
+      '跨物种目标已开放四物种白名单；同种 homoeologues 只能走 same_species=true（仅小麦）',
+      '同种 homoeolog_one2one 上游不接受单独 type（实测 HTTP 400），需拉 type=all 整包后本地过滤',
+      '正文每个目标物种最多 10 条，完整记录在 structuredContent',
       '不返回比对序列（align_seq 已裁剪），也不按基因符号查',
     ],
   },

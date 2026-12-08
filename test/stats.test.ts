@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_SET_SOURCES } from '../src/service/budget.js';
+import { DEFAULT_SET_SOURCES } from '../src/core/budget.js';
 import {
   MAX_SUBSCRIPTION_TOOLS,
   TOKENS_PER_TOOL,
@@ -73,12 +73,12 @@ describe('全库只报数、不拦截（v2.3 §10.2.3）', () => {
     expect(text).toContain(`硬上限 ${MAX_SUBSCRIPTION_TOOLS}`);
   });
 
-  it('按需展开（产品默认）：报「目录」与「默认会话」，不再把目录当默认集', () => {
-    const { text } = run([49], undefined, { onDemand: true });
-    expect(text).toContain('目录：1 源 / 49 工具');
-    expect(text).toContain('默认会话：0 个工具（元工具）');
-    expect(text).toContain('可展开业务工具 49 个');
-    expect(text).not.toContain('默认推荐集');
+  it('统一插件版：报插件默认 3 工具与 --mode default 回退全量', () => {
+    const { text } = run([49]);
+    expect(text).toContain('插件默认内核：static3');
+    expect(text).toContain('3 个元工具');
+    expect(text).toContain('回退 --mode default');
+    expect(text).toContain('49 个工具');
   });
 });
 
@@ -107,7 +107,7 @@ describe('唯一硬阈值：订阅集 ≤ 80 工具（v2.3 §10.1/§10.2.1）', 
   it('token 估算按每工具 280 折算，并给出 80 工具的代价', () => {
     const { report, text } = run([37]);
     expect(report.tokenEstimate).toBe(37 * TOKENS_PER_TOOL);
-    expect(text).toContain('默认集');
+    expect(text).toContain('插件默认');
     expect(text).toContain(`37 个工具约 ${37 * TOKENS_PER_TOOL} token`);
     expect(text).toContain(`${MAX_SUBSCRIPTION_TOOLS * TOKENS_PER_TOOL} token`);
     // 百分比口径归 AGENTS §10.2，脚本不另算一套

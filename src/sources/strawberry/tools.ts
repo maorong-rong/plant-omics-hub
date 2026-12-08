@@ -5,7 +5,10 @@ import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withReques
 import { requireArrayField } from '../../core/shape.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { diagnoseZero, renderZeroDiagnosis, responseBytes } from './diagnosis.js';
+import { SdhParamError, SdhUpstreamError } from './errors.js';
+import type { SdhErrorCode } from './errors.js';
 import { manifest } from './manifest.js';
+import { assertSdhQueryContract, resolveExpressionDataset } from './transcriptome.js';
 
 type Obj = Record<string, unknown>;
 const string = (description: string): JsonSchema => ({ type: 'string', description });
@@ -63,19 +66,92 @@ function endpoint(path: string, query: Obj): string {
   return url.href;
 }
 
-async function request(ctx: ToolContext, path: string, query: Obj, presentation?: Obj) {
+function isHtml(contentType: string | undefined): boolean {
+  return (contentType ?? '').toLowerCase().includes('text/html');
+}
+
+/**
+ * C3：状态码 + Content-Type 分流。
+ *
+ * 2026-12-08 实测：`/transcriptome/search` 查不到时不再返回 JSON 错误体，而是站点
+ * HTML 404（4,689 B）。把这种响应当「空结果」会变成 TPM=0；当成「基因不存在」也会
+ * 越过证据。这里只按可观测的状态/类型给码，不替上游解释原因。
+ */
+function failureCode(path: string, dataset: string | undefined, status: number, contentType: string | undefined): SdhErrorCode {
+  if (status === 502 || status === 503 || status === 504) return 'BLOCKED-SDH-502';
+  if (status === 404) {
+    // 带 dataset 仍 404：dataset 与 geneId 的组合无效（或该基因不在该数据集）。
+    return path === '/transcriptome/search' && dataset !== undefined
+      ? 'INVALID_DATASET_GENE_PAIR'
+      : 'RESOURCE_NOT_FOUND';
+  }
+  if (status === 400) return 'PARAM_ERROR';
+  if (isHtml(contentType)) return 'UPSTREAM_HTML_ERROR';
+  return 'UPSTREAM_HTTP_ERROR';
+}
+
+function failureMessage(code: SdhErrorCode, status: number): string {
+  switch (code) {
+    case 'BLOCKED-SDH-502':
+      return `上游网关错误 HTTP ${status}：已按既有退避上限尝试后仍失败；本次标记为阻断，不重试到底、`
+        + '不返回 TPM=0/空数组、不编造结果，也不把本机代理连接失败归因于 SDH';
+    case 'INVALID_DATASET_GENE_PAIR':
+      return '上游返回 HTML 404：dataset 与 geneId 的组合无效，或该基因不在该数据集；'
+        + '不能据此判断基因是否存在，也不能折叠成 TPM=0 或空组织数组';
+    case 'RESOURCE_NOT_FOUND':
+      return '上游返回 404（含站点 HTML 兜底页）：未找到或路径不支持，无法据此判断基因是否存在';
+    case 'PARAM_ERROR':
+      return '上游返回 HTTP 400 参数错误：请按端点必填参数修正（本仓已在联网前校验已知必填项）';
+    case 'UPSTREAM_HTML_ERROR':
+      return `上游返回 HTML 而非 JSON（HTTP ${status}）：站点兜底页不能当作数据或合法空结果`;
+    default:
+      return `上游 HTTP ${status}，不是成功结果`;
+  }
+}
+
+/** HTML 404/5xx、400、502 等契约性失败都带结构化码；其余错误保留原语义。 */
+function isContractFailure(status: number | undefined, contentType: string | undefined): boolean {
+  return status === 502 || status === 503 || status === 504 || status === 404 || status === 400 || isHtml(contentType);
+}
+
+async function request(ctx: ToolContext, path: string, query: Obj, presentation?: Obj, options: { dataset?: string } = {}) {
+  assertSdhQueryContract(path, query);
   const prepared = prepareRequest({ url: endpoint(path, query), sourceName: manifest.displayName, presentation });
-  const res = await fetchPrepared(ctx, prepared);
-  // Real fetcher throws non-2xx; retain the same semantics for injected fetchers.
+  let res: HttpResult;
+  try {
+    res = await fetchPrepared(ctx, prepared);
+  } catch (error) {
+    // 真实 fetcher 在非 2xx 时就抛；注入 fetcher 则返回下面的 HttpResult。两条路径
+    // 必须给同一套结构化码，否则线上与单测的语义会分叉。
+    if (error instanceof UpstreamError && !(error instanceof SdhUpstreamError) && isContractFailure(error.meta.status, error.meta.contentType)) {
+      const code = failureCode(path, options.dataset, error.meta.status ?? 0, error.meta.contentType);
+      throw new SdhUpstreamError(code, failureMessage(code, error.meta.status ?? 0), {
+        ...error.meta,
+        url: error.meta.url || prepared.url,
+        request: error.meta.request ?? prepared.request,
+        ...(code === 'BLOCKED-SDH-502' && error.meta.dataState === undefined
+          ? { dataState: 'UPSTREAM_UNREACHABLE' as const }
+          : {}),
+      });
+    }
+    throw error;
+  }
   if (res.status < 200 || res.status >= 300) {
-    const html = res.contentType?.toLowerCase().includes('text/html');
-    const message = res.status === 404 && html
-      ? '未找到或路径不支持（上游HTML兜底），无法据此判断基因是否存在'
-      : `上游HTTP ${res.status}，不是成功结果`;
-    throw new UpstreamError(message, { url: prepared.url, request: prepared.request, status: res.status, contentType: res.contentType });
+    const code = failureCode(path, options.dataset, res.status, res.contentType);
+    throw new SdhUpstreamError(code, failureMessage(code, res.status), {
+      url: prepared.url,
+      request: prepared.request,
+      status: res.status,
+      contentType: res.contentType,
+      ...(code === 'BLOCKED-SDH-502' ? { dataState: 'UPSTREAM_UNREACHABLE' as const } : {}),
+    });
   }
   if (res.contentType && !/\bapplication\/(?:[\w.-]+\+)?json\b/i.test(res.contentType)) {
-    throw new UpstreamError('上游响应格式错误：成功响应不是JSON', { url: prepared.url, request: prepared.request, status: res.status, contentType: res.contentType });
+    throw new SdhUpstreamError(
+      'UPSTREAM_HTML_ERROR',
+      failureMessage('UPSTREAM_HTML_ERROR', res.status),
+      { url: prepared.url, request: prepared.request, status: res.status, contentType: res.contentType },
+    );
   }
   return { prepared, res, data: object(res.data, prepared.url, '上游响应') };
 }
@@ -226,15 +302,24 @@ const geneLookup = checked({
 
 const expression = checked({
   name: 'strawberry_expression',
-  description: '查询已证实的草莓表达数据集中的单基因组织表达，按上游组织mean降序展示top（1–30，默认8）。geneId/dataset最多256码点。不推广到相关病原；保留响应dataset、profileType和原单位batch-corrected TPM，不跨数据集比较。组织均值为上游字段，不自行重算样本。',
-  parameters: { type: 'object', properties: { geneId, dataset: string('状态目录dataset原字符串，最多256码点'), top: integer(1, 30, 8) }, required: ['geneId'], additionalProperties: false },
+  description: '查询已证实的草莓表达数据集中的单基因组织表达，按上游组织mean降序展示top（1–30，默认8）。geneId/dataset最多256码点。未传dataset时按已证实的基因ID前缀显式路由：FxaC_*→八倍体器官图谱，FvesChr<染色体>G<编号>*→二倍体atlas；其它前缀（含Fves_*、FvH4_*）报DATASET_REQUIRED，不依赖服务端默认dataset、也不猜。正文透传实际dataset、路由来源与响应generatedAt（缺失标未知）。不推广到相关病原；保留响应dataset、profileType和原单位batch-corrected TPM，不跨数据集比较。组织均值为上游字段，不自行重算样本。',
+  parameters: { type: 'object', properties: { geneId, dataset: string('状态目录dataset原字符串，最多256码点；不传则按geneId前缀显式路由'), top: integer(1, 30, 8) }, required: ['geneId'], additionalProperties: false },
   async run(args, ctx) {
     const top = (args.top as number | undefined) ?? 8;
-    const { prepared, res, data } = await request(ctx, '/transcriptome/search', { geneId: args.geneId, dataset: args.dataset }, { top });
+    const route = resolveExpressionDataset(args.geneId as string, args.dataset as string | undefined);
+    const { prepared, res, data } = await request(ctx, '/transcriptome/search', { geneId: args.geneId, dataset: route.dataset }, { top }, { dataset: route.dataset });
     const dataset = field(data, 'dataset', 'string', prepared.url);
+    if (dataset !== route.dataset) {
+      throw new UpstreamShapeError(
+        `响应 dataset=${dataset} 与本次请求 dataset=${route.dataset} 不一致；不能把别的数据集结果当作本次查询`,
+        { url: prepared.url },
+      );
+    }
     const profileType = field(data, 'profileType', 'string', prepared.url);
     const unit = field(data, 'unit', 'string', prepared.url);
     const id = field(data, 'geneId', 'string', prepared.url);
+    // 上游本次响应没有 generatedAt：只写未知，不拿 catalog 的 generatedAt 冒充。
+    const generatedAt = typeof data.generatedAt === 'string' && data.generatedAt.trim() ? data.generatedAt : null;
     const tissues = rows(data, 'tissues', prepared.url);
     requireArrayField(data, 'samples', prepared.url, '表达样本');
     if (!tissues.length) throw new UpstreamShapeError('尚未实测此表达空组织形态，不能仅凭[]判为合法无表达', { url: prepared.url });
@@ -246,9 +331,18 @@ const expression = checked({
     }
     const detected = count(data, 'detectedSamples', prepared.url);
     const selected = [...tissues].sort((a, b) => (b.mean as number) - (a.mean as number)).slice(0, top);
-    const body = tableBody((shown) => `基因${id}；组织${tissues.length}个；实际展示${shown}个（按上游mean降序）。\n检测样本数${detected}（detectedSamples，不是总样本数）；单位${unit}。\nmean/sampleCount均为上游组织聚合字段，不自行重算；不同数据集不可直接比较。`,
+    const body = tableBody((shown) => `基因${id}；组织${tissues.length}个；实际展示${shown}个（按上游mean降序）。\n实际dataset=${dataset}（路由=${route.route}）；响应generatedAt=${generatedAt ?? '未知（本次响应未声明）'}。\n检测样本数${detected}（detectedSamples，不是总样本数）；单位${unit}。\nmean/sampleCount均为上游组织聚合字段，不自行重算；不同数据集不可直接比较。`,
       ['组织', 'mean', 'sampleCount', 'detectedSamples'], selected.map((t) => [t.label, Number((t.mean as number).toPrecision(6)), t.sampleCount, t.detectedSamples]), prepared.url);
-    return finish(body, res, data, prepared, `dataset=${dataset}；profileType=${profileType}；unit=${unit}；数据/装配版本未单独声明则未知`);
+    return finish(body, res, data, prepared, `dataset=${dataset}；dataset_route=${route.route}；generatedAt=${generatedAt ?? '未知（本次响应未声明）'}；profileType=${profileType}；unit=${unit}；数据/装配版本未单独声明则未知`, {
+      geneId: id,
+      dataset,
+      dataset_route: route.route,
+      generated_at: generatedAt,
+      profileType,
+      unit,
+      detectedSamples: detected,
+      tissueCount: tissues.length,
+    });
   },
 });
 
@@ -369,12 +463,60 @@ const synteny = checked({
   },
 });
 
+/**
+ * C1：TF family 枚举只从 `/tf/status` 动态读取，不硬编码 58 个名字。
+ *
+ * 为什么必须校验：2026-12-08 新契约把 `MADS-box` 拆成 `MIKC_MADS` + `M-type_MADS`
+ * 后，旧名仍返回 `200 + total=0`。工具若把它当「合法空结果」，模型会答「没有 MADS-box
+ * 成员」——这是最危险的静默失效。目录不可达时不阻断查询，但 total=0 必须显式报错。
+ */
+interface TfFamilyCatalogue {
+  readonly families: ReadonlySet<string>;
+  readonly count: number;
+}
+
+async function tfFamilyCatalogue(ctx: ToolContext): Promise<TfFamilyCatalogue | { unreachable: string }> {
+  // 不缓存：/tf/status 约 22 KB，家族会随 TF release 更新；缓存只会让新家族难排查。
+  const prepared = prepareRequest({ url: endpoint('/tf/status', {}), sourceName: manifest.displayName });
+  try {
+    const res = await fetchPrepared(ctx, prepared, { timeoutMs: 15_000, retries: 1 });
+    if (res.status < 200 || res.status >= 300) return { unreachable: `tf/status HTTP ${res.status}` };
+    const data = object(res.data, prepared.url, 'tf/status 响应');
+    if (!field(data, 'available', 'boolean', prepared.url)) return { unreachable: 'tf/status 返回 available=false' };
+    const catalogue = object(data.catalogue, prepared.url, 'tf/status catalogue');
+    const families = rows(catalogue, 'families', prepared.url).map((item) => field(item, 'name', 'string', prepared.url));
+    return { families: new Set(families), count: families.length };
+  } catch (error) {
+    return { unreachable: error instanceof Error ? error.message.slice(0, 120) : String(error) };
+  }
+}
+
 const tfMembers = checked({
   name: 'strawberry_tf_members',
-  description: '查已证实的Fragaria转录因子成员，不推广至相关病原。family/species/assembly/type至少一个非空筛选；单值筛选，family/assembly/type最多256码点，species512。page为1–100000默认1，pageSize为1–100默认20；本地最多20条且按字节再裁行，分别报告上游total/本页返回/实际展示。拒绝summary模式；release仅取本次响应，缺失则未知。',
-  parameters: { type: 'object', properties: { family: string('TF家族，单值，最多256码点'), species, assembly: string('TF目录精确assembly ID，单值，最多256码点'), type: string('TF目录type原字符串，最多256码点'), page: integer(1, 100000, 1), pageSize: integer(1, 100, 20) }, additionalProperties: false },
+  description: '查已证实的Fragaria转录因子成员，不推广至相关病原。family/species/assembly/type至少一个非空筛选；单值筛选，family/assembly/type最多256码点，species512。family会先对照/tf/status动态枚举校验：旧别名MADS-box已拆为MIKC_MADS+M-type_MADS，会显式报错并给出两个合法值；非法family不再返回200+total=0。page为1–100000默认1，pageSize为1–100默认20；本地最多20条且按字节再裁行，分别报告上游total/本页返回/实际展示。拒绝summary模式；release仅取本次响应，缺失则未知。',
+  parameters: { type: 'object', properties: { family: string('TF家族，单值，最多256码点；须在/tf/status的合法枚举内（MADS-box已拆分）'), species, assembly: string('TF目录精确assembly ID，单值，最多256码点'), type: string('TF目录type原字符串，最多256码点'), page: integer(1, 100000, 1), pageSize: integer(1, 100, 20) }, additionalProperties: false },
   async run(args, ctx) {
     if (!['family', 'species', 'assembly', 'type'].some((key) => args[key] !== undefined)) throw new InvalidArgumentError('TF成员查询至少需要family/species/assembly/type中的一个非空筛选，尚未联网');
+    const family = args.family as string | undefined;
+    // C1：只有传了 family 才需要动态枚举；目录不可达时记录未校验，绝不因此阻断查询。
+    const catalogue = family === undefined ? undefined : await tfFamilyCatalogue(ctx);
+    if (family !== undefined && catalogue !== undefined && !('unreachable' in catalogue) && !catalogue.families.has(family)) {
+      const allowed = [...catalogue.families].join('、');
+      if (family.toLowerCase() === 'mads-box') {
+        throw new SdhParamError(
+          'PARAM_ERROR',
+          `family=MADS-box 是旧契约别名，新契约已拆为 MIKC_MADS 与 M-type_MADS`
+            + `（family_alias_resolved: "MADS-box -> [MIKC_MADS, M-type_MADS]"）。`
+            + `请分别查询这两个 family；当前合法 family 共 ${catalogue.count} 个（动态取自 /tf/status，未硬编码）。`,
+        );
+      }
+      throw new SdhParamError(
+        'PARAM_ERROR',
+        `family=${family} 不在 /tf/status 的 ${catalogue.count} 个合法 family 里。`
+          + `合法值：${allowed}（动态取自 /tf/status，未硬编码；尚未联网查询 /tf/search）。`,
+      );
+    }
+    const familyUnchecked = family !== undefined && catalogue !== undefined && 'unreachable' in catalogue;
     const page = (args.page as number | undefined) ?? 1;
     const pageSize = (args.pageSize as number | undefined) ?? 20;
     const { prepared, res, data } = await request(ctx, '/tf/search', { family: args.family, species: args.species, assembly: args.assembly, type: args.type, page, pageSize }, { maxShown: 20 });
@@ -385,6 +527,14 @@ const tfMembers = checked({
     const returnedSize = count(data, 'pageSize', prepared.url);
     const totalPages = count(data, 'totalPages', prepared.url);
     if (returnedPage !== page || returnedSize !== pageSize || matches.length > returnedSize || total < matches.length || (total === 0 && matches.length !== 0)) throw new UpstreamShapeError('TF分页或计数不一致', { url: prepared.url });
+    // 目录不可达 + total=0：无法区分「非法 family」与「合法空结果」，不能当合法零值。
+    if (familyUnchecked && total === 0) {
+      throw new UpstreamShapeError(
+        `TF家族目录 /tf/status 本次不可达（${(catalogue as { unreachable: string }).unreachable}），`
+          + `且 family=${family} 返回 total=0；无法区分非法 family 与合法空结果，不能当作「没有成员」`,
+        { url: prepared.url },
+      );
+    }
     for (const m of matches) {
       for (const key of ['geneId', 'family', 'scientificName', 'assemblyId']) field(m, key, 'string', prepared.url);
     }
@@ -393,9 +543,14 @@ const tfMembers = checked({
       const summary = object(data.summary, prepared.url, 'summary');
       if (summary.release !== undefined && summary.release !== null) release = field(object(summary.release, prepared.url, 'release'), 'id', 'string', prepared.url);
     }
-    const body = tableBody((shown) => `TF成员：上游total=${total}；本页返回${matches.length}；实际展示${shown}。\n响应页${returnedPage}；pageSize=${returnedSize}；totalPages=${totalPages}。${total === 0 ? '已验证合法空结果（matches模式且total=0）。' : matches.length === 0 ? '本页为空，不代表全库零成员。' : ''}\n覆盖Fragaria TF模块，不推广至相关病原。`,
+    const enumNote = family === undefined
+      ? ''
+      : familyUnchecked
+        ? `family=${family} 未校验（/tf/status 本次不可达）。`
+        : `family=${family} 已按 /tf/status 的 ${(catalogue as TfFamilyCatalogue).count} 个合法 family 校验。`;
+    const body = tableBody((shown) => `TF成员：上游total=${total}；本页返回${matches.length}；实际展示${shown}。\n响应页${returnedPage}；pageSize=${returnedSize}；totalPages=${totalPages}。${total === 0 ? '已验证合法空结果（matches模式且total=0）。' : matches.length === 0 ? '本页为空，不代表全库零成员。' : ''}\n${enumNote}\n覆盖Fragaria TF模块，不推广至相关病原。`,
       ['geneId', 'family', '物种', 'assemblyId'], matches.slice(0, 20).map((m) => [m.geneId, m.family, m.scientificName, m.assemblyId]), prepared.url);
-    return finish(body, res, data, prepared, `TF release=${release}；成员装配以响应assemblyId为准，不按ID推断`);
+    return finish(body, res, data, prepared, `TF release=${release}；成员装配以响应assemblyId为准，不按ID推断；family_enum_checked=${family !== undefined && !familyUnchecked}`);
   },
 });
 

@@ -19,7 +19,7 @@ import { classifyResponse, classifyTransportFailure } from './state.js';
 import type { Fetcher, HttpOptions, HttpResult } from './types.js';
 
 /** 唯一 UA。带上工具名，出问题时对方站点日志里能看出是我们。 */
-export const USER_AGENT = 'plant-omics-mcp/0.1 (research aggregation; see README)';
+export const USER_AGENT = 'plantomics-hub/0.1 (research aggregation; see README)';
 
 const DEFAULT_TIMEOUT_MS = 20_000;
 const DEFAULT_RETRIES = 2;
