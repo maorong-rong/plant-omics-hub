@@ -93,6 +93,11 @@ export const EXCLUDED_PATHS = [
   'market/index.json',
   'market/copy.json',
   'web/data/catalog.js',
+  // 2026-12-08（0.3.1 发布）：私仓 0.3.1 恢复了指向**私仓**的 publish-npm.yml
+  // （Trusted Publisher 绑 plant-omics），导出会覆盖公仓直建的 OIDC 流水线，
+  // 使公仓 tag 触发的 publish job 因 `if: github.repository == 'plant-omics'` 被跳过。
+  // 排除本地版本，由 KEEP_FROM_BASE 保留公仓那份（绑定 plant-omics-hub）。
+  '.github/workflows/publish-npm.yml',
   // 2026-11-28（0.3.0/R2，公仓快照 CI 红）：下面 4 个测试 import / 读取**私仓** `analysis/` 下的研究产物
   // （`../analysis/…/lib.js`、`analysis/source-failure-modes-2026-11-14/requests.jsonl`），
   // 而 `analysis/` 整类不进公开快照（见 `FORBIDDEN_PREFIXES`）。导出后它们缺依赖，公仓 `npm run check`

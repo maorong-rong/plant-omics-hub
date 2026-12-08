@@ -54,6 +54,7 @@ const SAMPLE = [
   'deploy/nginx.conf',
   'deploy/waivers.conf',
   'deploy/服务器现状.md',
+  '.github/workflows/publish-npm.yml',
   'AGENTS.md',
   '00_工作区总览.md',
 ];
@@ -80,6 +81,7 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
       'eval/r1b-20261031/tasks.json',
       'deploy/waivers.conf',
       'deploy/服务器现状.md',
+      '.github/workflows/publish-npm.yml',
       'AGENTS.md',
       '00_工作区总览.md',
     ]) {
@@ -208,6 +210,9 @@ describe('publish-public 白名单：内部看板与评测私有产物不进公�
     // 两处都列是有意的（一处按精确路径、一处按前缀兜底）。这里只核"两处都真的写着"，
     // 因为上一条负控已经证明两处都是承重的。
     expect(EXCLUDED_PATHS).toContain('docs/任务看板.md');
+    // 2026-12-08（NPM031）：私仓 0.3.1 的 publish-npm.yml 指向私仓，必须排除并由基线保留公仓版本，
+    // 否则公仓 tag 的 publish job 会因 `if: github.repository == 'plant-omics'` 被跳过。
+    expect(EXCLUDED_PATHS).toContain('.github/workflows/publish-npm.yml');
     const source = readFileSync(new URL('../scripts/publish-public.mjs', import.meta.url), 'utf8');
     expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'docs\/任务看板\.md'/);
     expect(source).toMatch(/FORBIDDEN_PREFIXES\s*=\s*\[[^\]]*'deploy\/'/);
