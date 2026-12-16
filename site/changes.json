@@ -1,0 +1,22 @@
+{
+  "since": "e71cc24395b081d044274481cbc9cbd8feb5b679",
+  "translations": [
+    {
+      "id": "2026-12-14-new-foundation",
+      "enTitle": "A new data foundation for horticultural omics",
+      "enSummary": "First public entry — months of curation since summer have produced a single catalogue of 1,166 genome assemblies, 9 bulk RNA-seq, 170 single-cell and 47 variant datasets, with HSE back online.",
+      "title": "园艺植物组学数据首次整合发布",
+      "summary": "本次发布汇集了 1,166 个基因组组装，以及 9 套常规 RNA 测序、170 套单细胞和 47 套变异数据。HSE 也已恢复服务。"
+    }
+  ],
+  "notes": [
+    {
+      "id": "updates-page",
+      "date": "2026-12-16",
+      "title": "网站新增更新日志",
+      "enTitle": "Follow product and database changes in one place",
+      "summary": "首页可以查看最近一次变化。打开更新日志，分别查看 PlantOmics Hub 的功能改动和 PlantOmicsDB 发布的数据摘要。",
+      "enSummary": "See the latest change on the home page. Filter the log to read Hub changes or data announcements from PlantOmicsDB."
+    }
+  ]
+}
