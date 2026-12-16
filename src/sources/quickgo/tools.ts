@@ -26,7 +26,7 @@ import path from 'node:path';
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -476,7 +476,7 @@ function annotationLine(row: AnnotationRow, names: ReadonlyMap<string, string>):
 function fitLines(render: (shown: number) => string, total: number, start = MAX_ROWS_SHOWN): { body: string; shown: number } {
   let shown = Math.min(total, start);
   let body = render(shown);
-  while (shown > 0 && utf8Bytes(body) > MAX_BODY_BYTES) {
+  while (shown > 0 && utf8Bytes(body) > prefitBudget()) {
     shown -= 1;
     body = render(shown);
   }
@@ -856,7 +856,7 @@ export function createQuickGoTools(options: QuickGoToolOptions = {}): ToolDefini
         let childrenShown = Math.min(children.length, MAX_TERM_CHILDREN);
         let parentsShown = Math.min(parents.length, 8);
         let body = render(childrenShown, parentsShown);
-        while (utf8Bytes(body) > MAX_BODY_BYTES && (childrenShown > 0 || parentsShown > 0)) {
+        while (utf8Bytes(body) > prefitBudget() && (childrenShown > 0 || parentsShown > 0)) {
           if (childrenShown > 0) childrenShown -= 1;
           else parentsShown -= 1;
           body = render(childrenShown, parentsShown);

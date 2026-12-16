@@ -19,7 +19,7 @@ import { createFindSourcesTool, type CatalogSnapshot } from '../src/retrieval/fi
  *   ③ ASCII 意图词按词边界匹配（`projected` 不得命中 `project`）。
  */
 
-const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 32, toolCount: 117 };
+const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 33, toolCount: 125 };
 const noNetwork = { http: async () => { throw new Error('hub_find_sources 不应发起任何上游请求'); } };
 
 async function run(question: string) {

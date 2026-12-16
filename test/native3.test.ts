@@ -91,7 +91,7 @@ describe('启动开关：默认 static3、显式 default 退回', () => {
     expect(readToolMode({ env: { PLANTOMICS_TOOL_MODE: '  ' } as NodeJS.ProcessEnv, argv: [] })).toBe('static3');
   });
 
-  it('环境变量 PLANTOMICS_TOOL_MODE=default 退回 117 工具全量面', () => {
+  it('环境变量 PLANTOMICS_TOOL_MODE=default 退回 125 工具全量面', () => {
     expect(readToolMode({ env: { PLANTOMICS_TOOL_MODE: 'default' } as NodeJS.ProcessEnv, argv: [] })).toBe('default');
   });
 
@@ -129,6 +129,13 @@ describe('启动开关：默认 static3、显式 default 退回', () => {
     expect(() => readNative3Options({ PLANTOMICS_NATIVE3_CALL_TIMEOUT_MS: '45s' } as NodeJS.ProcessEnv)).toThrow(/正整数/);
     expect(() => readNative3Options({ PLANTOMICS_NATIVE3_TOOL_TIMEOUTS: '[]' } as NodeJS.ProcessEnv)).toThrow(/JSON 对象/);
     expect(() => readNative3Options({ PLANTOMICS_NATIVE3_TOOL_TIMEOUTS: '{"x":0}' } as NodeJS.ProcessEnv)).toThrow(/正整数/);
+    expect(() => readNative3Options({ PLANTOMICS_NATIVE3_RENDER_BYTES: '999999' } as NodeJS.ProcessEnv)).toThrow(/64 KB/);
+    const withBudget = readNative3Options({
+      PLANTOMICS_NATIVE3_RENDER_BYTES: '16384',
+      PLANTOMICS_SPILL_DIR: './tmp-spill',
+    } as NodeJS.ProcessEnv);
+    expect(withBudget.maxRenderBytes).toBe(16384);
+    expect(withBudget.spillDir).toBe('./tmp-spill');
   });
 });
 
@@ -175,22 +182,22 @@ describe('3 工具暴露与全量覆盖', () => {
     expect(toolset.getTool('help')?.parameters.required).toEqual(['tool']);
   });
 
-  it('exposed_tool_count === 3，registered_tool_count 等于注册表全量（当前 117）', () => {
+  it('exposed_tool_count === 3，registered_tool_count 等于注册表全量（当前 125）', () => {
     const runtime = createNative3Runtime(fullRegistry);
     expect(runtime.backend.info.exposed_tool_count).toBe(3);
     expect(runtime.backend.info.model_tools).toEqual(['search', 'help', 'call']);
-    expect(fullRegistry.listTools().length).toBe(117);
-    expect(runtime.backend.info.registered_tool_count).toBe(117);
-    expect(runtime.backend.toolNames).toHaveLength(117);
+    expect(fullRegistry.listTools().length).toBe(125);
+    expect(runtime.backend.info.registered_tool_count).toBe(125);
+    expect(runtime.backend.toolNames).toHaveLength(125);
   });
 
-  it('search 空查询 + 高 limit 覆盖全部 117 个工具（无 80 分片）', async () => {
+  it('search 空查询 + 高 limit 覆盖全部 125 个工具（无 80 分片）', async () => {
     const runtime = createNative3Runtime(fullRegistry);
     const result = await runtime.backend.search({ query: '', limit: 200 });
     expect(result.isError).toBe(false);
-    expect(result.meta.hit_count).toBe(117);
-    expect(result.meta.hits).toHaveLength(117);
-    expect(new Set(result.meta.hits).size).toBe(117);
+    expect(result.meta.hit_count).toBe(125);
+    expect(result.meta.hits).toHaveLength(125);
+    expect(new Set(result.meta.hits).size).toBe(125);
     expect(result.meta.backend).toBe('native3-memory');
     expect(result.meta.fuse).toBe(false);
   });

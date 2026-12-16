@@ -1,0 +1,265 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell/BGI_ZH11",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 10907,
+    "capturedAt": "2026-12-14T06:52:23.587366+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": {
+        "dataset_id": "BGI_ZH11",
+        "domain": "singlecell",
+        "title": "BGI ZH11 single-cell atlas",
+        "n_cells": 876980,
+        "n_genes": 39914
+      },
+      "matrix": {
+        "dataset_id": "BGI_ZH11",
+        "format": "h5ad",
+        "source": "source",
+        "alternate_dataset_id": null,
+        "n_obs": 876980,
+        "n_vars": 39914,
+        "readable": 1,
+        "status": "ready",
+        "converted_at": null,
+        "tool": null,
+        "md5": null
+      },
+      "index": {
+        "dataset_id": "BGI_ZH11",
+        "format": "h5ad",
+        "n_obs": 876980,
+        "n_vars": 39914,
+        "celltype_field": "celltype_L1",
+        "annotated": true,
+        "celltype_counts": [
+          {
+            "value": "Epidermis",
+            "count": 92373
+          },
+          {
+            "value": "Unknown",
+            "count": 67982
+          },
+          {
+            "value": "Vascular_cell",
+            "count": 67028
+          },
+          {
+            "value": "Mesophyll",
+            "count": 62401
+          },
+          {
+            "value": "Meristem",
+            "count": 57524
+          },
+          {
+            "value": "Spikelet",
+            "count": 39695
+          },
+          {
+            "value": "Pericarp-Testa",
+            "count": 39324
+          },
+          {
+            "value": "Ovary_wall",
+            "count": 34263
+          },
+          {
+            "value": "Cortex",
+            "count": 28533
+          },
+          {
+            "value": "Primordium",
+            "count": 26409
+          },
+          {
+            "value": "Nucellus",
+            "count": 26289
+          },
+          {
+            "value": "Rachis",
+            "count": 24980
+          },
+          {
+            "value": "Spikelet_supporting_cell",
+            "count": 22517
+          },
+          {
+            "value": "Bract",
+            "count": 21254
+          },
+          {
+            "value": "Pistil_identity_cell",
+            "count": 17376
+          },
+          {
+            "value": "Dividing_cell",
+            "count": 16318
+          },
+          {
+            "value": "Aleurone",
+            "count": 14921
+          },
+          {
+            "value": "Integument",
+            "count": 14365
+          },
+          {
+            "value": "Tapetum",
+            "count": 13563
+          },
+          {
+            "value": "Endosperm",
+            "count": 13047
+          },
+          {
+            "value": "Chalaza",
+            "count": 12797
+          },
+          {
+            "value": "Stele",
+            "count": 12686
+          },
+          {
+            "value": "Pericycle",
+            "count": 12065
+          },
+          {
+            "value": "Lemma",
+            "count": 11887
+          },
+          {
+            "value": "Peripheral_endosperm",
+            "count": 11425
+          },
+          {
+            "value": "Pollen",
+            "count": 11233
+          },
+          {
+            "value": "Procambium",
+            "count": 11069
+          },
+          {
+            "value": "Cryptic_bract",
+            "count": 10197
+          },
+          {
+            "value": "Endodermis",
+            "count": 9190
+          },
+          {
+            "value": "Starchy_endosperm",
+            "count": 9006
+          },
+          {
+            "value": "Anther_wall",
+            "count": 7853
+          },
+          {
+            "value": "Lodicule",
+            "count": 7257
+          },
+          {
+            "value": "Primordia",
+            "count": 5947
+          },
+          {
+            "value": "Vascular_bundle-Connective_tissue",
+            "count": 5807
+          },
+          {
+            "value": "Stomata",
+            "count": 5804
+          },
+          {
+            "value": "Style",
+            "count": 5623
+          },
+          {
+            "value": "Palea",
+            "count": 4465
+          },
+          {
+            "value": "Primodium",
+            "count": 2849
+          },
+          {
+            "value": "Embryo_unknown",
+            "count": 2643
+          },
+          {
+            "value": "Endosperm_adjacent_to_scutellum",
+            "count": 2284
+          },
+          {
+            "value": "Male_germ_line",
+            "count": 2122
+          },
+          {
+            "value": "Subaleurone",
+            "count": 1962
+          },
+          {
+            "value": "Proembryo",
+            "count": 1777
+          },
+          {
+            "value": "Scutellum",
+            "count": 1608
+          },
+          {
+            "value": "Branch",
+            "count": 1481
+          },
+          {
+            "value": "Stigma",
+            "count": 1447
+          },
+          {
+            "value": "Steril_lemma-Rudimentary_glume",
+            "count": 1207
+          },
+          {
+            "value": "Root_cap",
+            "count": 1099
+          },
+          {
+            "value": "Stamen",
+            "count": 700
+          },
+          {
+            "value": "Plumule",
+            "count": 479
+          },
+          {
+            "value": "Anther",
+            "count": 478
+          },
+          {
+            "value": "Ovary",
+            "count": 283
+          },
+          {
+            "value": "Female_germ_line",
+            "count": 88
+          }
+        ],
+        "n_celltypes": 53,
+        "sample_field": "sample",
+        "umap_kind": "obs:UMAP_1/2",
+        "x_kind": "csr_matrix"
+      }
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

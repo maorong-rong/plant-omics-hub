@@ -1,0 +1,45 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/genomes/G001124/genes?limit=2",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 632,
+    "capturedAt": "2026-12-14T06:52:22.452054+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [
+      {
+        "gene_id": "Agrun00g000010",
+        "chrom": "AgrCh00",
+        "start": 4514,
+        "stop": 5734,
+        "strand": "+",
+        "description": "Mitochondrial transcription termination factor family protein",
+        "canonical_transcript": "mRNA:Agrun00g000010.1",
+        "family": "mTERF"
+      },
+      {
+        "gene_id": "Agrun00g000020",
+        "chrom": "AgrCh00",
+        "start": 75316,
+        "stop": 79844,
+        "strand": "+",
+        "description": "Coatomer subunit epsilon",
+        "canonical_transcript": "mRNA:Agrun00g000020.1",
+        "family": null
+      }
+    ],
+    "pagination": {
+      "total": 40313,
+      "limit": 2,
+      "offset": 0,
+      "has_more": true
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

@@ -34,8 +34,8 @@ function hasValue(value: unknown): boolean {
 
 /** 渲染 markdown 表格；超出行数时在表下注明「还有多少没显示」。 */
 export function renderTable(
-  headers: string[],
-  rows: unknown[][],
+  headers: readonly string[],
+  rows: readonly (readonly unknown[])[],
   options: TableOptions = {},
 ): string {
   const maxCell = options.maxCell ?? 60;

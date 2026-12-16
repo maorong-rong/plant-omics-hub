@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -125,7 +125,20 @@ describe('gxa_list_experiments', () => {
     const list = fixture('experiments-wheat.json');
     const { ctx } = replay({ [LIST_URL]: { data: list.payload } });
     const tool = tools().find((item) => item.name === 'gxa_list_experiments')!;
-    const out = await tool.run({ species: 'wheat', limit: 20, include_groups: false }, ctx);
+    const spillDir = tempRoot();
+    const args = { species: 'wheat', limit: 20, include_groups: false };
+    const out = await tool.run(args, { ...ctx, spillDir });
+    const files = readdirSync(path.join(spillDir, 'gxa')).filter(file => file.endsWith('.tsv'));
+    expect(files).toHaveLength(1);
+    const filepath = path.join(spillDir, 'gxa', files[0]!);
+    expect(out.text).toContain(filepath);
+    const title = 'Transcription profiling by high throughput sequencing of wheat starchy endosperm';
+    const content = readFileSync(filepath, 'utf8');
+    expect(content.trimEnd().split('\n')).toHaveLength(19);
+    expect(content).toContain(title);
+    const expanded = await tool.run(args, { ...ctx, spillDir, maxBytes: 16384 });
+    expect(expanded.text).toContain(title);
+    expect(expanded.text).not.toContain('完整结果已落盘');
     expect(out.text).toContain('命中 18 个');
     expect(utf8Bytes(out.text)).toBeLessThanOrEqual(4096);
   });

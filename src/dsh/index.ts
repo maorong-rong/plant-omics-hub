@@ -13,8 +13,10 @@
 import { PlantOmicsError, describeError } from '../core/errors.js';
 import { invokeTool } from '../core/invoke.js';
 import type { ToolRegistry } from '../core/registry.js';
+import { resolveMaxBytes } from '../core/render-budget.js';
+import { resolveSpillRoot } from '../core/spill.js';
 import type { ToolDefinition as CoreToolDefinition, ToolResult } from '../core/types.js';
-import { createNative3Runtime, readNative3Options, readToolMode, TOOL_MODE_ENV, type ToolMode } from '../native3/config.js';
+import { createNative3Runtime, readNative3Options, readRenderOptions, readToolMode, TOOL_MODE_ENV, type ToolMode } from '../native3/config.js';
 import type { TimeoutPolicy } from '../native3/timeout.js';
 import { registry as defaultRegistry } from '../sources/index.js';
 
@@ -25,7 +27,7 @@ const DSH_OUTPUT_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-/** 插件 config：只保留启停、日志、内核模式与超时表。 */
+/** 插件 config：启停、日志、内核模式、超时表，以及可选输出预算与落盘目录。 */
 export interface PlantOmicsPluginConfig {
   /** 关掉插件而不必卸载它 */
   enabled?: boolean;
@@ -35,6 +37,10 @@ export interface PlantOmicsPluginConfig {
   toolMode?: ToolMode;
   /** 覆盖 native3 分层超时表；未给的项继续用 env / 默认值。 */
   timeouts?: Partial<TimeoutPolicy>;
+  /** 覆盖输出渲染字节上限（UTF-8，默认 4096，上限 65536）；同时透传到工具层。 */
+  maxRenderBytes?: number;
+  /** 覆盖大结果落盘根目录（缺省走 `PLANTOMICS_SPILL_DIR` 或 `~/.cache/plantomics/results`）。 */
+  spillDir?: string;
 }
 
 interface ToolService {
@@ -65,7 +71,12 @@ function resolveToolMode(config: PlantOmicsPluginConfig): ToolMode {
   return readToolMode();
 }
 
-function toDshTool(tool: CoreToolDefinition) {
+interface DshInvokeDefaults {
+  readonly maxBytes?: number;
+  readonly spillDir?: string;
+}
+
+function toDshTool(tool: CoreToolDefinition, defaults: DshInvokeDefaults = {}) {
   return {
     name: tool.name,
     description: tool.description,
@@ -80,7 +91,11 @@ function toDshTool(tool: CoreToolDefinition) {
     async execute(args: Record<string, unknown>, exec?: { signal?: AbortSignal }) {
       let result: ToolResult;
       try {
-        result = await invokeTool(tool, args ?? {}, { signal: exec?.signal });
+        result = await invokeTool(tool, args ?? {}, {
+          signal: exec?.signal,
+          ...(defaults.maxBytes === undefined ? {} : { maxBytes: defaults.maxBytes }),
+          ...(defaults.spillDir === undefined ? {} : { spillDir: defaults.spillDir }),
+        });
       } catch (error) {
         throw new Error(`${tool.name} 调用失败：${describeError(error)}`);
       }
@@ -92,12 +107,17 @@ function toDshTool(tool: CoreToolDefinition) {
   };
 }
 
-function registerAll(service: ToolService, tools: readonly CoreToolDefinition[], log: (...args: unknown[]) => void): void {
+function registerAll(
+  service: ToolService,
+  tools: readonly CoreToolDefinition[],
+  log: (...args: unknown[]) => void,
+  defaults: DshInvokeDefaults = {},
+): void {
   const failed: string[] = [];
   let ok = 0;
   for (const tool of tools) {
     try {
-      service.register(toDshTool(tool));
+      service.register(toDshTool(tool, defaults));
       ok += 1;
     } catch (error) {
       failed.push(`${tool.name}: ${describeError(error)}`);
@@ -127,8 +147,9 @@ export function apply(
 
   const toolMode = resolveToolMode(config);
   let tools: CoreToolDefinition[];
+  let invokeDefaults: DshInvokeDefaults = {};
   if (toolMode === 'static3') {
-    const envOptions = readNative3Options();
+    const envOptions = readNative3Options(process.env, config);
     const runtime = createNative3Runtime(registry, {
       ...envOptions,
       ...(config.timeouts === undefined
@@ -137,7 +158,9 @@ export function apply(
     });
     tools = runtime.toolset.listTools();
   } else {
+    const { maxRenderBytes, spillDir } = readRenderOptions(process.env, config);
     tools = registry.listTools();
+    invokeDefaults = { maxBytes: resolveMaxBytes(maxRenderBytes), spillDir: resolveSpillRoot(spillDir) };
   }
 
   if (tools.length === 0) {
@@ -145,7 +168,7 @@ export function apply(
   }
 
   const registerOn = (service: ToolService): void => {
-    registerAll(service, tools, log);
+    registerAll(service, tools, log, invokeDefaults);
     log(`内核 ${toolMode}：进程内注册 ${tools.length} 个工具（无 MCP、无 HTTP）`);
   };
 

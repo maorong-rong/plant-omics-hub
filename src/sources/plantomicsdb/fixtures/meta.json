@@ -1,0 +1,100 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/meta",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 1220,
+    "capturedAt": "2026-12-14T06:52:02.589093+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "service": "plantomicsdb",
+      "version": "1.0.0",
+      "schema_version": "2.2",
+      "expected_schema_version": "2.2",
+      "db_schema_ok": true,
+      "built_at": "2026-12-14T00:58:56+08:00",
+      "counts": {
+        "species": 529,
+        "genomes": 1166,
+        "datasets": 2458,
+        "samples": 179101,
+        "assets": 67562
+      },
+      "datasets_by_domain": [
+        {
+          "domain": "genome",
+          "n": 1166
+        },
+        {
+          "domain": "transcriptome",
+          "n": 1071
+        },
+        {
+          "domain": "singlecell",
+          "n": 170
+        },
+        {
+          "domain": "variant",
+          "n": 48
+        },
+        {
+          "domain": "grn",
+          "n": 2
+        },
+        {
+          "domain": "literature",
+          "n": 1
+        }
+      ],
+      "datasets_by_status": [
+        {
+          "status": "complete",
+          "n": 1197
+        },
+        {
+          "status": "ready",
+          "n": 1110
+        },
+        {
+          "status": "annotated",
+          "n": 122
+        },
+        {
+          "status": "partial",
+          "n": 25
+        },
+        {
+          "status": "external",
+          "n": 3
+        },
+        {
+          "status": "missing",
+          "n": 1
+        }
+      ],
+      "domains": [
+        "genome",
+        "transcriptome",
+        "variant",
+        "singlecell",
+        "grn",
+        "literature"
+      ],
+      "status_meaning": {
+        "complete": "文件齐全，可直接使用",
+        "annotated": "基因组已带注释/功能注释",
+        "ready": "变异 panel 已建索引，可查询",
+        "partial": "缺部分文件（如只有 RDS、RAP 矩阵缺失）",
+        "missing": "目录在但数据缺失",
+        "external": "只登记位置，不解析内容"
+      }
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

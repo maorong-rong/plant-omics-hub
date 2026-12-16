@@ -1,7 +1,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, renderTable, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -12,7 +12,7 @@ const MAX_ID_CODE_POINTS = 128;
 const MAX_PROJECT_ROWS = 10;
 const MAX_GENE_ROWS = 10;
 /** 正文预算：给隐私省略提示留余量，避免 finishResult 再按字节截断。 */
-const BODY_BUDGET = MAX_BODY_BYTES - 128;
+const bodyBudget = () => prefitBudget() - 128;
 
 const string = (description: string): JsonSchema => ({ type: 'string', description });
 const integer = (minimum: number, maximum: number, value: number): JsonSchema => ({
@@ -138,14 +138,14 @@ function entityArg(args: Record<string, unknown>): string {
 
 /** 正文按 UTF-8 字节逐块填充；块（一条基因/一条研究）要么整块在内，要么整块丢弃。 */
 function fitBlocks(header: string, blocks: string[], url: string): { body: string; dropped: number } {
-  if (utf8Bytes(header) > BODY_BUDGET) {
+  if (utf8Bytes(header) > bodyBudget()) {
     throw new UpstreamShapeError('摘要头部已超出正文预算', { url });
   }
   let body = header;
   let dropped = 0;
   for (const block of blocks) {
     const candidate = `${body}\n${block}`;
-    if (utf8Bytes(candidate) > BODY_BUDGET) {
+    if (utf8Bytes(candidate) > bodyBudget()) {
       dropped += 1;
       continue;
     }
@@ -316,8 +316,8 @@ const lookup = checked({
           : '本层不含引物；上游未返回可用研究 accession，无法继续到引物层。',
       ];
       const fitted = fitBlocks(header, blocks, prepared.url);
-      const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条因 4 KB 预算未展示（整条省略）。` : '';
-      const body = utf8Bytes(`${fitted.body}${omission}`) <= BODY_BUDGET ? `${fitted.body}${omission}` : fitted.body;
+      const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条因输出预算未展示（整条省略）。` : '';
+      const body = utf8Bytes(`${fitted.body}${omission}`) <= bodyBudget() ? `${fitted.body}${omission}` : fitted.body;
       return finish(
         body,
         res,
@@ -396,10 +396,10 @@ const lookup = checked({
       const shown = considered - fitted.dropped;
       const notes: string[] = [];
       if (genes.length > considered) notes.push(`另有 ${genes.length - considered} 条超出本地最多展示 ${MAX_GENE_ROWS} 条的上限`);
-      if (fitted.dropped > 0) notes.push(`另有 ${fitted.dropped} 条因 4 KB 预算未展示（整块省略，未截断引物）`);
+      if (fitted.dropped > 0) notes.push(`另有 ${fitted.dropped} 条因输出预算未展示（整块省略，未截断引物）`);
       const footer = notes.length ? `\n${notes.join('；')}。` : '';
       const body = `${fitted.body}${footer}`;
-      if (utf8Bytes(body) > BODY_BUDGET) {
+      if (utf8Bytes(body) > bodyBudget()) {
         throw new UpstreamShapeError('正文加省略说明后超出预算，拒绝返回可能被截断的基因条目', { url: prepared.url });
       }
       return finish(
@@ -469,8 +469,8 @@ const lookup = checked({
       blocks.push('引物整条输出；研究名与文献题录请用 projectAccession + entity=project 查。');
 
       const fitted = fitBlocks(header, blocks, prepared.url);
-      const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 个整块（引物/范围/提示）因 4 KB 预算未展示，未截断任何序列。` : '';
-      const body = utf8Bytes(`${fitted.body}${omission}`) <= BODY_BUDGET ? `${fitted.body}${omission}` : fitted.body;
+      const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 个整块（引物/范围/提示）因输出预算未展示，未截断任何序列。` : '';
+      const body = utf8Bytes(`${fitted.body}${omission}`) <= bodyBudget() ? `${fitted.body}${omission}` : fitted.body;
 
       return finish(
         body,
@@ -524,7 +524,7 @@ const lookup = checked({
       body = header;
       for (let count = 1; count <= rows.length; count += 1) {
         const candidate = `${header}\n${renderTable(['研究 accession', '研究名', '物种'], rows.slice(0, count), { maxRows: count, maxCell: 40 })}`;
-        if (utf8Bytes(candidate) > BODY_BUDGET) break;
+        if (utf8Bytes(candidate) > bodyBudget()) break;
         body = candidate;
       }
     }
@@ -551,7 +551,7 @@ const lookup = checked({
 const speciesList = checked({
   name: 'icg_species_list',
   description:
-    '分页浏览 ICG 物种目录（上游 recordsTotal=540），用于拿到物种 accession 以继续 project/gene 查询。只能分页浏览，不能按名称搜索（上游 search 参数不可用）；本工具不承诺覆盖范围，返回行数受 limit 与 4 KB 预算限制。',
+    '分页浏览 ICG 物种目录（上游 recordsTotal=540），用于拿到物种 accession 以继续 project/gene 查询。只能分页浏览，不能按名称搜索（上游 search 参数不可用）；本工具不承诺覆盖范围，返回行数受 limit 与输出预算限制。',
   parameters: {
     type: 'object',
     properties: {
@@ -607,7 +607,7 @@ const speciesList = checked({
     let body = header;
     for (let count = 1; count <= values.length; count += 1) {
       const candidate = `${header}\n${renderTable(['accession', '学名', '俗名', '分类', '研究数'], values.slice(0, count), { maxRows: count, maxCell: 40 })}`;
-      if (utf8Bytes(candidate) > BODY_BUDGET) break;
+      if (utf8Bytes(candidate) > bodyBudget()) break;
       body = candidate;
     }
     return finish(

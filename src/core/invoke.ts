@@ -12,6 +12,7 @@
 
 import { InvalidArgumentError } from './errors.js';
 import { fetchJson } from './http.js';
+import { withRenderOptions } from './render-budget.js';
 import type { ToolContext, ToolDefinition, ToolResult } from './types.js';
 
 /**
@@ -50,6 +51,10 @@ export interface InvokeOptions {
   signal?: AbortSignal;
   /** 测试里换成回放 fixture 的 fetcher */
   http?: ToolContext['http'];
+  /** 透传给工具的输出总字节预算（UTF-8，含出处尾注）；缺省沿用 4 KB。 */
+  maxBytes?: number;
+  /** 透传给工具的大结果落盘根目录；缺省由 `src/core/spill.ts` 解析。 */
+  spillDir?: string;
 }
 
 /** 校验参数后执行工具。失败一律抛，由出口决定怎么呈现（MCP → isError，DSH → 抛）。 */
@@ -71,7 +76,8 @@ export async function invokeTool(
   };
   try {
     validateArgs(tool, args);
-    return await tool.run(args, { http, signal: options.signal });
+    return await withRenderOptions(options, (scope) =>
+      tool.run(args, { http, signal: options.signal, ...scope }));
   } catch (error) {
     // §4.3 第 (1) 条：本地参数校验失败 → PARAM_ERROR，且**没有发过请求**。
     if (error instanceof InvalidArgumentError && !requested) error.dataState ??= 'PARAM_ERROR';

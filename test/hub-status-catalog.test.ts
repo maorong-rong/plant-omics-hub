@@ -33,6 +33,14 @@ const registrySourceIds = new Set(registry.listSources().map((bundle) => bundle.
 const META_TOOL_NAMES = createHubTools(registry, 'test').map((tool) => tool.name);
 
 describe('能力目录 ↔ 注册表双向一致', () => {
+  it('33 源的 123 个业务工具包括独立的单细胞图谱意图', () => {
+    expect(registrySourceIds.size).toBe(33);
+    expect(catalogToolNames.size).toBe(123);
+    expect(TOOL_CAPABILITIES.filter(c => c.sourceId === 'plantomicsdb')).toHaveLength(8);
+    expect(TOOL_CAPABILITIES.filter(c => c.intents.includes('singlecell')).map(c => c.tool))
+      .toEqual(['plantomicsdb_query_singlecell']);
+  });
+
   it('目录缺（注册表有、目录没登记）→ 失败并点名', () => {
     const missing = [...registryToolNames].filter((name) => !catalogToolNames.has(name));
     expect(

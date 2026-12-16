@@ -1,0 +1,24 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/datasets?species=NO_SUCH_SPECIES&limit=1",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 214,
+    "capturedAt": "2026-12-14T06:53:40.163411+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [],
+    "pagination": {
+      "total": 0,
+      "limit": 1,
+      "offset": 0,
+      "has_more": false
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

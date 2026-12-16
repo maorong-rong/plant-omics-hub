@@ -3,7 +3,7 @@ import { renderTable, utf8Bytes } from '../../core/format.js';
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  prefitBudget,
   prepareRequest,
   withRequestEvidence,
 } from '../../core/request.js';
@@ -409,7 +409,7 @@ export const liftover: ToolDefinition = {
         return parts.join('\n');
       };
       let shown = Math.min(mappings.length, 40);
-      while (shown > 0 && utf8Bytes(build(shown)) > MAX_BODY_BYTES) shown -= 1;
+      while (shown > 0 && utf8Bytes(build(shown)) > prefitBudget()) shown -= 1;
       const body = build(shown);
 
       const extra = [

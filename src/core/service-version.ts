@@ -10,7 +10,7 @@
  */
 
 /** 构建实现修订号：工具集/源集每变一次 +1 */
-export const SERVICE_REVISION = 32;
+export const SERVICE_REVISION = 33;
 
 /** 声明值：当前注册表应有的规模（改工具集时必须同步） */
 export const SERVICE_IDENTITY = {
@@ -19,8 +19,9 @@ export const SERVICE_IDENTITY = {
   // 沿革链保留：svc.25 = 25 源 96 工具（PDBe 接线）、svc.24 = 24 源 93 工具（PANTHER）、
   // svc.23 = 23 源 90 工具（Phytozome）。此前的变更把 7 个单源 PR 合成一条集成分支一次推齐，
   // 计数只在这里改一次，中间不按单源逐代改号。
-  sources: 32,
-  tools: 117,
+  // svc.33 新增 plantomicsdb 的 8 个只读工具。
+  sources: 33,
+  tools: 125,
 } as const;
 
 /**

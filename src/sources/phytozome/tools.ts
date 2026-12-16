@@ -20,6 +20,7 @@ import { validateArgs } from '../../core/invoke.js';
 import {
   fetchPrepared,
   finishResult,
+  prefitBudget,
   prepareRequest,
   withRequestEvidence,
   type PreparedRequest,
@@ -302,7 +303,7 @@ function downloadPath(file: FileRec): string {
 }
 
 /** 在正文预算内尽量多放行；放不下就递减。 */
-function fit(render: (shown: number) => string, total: number, budget = BODY_BUDGET): { body: string; shown: number } {
+function fit(render: (shown: number) => string, total: number, budget = prefitBudget(BODY_BUDGET)): { body: string; shown: number } {
   for (let shown = Math.min(total, 20); shown >= 1; shown -= 1) {
     const body = render(shown);
     if (utf8Bytes(body) <= budget) return { body, shown };

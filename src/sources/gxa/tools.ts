@@ -24,7 +24,7 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 
 import { InvalidArgumentError, PlantOmicsError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
-import { renderTable, provenance, utf8Bytes } from '../../core/format.js';
+import { provenance, utf8Bytes } from '../../core/format.js';
 import { finishResult, prepareRequest } from '../../core/request.js';
 import type { HttpResult, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { failureText } from '../outcome.js';
@@ -791,7 +791,7 @@ export function createGxaTools(options: GxaToolOptions = {}): ToolDefinition[] {
         entry.numberOfAssays ?? '-',
         groupResults.get(entry.accession)?.label ?? '未查',
         entry.lastUpdate ?? '-',
-        entry.description.replace(/\s+/g, ' ').slice(0, 34),
+        entry.description,
       ]);
       const warningLines = [...groupResults.values()].flatMap((value) => (value.warning ? [value.warning] : []));
       const body = [
@@ -799,7 +799,6 @@ export function createGxaTools(options: GxaToolOptions = {}): ToolDefinition[] {
         `本页 offset=${offset}、limit=${limit}；本次返回 ${selected.length} 条`
           + (selected.length > 0 ? `（第 ${offset + 1}–${offset + selected.length} 个命中）` : '（offset 已越过末尾，不是 0 个命中）')
           + '；翻页用 offset。',
-        renderTable(['accession', '类型', 'assays', '分组×重复', '更新', '标题'], rows, { maxCell: 36, maxRows: limit }),
         entries.length === 0
           ? '上游目录本次返回 0 条（data_state 已标 AMBIGUOUS）；同形态也可能是上游/参数问题，不能据此说小麦没有实验。'
           : (filtered.length === 0 ? '本物种/关键词组合 0 条匹配；这只说明过滤条件没命中，不等于该物种在 GXA 不存在。' : ''),
@@ -830,6 +829,11 @@ export function createGxaTools(options: GxaToolOptions = {}): ToolDefinition[] {
       };
       return finishResult({
         body,
+        table: {
+          label: 'experiments', headers: ['accession', '类型', 'assays', '分组×重复', '更新', '标题'],
+          rows, maxCell: 36, rootDir: ctx.spillDir, meta: { species, keyword, offset, limit, includeGroups },
+        },
+        maxBytes: ctx.maxBytes,
         res: cachedRes,
         prepared,
         sourceId: manifest.id,

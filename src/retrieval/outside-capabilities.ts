@@ -18,7 +18,6 @@
 export type OutsideTag =
   | 'dna-methylation'
   | 'mirna'
-  | 'single-cell'
   | 'gwas'
   | 'selection-pressure'
   | 'docking'
@@ -71,12 +70,6 @@ export const OUTSIDE_CAPABILITIES: readonly OutsideCapability[] = [
     label: 'miRNA 数据',
     patterns: [/\bmirna\b|microrna|\bmir\s*\d+/],
     alternatives: ['序列工具只按基因 ID 取基因/蛋白序列，不提供 miRNA'],
-  },
-  {
-    id: 'single-cell',
-    label: '单细胞数据',
-    patterns: [/单细胞|single\s*cell/],
-    alternatives: ['本服务没有单细胞数据源'],
   },
   {
     id: 'gwas',
@@ -149,8 +142,10 @@ export const OUTSIDE_CAPABILITIES: readonly OutsideCapability[] = [
   {
     id: 'single-cell-clustering',
     label: '单细胞聚类 / 降维（UMAP、t-SNE）',
-    patterns: [/umap|t\s*sne|单细胞聚类/],
-    alternatives: ['本服务不做聚类/降维；可查原始表达记录'],
+    patterns: [/umap|t[-\s]*sne|(?:单细胞|single[-\s]*cell|sc[-\s]*rna[-\s]*seq).{0,24}(?:聚类|降维|cluster|dimension)|(?:聚类|降维|cluster).{0,16}(?:单细胞|single[-\s]*cell)/],
+    // 只有明确索取已有 UMAP 时放行。混合请求中的计算动作仍然拒绝。
+    exclude: [/^(?!.*(?:聚类|降维|(?<!预)计算|重新|重跑|运行|跑|生成|绘制|画|cluster|\bcompute|\brun\b|t[-\s]*sne))(?=.*umap)(?=.*(?:已有|现成|预计算|查看|查询|链接|指针|precomputed|existing|url))/],
+    alternatives: ['可查已有图谱和预计算 UMAP 链接，不能在线聚类或降维'],
   },
   {
     id: 'deg-analysis',

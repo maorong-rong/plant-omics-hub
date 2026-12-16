@@ -87,6 +87,7 @@ export interface SelectionRanking {
 /** 意图 → 问句要的返回形状（只登记有实体语义的；其它意图不参与形状加分）。 */
 const INTENT_OUTPUT: Readonly<Partial<Record<IntentId, readonly EntityKind[]>>> = {
   expression: ['expression-matrix'],
+  singlecell: ['dataset-id', 'expression-matrix'],
   variant: ['variant-set'],
   'id-convert': ['gene-id'],
   sample: ['project-id', 'dataset-id'],

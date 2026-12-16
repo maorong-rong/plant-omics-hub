@@ -1,0 +1,995 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/expression?dataset=PPRD_Arabidopsis&genes=AT1G01010&limit=120",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 15535,
+    "capturedAt": "2026-12-14T06:54:25.707534+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": "PPRD_Arabidopsis",
+      "genome_id": null,
+      "genes_requested": 1,
+      "samples_requested": 0,
+      "n_rows": 120,
+      "truncated": true,
+      "units": [
+        "counts",
+        "cpm",
+        "tpm",
+        "fpkm"
+      ],
+      "missing_genes": [],
+      "missing_samples": [],
+      "rows": [
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX007662",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.141565322875977
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX007663",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 16.28141975402832
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX007664",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.482321739196777
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014481",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 35.1988410949707
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014482",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 34.90087890625
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014483",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 32.782047271728516
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014484",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 33.61277389526367
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014485",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 33.50556945800781
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014494",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.470595359802246
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014495",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.491082191467285
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014496",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 22.37165069580078
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014497",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 13.869669914245605
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014498",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.707733154296875
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014499",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 22.37165069580078
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014500",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.777830123901367
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014501",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.057416915893555
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014502",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 10.111039161682129
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014503",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 7.285511016845703
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014504",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 6.859067916870117
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014505",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 9.955246925354004
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014506",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 7.285511016845703
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014507",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 6.859067916870117
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014508",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 20.240036010742188
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014509",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.13097858428955
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014760",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 7.280398845672607
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014761",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 7.6677398681640625
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014762",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 5.410923004150391
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX014763",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 6.28089714050293
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016648",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 29.282855987548828
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016649",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 26.71710968017578
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016650",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 29.14236068725586
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016651",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 26.241783142089844
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016652",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 18.642663955688477
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016653",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 19.803321838378906
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX016654",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 18.207590103149414
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX019488",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 21.10053253173828
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX019489",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 18.697311401367188
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX026439",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 34.12783432006836
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX026440",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 18.58211898803711
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028373",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 17.505002975463867
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028720",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 3.2929389476776123
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028721",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 2.1662158966064453
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028722",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 3.705612897872925
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028723",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 5.4471049308776855
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028724",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 4.805225849151611
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028725",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 5.678832054138184
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028726",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.031241416931152
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028727",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.74826431274414
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028728",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.289133071899414
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028729",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 10.601805686950684
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028730",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 9.750126838684082
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX028731",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 11.847886085510254
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX029882",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.500937461853027
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX029883",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 19.490442276000977
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX029884",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 10.150282859802246
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX029885",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 16.495088577270508
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039919",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.7343168258667
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039920",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 9.371902465820312
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039921",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.4965238571167
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039922",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.073598861694336
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039923",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 10.174813270568848
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039924",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 8.114435195922852
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039925",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 6.1444549560546875
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039926",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 11.763176918029785
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039927",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 6.918089866638184
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX039928",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.266800880432129
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043694",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043695",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043696",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043697",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043698",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX043699",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 0.0
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX051954",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 24.315587997436523
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX051955",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 20.211376190185547
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX051956",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 22.273958206176758
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060003",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 61.00502014160156
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060004",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 58.43027114868164
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060005",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 61.11914825439453
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060006",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 17.42618751525879
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060007",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 19.787551879882812
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060008",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 17.080764770507812
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060009",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 49.92812728881836
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060010",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 48.252681732177734
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060011",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 48.4434928894043
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060012",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.433494567871094
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060013",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.38106632232666
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060014",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.781603813171387
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060015",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 56.355926513671875
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060016",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 53.71025085449219
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060017",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 55.52924346923828
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060018",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 18.452341079711914
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060019",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.498190879821777
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060020",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.009718894958496
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060021",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 54.871742248535156
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060022",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 49.88053894042969
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060023",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 56.83784866333008
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060024",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 20.545724868774414
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060025",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 19.90998649597168
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060026",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.969560623168945
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060027",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 53.52307891845703
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060028",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 60.15616989135742
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060029",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 55.86905288696289
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060030",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 16.125551223754883
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060031",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 17.045536041259766
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060032",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.743146896362305
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060033",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 70.99051666259766
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060034",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 67.33930969238281
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060035",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 64.16036224365234
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060036",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 14.143295288085938
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060037",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 15.031254768371582
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060038",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 13.600031852722168
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060488",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 3.008070945739746
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX060489",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 5.193769931793213
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX061780",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 4.955988883972168
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX061781",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 4.3947319984436035
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX061782",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 3.2361059188842773
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX061783",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 2.753277063369751
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX061784",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 4.427455902099609
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX064451",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 40.739166259765625
+        },
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX064452",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 40.141807556152344
+        }
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

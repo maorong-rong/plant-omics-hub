@@ -647,12 +647,17 @@ export function createKewTools(options: KewToolOptions = {}): ToolDefinition[] {
         });
         const body = [
           `Kew release ${RELEASE} 基因树：目录共 ${geneFiles.length} 个，本层命中 ${matched.length} 个${keyword ? `（keyword=${keyword}；目录名与 exemplar 字段的本地子串）` : ''}`,
-          rows.length > 0 ? renderTable(['gene_id', 'exemplar', 'exemplar 物种', 'In_tree', 'Size', '修改'], rows, { maxCell: 26, maxRows: limit }) : '',
           keyword && matched.length === 0 ? '本层 0 条匹配：这只说明 keyword 没命中目录/exemplar 字段，不等于该基因不在 release 里。' : '',
           'gene_id 是 Angiosperms353 的泛物种基因概念；exemplar 多为拟南芥 UniProt 记录，不是物种基因模型 ID。',
         ].filter(Boolean).join('\n');
         const aux = `｜gene_manifest GET ${GENE_MANIFEST_URL}｜HTTP ${geneRows.stamp.status}｜${geneRows.stamp.bodyBytes ?? '?'} B`;
         return finishResult({
+          table: {
+            label: 'gene-trees', headers: ['gene_id', 'exemplar', 'exemplar 物种', 'In_tree', 'Size', '修改'],
+            rows, maxCell: 26, rootDir: ctx.spillDir,
+            meta: { keyword, limit, geneManifestSha256: geneRows.stamp.bodySha256 },
+          },
+          maxBytes: ctx.maxBytes,
           body,
           res: {
             data: null,

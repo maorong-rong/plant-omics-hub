@@ -1,7 +1,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, renderTable, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -12,7 +12,7 @@ const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const MAX_ID_CODE_POINTS = 128;
 const DESCRIPTION_LIMIT = 300;
 /** 正文预算：给隐私省略提示留余量，避免 finishResult 再按字节截断。 */
-const BODY_BUDGET = MAX_BODY_BYTES - 128;
+const bodyBudget = () => prefitBudget() - 128;
 
 const string = (description: string): JsonSchema => ({ type: 'string', description });
 const entityOf = (values: readonly string[], description: string): JsonSchema => ({
@@ -137,7 +137,7 @@ function fitLines(lines: string[], url: string): string {
   let body = '';
   for (const line of lines) {
     const candidate = body ? `${body}\n${line}` : line;
-    if (utf8Bytes(candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(candidate) > bodyBudget()) break;
     body = candidate;
   }
   if (!body) throw new UpstreamShapeError('首个摘要行已超出正文预算，无法在不失真的前提下展示', { url });

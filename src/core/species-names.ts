@@ -25,6 +25,7 @@ export const SPECIES_NAMES_ZH: Readonly<Record<string, string>> = {
   'Fragaria × ananassa': '栽培草莓',
   'Botrytis cinerea': '灰葡萄孢',
   'Taraxacum kok-saghyz': '橡胶草',
+  'Apium graveolens': '芹菜',
   'Glycine max': '大豆',
   'Populus trichocarpa': '毛果杨',
   'Solanum lycopersicum': '番茄',

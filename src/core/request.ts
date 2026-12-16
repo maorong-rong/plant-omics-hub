@@ -3,11 +3,31 @@ import { DEFAULT_MAX_BYTES, provenance, truncateToBytes, utf8Bytes } from './for
 import { classifyResponse } from './state.js';
 import type { DataStateEvidence } from './state.js';
 import type { HttpResult, ToolContext, ToolResult } from './types.js';
+import { currentMaxBytes, MAX_TAIL_BYTES } from './render-budget.js';
+import { renderOrSpillTable, type RenderOrSpillTableInput } from './spill.js';
+
+export { MAX_BODY_BYTES, MAX_RENDER_BYTES_CAP, MAX_TAIL_BYTES, MIN_RENDER_BYTES,
+  currentMaxBytes, prefitBudget, resolveMaxBytes } from './render-budget.js';
 
 export const MAX_REQUEST_BYTES = 1536;
-export const MAX_TAIL_BYTES = 2560;
-export const MAX_BODY_BYTES = 1408;
 const MARKER = '\n…（正文已按 4 KB 上限截断；请缩小查询范围或分批查询）';
+
+/** 按实际预算生成截断提示；4096 B 时逐字保持旧文案，避免破坏既有断言。 */
+export function truncationMarker(maxBytes: number): string {
+  if (maxBytes === DEFAULT_MAX_BYTES) return MARKER;
+  const label = maxBytes % 1024 === 0 ? `${maxBytes / 1024} KB` : `${maxBytes} B`;
+  return `\n…（正文已按 ${label} 上限截断；请缩小查询范围或分批查询）`;
+}
+
+/**
+ * 计算给定尾注字节数与总上限下，正文实际可用的 UTF-8 字节预算。
+ * 不再对短尾注硬锁 `MAX_BODY_BYTES`（1408 B），在默认 4 KB 下即可释放 ~2 KB 冗余空间。
+ */
+export function resolveBodyBudget(tailBytes: number, maxBytes?: number): number {
+  const effectiveMax = currentMaxBytes(maxBytes);
+  const markerBytes = utf8Bytes(truncationMarker(effectiveMax));
+  return Math.max(0, effectiveMax - tailBytes - markerBytes);
+}
 
 /**
  * 允许发 POST 的**完整 URL 白名单**。
@@ -164,8 +184,27 @@ export async function fetchPrepared(
   }
 }
 
+export type ResultTable = Omit<RenderOrSpillTableInput, 'sourceId' | 'budgetBytes' | 'lead'>;
+
+/** HTTP 与本地索引共用。先固定完整尾注，再决定正文能否直接展示。 */
+export function renderResultText(
+  body: string, tail: string, maxBytes?: number, table?: ResultTable & { sourceId: string },
+): string {
+  const limit = currentMaxBytes(maxBytes);
+  const tailBytes = utf8Bytes(tail);
+  if (table && table.rows.length > 0) {
+    return renderOrSpillTable({ ...table, lead: body, budgetBytes: limit - tailBytes }).text + tail;
+  }
+  if (utf8Bytes(body) + tailBytes <= limit) return body + tail;
+  const marker = truncationMarker(limit);
+  if (tailBytes + utf8Bytes(marker) > limit) throw new Error('输出预算无法保留完整出处和截断标记');
+  return truncateToBytes(body, resolveBodyBudget(tailBytes, limit)).text + marker + tail;
+}
+
 export function finishResult(input: {
+  /** 带 table 时作为表格前的说明，使用原始行和实际尾注预算决定是否落盘。 */
   body: string;
+  table?: ResultTable;
   res: HttpResult;
   raw?: unknown;
   /** 批量/导出模式才提供；MCP 出口作为 structuredContent，不进正文预算。 */
@@ -173,8 +212,11 @@ export function finishResult(input: {
   prepared: PreparedRequest;
   sourceId: string;
   extra?: string;
+  /** 可选输出总预算（通常透传 `ctx.maxBytes`）；缺省 4096 B。 */
+  maxBytes?: number;
 }): ToolResult {
   const { res, prepared } = input;
+  const effectiveMax = currentMaxBytes(input.maxBytes);
   if (res.url !== prepared.url) {
     throw new UpstreamShapeError('响应请求URL与预检证据不一致', { url: prepared.url, request: prepared.request });
   }
@@ -197,15 +239,17 @@ export function finishResult(input: {
     status: res.status, durationMs: res.durationMs, at, extra: input.extra,
     dataState, ...(res.bodyBytes === undefined ? {} : { bodyBytes: res.bodyBytes }),
     ...(evidence.bodySha256 === undefined ? {} : { bodySha256: evidence.bodySha256 }) });
-  if (utf8Bytes(tail) > MAX_TAIL_BYTES) {
+  const tailBytes = utf8Bytes(tail);
+  if (tailBytes > MAX_TAIL_BYTES) {
     throw new UpstreamShapeError('响应版本/元数据使完整出处超过2560字节，拒绝返回不完整成功结果', {
       url: prepared.url, status: res.status, request: prepared.request,
     });
   }
-  const budget = Math.min(MAX_BODY_BYTES, DEFAULT_MAX_BYTES - utf8Bytes(tail) - utf8Bytes(MARKER));
-  const clipped = truncateToBytes(input.body, budget);
-  const text = `${clipped.text}${clipped.truncated ? MARKER : ''}${tail}`;
-  if (utf8Bytes(text) > DEFAULT_MAX_BYTES) throw new Error('输出预算不变量被破坏');
+  const text = renderResultText(input.body, tail, effectiveMax, input.table && {
+    ...input.table, sourceId: input.sourceId,
+    meta: { ...input.table.meta, request: prepared.request, bodySha256: evidence.bodySha256 },
+  });
+  if (utf8Bytes(text) > effectiveMax) throw new Error('输出预算不变量被破坏');
   return { text, raw: input.raw, ...(input.structured ? { structured: input.structured } : {}),
     meta: { sourceId: input.sourceId, request: prepared.request,
       url: prepared.url, status: res.status, durationMs: res.durationMs, at,

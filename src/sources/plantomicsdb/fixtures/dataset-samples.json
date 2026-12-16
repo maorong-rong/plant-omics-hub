@@ -1,0 +1,42 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/datasets/PPRD_Soybean/samples?limit=1",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 520,
+    "capturedAt": "2026-12-14T06:52:20.445547+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [
+      {
+        "sample_id": "PPRD_Soybean:DRX026629",
+        "local_id": "DRX026629",
+        "name": "Stem1",
+        "species_id": "Glycine_max",
+        "cultivar": null,
+        "accession": null,
+        "tissue": "internode",
+        "stage": null,
+        "treatment": null,
+        "genotype": null,
+        "platform": null,
+        "n_cells": null,
+        "run_accession": null,
+        "biosample": null,
+        "project_accession": "PRJDB3474"
+      }
+    ],
+    "pagination": {
+      "total": 4085,
+      "limit": 1,
+      "offset": 0,
+      "has_more": true
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

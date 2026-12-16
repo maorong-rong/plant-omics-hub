@@ -12,8 +12,8 @@
  */
 
 import { InvalidArgumentError } from '../../core/errors.js';
-import { provenance, renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
-import { MAX_BODY_BYTES } from '../../core/request.js';
+import { provenance, renderTable } from '../../core/format.js';
+import { renderResultText } from '../../core/request.js';
 import type { DataState } from '../../core/state.js';
 import type { ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import {
@@ -139,9 +139,7 @@ function localResult(input: {
     ...(input.dataState === undefined ? {} : { dataState: input.dataState }),
     ...(input.extra === undefined ? {} : { extra: input.extra }),
   });
-  const budget = Math.min(MAX_BODY_BYTES, 4096 - utf8Bytes(tail) - 24);
-  const clipped = truncateToBytes(input.body, budget);
-  const text = clipped.text + (clipped.truncated ? '\n…（正文已按 4 KB 上限截断；请缩小 limit）' : '') + tail;
+  const text = renderResultText(input.body, tail);
   return {
     text,
     raw: input.raw,

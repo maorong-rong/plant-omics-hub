@@ -1,0 +1,472 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell/BGI_ZH11/expression?genes=ZH01G00010",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 7324,
+    "capturedAt": "2026-12-14T06:53:43.282323+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": {
+        "dataset_id": "BGI_ZH11",
+        "domain": "singlecell",
+        "title": "BGI ZH11 single-cell atlas",
+        "n_cells": 876980,
+        "n_genes": 39914
+      },
+      "matrix": {
+        "dataset_id": "BGI_ZH11",
+        "format": "h5ad",
+        "source": "source",
+        "alternate_dataset_id": null,
+        "n_obs": 876980,
+        "n_vars": 39914,
+        "readable": 1,
+        "status": "ready",
+        "converted_at": null,
+        "tool": null,
+        "md5": null
+      },
+      "celltype_field": "celltype_L1",
+      "groups": [
+        "Aleurone",
+        "Anther",
+        "Anther_wall",
+        "Bract",
+        "Branch",
+        "Chalaza",
+        "Cortex",
+        "Cryptic_bract",
+        "Dividing_cell",
+        "Embryo_unknown",
+        "Endodermis",
+        "Endosperm",
+        "Endosperm_adjacent_to_scutellum",
+        "Epidermis",
+        "Female_germ_line",
+        "Integument",
+        "Lemma",
+        "Lodicule",
+        "Male_germ_line",
+        "Meristem",
+        "Mesophyll",
+        "Nucellus",
+        "Ovary",
+        "Ovary_wall",
+        "Palea",
+        "Pericarp-Testa",
+        "Pericycle",
+        "Peripheral_endosperm",
+        "Pistil_identity_cell",
+        "Plumule",
+        "Pollen",
+        "Primodium",
+        "Primordia",
+        "Primordium",
+        "Procambium",
+        "Proembryo",
+        "Rachis",
+        "Root_cap",
+        "Scutellum",
+        "Spikelet",
+        "Spikelet_supporting_cell",
+        "Stamen",
+        "Starchy_endosperm",
+        "Stele",
+        "Steril_lemma-Rudimentary_glume",
+        "Stigma",
+        "Stomata",
+        "Style",
+        "Subaleurone",
+        "Tapetum",
+        "Unknown",
+        "Vascular_bundle-Connective_tissue",
+        "Vascular_cell"
+      ],
+      "genes": [
+        "ZH01G00010"
+      ],
+      "rows": [
+        {
+          "gene": "ZH01G00010",
+          "group": "Aleurone",
+          "mean": 1.0317002534866333,
+          "pct": 0.4752362370491028,
+          "n_cells": 14921
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Anther",
+          "mean": 0.7740585803985596,
+          "pct": 0.3870292901992798,
+          "n_cells": 478
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Anther_wall",
+          "mean": 0.6471412181854248,
+          "pct": 0.318349689245224,
+          "n_cells": 7853
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Bract",
+          "mean": 1.4978827238082886,
+          "pct": 0.615366518497467,
+          "n_cells": 21254
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Branch",
+          "mean": 1.5584064722061157,
+          "pct": 0.621877133846283,
+          "n_cells": 1481
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Chalaza",
+          "mean": 1.0033601522445679,
+          "pct": 0.5427052974700928,
+          "n_cells": 12797
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Cortex",
+          "mean": 0.5350646376609802,
+          "pct": 0.35548311471939087,
+          "n_cells": 28533
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Cryptic_bract",
+          "mean": 0.2852799892425537,
+          "pct": 0.18829067051410675,
+          "n_cells": 10197
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Dividing_cell",
+          "mean": 1.2098296880722046,
+          "pct": 0.5886750817298889,
+          "n_cells": 16318
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Embryo_unknown",
+          "mean": 1.0609155893325806,
+          "pct": 0.48127129673957825,
+          "n_cells": 2643
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Endodermis",
+          "mean": 1.1126223802566528,
+          "pct": 0.5439608097076416,
+          "n_cells": 9190
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Endosperm",
+          "mean": 0.8394266963005066,
+          "pct": 0.4814133644104004,
+          "n_cells": 13047
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Endosperm_adjacent_to_scutellum",
+          "mean": 1.4119964838027954,
+          "pct": 0.582311749458313,
+          "n_cells": 2284
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Epidermis",
+          "mean": 1.1771621704101562,
+          "pct": 0.5331644415855408,
+          "n_cells": 92373
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Female_germ_line",
+          "mean": 2.0681817531585693,
+          "pct": 0.7045454382896423,
+          "n_cells": 88
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Integument",
+          "mean": 0.9527323246002197,
+          "pct": 0.5200139284133911,
+          "n_cells": 14365
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Lemma",
+          "mean": 0.21948346495628357,
+          "pct": 0.15050055086612701,
+          "n_cells": 11887
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Lodicule",
+          "mean": 0.3187267482280731,
+          "pct": 0.20380322635173798,
+          "n_cells": 7257
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Male_germ_line",
+          "mean": 0.6555136442184448,
+          "pct": 0.32186615467071533,
+          "n_cells": 2122
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Meristem",
+          "mean": 1.6808810234069824,
+          "pct": 0.628572404384613,
+          "n_cells": 57524
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Mesophyll",
+          "mean": 0.8950017094612122,
+          "pct": 0.44723641872406006,
+          "n_cells": 62401
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Nucellus",
+          "mean": 1.0567917823791504,
+          "pct": 0.5428125858306885,
+          "n_cells": 26289
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Ovary",
+          "mean": 0.27561837434768677,
+          "pct": 0.18727914988994598,
+          "n_cells": 283
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Ovary_wall",
+          "mean": 0.9641304016113281,
+          "pct": 0.5254939794540405,
+          "n_cells": 34263
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Palea",
+          "mean": 0.24008958041667938,
+          "pct": 0.16125419735908508,
+          "n_cells": 4465
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Pericarp-Testa",
+          "mean": 0.9537686705589294,
+          "pct": 0.48240259289741516,
+          "n_cells": 39324
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Pericycle",
+          "mean": 1.0689598321914673,
+          "pct": 0.5245752334594727,
+          "n_cells": 12065
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Peripheral_endosperm",
+          "mean": 1.8581181764602661,
+          "pct": 0.5759299993515015,
+          "n_cells": 11425
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Pistil_identity_cell",
+          "mean": 0.3486993610858917,
+          "pct": 0.2208218276500702,
+          "n_cells": 17376
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Plumule",
+          "mean": 1.5636743307113647,
+          "pct": 0.6221294403076172,
+          "n_cells": 479
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Pollen",
+          "mean": 0.3367755711078644,
+          "pct": 0.18739429116249084,
+          "n_cells": 11233
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Primodium",
+          "mean": 0.23762723803520203,
+          "pct": 0.16426816582679749,
+          "n_cells": 2849
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Primordia",
+          "mean": 1.5451488494873047,
+          "pct": 0.62989741563797,
+          "n_cells": 5947
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Primordium",
+          "mean": 1.4643492698669434,
+          "pct": 0.61933434009552,
+          "n_cells": 26409
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Procambium",
+          "mean": 1.6769355535507202,
+          "pct": 0.6325774788856506,
+          "n_cells": 11069
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Proembryo",
+          "mean": 0.5312324166297913,
+          "pct": 0.352841854095459,
+          "n_cells": 1777
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Rachis",
+          "mean": 1.519655704498291,
+          "pct": 0.6164131164550781,
+          "n_cells": 24980
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Root_cap",
+          "mean": 0.7697907090187073,
+          "pct": 0.4731574058532715,
+          "n_cells": 1099
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Scutellum",
+          "mean": 1.713930368423462,
+          "pct": 0.6187810897827148,
+          "n_cells": 1608
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Spikelet",
+          "mean": 1.441088318824768,
+          "pct": 0.6083133816719055,
+          "n_cells": 39695
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Spikelet_supporting_cell",
+          "mean": 0.19043388962745667,
+          "pct": 0.13292178511619568,
+          "n_cells": 22517
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Stamen",
+          "mean": 0.5757142901420593,
+          "pct": 0.3385714292526245,
+          "n_cells": 700
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Starchy_endosperm",
+          "mean": 1.2663779258728027,
+          "pct": 0.557184100151062,
+          "n_cells": 9006
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Stele",
+          "mean": 0.6939933896064758,
+          "pct": 0.4110042452812195,
+          "n_cells": 12686
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Steril_lemma-Rudimentary_glume",
+          "mean": 0.3645401895046234,
+          "pct": 0.22535210847854614,
+          "n_cells": 1207
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Stigma",
+          "mean": 0.9571527242660522,
+          "pct": 0.5107117891311646,
+          "n_cells": 1447
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Stomata",
+          "mean": 0.8721571564674377,
+          "pct": 0.4453825056552887,
+          "n_cells": 5804
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Style",
+          "mean": 0.8872488141059875,
+          "pct": 0.5038235783576965,
+          "n_cells": 5623
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Subaleurone",
+          "mean": 1.485219120979309,
+          "pct": 0.5983690023422241,
+          "n_cells": 1962
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Tapetum",
+          "mean": 1.0772690773010254,
+          "pct": 0.4106023609638214,
+          "n_cells": 13563
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Unknown",
+          "mean": 0.9298049211502075,
+          "pct": 0.4606219232082367,
+          "n_cells": 67982
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Vascular_bundle-Connective_tissue",
+          "mean": 0.7899087071418762,
+          "pct": 0.36765971779823303,
+          "n_cells": 5807
+        },
+        {
+          "gene": "ZH01G00010",
+          "group": "Vascular_cell",
+          "mean": 0.8401563763618469,
+          "pct": 0.43568360805511475,
+          "n_cells": 67028
+        }
+      ],
+      "source": "precomputed"
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

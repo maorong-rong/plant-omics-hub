@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -269,10 +269,20 @@ describe('onekg_variants', () => {
   it('limit 截断后仍 ≤4 KB', async () => {
     const variants = Array.from({ length: 260 }, (_, index) => [100 + index * 10, index % 4] as [number, number]);
     const dir = syntheticCache({ variants });
-    const result = await run('onekg_variants', dir, { chrom: '1', start: 1, end: 100_000, limit: 200 });
+    const args = { chrom: '1', start: 1, end: 100_000, limit: 200 };
+    const variantsTool = tool('onekg_variants', dir);
+    const result = await variantsTool.run(args, { ...context(), spillDir: dir });
     expect(result.raw).toMatchObject({ total: 260 });
     expect(utf8Bytes(result.text)).toBeLessThanOrEqual(4096);
     expect(result.text).toContain('只展示前 30 行');
+    const files = readdirSync(path.join(dir, 'onekg')).filter(name => name.endsWith('.tsv'));
+    expect(files).toHaveLength(1);
+    const saved = path.join(dir, 'onekg', files[0]!);
+    expect(result.text).toContain(saved);
+    expect(readFileSync(saved, 'utf8').trimEnd().split('\n')).toHaveLength(201);
+    const large = await variantsTool.run(args, { ...context(), spillDir: dir, maxBytes: 16384 });
+    expect(large.text).not.toContain('完整结果已落盘');
+    expect(large.text.split('\n').filter(line => /^\| \d+ \|/.test(line))).toHaveLength(200);
     expect((result.raw as { rows: unknown[] }).rows).toHaveLength(200);
   });
 });

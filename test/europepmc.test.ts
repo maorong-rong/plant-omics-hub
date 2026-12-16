@@ -91,11 +91,11 @@ const CITE_ROUTES: Route[] = [
 ];
 
 describe('Europe PMC 注册、manifest 与 probe', () => {
-  it('默认注册表 32 源 117 工具，europepmc 有且只有 3 个工具', () => {
+  it('默认注册表 33 源 125 工具，europepmc 有且只有 3 个工具', () => {
     const registry = createRegistry();
     expect(registry.listSources().map((bundle) => bundle.manifest.id)).toContain('europepmc');
-    expect(registry.listSources()).toHaveLength(32);
-    expect(registry.listTools()).toHaveLength(117);
+    expect(registry.listSources()).toHaveLength(33);
+    expect(registry.listTools()).toHaveLength(125);
     const names = registry.listTools().map((entry) => entry.name).filter((name) => name.startsWith('europepmc_'));
     expect(names.sort()).toEqual(['europepmc_cite', 'europepmc_record', 'europepmc_search']);
   });

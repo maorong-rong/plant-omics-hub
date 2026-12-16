@@ -16,7 +16,7 @@ import { bridgeBetween } from '../src/retrieval/selection.js';
  *   - 桥接表离线 build，且桥接实体能对上。
  */
 
-const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 32, toolCount: 117 };
+const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 33, toolCount: 125 };
 const noNetwork = { http: async () => { throw new Error('hub_find_sources 不应发起任何上游请求'); } };
 
 async function run(question: string) {

@@ -1,0 +1,43 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/samples/ApiaceaeDB_180%3AC001",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 549,
+    "capturedAt": "2026-12-14T06:52:20.443268+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "sample_id": "ApiaceaeDB_180:C001",
+      "local_id": "C001",
+      "name": "C001",
+      "species_id": "Apium_graveolens",
+      "cultivar": "C001",
+      "tissue": null,
+      "stage": null,
+      "treatment": null,
+      "genotype": null,
+      "platform": null,
+      "n_cells": null,
+      "accession": "C001",
+      "run_accession": null,
+      "biosample": null,
+      "project_accession": null,
+      "attributes": [
+        {
+          "key": "vcf_column",
+          "value": "C001",
+          "value_num": null,
+          "kind": "attribute",
+          "source": "samples.tsv"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

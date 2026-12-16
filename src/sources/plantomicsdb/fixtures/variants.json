@@ -1,0 +1,87 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/variants?dataset=ApiaceaeDB_180&chrom=AgrCh01&start=1&end=1000&samples=C001,C002&max_records=3",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 893,
+    "capturedAt": "2026-12-14T06:54:23.895027+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": "ApiaceaeDB_180",
+      "genome_id": "G001124",
+      "regions": [
+        {
+          "chrom": "AgrCh01",
+          "start": 1,
+          "end": 1000,
+          "n_records": 3
+        }
+      ],
+      "genes": null,
+      "samples": [
+        "C001",
+        "C002"
+      ],
+      "missing_samples": [],
+      "n_records": 3,
+      "truncated": true,
+      "records": [
+        {
+          "chrom": "AgrCh01",
+          "pos": 59,
+          "id": null,
+          "ref": "A",
+          "alt": [
+            "C"
+          ],
+          "qual": 175.75999450683594,
+          "filter": null,
+          "gt": {
+            "C001": "./.",
+            "C002": "./."
+          },
+          "gene_ids": null
+        },
+        {
+          "chrom": "AgrCh01",
+          "pos": 90,
+          "id": null,
+          "ref": "T",
+          "alt": [
+            "A"
+          ],
+          "qual": 258.57000732421875,
+          "filter": null,
+          "gt": {
+            "C001": "./.",
+            "C002": "./."
+          },
+          "gene_ids": null
+        },
+        {
+          "chrom": "AgrCh01",
+          "pos": 111,
+          "id": null,
+          "ref": "T",
+          "alt": [
+            "C"
+          ],
+          "qual": 3546.8701171875,
+          "filter": null,
+          "gt": {
+            "C001": "./.",
+            "C002": "./."
+          },
+          "gene_ids": null
+        }
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

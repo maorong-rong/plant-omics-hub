@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -64,7 +64,7 @@ async function query(ctx: ToolContext, path: string, params: Record<string, stri
     }
     if (res.status !== 200) throw new UpstreamError('SCOD未返回HTTP200，不能当作查无结果', { url: url.href, status: res.status, request: prepared.request });
     const { body, raw } = render(res, url.href);
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('SCOD完整本页超过1408 UTF-8字节；请减小length重试，未静默截断或丢弃页内记录');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('SCOD完整本页超过本次字节预算；请减小length重试，未静默截断或丢弃页内记录');
     return finishResult({ body, raw, res, prepared, sourceId: manifest.id, extra: version });
   });
 }
@@ -91,7 +91,7 @@ export const genomeList: ToolDefinition = {
         renderTable(['genome_id', '名称', '物种'], records.slice(0, shown).map(r => [r.genome_id, r.name, r.species]), { maxRows: shown, maxCell: 40 }),
       ].join('\n');
       let shown = records.length;
-      while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+      while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
       return { body: render(shown), raw: { total: records.length, shown, omitted: records.length - shown, records } };
     });
   },

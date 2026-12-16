@@ -13,7 +13,7 @@ import { STEP_CONTRACTS, type StepContract } from './step-contracts.js';
 
 /** 意图封闭词表。加一项 = 改这里 + 改契约记录 + 补双一致测试。 */
 export type IntentId =
-  | 'gene-search' | 'gene-detail' | 'expression' | 'variant' | 'homolog' | 'orthogroup'
+  | 'singlecell' | 'gene-search' | 'gene-detail' | 'expression' | 'variant' | 'homolog' | 'orthogroup'
   | 'sequence' | 'annotation' | 'enrichment' | 'tf' | 'synteny' | 'literature'
   | 'taxonomy' | 'assembly' | 'download' | 'sample' | 'id-convert' | 'reference-gene'
   | 'interaction'
@@ -67,6 +67,8 @@ export const INTENTS: readonly IntentSpec[] = [
       /按\s*(?:符号|名称|别名)[^，。；;]{0,12}(?:查|取|定位)/,
     ],
   },
+  { id: 'singlecell', label: '单细胞图谱', keywords: ['单细胞', 'singlecell', '细胞类型组成', '细胞群表达', '细胞类型分布', 'umap'],
+    patterns: [/single[-\s]*cell|sc[-\s]*rna[-\s]*seq/] },
   { id: 'expression', label: '表达', keywords: ['表达', '表达量', '表达谱', 'fpkm', 'tpm', '组织表达', 'expression'] },
   { id: 'variant', label: '变异', keywords: ['变异', '变异位点', 'snp', '多态', '突变', 'variant', 'variation', 'association', '关联'] },
   // `g:orth` 是 g:Profiler 的跨物种映射入口；归一化会把冒号吃掉（`g:orth` → `g orth`），
@@ -115,7 +117,7 @@ export const INTENTS: readonly IntentSpec[] = [
   { id: 'sample', label: '样本/项目', keywords: ['样本', '项目', 'biosample', 'bioproject', 'sample', 'project', 'study', 'assay', '生物学重复', 'accessions', 'admixture'] },
   { id: 'id-convert', label: 'ID 转换', keywords: ['id转换', '转换id', '映射', '解析', '同义id', '编号', '编号转换', '代次', 'msu', 'rap-db', 'rapdb', 'convert', 'id convert', '转成', '换成', '换为', '对应哪个'] },
   { id: 'reference-gene', label: '内参基因', keywords: ['内参', '管家基因', '引物', 'primer', 'reference gene'] },
-  { id: 'catalog', label: '目录/发现', keywords: ['目录', '有哪些', '数据集', '概览', '列表', 'browse', 'catalog', 'dataset', '通路', 'pathway'] },
+  { id: 'catalog', label: '目录/发现', keywords: ['目录', '有哪些', '数据集', '概览', '库容', '库存', '更新日志', '列表', 'browse', 'catalog', 'dataset', '通路', 'pathway'] },
   /**
    * 蛋白互作：**只指"实验或预测的蛋白-蛋白互作伙伴"**（STRING 的 interaction_partners 那种）。
    *
@@ -229,6 +231,7 @@ export const SOURCE_SEMANTICS: Readonly<Record<string, SourceSemantics>> = {
   maizegdb: { semantics: '实测', policy: 'coverage' },
   // 1001G：只覆盖拟南芥（Arabidopsis thaliana）单物种；矩阵是 1,135 个 accession 的 imputed SNP，
   // 不按“所有拟南芥/所有植物”声称覆盖，也不把 accession 元数据当成物种覆盖。
+  plantomicsdb: { semantics: '示例非承诺', policy: 'example-only', example: ['拟南芥', '水稻', '大豆', '芹菜'] },
   onekg: { semantics: '实测', policy: 'coverage' },
 };
 
@@ -286,6 +289,7 @@ export const SPECIES_ALIASES: Readonly<Record<string, readonly string[]>> = {
   高粱: ['高粱', 'sorghum'],
   燕麦: ['燕麦', 'avena'],
   大麦: ['大麦', 'hordeum'],
+  芹菜: ['芹菜', 'apium graveolens', 'celery'],
   大豆: ['大豆', '黄豆', 'glycine max', 'soybean', 'soy'],
   番茄: ['番茄', '西红柿', 'solanum lycopersicum', 'tomato'],
   毛果杨: ['毛果杨', '杨树', 'populus trichocarpa', 'populus'],
@@ -377,6 +381,7 @@ export const SOURCE_NAME_ALIASES: Readonly<Record<string, readonly string[]>> = 
   // 1001 Genomes：拟南芥自然变异库；数字写法、缩写与中文名都收。
   // `1kg`/`1001g` 是常见缩写：只写缩写时原先认不出源，物种未知 + `accession` 关键词
   // 会触发「按精确 ID 为键」的覆盖门，把 onekg 整段跳过（OKG-Q03 退化）。
+  plantomicsdb: ['plantomicsdb', 'api.moilab.net', 'moilab'],
   onekg: ['onekg', '1001 genomes', '1001genomes', '1kg', '1001g', '一千基因组', '1001 基因组'],
 };
 
@@ -766,6 +771,7 @@ const SPECIES_SATISFIES: Readonly<Record<string, readonly string[]>> = {
   甘蔗: ['甘蔗'],
   // 已知但不覆盖：声明为空数组，表示"任何 scope 都不接"。
   // 不能省成 undefined——省了会被读成"没登记"，与"登记为不覆盖"混为一谈。
+  芹菜: ['芹菜'],
   大豆: ['大豆'],
   番茄: ['番茄'],
   毛果杨: ['毛果杨'],
@@ -980,7 +986,7 @@ const ONEKG_BLIND = [
   '与 AraGWAS 同属拟南芥群体遗传，不是互相独立的证据',
 ];
 
-/** 115 个源工具的基础登记（32 源；每个工具至少 1 个意图）。步骤契约在 step-contracts.ts。 */
+/** 123 个源工具的基础登记（33 源；每个工具至少 1 个意图）。步骤契约在 step-contracts.ts。 */
 const BASE_TOOL_CAPABILITIES: readonly Omit<ToolCapability, 'step'>[] = [
   // ---- wheatomics（小麦族）----
   { tool: 'wheatomics_search_known_genes', sourceId: 'wheatomics', intents: ['gene-search'], speciesScope: { query: ['小麦族'] }, blindSpots: WHEAT_BLIND },
@@ -1898,6 +1904,46 @@ const BASE_TOOL_CAPABILITIES: readonly Omit<ToolCapability, 'step'>[] = [
     speciesScope: { query: ['玉米'] },
     blindSpots: [...MAIZEGDB_BLIND, '同 locus 的多个 gene model 原样列出，不合成一条'],
   },
+  {
+    tool: 'plantomicsdb_overview', sourceId: 'plantomicsdb', intents: ['catalog'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['实时库存与更新摘要，不代表每个域都能做数值查询'],
+  },
+  {
+    tool: 'plantomicsdb_search_datasets', sourceId: 'plantomicsdb', intents: ['catalog', 'assembly'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['登记目录与可查询索引分开，species_id 可能为空，用 q 补搜'],
+  },
+  {
+    tool: 'plantomicsdb_search_samples', sourceId: 'plantomicsdb', intents: ['sample'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['样本描述字段可能缺失，单样本请用完整 sample_id'],
+  },
+  {
+    tool: 'plantomicsdb_search_genes', sourceId: 'plantomicsdb', intents: ['gene-search'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['要先选 has_db=1 的组装，坐标仅筛当前候选页'],
+  },
+  {
+    tool: 'plantomicsdb_get_gene_info', sourceId: 'plantomicsdb', intents: ['gene-detail', 'annotation'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['需 genome_id 和 gene_id，结构及功能注释只给摘要'],
+  },
+  {
+    tool: 'plantomicsdb_query_expression', sourceId: 'plantomicsdb', intents: ['expression'],
+    speciesScope: { query: ['拟南芥', '水稻', '大豆', '芹菜'] },
+    blindSpots: ['仅查已登记 bulk 表达矩阵，需要 dataset_id 和基因 ID'],
+  },
+  {
+    tool: 'plantomicsdb_query_variants', sourceId: 'plantomicsdb', intents: ['variant'],
+    speciesScope: { query: ['水稻', '大豆', '芹菜'] },
+    blindSpots: ['需面板 ID 和区间，按基因还需可用注释库，水稻 PRJNA656900 请用区间，不提供关联计算'],
+  },
+  {
+    tool: 'plantomicsdb_query_singlecell', sourceId: 'plantomicsdb', intents: ['singlecell'],
+    speciesScope: {},
+    blindSpots: ['先列已建索引图谱核实物种与注释，仅查现有结果，UMAP 限预计算 panel'],
+  },
   // ---- onekg（拟南芥自然变异；本地 imputed SNP 矩阵 + accession 表）----
   {
     tool: 'onekg_variants',
@@ -2045,6 +2091,10 @@ export function detectIntents(normalized: string): IntentId[] {
   for (const spec of INTENTS) {
     if (spec.keywords.some((word) => keywordHit(normalized, word))
       || (spec.patterns ?? []).some((pattern) => pattern.test(normalized))) hit.push(spec.id);
+  }
+  // 单细胞群表达由图谱入口处理，避免误推 bulk 表达矩阵。
+  if (hit.includes('singlecell') && !/bulk|批量转录组/.test(normalized)) {
+    return hit.filter(id => id !== 'expression');
   }
   return hit;
 }

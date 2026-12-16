@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import type { HttpResult, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -455,7 +455,7 @@ export const resolveIds: ToolDefinition = {
       '',
       '下一步：把 stringId 传给 string_interaction_partners 查互作伙伴。',
     ].join('\n');
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('ID 解析正文超过 1408 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('ID 解析正文超过本次字节预算，拒绝交给统一截断');
 
     return finishResult({
       body, res, prepared, sourceId: manifest.id, extra: VERSION,
@@ -735,7 +735,7 @@ export const interactionPartners: ToolDefinition = {
        */
       const shownNote = omitted > 0
         ? `正文展示 ${shown} 条，另有 ${omitted} 条未进表格（${complete
-          ? `complete=true 已取全，全部 ${returned} 条都在 raw.partners 里；正文受 1408 字节预算只列 ${shown} 条`
+          ? `complete=true 已取全，全部 ${returned} 条都在 raw.partners 里；正文受字节预算限制只列 ${shown} 条`
           : `当前 limit=${limit}，可减小 limit 或提高 required_score=${requiredScore} 后重查`}）`
         : `正文展示 ${shown} 条`;
       const lines = [
@@ -760,9 +760,9 @@ export const interactionPartners: ToolDefinition = {
       return lines.join('\n');
     };
     let shown = Math.min(partners.length, 20);
-    while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+    while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
     const body = render(shown);
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('互作正文超过 1408 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('互作正文超过本次字节预算，拒绝交给统一截断');
 
     return finishResult({
       body, res, prepared, sourceId: manifest.id, extra: VERSION,

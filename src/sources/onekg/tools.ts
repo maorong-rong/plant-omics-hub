@@ -12,8 +12,8 @@
  */
 
 import { InvalidArgumentError } from '../../core/errors.js';
-import { provenance, renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
-import { MAX_BODY_BYTES } from '../../core/request.js';
+import { provenance } from '../../core/format.js';
+import { renderResultText, type ResultTable } from '../../core/request.js';
 import type { DataState } from '../../core/state.js';
 import type { ToolDefinition, ToolResult } from '../../core/types.js';
 import {
@@ -37,8 +37,8 @@ type Obj = Record<string, unknown>;
 const LICENSE_NOTE = '许可：MPI Data Usage Policy（仅本地研究，不再分发/重打包；不声称已获再分发许可）';
 const ARA_GWAS_NOTE = '与 AraGWAS 同属拟南芥群体遗传，不是互相独立的证据';
 const MAX_ROWS = 200;
-/** 正文 4 KB 预算内实际能排下的表行数（超出部分仍在 raw 里，不进模型上下文）。 */
-const MAX_RENDER_ROWS = 30;
+/** 超预算时预览行数上限。 */
+const PREVIEW_ROWS = 30;
 
 function only(args: Obj, allowed: readonly string[]): void {
   const unknown = Object.keys(args).filter((key) => !allowed.includes(key));
@@ -104,6 +104,8 @@ export function normalizeGeneId(raw: unknown): string {
 
 function localResult(input: {
   body: string;
+  table?: ResultTable;
+  maxBytes?: number;
   raw: unknown;
   request: string;
   url: string;
@@ -120,9 +122,10 @@ function localResult(input: {
     ...(input.dataState === undefined ? {} : { dataState: input.dataState }),
     extra: `${ONEKG_RELEASE.version}｜${LICENSE_NOTE}`,
   });
-  const budget = Math.min(MAX_BODY_BYTES, 4096 - utf8Bytes(tail) - 24);
-  const clipped = truncateToBytes(input.body, budget);
-  const text = clipped.text + (clipped.truncated ? '\n…（正文已按 4 KB 上限截断；请缩小 limit 或区间）' : '') + tail;
+  const text = renderResultText(input.body, tail, input.maxBytes, input.table && {
+    ...input.table, sourceId: manifest.id,
+    meta: { ...input.table.meta, request: input.request, release: ONEKG_RELEASE.version, license: LICENSE_NOTE },
+  });
   return {
     text,
     raw: input.raw,
@@ -189,11 +192,11 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
         start: { type: 'integer', minimum: 1, maximum: 30_427_671, description: '区间起点（1-based，含）' },
         end: { type: 'integer', minimum: 1, maximum: 30_427_671, description: '区间终点（1-based，含）' },
         gene: { type: 'string', description: 'TAIR10 基因 ID（如 AT1G01010）；给 gene 时不要给 chrom/start/end' },
-        limit: { type: 'integer', minimum: 1, maximum: MAX_ROWS, default: 20, description: '最多读取多少个位点（默认 20；正文按 4 KB 预算最多展示 30 行，完整行在 raw）' },
+        limit: { type: 'integer', minimum: 1, maximum: MAX_ROWS, default: 20, description: '最多读取多少个位点（默认 20；超出正文预算时将本次读取的位点表保存到本地）' },
       },
       additionalProperties: false,
     },
-    async run(args) {
+    async run(args, ctx) {
       only(args, ['chrom', 'start', 'end', 'gene', 'limit']);
       const limit = limitArg(args);
       const geneRaw = optionalText(args, 'gene', 20);
@@ -250,7 +253,6 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
       const hi = await upperBound(cache, chr.start, chr.end, end);
       const total = hi - lo;
       const shown = Math.min(total, limit);
-      const renderRows = Math.min(shown, MAX_RENDER_ROWS);
       const { positions, altCounts } = await readVariantRows(cache, lo, shown);
 
       const where = gene
@@ -270,15 +272,6 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
         if (total > shown) {
           bodyParts.push(`（命中 ${total.toLocaleString('en-US')} 个；limit=${limit} 只读取前 ${shown} 个。）`);
         }
-        if (shown > renderRows) {
-          bodyParts.push(`（正文按 4 KB 预算只展示前 ${renderRows} 行；完整 ${shown} 行在 raw/structured 里，`
-            + '请减小 limit 或缩小区间。）');
-        }
-        bodyParts.push(renderTable(
-          ['位置', 'value=1 计数', '频率'],
-          rows.slice(0, renderRows),
-          { maxRows: renderRows, maxCell: 40 },
-        ));
         bodyParts.push('口径：矩阵是 0/1 二值；「value=1 计数」是该位点 value=1 的 accession 数，不是经 REF/ALT 验证的 ALT 计数；'
           + `分母 ${index.n_accessions}。不含 indel/SV，不返回逐 accession 基因型。`);
       }
@@ -287,6 +280,11 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
         ? `local://${cache.indexPath}?gene=${gene.id}&limit=${limit}`
         : `local://${cache.indexPath}?chrom=${chrom}&start=${start}&end=${end}&limit=${limit}`;
       return localResult({
+        maxBytes: ctx.maxBytes,
+        table: {
+          label: 'variants', headers: ['位置', 'value=1 计数', '频率'], rows,
+          previewRows: PREVIEW_ROWS, rootDir: ctx.spillDir, meta: { chrom, start, end, n_accessions: index.n_accessions },
+        },
         body: bodyParts.join('\n'),
         raw: {
           chrom,
@@ -328,7 +326,7 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
       },
       additionalProperties: false,
     },
-    async run(args) {
+    async run(args, ctx) {
       only(args, ['name', 'admixture_group', 'collector', 'seq_by', 'limit']);
       const limit = limitArg(args);
       const name = optionalText(args, 'name', 80)?.toLowerCase();
@@ -358,11 +356,6 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
       if (matched.length === 0) {
         bodyParts.push('这 1,135 条 accession 表里没有匹配项；这是筛选无命中，不是「该生态型不存在」。');
       } else {
-        bodyParts.push(renderTable(
-          ['ID', 'Name', 'CS', 'Lat', 'Lon', 'Admixture', 'Seq By'],
-          shown.map(accessionRow),
-          { maxRows: limit, maxCell: 30 },
-        ));
         if (matched.length > shown.length) {
           bodyParts.push(`（只列前 ${shown.length} 个，共 ${matched.length} 个；请缩小筛选或增大 limit，上限 ${MAX_ROWS}。）`);
         }
@@ -371,6 +364,11 @@ export function createOnekgTools(options: OnekgToolOptions = {}): ToolDefinition
       const at = new Date(now()).toISOString();
       const request = `local://${cache.accessionsPath}?${filters.map((item) => item.replace(/"/g, '')).join('&') || 'all'}&limit=${limit}`;
       return localResult({
+        maxBytes: ctx.maxBytes,
+        table: {
+          label: 'accessions', headers: ['ID', 'Name', 'CS', 'Lat', 'Lon', 'Admixture', 'Seq By'],
+          rows: shown.map(accessionRow), maxCell: 30, rootDir: ctx.spillDir,
+        },
         body: bodyParts.join('\n'),
         raw: {
           filters: { name: name ?? null, admixture_group: group ?? null, collector: collector ?? null, seq_by: seqBy ?? null },

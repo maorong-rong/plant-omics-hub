@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import { requireArrayField } from '../../core/shape.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { referenceProteome } from './bulk.js';
@@ -364,7 +364,7 @@ export const lookupGene: ToolDefinition = {
         ['描述', optText(data.description)],
       ]),
     ].join('\n');
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('lookup 正文超过 1408 UTF-8 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('lookup 正文超过本次字节预算，拒绝交给统一截断');
     return finishResult({
       body, res, prepared, sourceId: manifest.id, extra: versionExtra(),
       raw: { species, species_label: known.label, id, symbol: optText(data.display_name),
@@ -621,7 +621,7 @@ export const sequence: ToolDefinition = {
       ];
       let used = utf8Bytes(head.join('\n')) + 200;
       for (const r of candidates) {
-        const available = Math.floor((MAX_BODY_BYTES - used - PER_RECORD_OVERHEAD - 300) * shrink);
+        const available = Math.floor((prefitBudget() - used - PER_RECORD_OVERHEAD - 300) * shrink);
         // 放不下完整一行的空间：这条不渲染，计入 omitted（绝不 push(0) 后仍算它已展示）。
         if (available <= 0) break;
         const take = Math.max(0, Math.min(r.length, available));
@@ -646,13 +646,13 @@ export const sequence: ToolDefinition = {
       return { text: out.join('\n'), perRecord, rendered };
     };
     let built = build();
-    if (utf8Bytes(built.text) > MAX_BODY_BYTES) {
+    if (utf8Bytes(built.text) > prefitBudget()) {
       // 极端情况（标题异常长）：只收缩展示字节，不动 length 口径。
       built = build(0.5);
     }
     const body = built.text;
-    if (utf8Bytes(body) > MAX_BODY_BYTES) {
-      throw new InvalidArgumentError('序列正文超过 1408 UTF-8 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) {
+      throw new InvalidArgumentError('序列正文超过本次字节预算，拒绝交给统一截断');
     }
     /**
      * **两层校验（负责人 2026-10-30）**：
@@ -787,9 +787,9 @@ export const xrefs: ToolDefinition = {
       renderTable(['数据库', 'display_id', 'primary_id', '描述'], rows.slice(0, shown), { maxRows: shown, maxCell: 40 }),
     ].join('\n');
     let shown = Math.min(items.length, 10);
-    while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+    while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
     const body = render(shown);
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('映射正文超过 1408 UTF-8 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('映射正文超过本次字节预算，拒绝交给统一截断');
 
     /**
      * **ENSP-11 计数口径**（与 `sequence` 同规格）：`shown` 只能等于**实际渲染出来的条数**，
@@ -1068,9 +1068,9 @@ export const homology: ToolDefinition = {
     const render = (count: number): string => `${head(count).join('\n')}\n`
       + renderTable(['目标物种', '目标基因', 'type', 'perc_id', 'perc_pos', 'dn_ds', 'protein_id'],
         rows.slice(0, count), { maxRows: count, maxCell: 42 });
-    while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+    while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
     const body = render(shown);
-    if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('同源正文超过 1408 UTF-8 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('同源正文超过本次字节预算，拒绝交给统一截断');
     const omitted = shownRecords.length - shown;
     return finishResult({
       body: `${body}${omitted > 0 ? `\n（本次正文展示 ${shown} 条，另有 ${omitted} 条目标物种记录未展示；完整记录见 structuredContent）` : ''}`,

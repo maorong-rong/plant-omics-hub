@@ -1,0 +1,16 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/datasets/NO_SUCH_DS",
+    "status": 404,
+    "contentType": "application/json",
+    "sourceBytes": 81,
+    "capturedAt": "2026-12-14T06:57:58.546093+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "error": {
+      "code": "dataset_not_found",
+      "message": "dataset 'NO_SUCH_DS' not found"
+    }
+  }
+}

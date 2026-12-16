@@ -80,6 +80,9 @@ import { tools as pdbeTools } from './pdbe/tools.js';
 import { validateProbe as validatePdbeProbe } from './pdbe/probe.js';
 import { manifest as maizegdbManifest } from './maizegdb/manifest.js';
 import { tools as maizegdbTools } from './maizegdb/tools.js';
+import { manifest as plantomicsdbManifest } from './plantomicsdb/manifest.js';
+import { createPlantomicsdbTools } from './plantomicsdb/tools.js';
+import { validateProbe as validatePlantomicsdbProbe } from './plantomicsdb/probe.js';
 import { manifest as onekgManifest } from './onekg/manifest.js';
 import { createOnekgTools } from './onekg/tools.js';
 import { validateProbe as validateOnekgProbe } from './onekg/probe.js';
@@ -197,6 +200,7 @@ const bundles: SourceBundle[] = [
   // （imputed SNP 矩阵 + accession 表 + TAIR10 基因坐标），不联网；数据许可只记录、不作门槛，
   // 但只本地研究用、不再分发（MPI Data Usage Policy），且与 AraGWAS 不是互相独立证据。
   { manifest: onekgManifest, tools: createOnekgTools(), validateProbe: validateOnekgProbe },
+  { manifest: plantomicsdbManifest, tools: createPlantomicsdbTools(), validateProbe: validatePlantomicsdbProbe },
 ];
 
 export interface RegistryOptions {

@@ -71,6 +71,7 @@ export const DEFAULT_SET_SOURCES: readonly string[] = [
   'maizegdb',
   // 第 32 源：1001 Genomes（拟南芥自然变异；本地 imputed SNP 矩阵 + accession 元数据）。
   'onekg',
+  'plantomicsdb',
 ];
 
 /**

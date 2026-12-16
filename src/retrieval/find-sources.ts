@@ -6,7 +6,8 @@
  */
 
 import { InvalidArgumentError } from '../core/errors.js';
-import { DEFAULT_MAX_BYTES, truncateToBytes, utf8Bytes } from '../core/format.js';
+import { truncateToBytes, utf8Bytes } from '../core/format.js';
+import { currentMaxBytes, prefitBudget } from '../core/render-budget.js';
 import { validateArgs } from '../core/invoke.js';
 import type { ToolDefinition, ToolResult } from '../core/types.js';
 import {
@@ -30,8 +31,6 @@ import { rankSelection, type SelectionCard, type SelectionRanking } from './sele
 
 /** 输入侧完整回显上限（与公共层请求证据口径一致） */
 const MAX_ECHO_BYTES = 1536;
-/** 正文预算：总 4 KB 先扣掉尾注与免责行，正文不超过 1408 B（与公共层一致） */
-const MAX_BODY_BYTES = 1408;
 const DISCLAIMER = '未探测上游；工具是否可用以上游实际响应为准。';
 const TRUNCATE_MARKER = '…（正文已截断；请缩小问题范围）';
 
@@ -43,7 +42,7 @@ const TRUNCATE_MARKER = '…（正文已截断；请缩小问题范围）';
  */
 function bodyBudgetFor(tail: string): number {
   const reserved = utf8Bytes(tail) + utf8Bytes(DISCLAIMER) + utf8Bytes(TRUNCATE_MARKER) + 3; // 3 = 三个换行
-  return Math.min(MAX_BODY_BYTES, DEFAULT_MAX_BYTES - reserved);
+  return Math.min(prefitBudget(), currentMaxBytes() - reserved);
 }
 const SEMANTICS_RANK: Record<Semantics, number> = { 承诺: 0, 实测: 1, 示例非承诺: 2 };
 
@@ -108,7 +107,7 @@ const WEAK_INTENTS: ReadonlySet<IntentId> = new Set<IntentId>(['catalog']);
  * 问法，目录型工具本来就能承接（`SCOD genome_id=1 对应哪个物种`由 genome_list 答）。
  */
 const CAPABILITY_INTENTS: ReadonlySet<IntentId> = new Set<IntentId>([
-  'expression', 'variant', 'homolog', 'orthogroup', 'enrichment', 'synteny', 'interaction', 'sequence',
+  'singlecell', 'expression', 'variant', 'homolog', 'orthogroup', 'enrichment', 'synteny', 'interaction', 'sequence',
 ]);
 
 /**
@@ -657,7 +656,10 @@ export function selectCandidates(
      * 物种门的意义是"该源覆盖不覆盖这个物种"；物种未知时按物种覆盖的工具一律判不了，
      * 列出来就是拿不相干的源凑数。Identifier-keyed 源不依赖物种，可以作答。
      */
-    if (species.length === 0 && identifierKeyed && semantics.policy !== 'any-by-id'
+    // 图谱可先列索引，点名动态目录可直接查库存。没有物种时只开放对应入口。
+    const atlas = intents.includes('singlecell');
+    if (!species.length && atlas && !tool.intents.includes('singlecell')) continue;
+    if (species.length === 0 && !atlas && identifierKeyed && semantics.policy !== 'any-by-id'
       // 点名源例外：`GXA 实验 E-MTAB-2137`、`JASPAR 的 MA0005.3` 里编号属于该源自己的命名空间，
       // 不需要物种就能判"该源的这条记录能答"。未点名时照旧只放 any-by-id 源。
       && !namedSources.includes(tool.sourceId)) continue;
@@ -856,12 +858,10 @@ export function selectCandidates(
         });
         continue;
       } else if (semantics.policy === 'example-only') {
-        const exampleHit = species.filter((sp) => (semantics.example ?? []).includes(sp));
-        if (exampleHit.length === 0) {
-          clues.push({ sourceId: tool.sourceId, reason: `示例已验物种为 ${(semantics.example ?? []).join('、')}，${species.join('、')} 未验` });
-          continue;
-        }
-        speciesHit = exampleHit.length;
+        // 同源不同域的示例不能相互担保，例如已验拟南芥表达不代表有拟南芥变异面板。
+        const examples = scope.length ? scope : (semantics.example ?? []);
+        clues.push({ sourceId: tool.sourceId, reason: `示例已验物种为 ${examples.join('、')}，${species.join('、')} 未验` });
+        continue;
       } else if (semantics.policy === 'any-by-id' && tool.identifierRequired === false) {
         /**
          * 关键词型 any-by-id 工具**声明了物种范围**时，仍要过物种门：
@@ -1968,7 +1968,9 @@ export function findSources(input: FindSourcesInput, context: {
    * 就凑一个源"——所以仍要求 `isIdentifierKeyed`，且只在 `selectCandidates` 里放行被点名的源。
    */
   const namedIdentifierQuery = found.sources.length > 0 && found.identifierKeyed;
-  if (found.species.length === 0 && found.intents.length > 0 && !identifierKeyedNoSpecies && !namedIdentifierQuery) {
+  const dynamicDiscovery = found.intents.includes('singlecell')
+    || (found.sources.includes('plantomicsdb') && found.intents.includes('catalog'));
+  if (!found.species.length && found.intents.length && !identifierKeyedNoSpecies && !namedIdentifierQuery && !dynamicDiscovery) {
     const lines = [
       `未识别出物种：${summarize(question)}`,
       `- 已识别意图：${intentText}；但没有识别出物种`,
@@ -2482,7 +2484,7 @@ function finish(
     };
   const budget = bodyBudgetFor(tail);
   if (budget <= 0) {
-    throw new Error('hub_find_sources 的免责行与尾注已超出 4 KB 预算，无法保证出处完整');
+    throw new Error('hub_find_sources 的免责行与尾注已超出渲染预算，无法保证出处完整');
   }
   const clipped = truncateToBytes(body, budget);
   const text = [
@@ -2491,7 +2493,7 @@ function finish(
     DISCLAIMER,
     tail,
   ].filter((part) => part !== '').join('\n');
-  if (utf8Bytes(text) > DEFAULT_MAX_BYTES) {
+  if (utf8Bytes(text) > currentMaxBytes()) {
     throw new Error('hub_find_sources 输出预算不变量被破坏');
   }
   return { text, raw: withSelection };

@@ -1,8 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError, describeError } from '../src/core/errors.js';
 import { provenance, utf8Bytes } from '../src/core/format.js';
-import { fetchPrepared, finishResult, MAX_REQUEST_BYTES, prepareRequest, withRequestEvidence } from '../src/core/request.js';
-import type { Fetcher } from '../src/core/types.js';
+import {
+  fetchPrepared,
+  finishResult,
+  MAX_RENDER_BYTES_CAP,
+  MAX_REQUEST_BYTES,
+  MIN_RENDER_BYTES,
+  prepareRequest,
+  resolveBodyBudget,
+  resolveMaxBytes,
+  withRequestEvidence,
+} from '../src/core/request.js';
+import { invokeTool } from '../src/core/invoke.js';
+import type { Fetcher, ToolDefinition } from '../src/core/types.js';
 
 const url = 'https://example.org/a?q=x';
 const prepared = () => prepareRequest({ url, sourceName: '源', presentation: { top: 8 } });
@@ -59,6 +70,32 @@ describe('完整请求预算', () => {
   it('响应URL与预检不一致明确失败', () => {
     expect(() => finishResult({ body: 'x', res: { ...response(), url: url + 'y' },
       prepared: prepared(), sourceId: 's' })).toThrow(/不一致/);
+  });
+  it('短尾注下不再被 1408 B 死锁：默认 4 KB 可放 ~2.8 KB 正文且总字节<=4096', () => {
+    const p = prepared();
+    const body = 'a'.repeat(2800);
+    const out = finishResult({ body, res: response(), prepared: p, sourceId: 's' });
+    expect(out.text).toContain(body);
+    expect(out.text).not.toContain('上限截断');
+    expect(utf8Bytes(out.text)).toBeLessThanOrEqual(4096);
+    expect(resolveBodyBudget(300, 4096)).toBeGreaterThan(3000);
+  });
+  it('扩展 maxBytes（如 16 KB）放行中等正文并在超限时标出实际上限；非法 maxBytes 拒绝', () => {
+    const p = prepared();
+    const medium = 'm'.repeat(10_000);
+    const ok = finishResult({ body: medium, res: response(), prepared: p, sourceId: 's', maxBytes: 16384 });
+    expect(ok.text).toContain(medium);
+    expect(ok.text).not.toContain('上限截断');
+    expect(utf8Bytes(ok.text)).toBeLessThanOrEqual(16384);
+
+    const clipped = finishResult({ body: 'b'.repeat(20_000), res: response(), prepared: p, sourceId: 's', maxBytes: 16384 });
+    expect(utf8Bytes(clipped.text)).toBeLessThanOrEqual(16384);
+    expect(clipped.text).toContain('已按 16 KB 上限截断');
+    expect(clipped.text).toContain(p.request);
+
+    expect(() => resolveMaxBytes(MIN_RENDER_BYTES - 1)).toThrow(InvalidArgumentError);
+    expect(() => resolveMaxBytes(MAX_RENDER_BYTES_CAP + 1)).toThrow(InvalidArgumentError);
+    expect(() => resolveMaxBytes(4096.5)).toThrow(InvalidArgumentError);
   });
 });
 
@@ -173,5 +210,35 @@ describe('POST 出口（G7）', () => {
       expect(describeError(error)).toContain(p.request);
       expect((error as UpstreamError).meta.status).toBe(500);
     }
+  });
+});
+
+describe('调用作用域内的预算', () => {
+  const tool: ToolDefinition = {
+    name: 'test_budget', description: '预算回放',
+    parameters: { type: 'object', properties: {} },
+    async run(args) {
+      await new Promise(resolve => setTimeout(resolve, 1));
+      if (args.nested) return invokeTool(tool, { explicit: true }, { maxBytes: 16384 });
+      return finishResult({ body: '数'.repeat(3000), sourceId: 'demo', prepared: prepared(),
+        res: response(), maxBytes: args.explicit ? 16384 : undefined });
+    },
+  };
+
+  it('并发、嵌套和显式预算彼此隔离，旧工具不传 maxBytes 也保留尾注', async () => {
+    const results = await Promise.all([
+      invokeTool(tool, {}, { maxBytes: 3000 }),
+      invokeTool(tool, {}, { maxBytes: 16384 }),
+      invokeTool(tool, { nested: true }, { maxBytes: 3200 }),
+    ]);
+    for (const [i, limit] of [3000, 16384, 3200].entries()) {
+      const text = results[i]!.text;
+      expect(utf8Bytes(text)).toBeLessThanOrEqual(limit);
+      expect(text).toContain(prepared().request);
+      if (limit === 16384) expect(text).toContain('数'.repeat(3000));
+      else expect(text).toContain(String(limit) + ' B 上限截断');
+    }
+    expect((await invokeTool(tool, {})).text).toContain('4 KB 上限截断');
+    await expect(invokeTool(tool, {}, { maxBytes: 1 })).rejects.toThrow(/maxBytes/);
   });
 });

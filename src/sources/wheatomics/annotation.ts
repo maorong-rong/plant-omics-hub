@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import { optionalStringArg, requireStringArg } from '../../core/shape.js';
 import type { HttpResult, ToolContext, ToolDefinition } from '../../core/types.js';
 import { manifest } from './manifest.js';
@@ -72,7 +72,7 @@ function paginate(records: ProjectedRecord[], offset: number, limit: number, mod
         ),
     ].join('\n');
   };
-  while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+  while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
   const body = render(shown);
   return { total, pageStart, shown, omitted: total - pageStart - shown, hasMore: pageStart + shown < total, body };
 }
@@ -135,7 +135,7 @@ async function runPfam(pfam: string, offset: number, limit: number, includeRecor
     return projectRecord(r, shape);
   });
   const page = paginate(projected, offset, limit, 'pfam', pfam);
-  if (utf8Bytes(page.body) > MAX_BODY_BYTES) return shape();
+  if (utf8Bytes(page.body) > prefitBudget()) return shape();
   const structured = includeRecords ? {
     mode: 'pfam' as const,
     table: ANNOTATION_TABLE,
@@ -187,7 +187,7 @@ async function runRegion(region: string, offset: number, limit: number, includeR
   if (data.count !== records.length) return shape();
   const projected = records.map((r) => projectRecord(r, shape));
   const page = paginate(projected, offset, limit, 'region', region);
-  if (utf8Bytes(page.body) > MAX_BODY_BYTES) return shape();
+  if (utf8Bytes(page.body) > prefitBudget()) return shape();
   const structured = includeRecords ? {
     mode: 'region' as const,
     table: ANNOTATION_TABLE,

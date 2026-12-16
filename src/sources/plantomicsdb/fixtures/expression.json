@@ -1,0 +1,51 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/expression?dataset=PPRD_Arabidopsis&genes=AT1G01010,AT1G01020&samples=DRX007662&limit=5",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 705,
+    "capturedAt": "2026-12-14T06:54:23.895896+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": "PPRD_Arabidopsis",
+      "genome_id": null,
+      "genes_requested": 2,
+      "samples_requested": 1,
+      "n_rows": 2,
+      "truncated": false,
+      "units": [
+        "counts",
+        "cpm",
+        "tpm",
+        "fpkm"
+      ],
+      "missing_genes": [],
+      "missing_samples": [],
+      "rows": [
+        {
+          "gene_id": "AT1G01010",
+          "sample_id": "PPRD_Arabidopsis:DRX007662",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.141565322875977
+        },
+        {
+          "gene_id": "AT1G01020",
+          "sample_id": "PPRD_Arabidopsis:DRX007662",
+          "counts": null,
+          "cpm": null,
+          "tpm": null,
+          "fpkm": 12.166692733764648
+        }
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

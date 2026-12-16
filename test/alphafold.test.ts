@@ -114,11 +114,11 @@ function bodyText(textValue: string): string {
 }
 
 describe('AlphaFold 注册、manifest 与 probe', () => {
-  it('默认注册表 32 源 117 工具，alphafold 有且只有 3 个工具', () => {
+  it('默认注册表 33 源 125 工具，alphafold 有且只有 3 个工具', () => {
     const registry = createRegistry();
     expect(registry.listSources().map((bundle) => bundle.manifest.id)).toContain('alphafold');
-    expect(registry.listSources()).toHaveLength(32);
-    expect(registry.listTools()).toHaveLength(117);
+    expect(registry.listSources()).toHaveLength(33);
+    expect(registry.listTools()).toHaveLength(125);
     const names = registry.listTools().map((entry) => entry.name).filter((name) => name.startsWith('alphafold_'));
     expect(names.sort()).toEqual(['alphafold_confidence', 'alphafold_file', 'alphafold_model']);
     expect(typeof registry.getSource('alphafold')?.validateProbe).toBe('function');
