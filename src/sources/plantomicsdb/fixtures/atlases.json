@@ -1,0 +1,42 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell?q=ZH11&limit=1",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 520,
+    "capturedAt": "2026-12-14T06:54:27.537736+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [
+      {
+        "dataset_id": "BGI_ZH11",
+        "title": "BGI ZH11 single-cell atlas",
+        "species_id": "Oryza_sativa",
+        "project_accession": null,
+        "n_cells": 876980,
+        "n_genes": 39914,
+        "format": "h5ad",
+        "readable": 1,
+        "source": "source",
+        "n_obs": 876980,
+        "n_vars": 39914,
+        "annotated": true,
+        "celltype_field": "celltype_L1",
+        "n_celltypes": 53,
+        "has_umap": true
+      }
+    ],
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    },
+    "pagination": {
+      "total": 1,
+      "limit": 1,
+      "offset": 0,
+      "has_more": false
+    }
+  }
+}

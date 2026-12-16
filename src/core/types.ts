@@ -151,6 +151,17 @@ export type Fetcher = <T = unknown>(url: string, opts?: HttpOptions) => Promise<
 export interface ToolContext {
   http: Fetcher;
   signal?: AbortSignal;
+  /**
+   * 本次调用的输出总字节预算（UTF-8，含出处尾注）。
+   * 缺省沿用 `DEFAULT_MAX_BYTES`（4096 B），保证既有源与评测基线不变；
+   * `native3` 或插件配置可通过它向内层工具透传扩展预算（上限 `MAX_RENDER_BYTES_CAP`）。
+   */
+  maxBytes?: number;
+  /**
+   * 大结果落盘根目录（缺省由 `src/core/spill.ts` 解析；测试可注入临时目录）。
+   * 仅作用于需要把超长表/序列写盘的工具，不改变普通查询行为。
+   */
+  spillDir?: string;
 }
 
 export interface ToolResultMeta {

@@ -1,7 +1,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, renderTable, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import { requireArrayField } from '../../core/shape.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { diagnoseZero, renderZeroDiagnosis, responseBytes } from './diagnosis.js';
@@ -159,10 +159,10 @@ async function request(ctx: ToolContext, path: string, query: Obj, presentation?
 /** Count shown rows after byte-fitting, never claim rows that the final body will cut off. */
 function tableBody(header: (shown: number) => string, columns: string[], values: unknown[][], url: string): string {
   let body = header(0);
-  if (utf8Bytes(body) > MAX_BODY_BYTES) throw new UpstreamShapeError('响应摘要元数据超过正文预算，无法完整报告计数', { url });
+  if (utf8Bytes(body) > prefitBudget()) throw new UpstreamShapeError('响应摘要元数据超过正文预算，无法完整报告计数', { url });
   for (let shown = 1; shown <= values.length; shown++) {
     const candidate = `${header(shown)}\n${renderTable(columns, values.slice(0, shown), { maxRows: shown, maxCell: 48 })}`;
-    if (utf8Bytes(candidate) > MAX_BODY_BYTES) break;
+    if (utf8Bytes(candidate) > prefitBudget()) break;
     body = candidate;
   }
   return body;
@@ -263,7 +263,7 @@ const geneLookup = checked({
     const seq = protein?.slice(0, 120);
     const sequence = includeSequence && seq ? `\n非完整序列：展示${seq.length}/${protein!.length} aa；不可用于完整序列分析。\n${seq}` : '';
     const lead = `基因 ${id}${sequence}\n`;
-    if (includeSequence && utf8Bytes(lead) > MAX_BODY_BYTES) throw new UpstreamShapeError('基因ID/序列前缀摘要超过正文预算，无法完整展示声明的序列长度', { url: prepared.url });
+    if (includeSequence && utf8Bytes(lead) > prefitBudget()) throw new UpstreamShapeError('基因ID/序列前缀摘要超过正文预算，无法完整展示声明的序列长度', { url: prepared.url });
     const ontology = splitGeneOntology(data, prepared.url);
     const body = `${lead}${renderFields([
       ['物种', organism], ['响应版本', version], ['响应候选装配数', assemblies.length],

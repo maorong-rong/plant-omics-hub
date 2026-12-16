@@ -482,7 +482,7 @@ function manifestText(result: HmmManifest): string {
     `大小：${formatInt(result.bytes)} B 正文｜上游 ${formatInt(result.upstream.bytes)} B`,
     `缓存：${cacheLabel} · 耗时 ${formatInt(result.durationMs)} ms · ${result.local.hmmPath}`,
     `取数时间：${result.fetchedAt}`,
-    `完整 HMM 正文在 structuredContent.hmm（${formatInt(result.bytes)} B），正文预算 1,408 B 放不下。`,
+    `完整 HMM 正文在 structuredContent.hmm（${formatInt(result.bytes)} B），正文仅列文件信息。`,
   ];
   if (result.warnings.length > 0) lines.push(`⚠️ ${result.warnings.join('\n⚠️ ')}`);
   return lines.join('\n');
@@ -529,7 +529,7 @@ export function createInterproHmmTool(options: HmmOptions = {}): ToolDefinition 
       '按 Pfam accession 取一个结构域的 HMM 模型正文（HMMER3 文本），用于本地 HMMER 做基因家族成员鉴定。'
       + 'accession 接受 PF00319 或 PF00319.25（大小写不敏感）；返回规范化 accession、HMM 的 ACC 版本、'
       + 'InterPro 版本（interpro-version 响应头）、正文 md5/sha256、取数时间与缓存路径。'
-      + 'HMM 正文几十 KB，放在 structuredContent.hmm（正文预算 1,408 B 放不下，正文只给 manifest）。'
+      + 'HMM 正文几十 KB，放在 structuredContent.hmm（正文只给 manifest）。'
       + '默认缓存 ~/.cache/plantomics/interpro/pfam/，命中不联网；refresh=true 强制重取。'
       + '只取单条 HMM，不批量、不按物种查询；不返回 Pfam 比对结果或成员蛋白清单。',
     parameters: {

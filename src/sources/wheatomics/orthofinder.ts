@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_TAIL_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, MAX_TAIL_BYTES, prepareRequest } from '../../core/request.js';
 import type { PreparedRequest } from '../../core/request.js';
 import type { DataStateEvidence } from '../../core/state.js';
 import type { HttpResult, ToolContext, ToolDefinition } from '../../core/types.js';
@@ -514,14 +514,14 @@ async function download(
   return exchange;
 }
 
-// ── 输出预算与格式化 ──────────────────────────────────────────────────────
+// ──输出预算与格式化 ──────────────────────────────────────────────────────
 
 const BODY_BUDGET = 1380;
 
 function fitBody(lines: string[]): string {
   let shown = lines.length;
   let text = lines.join('\n');
-  while (shown > 0 && utf8Bytes(text) > BODY_BUDGET) {
+  while (shown > 0 && utf8Bytes(text) > prefitBudget(BODY_BUDGET)) {
     shown -= 1;
     text = lines.slice(0, shown).join('\n');
   }
@@ -945,7 +945,7 @@ async function runTreeOrAlignment(
     };
     bodyLines = [
       `${og}｜Newick 基因树｜成员 ${geneCount} ≤ max_genes=${parsed.maxGenes}｜cluster=${cluster}`,
-      `全文 ${bytes} 字节在 structuredContent.tree；正文预算 4 KB，Newick 截断后不可解析，所以不在正文里放半截树。`,
+      `全文 ${bytes} 字节在 structuredContent.tree；Newick 截断后不可解析，所以不在正文里放半截树。`,
       `物种覆盖：${coverage.species_count}/${coverage.catalog_total} 个目录物种；亚基因组标签 ${coverage.genome_type_count} 个${coverage.unmapped ? `；未映射 ${coverage.unmapped_genome_types.length} 个` : ''}`,
       '本工具不补 P-05：neighborhood 只给 ±5 邻居，不是全基因组锚点表。',
     ];
@@ -970,7 +970,7 @@ async function runTreeOrAlignment(
     };
     bodyLines = [
       `${og}｜蛋白 MSA（FASTA）｜成员 ${geneCount} ≤ max_genes=${parsed.maxGenes}｜cluster=${cluster}｜${fasta.records} 条序列 × ${fasta.columns} 列`,
-      `全文 ${bytes} 字节在 structuredContent.alignment；正文预算 4 KB，不截断 FASTA（截断后不可用）。`,
+      `全文 ${bytes} 字节在 structuredContent.alignment；不截断 FASTA（截断后不可用）。`,
       `物种覆盖：${coverage.species_count}/${coverage.catalog_total} 个目录物种；亚基因组标签 ${coverage.genome_type_count} 个${coverage.unmapped ? `；未映射 ${coverage.unmapped_genome_types.length} 个` : ''}`,
       '上游没有 ortholog/paralog 分类字段；比对只代表该 OG 的多序列比对。',
     ];

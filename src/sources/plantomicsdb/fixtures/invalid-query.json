@@ -1,0 +1,26 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/genomes/G001124/genes?q=ab&limit=1",
+    "status": 422,
+    "contentType": "application/json",
+    "sourceBytes": 181,
+    "capturedAt": "2026-12-14T06:52:22.453154+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "error": {
+      "code": "invalid_parameter",
+      "message": "请求参数不合法",
+      "details": [
+        {
+          "loc": [
+            "query",
+            "q"
+          ],
+          "msg": "String should have at least 3 characters",
+          "type": "string_too_short"
+        }
+      ]
+    }
+  }
+}

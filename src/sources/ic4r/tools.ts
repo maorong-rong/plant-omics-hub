@@ -1,7 +1,7 @@
 ﻿import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { bulkDownload } from './bulk.js';
 import { manifest } from './manifest.js';
@@ -11,7 +11,7 @@ type Obj = Record<string, unknown>;
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const MAX_ID_CODE_POINTS = 128;
 /** 给隐私省略与预算提示留余量，避免 finishResult 再按字节截断。 */
-const BODY_BUDGET = MAX_BODY_BYTES - 128;
+const bodyBudget = () => prefitBudget() - 128;
 const ANNOTATION_ROWS_PER_CATEGORY = 2;
 const ANNOTATION_DESC_LIMIT = 120;
 
@@ -112,7 +112,7 @@ function fitLines(lines: string[], url: string): string {
   let body = '';
   for (const line of lines) {
     const candidate = body ? `${body}\n${line}` : line;
-    if (utf8Bytes(candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(candidate) > bodyBudget()) break;
     body = candidate;
   }
   if (!body) throw new UpstreamShapeError('首个摘要行已超出正文预算，无法在不失真的前提下展示', { url });
@@ -320,15 +320,15 @@ const annotation = checked({
     let dropped = 0;
     for (const block of blocks) {
       const candidate = `${body}\n${block}`;
-      if (utf8Bytes(candidate) > BODY_BUDGET) {
+      if (utf8Bytes(candidate) > bodyBudget()) {
         dropped += 1;
         continue;
       }
       body = candidate;
     }
     if (dropped > 0) {
-      const footer = `\n另有 ${dropped} 个功能类别因 4 KB 预算未展示（整组省略，未截断）。`;
-      body = utf8Bytes(`${body}${footer}`) <= BODY_BUDGET ? `${body}${footer}` : body;
+      const footer = `\n另有 ${dropped} 个功能类别因输出预算未展示（整组省略，未截断）。`;
+      body = utf8Bytes(`${body}${footer}`) <= bodyBudget() ? `${body}${footer}` : body;
     }
 
     return finish(
@@ -350,7 +350,7 @@ const annotation = checked({
 const circrna = checked({
   name: 'ic4r_circrna',
   description:
-    '按精确 circRNA accession 取水稻 circRNA 记录：染色体、别名、长度、类型、亲本基因、起止、链、物种与序列。accession 是 circRNA ID 空间（…Circ…），不是基因 locus；序列默认整条展示，超过 4 KB 预算则整条省略（不截半条）。查无时上游返回 0 字节正文，本工具报“无法确认是否存在”。',
+    '按精确 circRNA accession 取水稻 circRNA 记录：染色体、别名、长度、类型、亲本基因、起止、链、物种与序列。accession 是 circRNA ID 空间（…Circ…），不是基因 locus；序列默认整条展示，超过输出预算则整条省略（不截半条）。查无时上游返回 0 字节正文，本工具报“无法确认是否存在”。',
   parameters: { type: 'object', properties: { accession: idSchema('精确 circRNA accession，例如 IC4R-OSJ01Circ057100，最多128码点') }, required: ['accession'], additionalProperties: false },
   async run(args, ctx) {
     const accession = idArg(args, 'accession');
@@ -392,11 +392,11 @@ const circrna = checked({
     if (sequence) {
       const block = `序列（${sequence.length} bp）：\n${sequence}`;
       const candidate = `${body}\n${block}`;
-      if (utf8Bytes(candidate) <= BODY_BUDGET) body = candidate;
+      if (utf8Bytes(candidate) <= bodyBudget()) body = candidate;
       else {
-        const note = `序列长度 ${sequence.length} bp，因 4 KB 版式预算整条未展示（不是上游没有序列，也未截断）。完整序列请用上游记录页或下载页。`;
+        const note = `序列长度 ${sequence.length} bp，因版式预算整条未展示（不是上游没有序列，也未截断）。完整序列请用上游记录页或下载页。`;
         const withNote = `${body}\n${note}`;
-        body = utf8Bytes(withNote) <= BODY_BUDGET ? withNote : body;
+        body = utf8Bytes(withNote) <= bodyBudget() ? withNote : body;
         notes.push(`序列未展示（${sequence.length} bp）`);
       }
     } else {
@@ -414,7 +414,7 @@ const circrna = checked({
         parentalGene: safe(optString(record, 'parentalGene', prepared.url)) ?? null,
         strand: safe(optString(record, 'strand', prepared.url)) ?? null,
         organism: safe(optString(record, 'organism', prepared.url)) ?? null,
-        sequenceShown: sequence !== undefined && utf8Bytes(`${header}\n序列（${sequence.length} bp）：\n${sequence}`) <= BODY_BUDGET,
+        sequenceShown: sequence !== undefined && utf8Bytes(`${header}\n序列（${sequence.length} bp）：\n${sequence}`) <= bodyBudget(),
         sequenceLength: sequence?.length ?? null,
       },
       prepared,
@@ -426,7 +426,7 @@ const circrna = checked({
 const lncrna = checked({
   name: 'ic4r_lncrna',
   description:
-    '按精确 lncRNA accession 取水稻 lncRNA 记录：染色体、链、位置、长度与序列。accession 是 lncRNA ID 空间（…Lnc…，可能带 .1 后缀），不是基因 locus；序列默认整条展示，超 4 KB 预算整条省略。注意：唯一实测样例的 1,639 bp 序列默认不展示，这是预算结果，并非上游没有序列。查无时上游返回 0 字节正文，本工具报“无法确认是否存在”。',
+    '按精确 lncRNA accession 取水稻 lncRNA 记录：染色体、链、位置、长度与序列。accession 是 lncRNA ID 空间（…Lnc…，可能带 .1 后缀），不是基因 locus；序列默认整条展示，超输出预算整条省略。注意：唯一实测样例的 1,639 bp 序列默认不展示，这是预算结果，并非上游没有序列。查无时上游返回 0 字节正文，本工具报“无法确认是否存在”。',
   parameters: { type: 'object', properties: { accession: idSchema('精确 lncRNA accession，例如 IC4R-OSJ01Lnc000600.1，最多128码点') }, required: ['accession'], additionalProperties: false },
   async run(args, ctx) {
     const accession = idArg(args, 'accession');
@@ -464,15 +464,15 @@ const lncrna = checked({
     if (sequence) {
       const block = `序列（${sequence.length} bp）：\n${sequence}`;
       const candidate = `${body}\n${block}`;
-      if (utf8Bytes(candidate) <= BODY_BUDGET) body = candidate;
+      if (utf8Bytes(candidate) <= bodyBudget()) body = candidate;
       else {
-        const note = `序列长度 ${sequence.length} bp，因 4 KB 版式预算整条未展示（不是上游没有序列，也未截断）。完整序列请用上游记录页或下载页。`;
+        const note = `序列长度 ${sequence.length} bp，因版式预算整条未展示（不是上游没有序列，也未截断）。完整序列请用上游记录页或下载页。`;
         const withNote = `${body}\n${note}`;
-        body = utf8Bytes(withNote) <= BODY_BUDGET ? withNote : body;
+        body = utf8Bytes(withNote) <= bodyBudget() ? withNote : body;
       }
     } else {
       const withNote = `${body}\n上游序列为空。`;
-      body = utf8Bytes(withNote) <= BODY_BUDGET ? withNote : body;
+      body = utf8Bytes(withNote) <= bodyBudget() ? withNote : body;
     }
 
     return finish(
@@ -486,7 +486,7 @@ const lncrna = checked({
         location: safe(optString(record, 'location', prepared.url)) ?? null,
         length: optScalar(record, 'length', prepared.url) ?? null,
         sequenceLength: sequence?.length ?? null,
-        sequenceShown: sequence !== undefined && utf8Bytes(`${header}\n序列（${sequence.length} bp）：\n${sequence}`) <= BODY_BUDGET,
+        sequenceShown: sequence !== undefined && utf8Bytes(`${header}\n序列（${sequence.length} bp）：\n${sequence}`) <= bodyBudget(),
       },
       prepared,
       '版本口径：IC4R 2.0（文档声明，2018-05）；序列整条展示或整条省略',
@@ -674,7 +674,7 @@ const geneList = checked({
       '按染色体浏览（IC4R 2.0 粳稻注释）；不能按基因名或性状检索。拿到 locus 后用 ic4r_gene 取详情。',
     ].join('\n');
 
-    const footerFor = (shownCount: number) => `\n本次返回 ${values.length} 条，实际展示 ${shownCount} 条；另有 ${values.length - shownCount} 条本次未展示（4 KB 预算），请缩小 length 或调整 start。`;
+    const footerFor = (shownCount: number) => `\n本次返回 ${values.length} 条，实际展示 ${shownCount} 条；另有 ${values.length - shownCount} 条本次未展示（输出预算），请缩小 length 或调整 start。`;
     let body = header;
     let shown = 0;
     for (let count = 1; count <= values.length; count += 1) {
@@ -684,7 +684,7 @@ const geneList = checked({
         .join('\n')}`;
       const candidate = `${header}\n${table}`;
       const needsFooter = count < values.length;
-      if (utf8Bytes(needsFooter ? `${candidate}${footerFor(count)}` : candidate) > BODY_BUDGET) break;
+      if (utf8Bytes(needsFooter ? `${candidate}${footerFor(count)}` : candidate) > bodyBudget()) break;
       body = candidate;
       shown = count;
     }

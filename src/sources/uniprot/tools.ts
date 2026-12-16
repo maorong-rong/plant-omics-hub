@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -688,10 +688,10 @@ export const searchProteins: ToolDefinition = {
     };
 
     let shown = records.length;
-    while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+    while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
     const body = render(shown);
-    if (utf8Bytes(body) > MAX_BODY_BYTES) {
-      throw new InvalidArgumentError('检索正文超过 1408 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) {
+      throw new InvalidArgumentError('检索正文超过本次字节预算，拒绝交给统一截断');
     }
 
     return finishResult({
@@ -727,7 +727,7 @@ function featurePosition(raw: unknown): number | undefined {
  * UniProt `features`（CHAIN / SIGNAL / TRANSMEM / DOMAIN / MOD_RES …）。
  *
  * 2026-11-25（此前的变更）：X004 要核对 `Chain 1–120`，但原实现只输出 keywords/length，
- * 把上游已有的 features 整段丢掉了。正文只放前几条摘要（1408 字节预算），完整列表进
+ * 把上游已有的 features 整段丢掉了。正文只放前几条摘要（正文字节预算），完整列表进
  * structuredContent —— 与本源其它“完整记录不进正文”的口径一致。
  */
 function parseFeatures(raw: unknown, url: string): EntryFeature[] {
@@ -855,8 +855,8 @@ export const getEntry: ToolDefinition = {
         + '序列本体不在此输出，需序列请回 UniProt 或走专门的序列源。',
     ].join('\n');
 
-    if (utf8Bytes(body) > MAX_BODY_BYTES) {
-      throw new InvalidArgumentError('单条正文超过 1408 字节，拒绝交给统一截断');
+    if (utf8Bytes(body) > prefitBudget()) {
+      throw new InvalidArgumentError('单条正文超过本次字节预算，拒绝交给统一截断');
     }
 
     return finishResult({

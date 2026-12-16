@@ -1,0 +1,18 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell/BGI_ZH11/plot/umap?gene=ZH01G00010",
+    "status": 409,
+    "contentType": "application/json",
+    "sourceBytes": 267,
+    "capturedAt": "2026-12-14T06:53:03.378750+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "error": {
+      "code": "gene_not_in_panel",
+      "message": "gene 'ZH01G00010' is not in the precomputed panel for 'BGI_ZH11'",
+      "panel_size": 222,
+      "hint": "该数据集 CSR 太大，只预计算了 marker/HVG panel；可用 /genes 查看，或后续切换到 CSC 支持任意基因"
+    }
+  }
+}

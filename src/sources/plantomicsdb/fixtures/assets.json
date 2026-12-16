@@ -1,0 +1,43 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/datasets/PPRD_Soybean/assets?limit=2",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 696,
+    "capturedAt": "2026-12-14T06:52:20.445017+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [
+      {
+        "asset_id": "PPRD_Soybean:annotation_fai",
+        "role": "annotation_fai",
+        "format": "fai",
+        "bytes": 41379,
+        "md5": null,
+        "exists_flag": null,
+        "checked_at": null
+      },
+      {
+        "asset_id": "PPRD_Soybean:annotation_gff",
+        "role": "annotation_gff",
+        "format": "gff3.gz",
+        "bytes": 11061575,
+        "md5": null,
+        "exists_flag": null,
+        "checked_at": null
+      }
+    ],
+    "pagination": {
+      "total": 6,
+      "limit": 2,
+      "offset": 0,
+      "has_more": true
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

@@ -14,7 +14,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { PACKAGE_VERSION } from '../core/package-version.js';
+import { MAX_RENDER_BYTES_CAP } from '../core/render-budget.js';
 import { readBuildRev, serviceVersion } from '../core/service-version.js';
+import { SPILL_DIR_ENV } from '../core/spill.js';
 
 import { Native3Backend, type Native3BackendOptions } from './backend.js';
 import { createNative3Toolset, type Native3Toolset } from './toolset.js';
@@ -79,6 +81,7 @@ export const NATIVE3_ENV = Object.freeze({
   maxConsecutiveTimeouts: 'PLANTOMICS_NATIVE3_MAX_CONSECUTIVE_TIMEOUTS',
   provenance: 'PLANTOMICS_NATIVE3_PROVENANCE',
   renderBytes: 'PLANTOMICS_NATIVE3_RENDER_BYTES',
+  spillDir: SPILL_DIR_ENV,
   signatureLimit: 'PLANTOMICS_NATIVE3_SIGNATURE_LIMIT',
   signatureBudgetMs: 'PLANTOMICS_NATIVE3_SIGNATURE_BUDGET_MS',
 });
@@ -128,12 +131,29 @@ export interface Native3EnvOptions {
   readonly timeoutPolicy: Partial<TimeoutPolicy>;
   readonly provenanceFile?: string;
   readonly maxRenderBytes?: number;
+  readonly spillDir?: string;
   readonly signatureLimit?: number;
   readonly signatureBudgetMs?: number;
 }
 
+type RenderOptions = Pick<Native3EnvOptions, 'maxRenderBytes' | 'spillDir'>;
+
+/** default 只读取两种模式共用的配置。显式值优先，忽略已覆盖的环境项。 */
+export function readRenderOptions(env: NodeJS.ProcessEnv, overrides: RenderOptions = {}): RenderOptions {
+  const maxRenderBytes = overrides.maxRenderBytes ?? readPositiveInteger(env, NATIVE3_ENV.renderBytes);
+  if (maxRenderBytes !== undefined && maxRenderBytes > MAX_RENDER_BYTES_CAP) {
+    throw new Error(`${NATIVE3_ENV.renderBytes}=${maxRenderBytes} 超过硬封顶 ${MAX_RENDER_BYTES_CAP}（64 KB）`);
+  }
+  const spillRaw = overrides.spillDir?.trim() || env[NATIVE3_ENV.spillDir];
+  const spillDir = spillRaw === undefined || spillRaw.trim() === '' ? undefined : spillRaw.trim();
+  return {
+    ...(maxRenderBytes === undefined ? {} : { maxRenderBytes }),
+    ...(spillDir === undefined ? {} : { spillDir }),
+  };
+}
+
 /** 从环境变量读原生 3 后端的可调护栏；未设置的项交给后端默认值。 */
-export function readNative3Options(env: NodeJS.ProcessEnv = process.env): Native3EnvOptions {
+export function readNative3Options(env: NodeJS.ProcessEnv = process.env, overrides: RenderOptions = {}): Native3EnvOptions {
   const callTimeoutMs = readPositiveInteger(env, NATIVE3_ENV.callTimeoutMs);
   const slowCallTimeoutMs = readPositiveInteger(env, NATIVE3_ENV.slowCallTimeoutMs);
   const maxConsecutiveTimeouts = readNonNegativeInteger(env, NATIVE3_ENV.maxConsecutiveTimeouts);
@@ -144,7 +164,6 @@ export function readNative3Options(env: NodeJS.ProcessEnv = process.env): Native
   const toolTimeoutMs = parseToolTimeoutMap(env[NATIVE3_ENV.toolTimeouts], NATIVE3_ENV.toolTimeouts);
   const provenanceRaw = env[NATIVE3_ENV.provenance];
   const provenanceFile = provenanceRaw === undefined || provenanceRaw.trim() === '' ? undefined : provenanceRaw.trim();
-  const maxRenderBytes = readPositiveInteger(env, NATIVE3_ENV.renderBytes);
   const signatureLimit = readPositiveInteger(env, NATIVE3_ENV.signatureLimit);
   const signatureBudgetMs = readPositiveInteger(env, NATIVE3_ENV.signatureBudgetMs);
 
@@ -157,7 +176,7 @@ export function readNative3Options(env: NodeJS.ProcessEnv = process.env): Native
       ...(maxConsecutiveTimeouts === undefined ? {} : { maxConsecutiveTimeouts }),
     },
     ...(provenanceFile === undefined ? {} : { provenanceFile }),
-    ...(maxRenderBytes === undefined ? {} : { maxRenderBytes }),
+    ...readRenderOptions(env, overrides),
     ...(signatureLimit === undefined ? {} : { signatureLimit }),
     ...(signatureBudgetMs === undefined ? {} : { signatureBudgetMs }),
   };
@@ -185,6 +204,7 @@ export function createNative3Runtime(
     version: options.version ?? defaultReleaseVersion(),
     ...(options.timeoutPolicy === undefined ? {} : { timeoutPolicy: options.timeoutPolicy }),
     ...(options.maxRenderBytes === undefined ? {} : { maxRenderBytes: options.maxRenderBytes }),
+    ...(options.spillDir === undefined ? {} : { spillDir: options.spillDir }),
     ...(options.signatureLimit === undefined ? {} : { signatureLimit: options.signatureLimit }),
     ...(options.signatureBudgetMs === undefined ? {} : { signatureBudgetMs: options.signatureBudgetMs }),
     ...(options.provenanceFile === undefined ? {} : { provenanceFile: options.provenanceFile }),

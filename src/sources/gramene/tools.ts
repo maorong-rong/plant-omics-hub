@@ -1,7 +1,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderFields, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { emptyRowsText } from '../outcome.js';
 import { diagnoseZero, endpointOf, renderZeroDiagnosis, zeroStructured } from './diagnosis.js';
@@ -12,7 +12,7 @@ type Obj = Record<string, unknown>;
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const MAX_ID_CODE_POINTS = 64;
 const MAX_IDS = 10;
-const BODY_BUDGET = MAX_BODY_BYTES - 128;
+const bodyBudget = () => prefitBudget() - 128;
 const DESCRIPTION_LIMIT = 120;
 const SEARCH_DOCS_SHOWN = 10;
 const TAXON_SYNONYMS_SHOWN = 3;
@@ -283,7 +283,7 @@ function fitLines(lines: string[], url: string): string {
   let body = '';
   for (const line of lines) {
     const candidate = body ? `${body}\n${line}` : line;
-    if (utf8Bytes(candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(candidate) > bodyBudget()) break;
     body = candidate;
   }
   if (!body) throw new UpstreamShapeError('首个摘要行已超出正文预算，无法在不失真的前提下展示', { url });
@@ -291,12 +291,12 @@ function fitLines(lines: string[], url: string): string {
 }
 
 function fitBlocks(header: string, blocks: string[], url: string): { body: string; dropped: number } {
-  if (utf8Bytes(header) > BODY_BUDGET) throw new UpstreamShapeError('摘要头部已超出正文预算', { url });
+  if (utf8Bytes(header) > bodyBudget()) throw new UpstreamShapeError('摘要头部已超出正文预算', { url });
   let body = header;
   let dropped = 0;
   for (const block of blocks) {
     const candidate = `${body}\n${block}`;
-    if (utf8Bytes(candidate) > BODY_BUDGET) {
+    if (utf8Bytes(candidate) > bodyBudget()) {
       dropped += 1;
       continue;
     }
@@ -528,7 +528,7 @@ const search = checked({
       '覆盖只到已实测物种（Oryza sativa / Indica Group），不声称覆盖全部禾本科。',
     ].join('\n');
     // 逐行放进正文，并为“另有 N 条本次未展示”预留空间；shown 只能是实际进正文的行数。
-    const footerFor = (shownCount: number) => `\n另有 ${rowsOut.length - shownCount} 条本次未展示（4 KB 预算）。`;
+    const footerFor = (shownCount: number) => `\n另有 ${rowsOut.length - shownCount} 条本次未展示（输出预算）。`;
     let body2 = header;
     let shown = 0;
     for (let count = 1; count <= rowsOut.length; count += 1) {
@@ -538,7 +538,7 @@ const search = checked({
         .join('\n')}`;
       const candidate = `${header}\n${table}`;
       const needsFooter = count < rowsOut.length;
-      if (utf8Bytes(needsFooter ? `${candidate}${footerFor(count)}` : candidate) > BODY_BUDGET) break;
+      if (utf8Bytes(needsFooter ? `${candidate}${footerFor(count)}` : candidate) > bodyBudget()) break;
       body2 = candidate;
       shown = count;
     }
@@ -655,8 +655,8 @@ const gene = checked({
     }
 
     const fitted = fitBlocks(header, blocks, prepared.url);
-    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条基因本次未展示（4 KB 预算，整条省略）。` : '';
-    const body = utf8Bytes(`${fitted.body}${omission}`) <= BODY_BUDGET ? `${fitted.body}${omission}` : fitted.body;
+    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条基因本次未展示（输出预算，整条省略）。` : '';
+    const body = utf8Bytes(`${fitted.body}${omission}`) <= bodyBudget() ? `${fitted.body}${omission}` : fitted.body;
     return finish(
       body,
       res,
@@ -747,8 +747,8 @@ const expression = checked({
     }
 
     const fitted = fitBlocks(header, blocks, prepared.url);
-    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条基因本次未展示（4 KB 预算）。` : '';
-    const body = utf8Bytes(`${fitted.body}${omission}`) <= BODY_BUDGET ? `${fitted.body}${omission}` : fitted.body;
+    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 条基因本次未展示（输出预算）。` : '';
+    const body = utf8Bytes(`${fitted.body}${omission}`) <= bodyBudget() ? `${fitted.body}${omission}` : fitted.body;
     return finish(
       body,
       res,
@@ -809,8 +809,8 @@ const taxonomy = checked({
     }
 
     const fitted = fitBlocks(header, blocks, prepared.url);
-    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 个分类单元本次未展示（4 KB 预算）。` : '';
-    const body = utf8Bytes(`${fitted.body}${omission}`) <= BODY_BUDGET ? `${fitted.body}${omission}` : fitted.body;
+    const omission = fitted.dropped > 0 ? `\n另有 ${fitted.dropped} 个分类单元本次未展示（输出预算）。` : '';
+    const body = utf8Bytes(`${fitted.body}${omission}`) <= bodyBudget() ? `${fitted.body}${omission}` : fitted.body;
     return finish(
       body,
       res,

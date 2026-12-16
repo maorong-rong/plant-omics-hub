@@ -18,7 +18,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, type PreparedRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, type PreparedRequest } from '../../core/request.js';
 import { classifyResponse } from '../../core/state.js';
 import type { DataState } from '../../core/state.js';
 import type { HttpResult, ToolContext, ToolDefinition } from '../../core/types.js';
@@ -32,7 +32,6 @@ const SOLR_URL = `${API_BASE}/solr/select`;
 const TERM_API_URL = `${API_BASE}/api/entity/terms`;
 const VERSION = 'Planteome release 6.0.0（2026-01；数据加载 2026-01-26）';
 const LICENSE = 'CC BY 4.0（署名 Planteome, https://planteome.org）';
-const BODY_BUDGET = MAX_BODY_BYTES;
 const ONTOLOGY_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,15}$/;
 const TERM_ID_PATTERN = /^[A-Za-z][A-Za-z0-9_]*:\d+$/;
 const TAXON_ID_PATTERN = /^NCBITaxon:\d+$/;
@@ -336,20 +335,20 @@ function relText(relation: Relation): string {
 
 /** 裁剪到字节预算：先保表头/前几行，再写“另有 N 条未展示”。 */
 function fitBody(header: string, blocks: string[], emptyNote: string): string {
-  const footer = (dropped: number) => (dropped > 0 ? `另有 ${dropped} 行本次未展示（4 KB 预算）。` : '');
+  const footer = (dropped: number) => (dropped > 0 ? `另有 ${dropped} 行本次未展示（输出预算）。` : '');
   let body = header;
   let shown = 0;
   for (let i = 0; i < blocks.length; i += 1) {
     const candidate = `${body}\n${blocks[i]}`;
     const suffix = footer(blocks.length - (i + 1));
-    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > prefitBudget()) break;
     body = candidate;
     shown = i + 1;
   }
   const dropped = blocks.length - shown;
   if (shown === 0) {
     // 头部已经超预算或第一块放不下：至少要给可读结论，不静默返回空正文。
-    const fallback = utf8Bytes(header) <= BODY_BUDGET ? header : emptyNote;
+    const fallback = utf8Bytes(header) <= prefitBudget() ? header : emptyNote;
     return dropped > 0 ? `${fallback}\n${footer(dropped)}` : fallback;
   }
   return dropped > 0 ? `${body}\n${footer(dropped)}` : body;

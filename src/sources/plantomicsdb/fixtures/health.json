@@ -1,0 +1,17 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/health",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 107,
+    "capturedAt": "2026-12-14T06:52:02.587972+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "status": "ok",
+    "service": "plantomicsdb",
+    "version": "1.0.0",
+    "db": "ok",
+    "built_at": "2026-12-14T00:58:56+08:00"
+  }
+}

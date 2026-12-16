@@ -22,7 +22,7 @@ import { renderTable, utf8Bytes } from '../../core/format.js';
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  prefitBudget,
   prepareRequest,
   withRequestEvidence,
 } from '../../core/request.js';
@@ -57,7 +57,7 @@ const ACCESSION_PATTERN = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][
  *
  * 2026-11-25（此前的变更）：原来是 25，`pdbe_uniprot_structures` 又没有 offset，
  * PDB-Q03 的 P78348 有 46 条链级映射，第 26 条以后根本拿不到。现在上限放到 100，
- * 两个工具都能用 offset/start 翻页；正文仍按 1408 字节预算只展示装得下的行，
+ * 两个工具都能用 offset/start 翻页；正文仍按 正文字节预算只展示装得下的行，
  * 完整本页记录在 structuredContent/raw。
  */
 const MAX_ROWS = 100;
@@ -259,7 +259,7 @@ async function call(ctx: ToolContext, url: string, what: string): Promise<Prepar
 
 function fit(render: (shown: number) => string, maximum: number): { body: string; shown: number } {
   let shown = maximum;
-  while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+  while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
   return { body: render(shown), shown };
 }
 
@@ -578,7 +578,7 @@ export function createPdbeTools(): ToolDefinition[] {
         const omission = shown < page.hits.length
           ? `\n…本页另有 ${page.hits.length - shown} 个条目未在正文展示（完整本页记录在 structuredContent；可增大 start 或用更小 rows 翻页）`
           : '';
-        const body = utf8Bytes(`${fittedBody}${omission}`) <= MAX_BODY_BYTES ? `${fittedBody}${omission}` : fittedBody;
+        const body = utf8Bytes(`${fittedBody}${omission}`) <= prefitBudget() ? `${fittedBody}${omission}` : fittedBody;
 
         return finishResult({
           body,
@@ -656,7 +656,7 @@ export function createPdbeTools(): ToolDefinition[] {
             + '不等于结构一定正确。',
         );
         const body = lines.join('\n');
-        if (utf8Bytes(body) > MAX_BODY_BYTES) {
+        if (utf8Bytes(body) > prefitBudget()) {
           throw new UpstreamShapeError('PDB 条目详情正文超出预算（不应发生：字段已裁剪）', {
             url: summaryCall.prepared.url,
             status: summaryCall.res.status,
@@ -759,7 +759,7 @@ export function createPdbeTools(): ToolDefinition[] {
         const omission = fitted.shown < page.length
           ? `\n…本页另有 ${page.length - fitted.shown} 条未在正文展示（完整本页记录在 structuredContent，可用 limit/offset 缩小页）`
           : '';
-        const body = utf8Bytes(`${fitted.body}${omission}`) <= MAX_BODY_BYTES ? `${fitted.body}${omission}` : fitted.body;
+        const body = utf8Bytes(`${fitted.body}${omission}`) <= prefitBudget() ? `${fitted.body}${omission}` : fitted.body;
 
         return finishResult({
           body,

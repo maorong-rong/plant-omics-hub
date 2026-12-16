@@ -1,0 +1,88 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/genomes/G001124/genes/Agrun00g000010",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 6071,
+    "capturedAt": "2026-12-14T06:53:00.727927+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "gene": {
+        "gene_id": "Agrun00g000010",
+        "chrom": "AgrCh00",
+        "start": 4514,
+        "stop": 5734,
+        "strand": "+",
+        "description": "Mitochondrial transcription termination factor family protein",
+        "canonical_transcript": "mRNA:Agrun00g000010.1",
+        "family": "mTERF",
+        "version_id": "v1"
+      },
+      "chromosome_length": 7976239,
+      "n_transcripts": 1,
+      "canonical_transcript_id": "mRNA:Agrun00g000010.1",
+      "transcripts": [
+        {
+          "transcript_id": "mRNA:Agrun00g000010.1",
+          "gene_id": "Agrun00g000010",
+          "chrom": "AgrCh00",
+          "start": 4514,
+          "stop": 5734,
+          "strand": "+",
+          "description": "Mitochondrial transcription termination factor family protein",
+          "protein_length": 406
+        }
+      ],
+      "structures": [
+        {
+          "transcript_id": "mRNA:Agrun00g000010.1",
+          "chrom": "AgrCh00",
+          "start": 4514,
+          "stop": 5734,
+          "strand": "+",
+          "n_exons": 1,
+          "n_introns": 0,
+          "n_cds": 1,
+          "exons": [
+            {
+              "start": 4514,
+              "stop": 5734,
+              "chrom": "AgrCh00",
+              "strand": "+",
+              "length": null,
+              "type": null
+            }
+          ],
+          "cds": [
+            {
+              "start": 4514,
+              "stop": 5734,
+              "chrom": "AgrCh00",
+              "strand": "+",
+              "length": null,
+              "type": null
+            }
+          ],
+          "introns": [],
+          "utr": [],
+          "cds_start": 4514,
+          "cds_end": 5734,
+          "cds_length": 1221
+        }
+      ],
+      "annotation_counts": {
+        "go": 0,
+        "kegg": 0,
+        "interpro": 14,
+        "blast": 15
+      }
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

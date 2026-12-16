@@ -343,8 +343,16 @@ describe('检索评测 2026-11-16 回归：词表、排序与标识符门', () =
     expect(variant.raw.candidates[0]?.tools[0]).toBe('wheatomics_variant_query');
   });
 
-  it('只命中「目录/发现」不算答了具体意图：水稻 SNP 必须拒答', async () => {
-    const result = await run('水稻某个基因上有哪些 SNP 变异位点');
+  it('水稻面板 PRJNA656900 可按区间查 SNP，不能只返回目录', async () => {
+    const result = await run('水稻 Chr1 区间有哪些 SNP 变异位点');
+    expect(candidateIds(result.text)).toContain('plantomicsdb');
+    expect(result.text).toContain('plantomicsdb_query_variants');
+  });
+
+  it('只命中「目录/发现」不算答了具体意图：未加载 plantomicsdb 时水稻 SNP 仍拒答', async () => {
+    const enabledTools = registry.listTools().map(t => t.name).filter(name => !name.startsWith('plantomicsdb_'));
+    const tool = createFindSourcesTool({ ...snapshot, enabledTools });
+    const result = await tool.run({ question: '水稻某个基因上有哪些 SNP 变异位点' }, noNetwork as never);
     expect(candidateIds(result.text)).toEqual([]);
     expect(result.text).toContain('「变异」');
   });

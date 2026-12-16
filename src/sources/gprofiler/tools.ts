@@ -22,7 +22,7 @@
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { PreparedRequest } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { emptyRowsText } from '../outcome.js';
@@ -424,7 +424,7 @@ function resultThresholdSummary(meta: Obj): string {
   return parts.length > 0 ? parts.join('；') : '';
 }
 
-function fitBody(render: (rows: number) => string, maxRows: number, maxBytes = 1_300): { body: string; rows: number } {
+function fitBody(render: (rows: number) => string, maxRows: number, maxBytes = prefitBudget(1_300)): { body: string; rows: number } {
   // `finishResult` 的正文预算只有 1408 B；按「前缀 + 表格」一起减行，避免 markdown 表格被
   // 截在半行上，也避免正文写「前 12 条」而实际只显示 3 条。目标留 100 B 余量。
   for (let shown = maxRows; shown >= 1; shown -= 1) {

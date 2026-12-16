@@ -55,7 +55,7 @@ export const manifest: SourceManifest = {
     '**一个工具只取一条 HMM**：上游 `wwwapi` 没有批量 HMM 打包出口（要逐 accession 取）；'
       + '做基因家族鉴定时按家族涉及的每个 Pfam 编号各调一次',
     '**上游返回的是 gzip 二进制**（`content-type: application/gzip`），不是文本；本工具解压后返回'
-      + '正文 md5，正文本身放 `structuredContent.hmm`（几十 KB 进不了 1,408 B 正文预算）',
+      + '正文 md5，正文本身放 `structuredContent.hmm`（正文仅列文件信息）',
     '**版本请求只能命中当前版本**：`wwwapi` 不提供历史版本归档，请求 `PF00319.25` 时若上游当前已是'
       + '更高版本会明确报错，不会把新版本冒充成旧版本',
     '**md5 基线只对 PF00319 有历史实测值**（A 套：`19621ce1a6c9222d748f60b6e8ff5e37`）；'

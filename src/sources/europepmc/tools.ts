@@ -19,7 +19,7 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import { classifyResponse } from '../../core/state.js';
 import type { DataState } from '../../core/state.js';
 import type { HttpResult, ToolContext, ToolDefinition } from '../../core/types.js';
@@ -28,7 +28,6 @@ import { manifest } from './manifest.js';
 type Obj = Record<string, unknown>;
 
 const API_BASE = manifest.apiBase;
-const BODY_BUDGET = MAX_BODY_BYTES;
 const MAX_LIMIT = 25;
 const DEFAULT_LIMIT = 10;
 const MAX_QUERY_CHARS = 300;
@@ -373,13 +372,13 @@ function fitBody(header: string, blocks: string[], emptyNote: string): string {
   for (let i = 0; i < blocks.length; i += 1) {
     const candidate = `${body}\n${blocks[i]}`;
     const suffix = footer(blocks.length - (i + 1));
-    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > prefitBudget()) break;
     body = candidate;
     shown = i + 1;
   }
   const dropped = blocks.length - shown;
   if (shown === 0) {
-    const fallback = utf8Bytes(header) <= BODY_BUDGET ? header : emptyNote;
+    const fallback = utf8Bytes(header) <= prefitBudget() ? header : emptyNote;
     return dropped > 0 ? `${fallback}\n${footer(dropped)}` : fallback;
   }
   return dropped > 0 ? `${body}\n${footer(dropped)}` : body;
@@ -569,7 +568,7 @@ const recordTool: ToolDefinition = {
     const abstractNote = record.abstractText === undefined
       ? '摘要：上游未给 abstractText（本工具不补造）。'
       : '摘要：';
-    const remaining = BODY_BUDGET - utf8Bytes(fixed) - utf8Bytes(`\n${abstractNote}`) - 24;
+    const remaining = prefitBudget() - utf8Bytes(fixed) - utf8Bytes(`\n${abstractNote}`) - 24;
     const abstractBody = record.abstractText === undefined
       ? ''
       : truncateToBytes(record.abstractText, Math.max(120, remaining)).text;

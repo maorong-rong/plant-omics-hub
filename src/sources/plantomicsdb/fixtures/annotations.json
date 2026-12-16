@@ -1,0 +1,153 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/genomes/G001124/genes/Agrun00g000010/annotations",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 2549,
+    "capturedAt": "2026-12-14T06:52:58.879596+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "transcript_id": null,
+      "gene_id": "Agrun00g000010",
+      "go": [],
+      "kegg": [],
+      "interpro": [
+        {
+          "ipr_id": "IPR003690",
+          "ipr_desc": "Transcription termination factor, mitochondrial/chloroplastic",
+          "start": 26,
+          "stop": 66,
+          "source_lib": "SMART",
+          "source_term": "SM00733",
+          "source_name": "mt_12",
+          "evalue": 400.0
+        },
+        {
+          "ipr_id": "None",
+          "ipr_desc": "No IPR available",
+          "start": 30,
+          "stop": 387,
+          "source_lib": "PANTHER",
+          "source_term": "PTHR13068:SF133",
+          "source_name": "MITOCHONDRIAL TRANSCRIPTION TERMINATION FACTOR FAMILY PROTEIN",
+          "evalue": null
+        },
+        {
+          "ipr_id": "IPR038538",
+          "ipr_desc": "MTERF superfamily, mitochondrial/chloroplastic",
+          "start": 153,
+          "stop": 379,
+          "source_lib": "GENE3D",
+          "source_term": "1.25.70.10",
+          "source_name": "Transcription termination factor 3, mitochondrial",
+          "evalue": 5.5e-39
+        }
+      ],
+      "blast": [
+        {
+          "db": "TAIR",
+          "rank": 1,
+          "hit_id": "AT5G07900.1",
+          "hit_accession": "AT5G07900",
+          "hit_def": "Mitochondrial transcription termination factor family protein",
+          "hit_len": 405,
+          "evalue": 3.94e-30,
+          "bitscore": 120.0,
+          "identity": 120,
+          "positive": 189,
+          "gaps": 3,
+          "align_len": 334,
+          "q_from": 54,
+          "q_to": 386,
+          "h_from": 70,
+          "h_to": 401
+        },
+        {
+          "db": "NR",
+          "rank": 1,
+          "hit_id": "XP_017240264.1",
+          "hit_accession": "XP_017240264",
+          "hit_def": "PREDICTED: uncharacterized protein LOC108213040 [Daucus carota subsp. sativus]",
+          "hit_len": 402,
+          "evalue": 2.78e-138,
+          "bitscore": 411.0,
+          "identity": 231,
+          "positive": 273,
+          "gaps": 1,
+          "align_len": 402,
+          "q_from": 5,
+          "q_to": 406,
+          "h_from": 2,
+          "h_to": 402
+        },
+        {
+          "db": "TrEMBL",
+          "rank": 1,
+          "hit_id": "tr|A0A166II51|A0A166II51_DAUCS",
+          "hit_accession": "A0A166II51",
+          "hit_def": "Uncharacterized protein OS=Daucus carota subsp. sativus OX=79200 GN=DCAR_003810 PE=3 SV=1",
+          "hit_len": 424,
+          "evalue": 2.65e-112,
+          "bitscore": 345.0,
+          "identity": 198,
+          "positive": 244,
+          "gaps": 8,
+          "align_len": 395,
+          "q_from": 7,
+          "q_to": 399,
+          "h_from": 27,
+          "h_to": 415
+        },
+        {
+          "db": "TAIR",
+          "rank": 2,
+          "hit_id": "AT5G64950.1",
+          "hit_accession": "AT5G64950",
+          "hit_def": "Mitochondrial transcription termination factor family protein",
+          "hit_len": 391,
+          "evalue": 1.22e-26,
+          "bitscore": 110.0,
+          "identity": 92,
+          "positive": 165,
+          "gaps": 12,
+          "align_len": 348,
+          "q_from": 46,
+          "q_to": 385,
+          "h_from": 33,
+          "h_to": 376
+        },
+        {
+          "db": "NR",
+          "rank": 2,
+          "hit_id": "XP_017241692.1",
+          "hit_accession": "XP_017241692",
+          "hit_def": "PREDICTED: transcription termination factor MTERF2, chloroplastic-like [Daucus carota subsp. sativus]",
+          "hit_len": 399,
+          "evalue": 1.68e-118,
+          "bitscore": 360.0,
+          "identity": 203,
+          "positive": 256,
+          "gaps": 4,
+          "align_len": 399,
+          "q_from": 5,
+          "q_to": 400,
+          "h_from": 2,
+          "h_to": 399
+        }
+      ],
+      "counts": {
+        "go": 0,
+        "kegg": 0,
+        "interpro": 3,
+        "blast": 15
+      }
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

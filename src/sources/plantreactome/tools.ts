@@ -25,7 +25,7 @@ import path from 'node:path';
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -42,7 +42,7 @@ const MAX_SEARCH_ROWS = 50;
 const MAX_HIERARCHY_BYTES = 8_000_000;
 const MAX_PARTICIPANT_CHILDREN = 40;
 const PARTICIPANT_TIMEOUT_MS = 20_000;
-/** children/genes 展示条数上限；实际会按 1408 字节正文预算再缩。 */
+/** children/genes 展示条数上限；实际会按 正文字节预算再缩。 */
 const DETAIL_CHILDREN_SHOWN = 4;
 const DETAIL_GENES_SHOWN = 6;
 
@@ -228,7 +228,7 @@ function speciesRow(value: unknown, url: string): SpeciesRow {
 function fitRows(render: (shown: number) => string, total: number): { body: string; shown: number } {
   let shown = total;
   let body = render(shown);
-  while (shown > 0 && utf8Bytes(body) > MAX_BODY_BYTES) {
+  while (shown > 0 && utf8Bytes(body) > prefitBudget()) {
     shown -= 1;
     body = render(shown);
   }
@@ -1034,7 +1034,7 @@ function renderPathwayBody(input: {
   let childShown = Math.min(input.directChildren.length, DETAIL_CHILDREN_SHOWN);
   let geneShown = Math.min(input.participantGenes.length, DETAIL_GENES_SHOWN);
   let body = render(childShown, geneShown);
-  while (utf8Bytes(body) > MAX_BODY_BYTES && (childShown > 0 || geneShown > 0)) {
+  while (utf8Bytes(body) > prefitBudget() && (childShown > 0 || geneShown > 0)) {
     if (childShown > 0) childShown -= 1;
     else geneShown -= 1;
     body = render(childShown, geneShown);

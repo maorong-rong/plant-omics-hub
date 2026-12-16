@@ -1,6 +1,6 @@
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import type { HttpResult, ToolDefinition } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -157,7 +157,7 @@ async function runSingle(args: Record<string, unknown>, ctx: Parameters<ToolDefi
     next ? `下一块offset=${next}，length=${length}。` : '已到末尾，无下一块。',
   ].join('\n');
   // 在公共收尾前断言，确保分块绝不会被统一截断成半块。
-  if (utf8Bytes(body) > MAX_BODY_BYTES) throw new InvalidArgumentError('序列分块正文超过1408 UTF-8字节，请减小length后重试（未返回截断序列）');
+  if (utf8Bytes(body) > prefitBudget()) throw new InvalidArgumentError('序列分块正文超过本次字节预算，请减小length后重试（未返回截断序列）');
   return finishResult({ body, res, prepared, sourceId: manifest.id, extra: manifest.versionNote,
     raw: { gene_id: id, sequence_type: kind, record_id: parsed.recordId, upstream_records: parsed.upstreamRecords,
       duplicates_removed: parsed.upstreamRecords - 1, total_length: total, unit, offset, shown_length: chunk.length,
@@ -274,20 +274,20 @@ async function runBatch(
   ];
   // 失败清单可能很长：逐项裁到正文预算内，并显式说明余下在哪。
   let body = bodyLines.join('\n');
-  if (utf8Bytes(body) > MAX_BODY_BYTES && failedIds.length > 0) {
+  if (utf8Bytes(body) > prefitBudget() && failedIds.length > 0) {
     let shown = failedIds.length;
     while (shown > 0 && utf8Bytes([
       bodyLines[0], bodyLines[1],
       `失败 ID（${failedIds.length}，正文仅列前 ${shown} 个）：${failedIds.slice(0, shown).join(', ')}${failedIds.length > shown ? ` …另有 ${failedIds.length - shown} 个` : ''}`,
       bodyLines[3],
-    ].join('\n')) > MAX_BODY_BYTES) shown -= 1;
+    ].join('\n')) > prefitBudget()) shown -= 1;
     body = [
       bodyLines[0], bodyLines[1],
       `失败 ID（${failedIds.length}，正文仅列前 ${shown} 个）：${failedIds.slice(0, shown).join(', ')}${failedIds.length > shown ? ` …另有 ${failedIds.length - shown} 个` : ''}`,
       bodyLines[3],
     ].join('\n');
   }
-  if (utf8Bytes(body) > MAX_BODY_BYTES) body = body.slice(0, 1200);
+  if (utf8Bytes(body) > prefitBudget()) body = body.slice(0, 1200);
   const structured = includeRecords ? {
     mode: 'batch' as const,
     database,

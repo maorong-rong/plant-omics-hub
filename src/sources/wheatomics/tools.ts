@@ -3,7 +3,8 @@ import { provenance, renderFields, renderTable, utf8Bytes } from '../../core/for
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  currentMaxBytes,
+  prefitBudget,
   MAX_TAIL_BYTES,
   prepareRequest,
 } from '../../core/request.js';
@@ -492,7 +493,7 @@ const expressionQuery: ToolDefinition = {
     + '当用户问「这个基因在哪些组织/处理下高表达」时用。'
     + '已给出具体条件名（如 grain）时传 condition 只看那类条件；'
     + 'project 不填则用上游默认项目，建议先用 wheatomics_expression_projects 选项目。'
-    + '**正文只给摘要；完整矩阵（行=基因、列=条件、逐点 mean/std/status）在 structuredContent**，不再受 4 KB 正文上限影响。'
+    + '**正文只给摘要；完整矩阵（行=基因、列=条件、逐点 mean/std/status）在 structuredContent**，不受正文上限影响。'
     + 'status：measured=上游给了有限值；zero_or_unmeasured=value=0 且 std=0/未给——上游没有 missing 标记，'
     + '**无法区分「测得 0」与「未测量」，按未知处理**，不许当 0 用；missing=该基因没有这个条件的点。'
     + '注意：表达值单位随项目而定，上游未逐点标注，**跨项目不可直接比较大小**。',
@@ -667,7 +668,7 @@ const expressionQuery: ToolDefinition = {
       body = [...header, '', '上游未返回任何表达记录（genes_not_found 里可能已列出原因）。', ...footer].join('\n');
       shownGenes = 0;
     } else {
-      const fit = fitLines(MAX_BODY_BYTES - 100, rows.length, (shown) => {
+      const fit = fitLines(prefitBudget() - 100, rows.length, (shown) => {
         const lines = [...header, ''];
         for (let index = 0; index < shown; index += 1) lines.push(lineFor(index));
         if (shown < rows.length) {
@@ -697,7 +698,7 @@ const expressionQuery: ToolDefinition = {
       },
       rows,
       body_shown_genes: shownGenes,
-      note: '完整矩阵在本字段；正文只给摘要，不受 4 KB 正文截断影响',
+      note: '完整矩阵在本字段；正文只给摘要，不受正文截断影响',
     };
 
     return result(body, res, structured, `conditions=${conditionOrder.length}`, structured);
@@ -1009,7 +1010,7 @@ const convertGeneIds: ToolDefinition = {
       ['输入 ID', '02G', '方式', '染色体', '位置(Mb)', '表', '数据集'],
       tableRows,
       primary.prepared.url,
-      MAX_BODY_BYTES - 300,
+      prefitBudget() - 300,
       40,
     );
     const notFoundText = unresolved.length
@@ -1088,20 +1089,9 @@ const convertGeneIds: ToolDefinition = {
 //      是上游对该形态的校验行为，本仓在**本地拒绝**并提示改用区间查询。从 `pos=168831` 反推 1-based/0-based
 //      没有依据，因此描述里两者都不写。
 
-/** 正文预算：与 Gramene 一致的留白策略，给尾部计数行留位置。 */
-const HOMOLOG_BODY_BUDGET = MAX_BODY_BYTES - 160;
-/**
- * **变异数据集目录**的正文预算：`MAX_BODY_BYTES - 200`。
- *
- * 这 200 B 保护的是**表格后另拼的省略句**（"表中仅列 N 个，共 M 个；用 keyword 缩小范围"）——
- * 目录工具是"先排表、后拼 tail"的形态，不留位就会在正文顶满时被裁。
- * 不是给出处尾注（尾注由 `core/request.ts` 按整包 4096 B 另留，不与 1408 相减）。
- * 凡"后拼省略句"的调用点都必须留位；曾误把这个常量放大到 1408，见 `9f488c4`。
- */
-const VARIANT_CATALOG_BODY_BUDGET = MAX_BODY_BYTES - 200;
-
-/** 仅 `variant_query` 使用：缺口句已进 `fitTable` 试排，正文可用满 1408 B（表格让位）。 */
-const VARIANT_QUERY_BODY_BUDGET = MAX_BODY_BYTES;
+// 预留表格之后另拼的省略句。variant_query 的缺口说明已在 fitTable 内试排，无需另扣。
+const HOMOLOG_FOOTER_BYTES = 160;
+const VARIANT_CATALOG_FOOTER_BYTES = 200;
 
 /** 同源结果的物种展示顺序：实测返回 Rice + Arabidopsis，其余物种原样追加。 */
 const SPECIES_ORDER = ['Rice', 'Arabidopsis'];
@@ -1338,7 +1328,7 @@ const crossSpeciesHomologs: ToolDefinition = {
       ['物种', '同源基因', '基因名', 'identity', '覆盖度', 'E 值', '得分'],
       rows,
       url,
-      HOMOLOG_BODY_BUDGET,
+      prefitBudget() - HOMOLOG_FOOTER_BYTES,
       60,
     );
     const tail = shown < rows.length ? `\n（本次正文展示 ${shown} 条，另有 ${rows.length - shown} 条未展示；可减小 max_targets 或按物种分开查询）` : '';
@@ -1586,7 +1576,7 @@ const syntenySearch: ToolDefinition = {
       ['小麦基因', '染色体', '位置(Mb)', '链', '中国春', '硬粒小麦', '野生二粒', '乌拉尔图', '节节麦'],
       rows.slice(0, limit),
       url,
-      MAX_BODY_BYTES - 240,
+      prefitBudget() - 240,
       48,
     );
     const tail = shown < rows.length
@@ -1779,7 +1769,7 @@ const variantDatasets: ToolDefinition = {
       rows,
       url,
       // 目录工具的省略句仍在 fitTable 之后后拼，必须留位（不用 variant_query 那个吃满预算的常量）
-      VARIANT_CATALOG_BODY_BUDGET,
+      prefitBudget() - VARIANT_CATALOG_FOOTER_BYTES,
       48,
     );
     const tail = shown < rows.length ? `\n（表中仅列 ${shown} 个，共 ${rows.length} 个；用 keyword 缩小范围）` : '';
@@ -1802,7 +1792,7 @@ const variantDatasets: ToolDefinition = {
      * 只检查 `body + tail` 不够——真正给用户看的是 `out.text`，所以这里断言的是**最终文本**：
      *   ① 省略句完整出现在 `out.text`（被裁即抛错）；
      *   ② 省略句里的数字与表格实际行数一致（不许"报的数"和"给的数"不同）；
-     *   ③ 整包 ≤ 4096 B、出处仍完整。
+     *   ③ 整包符合渲染预算、出处仍完整。
      */
     if (tail) {
       const sentence = `（表中仅列 ${shown} 个，共 ${rows.length} 个；用 keyword 缩小范围）`;
@@ -1815,8 +1805,8 @@ const variantDatasets: ToolDefinition = {
         );
       }
     }
-    if (utf8Bytes(out.text) > 4096) {
-      throw new UpstreamShapeError(`数据集目录整包 ${utf8Bytes(out.text)} B 超 4096 B 上限`, { url });
+    if (utf8Bytes(out.text) > currentMaxBytes()) {
+      throw new UpstreamShapeError(`数据集目录整包 ${utf8Bytes(out.text)} B 超出当前渲染上限`, { url });
     }
     return out;
   },
@@ -2247,8 +2237,8 @@ const variantQuery: ToolDefinition = {
       ['位点', '变异 ID', 'ref>alt', 'qual', 'filter', 'VEP 注释'],
       rows,
       url,
-      // 只有这一个调用点用满 1408：缺口句已进 headLines 参与试排，表格让位即可
-      VARIANT_QUERY_BODY_BUDGET,
+      // 只有这一个调用点用满正文预算：缺口句已进 headLines 参与试排，表格让位即可
+      prefitBudget(),
       46,
     );
 
@@ -2588,7 +2578,7 @@ const wheatPpi: ToolDefinition = {
       ['基因1', '基因2', table === 'PPI_poppin' ? '水稻互作' : 'CF-MS score', '支持边', 'identity1', 'identity2'],
       rows.slice(0, limit),
       primary.prepared.url,
-      MAX_BODY_BYTES - 240,
+      prefitBudget() - 240,
       42,
     );
     const tail = shown < rows.length
@@ -2763,8 +2753,8 @@ const wheatRegulatory: ToolDefinition = {
       ]),
       '注：坐标字段是上游的 0-based 命名。',
     ].join('\n');
-    if (utf8Bytes(summaryBody) > MAX_BODY_BYTES) {
-      throw new InvalidArgumentError('调控正文超过 1408 UTF-8 字节，拒绝交给统一截断');
+    if (utf8Bytes(summaryBody) > prefitBudget()) {
+      throw new InvalidArgumentError('调控正文超过本次字节预算，拒绝交给统一截断');
     }
 
     interface RegulatoryHit {
@@ -2832,7 +2822,7 @@ const wheatRegulatory: ToolDefinition = {
         matched_sequence: str(item.matched_sequence) ?? null,
       }));
 
-      const budget = MAX_BODY_BYTES - utf8Bytes(summaryBody) - 120;
+      const budget = prefitBudget() - utf8Bytes(summaryBody) - 120;
       const fitted = fitTable(
         (shownCount) => [
           `motif→target 明细：上游共 ${hitsTotal} 条命中，本次取 ${items.length} 条，正文展示 ${shownCount} 条`
@@ -3144,7 +3134,7 @@ const wheatEnrichment: ToolDefinition = {
       scientific(entry.padj),
     ]);
     const geneHitBlock = geneHitLines.join('\n');
-    const tableBudget = MAX_BODY_BYTES - 260 - Math.min(utf8Bytes(geneHitBlock), 700);
+    const tableBudget = prefitBudget() - 260 - Math.min(utf8Bytes(geneHitBlock), 700);
     const { body: table, shown } = fitTable(
       head,
       ['ID', '条目', 'ontology', 'k/K', 'ratio', 'pvalue', 'padj'],

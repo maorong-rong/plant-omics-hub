@@ -27,7 +27,7 @@ export const manifest: SourceManifest = {
     'ID 获取：可按染色体分页列基因 locus（ic4r_gene_list，chromosome 取页面给出的 1–12 / Sy / Un，DataTables start/length）；不能按基因名、性状或基因组区间检索；length 的上游上限未测（本仓自限 50）；上游对枚举外的染色体取值（如 99）实测返回 HTTP 200 + recordsTotal=0，本地拒绝属于产品层白名单约束，不是上游限制',
     '按 ID 查询需要精确 locus/accession；circRNA/lncRNA 的列表端点未验证，不提供',
     '上游查无时返回 HTTP 200 + 0 字节正文，annotation 返回 []；本仓把空响应报成“无法确认是否存在”，不判记录不存在',
-    'circRNA 与 lncRNA 是各自的 ID 空间（…Circ…／…Lnc…），与基因 locus 不通用；序列默认整条展示、超 4 KB 预算整条省略',
+    'circRNA 与 lncRNA 是各自的 ID 空间（…Circ…／…Lnc…），与基因 locus 不通用；序列默认整条展示、超出输出预算整条省略',
     'ID 映射只承诺已测方向：IC4R locus → MSU / RAP-DB；反向未测，不承诺',
     '官方整文件导入：ic4r_bulk_download 可下载蛋白 80,038 条、GFF 56,221 gene / 444,847 exon、CDS 80,038 条到本地缓存；正文只回 manifest，序列不进模型上下文；现有 ic4r_gene 仍不含序列',
     '整文件口径为 IC4R 2.0（上游 Last-Modified 2020-07-02）；缓存命中会 HEAD 校验，refresh=true 强制重下；条数/字节与 v1 基线不一致时返回 partial，不静默通过',

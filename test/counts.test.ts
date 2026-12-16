@@ -5,6 +5,8 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 import { afterEach, describe, expect, it } from 'vitest';
+import { DEFAULT_SET_SOURCES } from '../src/core/budget.js';
+import { SERVICE_IDENTITY, SERVICE_REVISION } from '../src/core/service-version.js';
 
 import {
   checkBudgetConstants,
@@ -19,6 +21,13 @@ import {
   renderReadmeBlock,
   verifyIntegrity,
 } from '../scripts/counts.mjs';
+
+it('svc.33 默认推荐集包含新源，计数包括两个 hub 工具', () => {
+  expect(SERVICE_REVISION).toBe(33);
+  expect(SERVICE_IDENTITY).toEqual({ sources: 33, tools: 125 });
+  expect(new Set(DEFAULT_SET_SOURCES).size).toBe(SERVICE_IDENTITY.sources);
+  expect(DEFAULT_SET_SOURCES).toContain('plantomicsdb');
+});
 
 /**
  * 数量生成与校验的测试。

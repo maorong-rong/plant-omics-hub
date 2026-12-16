@@ -23,7 +23,7 @@ import path from 'node:path';
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import type { PreparedRequest } from '../../core/request.js';
 import type { HttpResult, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { manifest } from './manifest.js';
@@ -588,7 +588,7 @@ function sha256Label(sha256: string): string {
 
 function fit(render: (shown: number) => string, maximum: number): { body: string; shown: number } {
   let shown = maximum;
-  while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+  while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
   return { body: render(shown), shown };
 }
 

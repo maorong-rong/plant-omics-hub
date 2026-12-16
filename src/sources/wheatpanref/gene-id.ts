@@ -3,7 +3,7 @@ import { renderTable, utf8Bytes } from '../../core/format.js';
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  prefitBudget,
   MAX_REQUEST_BYTES,
   prepareRequest,
   withRequestEvidence,
@@ -383,7 +383,7 @@ export const geneIdConvert: ToolDefinition = {
       let shown = Math.min(results.length, 20);
       while (shown > 0 && utf8Bytes(buildBody({
         source, target, dataset, genomeCount: meta.genomes.length, results, anchorDrift, shown,
-      })) > MAX_BODY_BYTES) shown -= 1;
+      })) > prefitBudget()) shown -= 1;
       const body = buildBody({
         source, target, dataset, genomeCount: meta.genomes.length, results, anchorDrift, shown,
       });

@@ -1,0 +1,79 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/datasets/PPRD_Soybean",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 1822,
+    "capturedAt": "2026-12-14T06:52:20.254983+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": {
+        "dataset_id": "PPRD_Soybean",
+        "domain": "transcriptome",
+        "title": "PPRD Glycine max bulk RNA-seq (4,085 libraries)",
+        "title_zh": "PPRD 大豆批量转录组（4,085 个文库）",
+        "species_id": "Glycine_max",
+        "cultivar": null,
+        "genome_id": null,
+        "n_samples": 4085,
+        "n_records": 56044,
+        "n_cells": null,
+        "size_bytes": 688583283,
+        "status": "complete",
+        "source": "Plant Public RNA-seq Database (PPRD)",
+        "project_accession": null,
+        "description": "Plant Public RNA-seq Database Glycine max 站点全量 FPKM 矩阵与站点样本表；注释 Gmax_a2.v1.sort.gff.gz。仅登记矩阵中存在的文库，metadata-only 行已跳过。",
+        "platform": null,
+        "data_type": "bulk RNA-seq",
+        "n_genes": 56044,
+        "study_accession": null,
+        "doi": null,
+        "pmid": null,
+        "license": null,
+        "registered_at": null,
+        "updated_at": "2026-12-14T00:58:41+08:00"
+      },
+      "genome": null,
+      "sample_count": 4085,
+      "asset_summary": [
+        {
+          "role": "sample_table",
+          "n": 1,
+          "bytes": 536715
+        },
+        {
+          "role": "readme",
+          "n": 1,
+          "bytes": 2082
+        },
+        {
+          "role": "manifest",
+          "n": 1,
+          "bytes": 486
+        },
+        {
+          "role": "expression_matrix",
+          "n": 1,
+          "bytes": 676230727
+        },
+        {
+          "role": "annotation_gff",
+          "n": 1,
+          "bytes": 11061575
+        },
+        {
+          "role": "annotation_fai",
+          "n": 1,
+          "bytes": 41379
+        }
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

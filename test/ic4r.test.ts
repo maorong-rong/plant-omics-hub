@@ -172,6 +172,15 @@ describe('IC4R 工具契约（离线回放，不联网）', () => {
     expect(raw.sequenceShown).toBe(false);
   });
 
+  it('扩展预算传到既有工具的整条序列取舍逻辑', async () => {
+    const run = replay('lncrna');
+    const result = await invokeTool(def('lncrna'), { accession: 'IC4R-OSJ01Lnc000600.1' },
+      { http: run.ctx.http, maxBytes: 16384 });
+    expect(result.text).toContain((run.payload as Obj).sequence);
+    expect(result.raw).toMatchObject({ sequenceShown: true });
+    expect(result.text).not.toContain('整条未展示');
+  });
+
   it('idConversion 正例：只承诺已测方向', async () => {
     const run = replay('id-conversion');
     const result = await invokeTool(def('id_convert'), { locus: 'IC4R-OSJ01G000600' }, { http: run.ctx.http });

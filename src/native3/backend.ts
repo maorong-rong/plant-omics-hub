@@ -23,8 +23,10 @@
  */
 
 import { describeError, InvalidArgumentError } from '../core/errors.js';
-import { DEFAULT_MAX_BYTES } from '../core/format.js';
+import { DEFAULT_MAX_BYTES, utf8Bytes } from '../core/format.js';
 import { invokeTool } from '../core/invoke.js';
+import { MAX_RENDER_BYTES_CAP, MIN_RENDER_BYTES } from '../core/render-budget.js';
+import { resolveSpillRoot } from '../core/spill.js';
 import type { JsonSchema, ToolDefinition, ToolResult } from '../core/types.js';
 import { serviceVersion } from '../core/service-version.js';
 import { PACKAGE_VERSION } from '../core/package-version.js';
@@ -128,6 +130,7 @@ export interface Native3Info {
     readonly max_consecutive_timeouts: number;
   };
   readonly provenance_file: string | null;
+  readonly spill_dir: string | null;
   readonly execution_path: 'in-memory';
   readonly router_used: false;
   readonly shell: false;
@@ -144,8 +147,10 @@ export interface Native3BackendOptions {
   readonly version?: string;
   /** 覆盖分层超时策略的任意字段。 */
   readonly timeoutPolicy?: Partial<TimeoutPolicy>;
-  /** 渲染预算（UTF-8 字节），默认 4 KB。 */
+  /** 渲染预算（UTF-8 字节），默认 4 KB，上限 64 KB。 */
   readonly maxRenderBytes?: number;
+  /** 大结果落盘根目录；缺省由 `src/core/spill.ts` 解析。 */
+  readonly spillDir?: string;
   /** search 内联签名的候选数上限，默认 5。 */
   readonly signatureLimit?: number;
   /** search 内联签名的时间预算，默认 3000 ms。 */
@@ -239,6 +244,14 @@ interface Native3FinishMeta {
   timeout_layer?: TimeoutLayer;
 }
 
+function nativeTail(release: string, kind: Native3FinishMeta['kind'], tool: string | undefined,
+  argsSha: string, bodySha: string): string {
+  return '\n—\nnative3｜release=' + release + '｜kind=' + kind
+    + (tool ? '｜tool=' + tool : '') + '｜args_sha256=' + argsSha + '｜body_sha256=' + bodySha;
+}
+
+const HASH_PLACEHOLDER = '0'.repeat(64);
+
 export class Native3Backend {
   readonly #dir: VirtualToolDirectory;
   readonly #policy: TimeoutPolicy;
@@ -246,6 +259,7 @@ export class Native3Backend {
   readonly #sink: ProvenanceSink | undefined;
   readonly #releaseVersion: string;
   readonly #maxRenderBytes: number;
+  readonly #spillDir: string;
   readonly #signatureLimit: number;
   readonly #signatureBudgetMs: number;
   readonly #now: () => Date;
@@ -258,6 +272,15 @@ export class Native3Backend {
     this.#dir = new VirtualToolDirectory(options.toolset.listTools());
     this.#releaseVersion = options.version?.trim() || serviceVersion(PACKAGE_VERSION);
     this.#maxRenderBytes = positiveInteger(options.maxRenderBytes, DEFAULT_MAX_BYTES, 'maxRenderBytes');
+    if (this.#maxRenderBytes > MAX_RENDER_BYTES_CAP) {
+      throw new Error(`maxRenderBytes=${this.#maxRenderBytes} 超过硬封顶 ${MAX_RENDER_BYTES_CAP}（64 KB）`);
+    }
+    const longest = this.#dir.names().reduce((a, b) => utf8Bytes(a) >= utf8Bytes(b) ? a : b, '');
+    const minimum = MIN_RENDER_BYTES + this.#callTailBytes(longest);
+    if (this.#maxRenderBytes < minimum) {
+      throw new Error('static3 maxRenderBytes 最小预算为 ' + minimum + ' B（含完整内外出处）');
+    }
+    this.#spillDir = resolveSpillRoot(options.spillDir);
     this.#signatureLimit = positiveInteger(options.signatureLimit, 5, 'signatureLimit');
     this.#signatureBudgetMs = positiveInteger(options.signatureBudgetMs, 3000, 'signatureBudgetMs');
     this.#sink = createProvenanceSink(options.provenanceFile);
@@ -274,6 +297,10 @@ export class Native3Backend {
         ? NATIVE3_TIMEOUT_DEFAULTS.maxConsecutiveTimeouts
         : Math.max(0, Math.floor(overrides.maxConsecutiveTimeouts)),
     };
+  }
+
+  #callTailBytes(tool: string): number {
+    return utf8Bytes(nativeTail(this.#releaseVersion, 'call', tool, HASH_PLACEHOLDER, HASH_PLACEHOLDER));
   }
 
   get info(): Native3Info {
@@ -295,6 +322,7 @@ export class Native3Backend {
         max_consecutive_timeouts: this.#policy.maxConsecutiveTimeouts,
       },
       provenance_file: this.#sink?.file ?? null,
+      spill_dir: this.#spillDir,
       execution_path: 'in-memory',
       router_used: false,
       shell: false,
@@ -466,11 +494,18 @@ export class Native3Backend {
         { started, argsSha, tool: tool.name, timeoutMs: 0, timeoutLayer: 'deadline' });
     }
 
+    // 为 native3 外层尾注预留精确字节数，避免内层 finishResult 与外层 renderWithTail 发生二次截断导致内层出处被砍。
+    const innerMaxBytes = this.#maxRenderBytes - this.#callTailBytes(tool.name);
+
     let outcome: HardTimeoutOutcome<ToolResult>;
     try {
       outcome = await runWithHardTimeout(async (timeoutSignal) => {
         const signal = options.signal ? AbortSignal.any([timeoutSignal, options.signal]) : timeoutSignal;
-        return invokeTool(tool, callArgs, { signal });
+        return invokeTool(tool, callArgs, {
+          signal,
+          maxBytes: innerMaxBytes,
+          spillDir: this.#spillDir,
+        });
       }, effective.ms);
     } catch (error) {
       // 与评测臂一致：只有 timeout 会累计连续计数；其它错误（含上游 tool_error）
@@ -525,8 +560,10 @@ export class Native3Backend {
     extra?: { raw?: { stdout: string; stderr: string } };
   }): Native3Result {
     const bodySha = sha256Utf8(input.body);
-    const tail = `\n—\nnative3｜release=${this.#releaseVersion}｜kind=${input.kind}`
-      + `${input.meta.tool ? `｜tool=${input.meta.tool}` : ''}｜args_sha256=${input.argsSha}｜body_sha256=${bodySha}`;
+    // 非法工具名可能任意长，不让错误回显挤掉溯源哈希。
+    const tool = input.meta.tool;
+    const tail = nativeTail(this.#releaseVersion, input.kind,
+      input.isError && tool && !this.#dir.get(tool) ? undefined : tool, input.argsSha, bodySha);
     const rendered = renderWithTail(input.body, tail, this.#maxRenderBytes);
     const meta: Native3Meta = {
       ...input.meta,

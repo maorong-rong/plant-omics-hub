@@ -1,0 +1,34 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell/BGI_ZH11/genes?limit=3",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 316,
+    "capturedAt": "2026-12-14T06:52:24.423458+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "total": 39914,
+      "limit": 3,
+      "offset": 0,
+      "has_more": true,
+      "items": [
+        "ZH01G00010",
+        "ZH01G00020",
+        "ZH01G00030"
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    },
+    "pagination": {
+      "total": 39914,
+      "limit": 3,
+      "offset": 0,
+      "has_more": true
+    }
+  }
+}

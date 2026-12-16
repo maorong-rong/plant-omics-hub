@@ -26,6 +26,8 @@ export const CATALOG_SERVICE_KEYS = [
   // 2026-11-24 为第 22 源 g:Profiler 新增：一组基因的功能富集（g:GOSt）。
   // 不能并进 gene/annotation：单基因注释与“一组基因的富集”是不同问题。
   'enrichment',
+  // 2026-12-14 架构预留：单细胞图谱（细胞类型构成、按基因表达汇总等）。
+  'singlecell',
 ] as const;
 
 export type CatalogServiceKey = (typeof CATALOG_SERVICE_KEYS)[number];
@@ -52,6 +54,7 @@ export const SERVICES_CATALOG: readonly CatalogServiceEntry[] = [
   { key: 'domain', label: '蛋白域模型', hint: 'Pfam/InterPro 域模型的 HMM 与注释' },
   { key: 'motif', label: 'TF 结合 motif', hint: '转录因子结合矩阵（PFM/PWM）与家族成员' },
   { key: 'enrichment', label: '富集分析', hint: '一组基因在 GO/通路等注释集上的统计富集' },
+  { key: 'singlecell', label: '单细胞图谱', hint: '单细胞数据集、细胞类型分布与按基因表达汇总' },
 ];
 
 export function isCatalogServiceKey(value: string): value is CatalogServiceKey {

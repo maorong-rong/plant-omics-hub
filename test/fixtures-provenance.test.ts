@@ -37,6 +37,36 @@ const FIXTURES = process.env.FIXTURES_ROOT ?? join(process.cwd(), 'src', 'source
  *   simulated: true         → 合成件，仅回放（5 份）
  */
 const UNPROVEN: readonly string[] = [
+  // plantomicsdb 的原始信封含内部绝对路径，仅留脱敏投影，不声明原体哈希。
+  'plantomicsdb/annotations.json',
+  'plantomicsdb/assets.json',
+  'plantomicsdb/atlas.json',
+  'plantomicsdb/atlas-expression.json',
+  'plantomicsdb/atlas-genes.json',
+  'plantomicsdb/atlas-unannotated.json',
+  'plantomicsdb/atlases.json',
+  'plantomicsdb/celltypes.json',
+  'plantomicsdb/composition.json',
+  'plantomicsdb/dataset.json',
+  'plantomicsdb/dataset-samples.json',
+  'plantomicsdb/datasets.json',
+  'plantomicsdb/datasets-empty.json',
+  'plantomicsdb/expression.json',
+  'plantomicsdb/expression-page.json',
+  'plantomicsdb/gene.json',
+  'plantomicsdb/genes.json',
+  'plantomicsdb/genome.json',
+  'plantomicsdb/genomes.json',
+  'plantomicsdb/health.json',
+  'plantomicsdb/invalid-query.json',
+  'plantomicsdb/latest.json',
+  'plantomicsdb/meta.json',
+  'plantomicsdb/not-found.json',
+  'plantomicsdb/sample.json',
+  'plantomicsdb/samples.json',
+  'plantomicsdb/umap-error.json',
+  'plantomicsdb/variants.json',
+  'plantomicsdb/variants-gene.json',
   'gramene/expression-empty.json',
   'gramene/expression.json',
   'gramene/genes-empty.json',
@@ -241,7 +271,8 @@ interface Entry { rel: string; simulated: boolean; cropped: boolean; payloadRela
  * 2026-12-08 SDH 新契约止血：补 2 份回放件（`tf/status` 动态 family 枚举、八倍体表达响应）：314 → 316；
  *   CAPTURED_COUNT 不变（均无 rawBody，见 UNPROVEN）。
  */
-const FIXTURE_TOTAL = 316;
+// 2026-12-14 plantomicsdb 新增 29 份脱敏投影。
+const FIXTURE_TOTAL = 345;
 
 /**
  * 扫描集合**按接线派生**：源 id 来自 `src/sources/index.ts` 的注册表，而不是"src/sources 下有哪些目录"。

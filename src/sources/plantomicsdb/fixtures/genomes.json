@@ -1,0 +1,70 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/genomes?limit=2",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 1130,
+    "capturedAt": "2026-12-14T06:52:05.675032+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": [
+      {
+        "genome_id": "G001474",
+        "species_id": "Abelmoschus_esculentus",
+        "scientific_name": "Abelmoschus esculentus",
+        "cultivar": "Abelmoschus_esculentus_Abelmoschus_esculentus_T2T_GWHJXYF00000000.1",
+        "assembly_name": null,
+        "assembly_version": null,
+        "assembly_level": null,
+        "source": "CNCB-GWH",
+        "taxid": null,
+        "n_genes": 116466,
+        "n_transcripts": 0,
+        "n_contigs": 65,
+        "genome_size": 1198632507,
+        "n50": 18888317,
+        "has_db": 0,
+        "status": "complete",
+        "tier": null,
+        "tier_reason": null,
+        "is_default": true
+      },
+      {
+        "genome_id": "G001631",
+        "species_id": "Acanthochlamys_bracteata",
+        "scientific_name": "Acanthochlamys bracteata",
+        "cultivar": null,
+        "assembly_name": "GWHBAYO00000000.1",
+        "assembly_version": "v1",
+        "assembly_level": null,
+        "source": "local",
+        "taxid": null,
+        "n_genes": 21774,
+        "n_transcripts": 21774,
+        "n_contigs": 1161,
+        "genome_size": 249995334,
+        "n50": 7550541,
+        "has_db": 1,
+        "status": "complete",
+        "tier": null,
+        "tier_reason": null,
+        "is_default": true
+      }
+    ],
+    "pagination": {
+      "total": 1166,
+      "limit": 2,
+      "offset": 0,
+      "has_more": true
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    },
+    "recommended": null,
+    "warnings": [],
+    "conflict": null
+  }
+}

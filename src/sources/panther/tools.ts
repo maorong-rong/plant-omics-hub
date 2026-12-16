@@ -10,9 +10,9 @@
  */
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
-import { provenance, renderTable, truncateToBytes, utf8Bytes } from '../../core/format.js';
+import { provenance, renderTable } from '../../core/format.js';
 import { validateArgs } from '../../core/invoke.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest, withRequestEvidence } from '../../core/request.js';
+import { fetchPrepared, finishResult, renderResultText, prepareRequest, withRequestEvidence } from '../../core/request.js';
 import type { DataState } from '../../core/state.js';
 import type { HttpResult, ToolContext, ToolDefinition, ToolResult } from '../../core/types.js';
 import { failureText } from '../outcome.js';
@@ -271,9 +271,7 @@ function localResult(input: {
     ...(input.dataState === undefined ? {} : { dataState: input.dataState }),
     ...(input.extra === undefined ? {} : { extra: input.extra }),
   });
-  const budget = Math.min(MAX_BODY_BYTES, 4096 - utf8Bytes(tail) - 24);
-  const clipped = truncateToBytes(input.body, budget);
-  const text = clipped.text + (clipped.truncated ? '\n…（正文已按 4 KB 上限截断；请缩小 limit）' : '') + tail;
+  const text = renderResultText(input.body, tail);
   return {
     text,
     raw: input.raw,

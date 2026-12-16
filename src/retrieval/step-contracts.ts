@@ -59,7 +59,7 @@ export const STEP_ROLE_ORDER: Readonly<Record<StepRole, number>> = {
 };
 
 /**
- * 115 个业务工具的步骤契约。
+ * 123 个业务工具的步骤契约。
  *
  * 每条都按「工具声明的真实能力」登记，不按题号登记；新增工具时必须同时补这里，
  * 由 `test/retrieval-stage2.test.ts` 的目录一致性断言盯住（缺一条就红）。
@@ -261,6 +261,15 @@ export const STEP_CONTRACTS: Readonly<Record<string, StepContract>> = {
   maizegdb_gene: { role: 'fetch', consumes: ['gene-id'] },
   maizegdb_expression: { role: 'fetch', consumes: ['gene-id'] },
   maizegdb_locus: { role: 'discover', consumes: ['gene-id'], produces: ['gene-id'] },
+  plantomicsdb_overview: { role: 'discover' },
+  plantomicsdb_search_datasets: { role: 'discover', produces: ['dataset-id', 'assembly-id'] },
+  plantomicsdb_search_samples: { role: 'discover' },
+  plantomicsdb_search_genes: { role: 'discover', consumes: ['assembly-id'], produces: ['gene-id', 'coords'] },
+  plantomicsdb_get_gene_info: { role: 'fetch', consumes: ['assembly-id', 'gene-id'], produces: ['gene-record', 'coords'] },
+  plantomicsdb_query_expression: { role: 'fetch', consumes: ['dataset-id', 'gene-id'], produces: ['expression-matrix'] },
+  plantomicsdb_query_variants: { role: 'fetch', consumes: ['dataset-id'], produces: ['variant-set'] },
+  // list 自身可以发现 dataset_id，不要求前一步。
+  plantomicsdb_query_singlecell: { role: 'fetch', produces: ['dataset-id', 'expression-matrix'] },
   // ---- onekg（拟南芥自然变异；区间或 TAIR10 基因 ID → variant-set；accession 元数据）----
   // onekg_variants 两种入参都能独立使用（gene 或 chrom/start/end），不声明 consumes，
   // 避免把“按区间查”误判成必须先有 gene-id；产出的是位点集合，不是 gene-record。

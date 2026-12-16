@@ -19,7 +19,7 @@ import { validateArgs } from '../../core/invoke.js';
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  prefitBudget,
   prepareRequest,
   type PreparedRequest,
 } from '../../core/request.js';
@@ -42,7 +42,6 @@ interface Query {
 const BASE = manifest.apiBase;
 const QUERY_URL = `${BASE}/service/query/results`;
 const MODEL = { name: 'genomic' } as const;
-const BODY_BUDGET = MAX_BODY_BYTES;
 const VERSION = 'InterMine API 35 / BAR ThaleMine v5.1.0-20250704';
 // BAR 的 WAF 对共享默认 UA（`plantomics-hub/0.1 …`）返回 403 HTML；同一 URL 换项目 UA 返回 200 JSON。
 // 只在 ThaleMine 请求上显式覆盖，不改全局 UA（与 bar 源同一处理）。
@@ -247,7 +246,7 @@ function clip(text: string, max: number): string {
 function fitBody(
   header: string,
   blocks: readonly string[],
-  footer: (dropped: number) => string = (dropped) => (dropped > 0 ? `另有 ${dropped} 行本次未展示（4 KB 预算）。` : ''),
+  footer: (dropped: number) => string = (dropped) => (dropped > 0 ? `另有 ${dropped} 行本次未展示（输出预算）。` : ''),
 ): string {
   let body = header;
   let shown = 0;
@@ -255,13 +254,13 @@ function fitBody(
     const block = blocks[i]!;
     const candidate = `${body}\n${block}`;
     const suffix = footer(blocks.length - (i + 1));
-    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > BODY_BUDGET) break;
+    if (utf8Bytes(suffix ? `${candidate}\n${suffix}` : candidate) > prefitBudget()) break;
     body = candidate;
     shown = i + 1;
   }
   const dropped = blocks.length - shown;
   if (shown === 0) {
-    const fallback = utf8Bytes(header) <= BODY_BUDGET ? header : 'ThaleMine 返回内容超出正文预算，请缩小查询范围。';
+    const fallback = utf8Bytes(header) <= prefitBudget() ? header : 'ThaleMine 返回内容超出正文预算，请缩小查询范围。';
     return dropped > 0 ? `${fallback}\n${footer(dropped)}` : fallback;
   }
   return dropped > 0 ? `${body}\n${footer(dropped)}` : body;
@@ -660,7 +659,7 @@ const interactionsTool: ToolDefinition = {
     const body = fitBody(head, shown.map(partnerLine), (dropped) => {
       if (dropped > 0) {
         const resume = offset + shown.length - dropped;
-        return `另有 ${dropped} 个伙伴未在正文展示（4 KB 预算）；用 offset=${resume} 继续（共 ${partners.length} 个）。`;
+        return `另有 ${dropped} 个伙伴未在正文展示（输出预算）；用 offset=${resume} 继续（共 ${partners.length} 个）。`;
       }
       return morePartners > 0
         ? `另有 ${morePartners} 个伙伴在下一页；用 offset=${nextOffset} 继续（共 ${partners.length} 个）。`

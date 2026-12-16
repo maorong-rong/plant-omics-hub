@@ -1,0 +1,52 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/singlecell/PLANTSCR_PRJCA014345",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 1510,
+    "capturedAt": "2026-12-14T06:54:25.692199+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "dataset": {
+        "dataset_id": "PLANTSCR_PRJCA014345",
+        "domain": "singlecell",
+        "title": "PlantscRNAdb PRJCA014345",
+        "n_cells": null,
+        "n_genes": null
+      },
+      "matrix": {
+        "dataset_id": "PLANTSCR_PRJCA014345",
+        "format": "txt",
+        "source": "derived",
+        "alternate_dataset_id": null,
+        "n_obs": 35306,
+        "n_vars": 28164,
+        "readable": 1,
+        "status": "ready",
+        "converted_at": "2026-12-13T15:25:38+08:00",
+        "tool": "python pandas/scipy/anndata",
+        "md5": null
+      },
+      "index": {
+        "dataset_id": "PLANTSCR_PRJCA014345",
+        "format": "txt",
+        "n_obs": 35306,
+        "n_vars": 28164,
+        "celltype_field": null,
+        "annotated": false,
+        "celltype_counts": [],
+        "n_celltypes": 0,
+        "sample_field": null,
+        "umap_kind": null,
+        "x_kind": "csr_matrix"
+      }
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

@@ -12,7 +12,7 @@ import {
   type StepRole,
 } from '../src/retrieval/step-contracts.js';
 
-const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 32, toolCount: 117 };
+const snapshot: CatalogSnapshot = { version: 'test+svc.0', sourceCount: 33, toolCount: 125 };
 const noNetwork = { http: async () => { throw new Error('hub_find_sources 不应发起任何上游请求'); } };
 
 async function run(question: string) {
@@ -24,7 +24,6 @@ async function run(question: string) {
 const OUTSIDE_POSITIVE_SAMPLES: Record<OutsideTag, string> = {
   'dna-methylation': '水稻叶片 DNA 甲基化差异区域有哪些？',
   mirna: '小麦籽粒硬度相关 miRNA 家族及其靶基因是什么？',
-  'single-cell': '拟南芥叶片的单细胞转录组数据在哪里？',
   gwas: '水稻种子休眠性 GWAS 的显著位点有哪些？',
   'selection-pressure': '对这 30 个水稻基因做 Ka/Ks 选择压力分析。',
   docking: '把拟南芥蛋白与配体做分子对接，给结合能。',
@@ -53,6 +52,7 @@ const OUTSIDE_POSITIVE_SAMPLES: Record<OutsideTag, string> = {
  * 其余 tag 是「本服务整体没有该能力」，没有可答反例（见 outside-capabilities.ts 头注释）。
  */
 const EXCLUDED_SAMPLES: Partial<Record<OutsideTag, string>> = {
+  'single-cell-clustering': '查看已有单细胞图谱的预计算 UMAP 链接',
   'deg-analysis': '水稻 Os02g0115900 的差异表达记录，按实验给出 group 和 l2fc。',
   'hmmer-scan': '把 Pfam PF00249 的 HMM 下载下来，告诉我模型长度。',
   'structure-prediction': '查这个蛋白结构域的功能注释。',
@@ -71,11 +71,11 @@ const ENTITIES = new Set<EntityKind>([
   'variant-set',
 ]);
 
-describe('步骤契约：115/115 全覆盖，且只登记合法实体/角色', () => {
+describe('步骤契约：123/123 全覆盖，且只登记合法实体/角色', () => {
   it('每个业务工具恰有一条契约，没有多余条目', () => {
     const tools = TOOL_CAPABILITIES.map((capability) => capability.tool).sort();
     expect(Object.keys(STEP_CONTRACTS).sort()).toEqual(tools);
-    expect(tools).toHaveLength(115);
+    expect(tools).toHaveLength(123);
   });
 
   it('role / consumes / produces 都是封闭枚举', () => {
@@ -117,9 +117,26 @@ describe('步骤契约：115/115 全覆盖，且只登记合法实体/角色', (
   });
 });
 
-describe('OCL：24 个 tag 都有正例；有 exclude 的 tag 另钉可答反例', () => {
-  it('词表覆盖 24 个 tag，正例全部能命中', () => {
-    expect(OUTSIDE_CAPABILITIES).toHaveLength(24);
+describe('既有单细胞图谱与在线分析边界', () => {
+  it.each(['拟南芥叶片的单细胞转录组数据在哪里？', '水稻单细胞图谱', '水稻单细胞基因表达',
+    '单细胞样本的细胞类型组成', '查看已有单细胞图谱的预计算 UMAP 链接'])('%s', async question => {
+    expect(detectOutside(question, question.toLowerCase())).toHaveLength(0);
+    expect((await run(question)).text).toContain('plantomicsdb_query_singlecell');
+  });
+  it('点名动态目录可先查库容再选域，无需物种', async () => {
+    const out = await run('plantomicsdb 库存里有哪些数据集和域');
+    expect(out.text).toContain('plantomicsdb_overview');
+    expect(out.text).toContain('plantomicsdb_search_datasets');
+  });
+  it.each(['在线跑单细胞聚类', '查询已有单细胞表达并计算 UMAP', '把单细胞数据做 t-SNE 降维', '对已有图谱重新计算 UMAP',
+    'single-cell clustering', '查询单细胞图谱并做聚类'])('%s', question => {
+    expect(detectOutside(question, question.toLowerCase()).map(x => x.id)).toContain('single-cell-clustering');
+  });
+});
+
+describe('OCL：23 个 tag 都有正例；有 exclude 的 tag 另钉可答反例', () => {
+  it('词表覆盖 23 个 tag，正例全部能命中', () => {
+    expect(OUTSIDE_CAPABILITIES).toHaveLength(23);
     for (const tag of OUTSIDE_CAPABILITIES) {
       const sample = OUTSIDE_POSITIVE_SAMPLES[tag.id];
       expect(sample, `${tag.id} 缺正例`).toBeTruthy();
@@ -128,9 +145,9 @@ describe('OCL：24 个 tag 都有正例；有 exclude 的 tag 另钉可答反例
     }
   });
 
-  it('有 exclude 的 7 个 tag：反例确实会被词面命中，但被排除式救下', () => {
+  it('有 exclude 的 8 个 tag：反例确实会被词面命中，但被排除式救下', () => {
     const withExclude = OUTSIDE_CAPABILITIES.filter((entry) => (entry.exclude?.length ?? 0) > 0);
-    expect(withExclude).toHaveLength(7);
+    expect(withExclude).toHaveLength(8);
     expect(withExclude.map((entry) => entry.id).sort()).toEqual(Object.keys(EXCLUDED_SAMPLES).sort());
     for (const entry of withExclude) {
       const sample = EXCLUDED_SAMPLES[entry.id as OutsideTag]!;
@@ -145,7 +162,7 @@ describe('OCL：24 个 tag 都有正例；有 exclude 的 tag 另钉可答反例
 
   it('没有 exclude 的 tag 明确登记为“无可答反例”，不假装有安全网', () => {
     const without = OUTSIDE_CAPABILITIES.filter((entry) => (entry.exclude?.length ?? 0) === 0);
-    expect(without).toHaveLength(17);
+    expect(without).toHaveLength(15);
   });
 
   it('dev 的 8 道该拒未拒全部命中 OCL（逐题钉住，不是逐 tag）', () => {

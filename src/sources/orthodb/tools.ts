@@ -27,7 +27,7 @@ import { renderTable, utf8Bytes } from '../../core/format.js';
 import {
   fetchPrepared,
   finishResult,
-  MAX_BODY_BYTES,
+  prefitBudget,
   prepareRequest,
   withRequestEvidence,
 } from '../../core/request.js';
@@ -423,7 +423,7 @@ export function parseTab(textBody: string, ogId: string, url: string): TabTable 
 /** 在正文字节上限内逐步减少展示行；返回实际展示数。 */
 function fit(render: (shown: number) => string, maximum: number): { body: string; shown: number } {
   let shown = maximum;
-  while (shown > 0 && utf8Bytes(render(shown)) > MAX_BODY_BYTES) shown -= 1;
+  while (shown > 0 && utf8Bytes(render(shown)) > prefitBudget()) shown -= 1;
   return { body: render(shown), shown };
 }
 
@@ -701,7 +701,7 @@ export function createOrthodbTools(options: OrthodbToolOptions = {}): ToolDefini
         let membersShown = maximumMembers;
         while (
           speciesShown > 0 || membersShown > 0
-            ? utf8Bytes(render(speciesShown, membersShown)) > MAX_BODY_BYTES
+            ? utf8Bytes(render(speciesShown, membersShown)) > prefitBudget()
             : false
         ) {
           if (membersShown >= speciesShown && membersShown > 0) membersShown -= 1;

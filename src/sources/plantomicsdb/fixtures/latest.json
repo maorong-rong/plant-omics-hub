@@ -1,0 +1,30 @@
+{
+  "capture": {
+    "request": "GET http://api.moilab.net/api/v1/changelog/latest",
+    "status": 200,
+    "contentType": "application/json",
+    "sourceBytes": 2897,
+    "capturedAt": "2026-12-14T06:52:04.972840+00:00",
+    "payloadRelation": "projection"
+  },
+  "payload": {
+    "data": {
+      "id": "2026-12-14-new-foundation",
+      "date": "2026-12-14",
+      "version": "1.0.0",
+      "schema_version": "2.2",
+      "title": "A new data foundation for horticultural omics",
+      "summary": "First public entry — months of curation since summer have produced a single catalogue of 1,166 genome assemblies, 9 bulk RNA-seq, 170 single-cell and 47 variant datasets, with HSE back online.",
+      "tags": [
+        "release",
+        "data",
+        "horticulture"
+      ]
+    },
+    "provenance": {
+      "source": "plantomicsdb",
+      "schema_version": "2.2",
+      "built_at": "2026-12-14T00:58:56+08:00"
+    }
+  }
+}

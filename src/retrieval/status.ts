@@ -20,7 +20,8 @@
  *     不再读全局 `TOOL_CAPABILITIES`，避免只启用部分源时报出别的源才有的能力。
  */
 
-import { DEFAULT_MAX_BYTES, truncateToBytes, utf8Bytes } from '../core/format.js';
+import { truncateToBytes, utf8Bytes } from '../core/format.js';
+import { currentMaxBytes } from '../core/render-budget.js';
 import { InvalidArgumentError } from '../core/errors.js';
 import { validateArgs } from '../core/invoke.js';
 // v2.3「源市场制」：**全库不设上限**，唯一硬阈值是单次订阅集 ≤80，默认集 ≤40 只是软建议。
@@ -346,9 +347,9 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
   const tail = `——\n源：plantomics-hub 本地目录｜hub_status()｜无上游请求｜服务版本 ${snapshot.version}｜查询时刻 ${at}`;
   const tailBytes = utf8Bytes(disclaimer) + utf8Bytes(tail) + utf8Bytes(TRUNCATE_MARKER) + 3; // 3 = 三个换行
 
-  const bodyBudget = DEFAULT_MAX_BYTES - tailBytes;
+  const bodyBudget = currentMaxBytes() - tailBytes;
   if (bodyBudget <= 0) {
-    throw new Error('hub_status 尾注与免责行已超出 4 KB 预算，无法保证出处完整');
+    throw new Error('hub_status 尾注与免责行已超出渲染预算，无法保证出处完整');
   }
   const build = (rows: readonly string[]): string => [...prefix, ...tableHead, ...rows, ...after].join('\n');
   const essential = (rows: readonly string[]): string => [...prefix, ...tableHead, ...rows].join('\n');
@@ -399,7 +400,7 @@ export function buildStatusReport(snapshot: StatusSnapshot, at: string): StatusR
     disclaimer,
     tail,
   ].filter((part) => part !== '').join('\n');
-  if (utf8Bytes(text) > DEFAULT_MAX_BYTES) {
+  if (utf8Bytes(text) > currentMaxBytes()) {
     throw new Error('hub_status 输出预算不变量被破坏');
   }
 

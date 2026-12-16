@@ -30,7 +30,7 @@ import path from 'node:path';
 
 import { InvalidArgumentError, UpstreamError, UpstreamShapeError } from '../../core/errors.js';
 import { renderTable, utf8Bytes } from '../../core/format.js';
-import { fetchPrepared, finishResult, MAX_BODY_BYTES, prepareRequest } from '../../core/request.js';
+import { fetchPrepared, finishResult, prefitBudget, prepareRequest } from '../../core/request.js';
 import type { HttpResult, JsonSchema, ToolContext, ToolDefinition } from '../../core/types.js';
 import { manifest } from './manifest.js';
 
@@ -493,19 +493,19 @@ function dumpMatrix(root: string, detail: MatrixDetail, res: HttpResult, request
 // ── 输出行裁剪 ──────────────────────────────────────────────────────────
 
 /**
- * 按 UTF-8 字节预算从尾部删行，直到正文 ≤ MAX_BODY_BYTES - reserve；不静默丢整页。
+ * 按 UTF-8 字节预算从尾部删行，直到正文 ≤ prefitBudget() - reserve；不静默丢整页。
  *
  * `reserve` 是调用方在 fit 之后还要追加的固定尾行（下一页提示、工具版本行、落盘说明），
  * 不扣掉它们，`finishResult` 会在尾部截断——先被切掉的恰好就是"还有下一页"这种操作提示。
  */
 function fitRows<T>(rows: T[], render: (rows: T[]) => string, reserve = 0): { text: string; shown: number } {
-  const budget = MAX_BODY_BYTES - reserve;
+  const budget = prefitBudget() - reserve;
   let shown = rows.length;
   for (;;) {
     const text = render(rows.slice(0, shown));
     if (utf8Bytes(text) <= budget) return { text, shown };
     if (shown === 0) {
-      throw new InvalidArgumentError('JASPAR 输出在 1408 字节内放不下表头，请减小 page_size（未联网重试）');
+      throw new InvalidArgumentError('JASPAR 输出在本次预算内放不下表头，请减小 page_size（未联网重试）');
     }
     shown -= 1;
   }
